@@ -1,0 +1,11 @@
+[package]
+name = "ampwright-engine"
+description = "Guitar amp DSP for Ampwright: calibration, pickup matching, drives, amps, cabinets and effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+realfft = "3.5.1"
