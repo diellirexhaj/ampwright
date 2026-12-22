@@ -535,3 +535,31 @@ fn the_guitar_sounds_in_the_chosen_tuning() {
     sleep(Duration::from_millis(50));
     heard(0.0);
 }
+
+#[test]
+fn listening_quietly_is_for_the_ear_and_not_for_the_file() {
+    let session = Session::new(Paths::none());
+    let rate = 48_000.0;
+    let x = test_guitar(Pickup::default(), 1.0, rate);
+    let render = |level: f32, on: bool, offline: bool| {
+        session.save_prefs(|p| (p.listening_level, p.listening_on) = (level, on));
+        session.go_to(0);
+        let mut stage = session.start(rate, Adjust::default(), offline);
+        CALLS.with(|c| c.set(0));
+        let (mut l, mut r) = (vec![0.0; x.len()], vec![0.0; x.len()]);
+        WATCHED.with(|w| w.set(!offline));
+        stage.process(&x, &mut l, &mut r);
+        WATCHED.with(|w| w.set(false));
+        assert_eq!(
+            CALLS.with(Cell::get),
+            0,
+            "the audio callback used the allocator"
+        );
+        l
+    };
+    let loud = render(10.0, true, false);
+    let quiet = render(2.0, true, false);
+    assert_ne!(loud, quiet);
+    assert_eq!(loud, render(2.0, false, false), "switched off");
+    assert_eq!(render(10.0, true, true), render(2.0, true, true), "offline");
+}

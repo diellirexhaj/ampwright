@@ -4,6 +4,7 @@
 use crate::chain::Chain;
 use crate::dsp::one_pole_coeff;
 use crate::dynamics::Limiter;
+use crate::listening::{LOUD, Listening};
 use crate::model::ChainSettings;
 use crate::volume::PlayingLevel;
 
@@ -68,6 +69,7 @@ pub struct Rig {
     volume: f32,
     dry: Vec<f32>,
     dry_pos: usize,
+    listening: Listening,
     limiter: Limiter,
     meters: Meters,
     playing: PlayingLevel,
@@ -99,6 +101,7 @@ impl Rig {
             volume: 1.0,
             dry: vec![0.0; latency.max(1)],
             dry_pos: 0,
+            listening: Listening::new(LOUD, rate),
             limiter: Limiter::new(rate),
             meters: Meters::default(),
             playing: PlayingLevel::new(rate),
@@ -132,6 +135,16 @@ impl Rig {
     /// Silences the output, for tuning and calibration.
     pub fn set_mute(&mut self, muted: bool) {
         self.muted = muted;
+    }
+
+    /// Like [`Self::set_listening`], but at once. For the start, before anything is heard.
+    pub fn start_listening(&mut self, level: f64) {
+        self.listening.jump(level);
+    }
+
+    /// How loud the player listens, 0 to [`LOUD`], see [`crate::listening`].
+    pub fn set_listening(&mut self, level: f64) {
+        self.listening.set(level);
     }
 
     /// The chain that is heard, or about to be.
@@ -291,6 +304,7 @@ impl Rig {
             incoming.process(&volts[..n], l, r);
             self.progress += n;
         }
+        self.listening.process(left, right);
 
         for i in 0..n {
             let dry = std::mem::replace(&mut self.dry[self.dry_pos], clean(input[i]));

@@ -34,6 +34,11 @@ pub struct Prefs {
     /// interface has been measured.
     pub fuzz_follows_guitar: bool,
     pub sound_as: SoundAs,
+    /// How loud the player listens, from 0, very quiet, to 10, as loud as a rehearsal. Below 10
+    /// the output gets the bass and treble that the ear misses at that level.
+    pub listening_level: f32,
+    /// Switches the above off without losing the value, for recording.
+    pub listening_on: bool,
     pub audio: AudioPrefs,
     pub bindings: Vec<Binding>,
 }
@@ -51,6 +56,8 @@ impl Default for Prefs {
             tuner_mutes: true,
             fuzz_follows_guitar: true,
             sound_as: SoundAs::Guitar,
+            listening_level: 10.0,
+            listening_on: true,
             audio: AudioPrefs::default(),
             bindings: Vec::new(),
         }

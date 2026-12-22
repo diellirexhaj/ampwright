@@ -13,6 +13,7 @@ pub mod drive;
 pub mod dsp;
 pub mod dynamics;
 pub mod eq;
+pub mod listening;
 pub mod loudness;
 pub mod model;
 pub mod modulation;

@@ -12,6 +12,7 @@ use crate::stage::{
     Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts, Tones,
 };
 use ampwright_engine::dsp::db_to_gain;
+use ampwright_engine::listening::LOUD;
 use ampwright_engine::loudness::makeup_db;
 use ampwright_engine::model::{ChainSettings, Pickup};
 use ampwright_engine::pickup::strum_volts;
@@ -313,6 +314,11 @@ impl State {
         Setup {
             trim: self.interface.volts_at_full_scale as f32,
             mute: self.muted,
+            listening: if self.prefs.listening_on {
+                self.prefs.listening_level as f64
+            } else {
+                LOUD
+            },
             bindings,
         }
     }

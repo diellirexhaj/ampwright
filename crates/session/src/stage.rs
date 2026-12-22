@@ -5,6 +5,7 @@ use crate::irs::IrStore;
 use crate::midi::{Action, Binding, Trigger, action_for};
 use crate::shared::Shared;
 use ampwright_engine::chain::Chain;
+use ampwright_engine::listening::LOUD;
 use ampwright_engine::model::ChainSettings;
 use ampwright_engine::rig::Rig;
 use rtrb::{Consumer, Producer, PushError};
@@ -57,6 +58,8 @@ pub(crate) struct Setup {
     /// Volts per full-scale sample.
     pub trim: f32,
     pub mute: bool,
+    /// See [`ampwright_engine::listening`].
+    pub listening: f64,
     pub bindings: [Option<Binding>; MAX_BINDINGS],
 }
 
@@ -146,6 +149,11 @@ pub(crate) fn build(settings: &ChainSettings, rate: f64, irs: &IrStore) -> Box<C
     Box::new(Chain::new(settings, rate, ir.as_deref().map(Vec::as_slice)))
 }
 
+/// What is rendered into a file will be heard at other levels, so there it is left out.
+fn listening(setup: &Setup, offline: bool) -> f64 {
+    if offline { LOUD } else { setup.listening }
+}
+
 impl Stage {
     pub(crate) fn new(p: StageParts) -> Self {
         let part = p.tones.sequence.part(p.step);
@@ -153,6 +161,7 @@ impl Stage {
         let mut rig = Rig::new(build(&settings, p.rate, &p.irs), p.setup.trim, p.rate);
         rig.set_bypass(p.adjust.bypass);
         rig.set_mute(p.setup.mute);
+        rig.start_listening(listening(&p.setup, p.offline));
         p.shared.latency.store(rig.latency() as u32, Relaxed);
         Self {
             rig,
@@ -188,6 +197,7 @@ impl Stage {
     /// the only mode in which [`Self::process`] may allocate.
     pub fn set_offline(&mut self, offline: bool) {
         self.offline = offline;
+        self.rig.set_listening(listening(&self.setup, offline));
     }
 
     /// Position in the song, counted from 0.
@@ -276,6 +286,7 @@ impl Stage {
                 Command::Setup(setup) => {
                     self.rig.set_trim(setup.trim);
                     self.rig.set_mute(setup.mute);
+                    self.rig.set_listening(listening(&setup, self.offline));
                     self.setup = setup;
                 }
                 Command::Ready { part, chain } => {
