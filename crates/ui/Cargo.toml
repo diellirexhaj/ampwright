@@ -1,0 +1,19 @@
+[package]
+name = "ampwright-ui"
+description = "The window of Ampwright, shared by the plugin and the app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ampwright-engine = { path = "../engine" }
+ampwright-presets = { path = "../presets" }
+ampwright-session = { path = "../session" }
+egui = { version = "0.37.0", default-features = false }
+image = { version = "0.25.10", default-features = false, features = ["webp", "png"] }
+rfd = "0.18.0"
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
