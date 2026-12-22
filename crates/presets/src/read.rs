@@ -371,6 +371,7 @@ fn read_part(index: usize, table: Table, made_by_player: bool) -> Result<Part> {
         on: true,
         source: pickup,
         target: pickup,
+        offset_db: 0.0,
     };
 
     let confidence = p.choice("confidence", &Confidence::ALL, Confidence::id)?;

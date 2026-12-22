@@ -147,7 +147,7 @@ pub struct PickupMatcher {
 
 impl PickupMatcher {
     pub fn new(m: PickupMatch, rate: f64) -> Self {
-        let neutral = !m.on || m.source == m.target;
+        let neutral = !m.on || (m.source == m.target && m.offset_db == 0.0);
         let stages = if neutral {
             [Coeffs::UNITY; STAGES]
         } else {
@@ -155,7 +155,7 @@ impl PickupMatcher {
             // limit. The level shift is left out of that check because it is limited itself.
             let mut strength = 1.0;
             loop {
-                let stages = design(m.source, m.target, strength, rate);
+                let stages = design(&m, strength, rate);
                 if max_boost_db(&stages, rate) <= MAX_TONE_BOOST_DB || strength < 0.05 {
                     break stages;
                 }
@@ -169,8 +169,8 @@ impl PickupMatcher {
     }
 
     /// Level difference applied on top of the tone change.
-    pub fn level_shift_db(source: Pickup, target: Pickup) -> f64 {
-        gain_to_db(strum_volts(target) / strum_volts(source))
+    pub fn level_shift_db(m: &PickupMatch) -> f64 {
+        (gain_to_db(strum_volts(m.target) / strum_volts(m.source)) - m.offset_db as f64)
             .clamp(-MAX_LEVEL_SHIFT_DB, MAX_LEVEL_SHIFT_DB)
     }
 
@@ -195,7 +195,8 @@ impl PickupMatcher {
     }
 }
 
-fn design(source: Pickup, target: Pickup, strength: f64, rate: f64) -> [Coeffs; STAGES] {
+fn design(m: &PickupMatch, strength: f64, rate: f64) -> [Coeffs; STAGES] {
+    let (source, target) = (m.source, m.target);
     let s = resonance(source.kind);
     let t = resonance(target.kind);
     // Interpolated on a log scale so that `strength` 0 is exactly the source pickup.
@@ -214,7 +215,7 @@ fn design(source: Pickup, target: Pickup, strength: f64, rate: f64) -> [Coeffs; 
     // What is left when two pickups work against each other: hardly any lows and a nasal peak
     // where their distance is half a wavelength.
     let phase = (target.out_of_phase as i8 - source.out_of_phase as i8) as f64 * strength;
-    let gain = db_to_gain(PickupMatcher::level_shift_db(source, target));
+    let gain = db_to_gain(PickupMatcher::level_shift_db(m));
     [
         resonance.scaled(gain),
         Coeffs::low_shelf(220.0, -4.0 * lean, rate),
@@ -251,6 +252,35 @@ mod tests {
             .flat_map(|p| [p, p.with_phase_out(true)])
     }
 
+    fn pair(source: Pickup, target: Pickup) -> PickupMatch {
+        PickupMatch {
+            on: true,
+            source,
+            target,
+            offset_db: 0.0,
+        }
+    }
+
+    #[test]
+    fn a_pickup_that_is_louder_than_usual_is_turned_down() {
+        let single = Pickup::new(PickupType::SingleCoil, PickupPosition::Bridge);
+        let hot = Pickup::new(PickupType::HumbuckerActive, PickupPosition::Bridge);
+        let level = |source, target, offset_db| {
+            let m = PickupMatch {
+                offset_db,
+                ..pair(source, target)
+            };
+            PickupMatcher::new(m, 48_000.0).magnitude_db(100.0, 48_000.0)
+        };
+        for (source, target) in [(single, single), (single, Pickup::default())] {
+            let usual = level(source, target, 0.0);
+            assert!((level(source, target, 4.0) - (usual - 4.0)).abs() < 1e-9);
+            assert!((level(source, target, -3.0) - (usual + 3.0)).abs() < 1e-9);
+        }
+        // The limit holds for type and offset together.
+        assert!((level(single, hot, -6.0) - level(single, hot, 0.0)).abs() < 1e-9);
+    }
+
     #[test]
     fn resonances_are_where_these_pickups_are_known_to_be() {
         let range = |kind, lo: f64, hi: f64| {
@@ -272,14 +302,7 @@ mod tests {
     #[test]
     fn matching_a_pickup_to_itself_changes_nothing() {
         for p in all_pickups() {
-            let mut m = PickupMatcher::new(
-                PickupMatch {
-                    on: true,
-                    source: p,
-                    target: p,
-                },
-                48_000.0,
-            );
+            let mut m = PickupMatcher::new(pair(p, p), 48_000.0);
             let mut buf = [0.3, -0.7, 1.0, 0.0, 0.123];
             m.process(&mut buf);
             assert_eq!(buf, [0.3, -0.7, 1.0, 0.0, 0.123], "{}", p.id());
@@ -291,15 +314,8 @@ mod tests {
         for rate in [44_100.0, 96_000.0] {
             for source in all_pickups() {
                 for target in all_pickups() {
-                    let m = PickupMatcher::new(
-                        PickupMatch {
-                            on: true,
-                            source,
-                            target,
-                        },
-                        rate,
-                    );
-                    let shift = PickupMatcher::level_shift_db(source, target);
+                    let m = PickupMatcher::new(pair(source, target), rate);
+                    let shift = PickupMatcher::level_shift_db(&pair(source, target));
                     let mut f = 30.0;
                     while f < 20_000.0 {
                         let boost = m.magnitude_db(f, rate) - shift;
@@ -320,25 +336,11 @@ mod tests {
     fn a_single_coil_gets_louder_and_darker_on_the_way_to_a_humbucker() {
         let source = Pickup::new(PickupType::SingleCoil, PickupPosition::Bridge);
         let target = Pickup::new(PickupType::Humbucker, PickupPosition::Bridge);
-        let m = PickupMatcher::new(
-            PickupMatch {
-                on: true,
-                source,
-                target,
-            },
-            48_000.0,
-        );
+        let m = PickupMatcher::new(pair(source, target), 48_000.0);
         let low = m.magnitude_db(200.0, 48_000.0);
         assert!((4.0..7.0).contains(&low), "{low}");
         assert!(m.magnitude_db(6000.0, 48_000.0) < low - 4.0);
-        let back = PickupMatcher::new(
-            PickupMatch {
-                on: true,
-                source: target,
-                target: source,
-            },
-            48_000.0,
-        );
+        let back = PickupMatcher::new(pair(target, source), 48_000.0);
         assert!(back.magnitude_db(5000.0, 48_000.0) > back.magnitude_db(200.0, 48_000.0) + 3.0);
     }
 
@@ -346,14 +348,7 @@ mod tests {
     fn out_of_phase_loses_the_lows() {
         let source = Pickup::new(PickupType::SingleCoil, PickupPosition::Both);
         let target = source.with_phase_out(true);
-        let m = PickupMatcher::new(
-            PickupMatch {
-                on: true,
-                source,
-                target,
-            },
-            48_000.0,
-        );
+        let m = PickupMatcher::new(pair(source, target), 48_000.0);
         assert!(m.magnitude_db(1400.0, 48_000.0) > m.magnitude_db(120.0, 48_000.0) + 12.0);
     }
 
@@ -365,6 +360,7 @@ mod tests {
                 on: false,
                 source,
                 target: Pickup::default(),
+                offset_db: 3.0,
             },
             48_000.0,
         );

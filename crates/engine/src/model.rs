@@ -207,6 +207,9 @@ pub struct PickupMatch {
     pub on: bool,
     pub source: Pickup,
     pub target: Pickup,
+    /// How much louder the player's pickup is than its type usually is, see
+    /// [`crate::pickup::strum_volts`]. The matching takes it off again.
+    pub offset_db: f32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -349,6 +352,7 @@ impl Default for ChainSettings {
                 on: true,
                 source: Pickup::default(),
                 target: Pickup::default(),
+                offset_db: 0.0,
             },
             gate: Gate {
                 on: false,
@@ -471,6 +475,7 @@ impl ChainSettings {
         }
         let knob = |v: &mut f32| fix(v, 0.0, 10.0, 5.0);
 
+        fix(&mut self.pickup.offset_db, -12.0, 12.0, 0.0);
         fix(&mut self.gate.threshold_db, -100.0, 0.0, -62.0);
         fix(&mut self.gate.hold_ms, 5.0, 500.0, 40.0);
         fix(&mut self.gate.release_ms, 5.0, 500.0, 60.0);
