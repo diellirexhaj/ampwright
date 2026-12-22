@@ -1,0 +1,20 @@
+[package]
+name = "ampwright-session"
+description = "Everything between the Ampwright engine and its plugin and app: state, live switching, files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ampwright-engine = { path = "../engine" }
+ampwright-presets = { path = "../presets" }
+hound = "3.5.1"
+rtrb = "0.4.1"
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"

@@ -1,0 +1,342 @@
+//! A session with its audio side, driven like a host would do it, but without a sound card.
+
+use ampwright_engine::model::AmpModel;
+use ampwright_engine::synth::test_guitar;
+use ampwright_presets::{Confidence, License};
+use ampwright_session::*;
+use std::alloc::{GlobalAlloc, Layout as MemoryLayout, System};
+use std::cell::Cell;
+use std::thread::sleep;
+use std::time::{Duration, Instant};
+
+thread_local! {
+    static WATCHED: Cell<bool> = const { Cell::new(false) };
+    static CALLS: Cell<usize> = const { Cell::new(0) };
+}
+
+/// Counts what the audio callback asks the memory allocator for. It has to be nothing.
+struct Counting;
+
+fn count() {
+    let _ = WATCHED.try_with(|w| {
+        if w.get() {
+            CALLS.with(|c| c.set(c.get() + 1));
+        }
+    });
+}
+
+// SAFETY: every call goes to the system allocator unchanged.
+unsafe impl GlobalAlloc for Counting {
+    unsafe fn alloc(&self, layout: MemoryLayout) -> *mut u8 {
+        count();
+        unsafe { System.alloc(layout) }
+    }
+
+    unsafe fn dealloc(&self, ptr: *mut u8, layout: MemoryLayout) {
+        count();
+        unsafe { System.dealloc(ptr, layout) }
+    }
+}
+
+#[global_allocator]
+static ALLOCATOR: Counting = Counting;
+
+/// Runs the callback at roughly the speed of real time and returns the left channel.
+fn play(
+    stage: &mut Stage,
+    input: &[f32],
+    block: usize,
+    mut each: impl FnMut(usize, &mut Stage),
+) -> Vec<f32> {
+    let started = Instant::now();
+    let mut out = Vec::with_capacity(input.len());
+    let (mut l, mut r) = (vec![0.0; block], vec![0.0; block]);
+    for (i, x) in input.chunks(block).enumerate() {
+        each(i, stage);
+        WATCHED.with(|w| w.set(true));
+        stage.process(x, &mut l[..x.len()], &mut r[..x.len()]);
+        WATCHED.with(|w| w.set(false));
+        out.extend_from_slice(&l[..x.len()]);
+        let due = Duration::from_secs_f64(out.len() as f64 / stage.rate());
+        sleep(due.saturating_sub(started.elapsed()));
+    }
+    out
+}
+
+fn open(session: &Session, key: &str) {
+    let preset = session.read(|s| s.library.get(key).cloned()).unwrap();
+    session.open(&preset, None);
+}
+
+fn largest_step(x: &[f32]) -> f32 {
+    x.windows(3)
+        .map(|w| (w[2] - 2.0 * w[1] + w[0]).abs())
+        .fold(0.0, f32::max)
+}
+
+#[test]
+fn a_song_can_be_played_through_without_gaps_or_allocations() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/queen/bohemian-rhapsody");
+    let steps = session.read(|s| s.performance.sequence.len());
+    assert!(steps > 4);
+    let rate = 48_000.0;
+    let mut stage = session.start(rate, Adjust::default(), false);
+    CALLS.with(|c| c.set(0));
+
+    // A sustained note, so that every gap or jump would show.
+    let input: Vec<f32> = (0..rate as usize * 4)
+        .map(|n| 0.1 * (n as f32 * 196.0 * std::f32::consts::TAU / rate as f32).sin())
+        .collect();
+    let mut asked = 0;
+    let out = play(&mut stage, &input, 128, |i, stage| {
+        if i % 100 == 99 {
+            // Forwards through the song, then a jump back.
+            asked += 1;
+            stage.go_to(asked % steps);
+        }
+    });
+    assert_eq!(
+        CALLS.with(Cell::get),
+        0,
+        "the audio callback used the allocator"
+    );
+    assert_eq!(stage.step(), asked % steps);
+
+    // The level never drops out while the tones change under a ringing note.
+    let quietest = out[4800..]
+        .as_chunks::<480>()
+        .0
+        .iter()
+        .map(|c| c.iter().fold(0f32, |p, x| p.max(x.abs())))
+        .fold(f32::MAX, f32::min);
+    let loudest = out.iter().fold(0f32, |p, x| p.max(x.abs()));
+    println!("{asked} switches, quietest 10 ms peak {quietest:.3}, loudest {loudest:.3}");
+    assert!(quietest > 0.02, "{quietest}");
+    assert!(loudest < 0.95);
+}
+
+#[test]
+fn switching_is_immediate_because_all_chains_are_waiting() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/eagles/hotel-california");
+    let rate = 48_000.0;
+    let mut stage = session.start(rate, Adjust::default(), false);
+    let silence = vec![0.0; 48_000];
+    play(&mut stage, &silence, 256, |_, _| {});
+
+    // Now everything is prepared: the new tone must be on after warm-up and crossfade.
+    let note: Vec<f32> = (0..24_000)
+        .map(|n| 0.1 * (n as f32 * 220.0 * std::f32::consts::TAU / rate as f32).sin())
+        .collect();
+    let before = play(&mut stage, &note, 128, |_, _| {});
+    stage.go_to(3);
+    let after = play(&mut stage, &note, 128, |_, _| {});
+    // The note keeps its phase, so the two only differ by the tone.
+    let settled = &after[12_000..12_000 + 2400];
+    let early = &after[2400..4800];
+    // 24000 samples hold whole periods of 220 Hz at 48 kHz every 2400 samples.
+    let peak = |x: &[f32]| x.iter().fold(0f32, |p, v| p.max(v.abs()));
+    assert!((peak(early) / peak(settled) - 1.0).abs() < 0.25);
+    assert!(largest_step(&after) < 3.0 * largest_step(&before[2400..]).max(largest_step(settled)));
+}
+
+#[test]
+fn edits_reach_the_sound_and_amp_swaps_keep_the_level() {
+    let session = Session::new(Paths::none());
+    open(&session, "styles/clean-sparkle");
+    let rate = 48_000.0;
+    let mut stage = session.start(rate, Adjust::default(), false);
+    let pickup = session.read(|s| s.performance.current().part.pickup());
+    let input = test_guitar(pickup, 2.0, rate);
+    let rms = |x: &[f32]| (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt();
+    let first = play(&mut stage, &input, 256, |_, _| {});
+
+    session.edit(0, |c| c.level_db -= 12.0);
+    let quieter = play(&mut stage, &input, 256, |_, _| {});
+    let drop = 20.0 * (rms(&quieter[9600..]) / rms(&first[9600..])).log10();
+    assert!((drop + 12.0).abs() < 1.0, "{drop}");
+    session.edit(0, |c| c.level_db += 12.0);
+
+    // The loudness of the new amp is measured before it is heard.
+    session.edit(0, |c| {
+        c.amp.model = AmpModel::UsHighGain;
+        c.amp.gain = 8.0;
+    });
+    let started = Instant::now();
+    while session.read(|s| s.performance.current().makeup_db.is_none()) {
+        assert!(started.elapsed() < Duration::from_secs(20));
+        sleep(Duration::from_millis(5));
+    }
+    println!("new amp measured after {:?}", started.elapsed());
+    play(&mut stage, &input[..24_000], 256, |_, _| {});
+    let swapped = play(&mut stage, &input, 256, |_, _| {});
+    let change = 20.0 * (rms(&swapped[9600..]) / rms(&first[9600..])).log10();
+    println!("clean to high gain changes the level by {change:.1} dB");
+    assert!(change.abs() < 6.0);
+}
+
+#[test]
+fn order_and_choices_are_remembered_and_projects_come_back() {
+    let home = tempfile::tempdir().unwrap();
+    let key = "songs/queen/bohemian-rhapsody";
+    let state = {
+        let session = Session::new(Paths::at(home.path()));
+        session
+            .save_guitar(Guitar::new("Red one", Layout::ThreeSinglesPhase))
+            .unwrap();
+        open(&session, key);
+        session.set_sequence(vec![0, 3, 0, 2]);
+        session.go_to(3);
+        session.choose_voice(2, Some(0));
+        // The suggestion for the solo is the out-of-phase setting that the record used.
+        let solo = session
+            .read(|s| s.performance.preset.part_index("solo"))
+            .unwrap();
+        session.choose_voice(solo, None);
+        let source = session.read(|s| s.source_for(solo)).unwrap();
+        assert!(source.out_of_phase);
+        session.edit(3, |c| c.amp.gain = 1.5);
+        session.save_state()
+    };
+    let session = Session::new(Paths::at(home.path()));
+    session.read(|s| {
+        assert_eq!(s.performance.preset.key, key);
+        assert_eq!(s.performance.sequence, [0, 3, 0, 2]);
+        assert_eq!(s.active_guitar().unwrap().name, "Red one");
+        assert!(
+            !s.performance.is_edited(3),
+            "edits belong to the project, not to the library"
+        );
+    });
+    session.load_state(&state).unwrap();
+    session.read(|s| {
+        assert_eq!(s.performance.step, 3);
+        assert_eq!(s.performance.parts[3].part.chain.amp.gain, 1.5);
+        assert!(s.performance.is_edited(3) && !s.performance.is_edited(0));
+    });
+    session.set_sequence((0..session.read(|s| s.performance.parts.len())).collect());
+    let songs = std::fs::read_to_string(home.path().join("songs.toml")).unwrap();
+    assert!(
+        !songs.contains("sequence"),
+        "the usual order is not stored: {songs}"
+    );
+    for broken in [
+        "",
+        "x",
+        "preset = 3",
+        "preset = \"\"",
+        "preset = \"schema = 1\"",
+    ] {
+        assert!(session.load_state(broken).is_err());
+    }
+}
+
+#[test]
+fn saved_tones_sound_like_what_was_heard() {
+    let home = tempfile::tempdir().unwrap();
+    let session = Session::new(Paths::at(home.path()));
+    open(&session, "styles/classic-crunch");
+    session.edit(0, |c| {
+        c.amp.master = 4.0;
+        c.amp.gain = 9.0;
+    });
+    let heard = session.read(|s| {
+        let p = s.performance.current();
+        p.part.chain.level_db + p.makeup_db.unwrap()
+    });
+    let file = session
+        .save_tone(SaveTone {
+            name: "My crunch".into(),
+            author: Some("Tester".into()),
+            license: License::CcBy4,
+            ..SaveTone::default()
+        })
+        .unwrap();
+    let text = std::fs::read_to_string(&file).unwrap();
+    assert!(
+        text.contains("CC-BY-4.0") && text.contains("by-ear"),
+        "{text}"
+    );
+    let saved = session
+        .read(|s| s.library.get("user/my-crunch").cloned())
+        .unwrap();
+    assert_eq!(saved.parts[0].confidence, Confidence::ByEar);
+    session.open(&saved, None);
+    let started = Instant::now();
+    while session.read(|s| s.performance.current().makeup_db.is_none()) {
+        assert!(started.elapsed() < Duration::from_secs(20));
+        sleep(Duration::from_millis(5));
+    }
+    let again = session.read(|s| {
+        let p = s.performance.current();
+        p.part.chain.level_db + p.makeup_db.unwrap()
+    });
+    assert!((heard - again).abs() < 2.0, "{heard} {again}");
+    assert!(
+        session.save_tone(SaveTone::default()).is_err(),
+        "a name is needed"
+    );
+}
+
+#[test]
+fn foot_switches_step_through_the_song() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/queen/bohemian-rhapsody");
+    session.save_prefs(|p| {
+        p.bindings = vec![Binding {
+            source: MidiSource::Controller(64),
+            action: Action::Next,
+        }];
+    });
+    let press = Trigger::from_bytes(&[0xb0, 64, 127]).unwrap();
+    let release = Trigger::from_bytes(&[0xb0, 64, 0]).unwrap();
+    // In the app.
+    session.midi(press);
+    session.midi(release);
+    assert_eq!(session.read(|s| s.performance.step), 1);
+    // In the plugin the message arrives on the audio side, and the interface follows.
+    let mut stage = session.start(44_100.0, Adjust::default(), false);
+    stage.midi(press);
+    stage.midi(release);
+    assert_eq!(stage.step(), 2);
+    play(&mut stage, &[0.0; 4410], 64, |_, _| {});
+    assert_eq!(session.read(|s| s.performance.step), 2);
+    // And the other way round.
+    session.go_to(0);
+    play(&mut stage, &[0.0; 4410], 64, |_, _| {});
+    assert_eq!(stage.step(), 0);
+}
+
+#[test]
+fn offline_rendering_waits_for_the_right_tone() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/eagles/hotel-california");
+    let rate = 44_100.0;
+    let render = || {
+        let mut stage = session.start(rate, Adjust::default(), true);
+        let input = test_guitar(Default::default(), 0.5, rate);
+        let (mut l, mut r) = (vec![0.0; input.len()], vec![0.0; input.len()]);
+        stage.process(&input, &mut l, &mut r);
+        stage.go_to(4);
+        stage.process(&input, &mut l, &mut r);
+        l
+    };
+    assert_eq!(render(), render());
+}
+
+#[test]
+fn listening_collects_the_input_as_it_came() {
+    let session = Session::new(Paths::none());
+    let mut stage = session.start(48_000.0, Adjust::default(), false);
+    let input: Vec<f32> = (0..48_000).map(|n| (n % 977) as f32 / 977.0).collect();
+    play(&mut stage, &input[..4800], 480, |_, _| {});
+    session.listen(10.0);
+    play(&mut stage, &input, 480, |_, _| {});
+    sleep(Duration::from_millis(50));
+    session.heard(|x, rate| {
+        assert_eq!(rate, 48_000.0);
+        assert_eq!(x, input);
+    });
+    session.stop_listening();
+}

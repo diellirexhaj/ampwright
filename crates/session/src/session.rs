@@ -1,0 +1,1134 @@
+//! The control side of a session.
+
+use crate::adjust::{Adjust, Control};
+use crate::backstage;
+use crate::files::{self, Interface, Interfaces, Prefs, SongPrefs, Songs};
+use crate::guitar::Guitar;
+use crate::irs::{IrError, IrStore};
+use crate::midi::{Action, Trigger, action_for};
+use crate::paths::Paths;
+use crate::shared::{MeterView, Shared};
+use crate::stage::{
+    Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts, Tones,
+};
+use ampwright_engine::model::{ChainSettings, Pickup};
+use ampwright_presets::{
+    Confidence, Library, License, Origin, Part, Preset, ToneInfo, load_folder, read, save, slug,
+    stored_makeup_db, write,
+};
+use rtrb::{Consumer, Producer, RingBuffer};
+use std::fs;
+use std::io;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::Ordering::Relaxed;
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::thread::{self, JoinHandle, Thread};
+
+/// One part with the player's changes.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PartState {
+    pub part: Part,
+    /// Loudness correction. Unknown until it has been measured; the part is not played before.
+    pub makeup_db: Option<f32>,
+    /// Pickup setting chosen by hand for this part (an index into the guitar's voices).
+    pub voice: Option<usize>,
+}
+
+/// The song or tone on stage.
+#[derive(Clone, Debug)]
+pub struct Performance {
+    /// As it is stored in the library.
+    pub preset: Arc<Preset>,
+    pub parts: Vec<PartState>,
+    /// Indexes into `parts`, in playing order. Never empty.
+    pub sequence: Vec<usize>,
+    pub step: usize,
+}
+
+impl Performance {
+    fn new(preset: Arc<Preset>) -> Self {
+        let parts: Vec<PartState> = preset
+            .parts
+            .iter()
+            .take(MAX_PARTS)
+            .map(|part| PartState {
+                part: part.clone(),
+                makeup_db: stored_makeup_db(&preset.key, part),
+                voice: None,
+            })
+            .collect();
+        Self {
+            sequence: (0..parts.len()).collect(),
+            parts,
+            preset,
+            step: 0,
+        }
+    }
+
+    /// Index of the part that is on.
+    pub fn current_index(&self) -> usize {
+        self.sequence[self.step.min(self.sequence.len() - 1)]
+    }
+
+    pub fn current(&self) -> &PartState {
+        &self.parts[self.current_index()]
+    }
+
+    /// True when a part differs from the stored preset.
+    pub fn is_edited(&self, index: usize) -> bool {
+        let now = &self.parts[index].part;
+        self.preset.parts.get(index).is_none_or(|stored| {
+            // The number of a loaded impulse response means nothing by itself; its name does.
+            let mut stored = stored.clone();
+            stored.chain.cab.user_ir = now.chain.cab.user_ir;
+            stored != *now
+        })
+    }
+
+    fn ids(&self) -> Vec<String> {
+        self.sequence
+            .iter()
+            .map(|i| self.parts[*i].part.id.clone())
+            .collect()
+    }
+
+    /// Takes part ids; unknown ones are skipped.
+    fn set_sequence_by_ids(&mut self, ids: &[String]) {
+        let sequence: Vec<usize> = ids
+            .iter()
+            .filter_map(|id| self.parts.iter().position(|p| p.part.id == *id))
+            .take(MAX_STEPS)
+            .collect();
+        if !sequence.is_empty() {
+            self.sequence = sequence;
+        }
+    }
+}
+
+/// What still has to be sent to the audio side.
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct Dirty {
+    /// A new song; everything else waits for it.
+    pub load: bool,
+    pub tones: u32,
+    pub sequence: bool,
+    pub step: bool,
+    pub setup: bool,
+}
+
+/// The queues to the audio side.
+pub(crate) struct Link {
+    pub commands: Producer<Command>,
+    pub messages: Consumer<Message>,
+    pub tap: Consumer<f32>,
+    pub rate: f64,
+}
+
+/// Everything an interface may want to show.
+pub struct State {
+    pub library: Library,
+    pub performance: Performance,
+    pub prefs: Prefs,
+    pub guitars: Vec<Guitar>,
+    /// Index into `guitars`; without a guitar, pickup matching does nothing.
+    pub guitar: Option<usize>,
+    /// Name of the interface in use, and what is known about it.
+    pub interface_name: String,
+    pub interface: Interface,
+    pub muted: bool,
+    pub meters: MeterView,
+    /// The latest MIDI message, for "learn".
+    pub last_midi: Option<Trigger>,
+    /// Things that went wrong and that the player should know, oldest first.
+    pub notices: Vec<String>,
+    /// Adjustments of the app. The plugin keeps its own in host parameters.
+    pub adjust: Adjust,
+    /// Set by a foot switch, taken by the interface.
+    pub tuner_requested: bool,
+    /// What came in while listening, see [`Session::listen`].
+    pub(crate) heard: Vec<f32>,
+    pub(crate) keep_heard: f64,
+    pub(crate) songs: Songs,
+    pub(crate) dirty: Dirty,
+    pub(crate) link: Option<Link>,
+}
+
+impl State {
+    /// The pickup setting that the player should use for a part.
+    pub fn voice_for(&self, index: usize) -> Option<usize> {
+        let guitar = &self.guitars[self.guitar?];
+        let part = self.performance.parts.get(index)?;
+        part.voice
+            .filter(|v| *v < guitar.voices.len())
+            .or_else(|| guitar.best_voice(part.part.pickup()))
+    }
+
+    pub fn active_guitar(&self) -> Option<&Guitar> {
+        self.guitars.get(self.guitar?)
+    }
+
+    /// The pickup that is being played for a part, if a guitar is chosen.
+    pub fn source_for(&self, index: usize) -> Option<Pickup> {
+        let voice = self.voice_for(index)?;
+        Some(self.active_guitar()?.voices[voice].pickup())
+    }
+
+    /// The complete settings for the engine, or `None` while the loudness is unknown.
+    pub(crate) fn settings_for(&self, index: usize) -> Option<ChainSettings> {
+        let part = &self.performance.parts[index];
+        let mut s = part.part.chain;
+        s.makeup_db = part.makeup_db?;
+        s.pickup.source = self.source_for(index).unwrap_or(s.pickup.target);
+        Some(s)
+    }
+
+    pub(crate) fn setup(&self) -> Setup {
+        let mut bindings = [None; MAX_BINDINGS];
+        for (slot, binding) in bindings.iter_mut().zip(&self.prefs.bindings) {
+            *slot = Some(*binding);
+        }
+        Setup {
+            trim: self.interface.volts_at_full_scale as f32,
+            mute: self.muted,
+            bindings,
+        }
+    }
+
+    /// All tones as the audio side needs them, once the current one is known. Parts that are
+    /// still being measured are filled in later.
+    pub(crate) fn tones(&self) -> Option<Box<Tones>> {
+        self.settings_for(self.performance.current_index())?;
+        let mut settings = [ChainSettings::default(); MAX_PARTS];
+        for (i, slot) in settings
+            .iter_mut()
+            .enumerate()
+            .take(self.performance.parts.len())
+        {
+            if let Some(s) = self.settings_for(i) {
+                *slot = s;
+            }
+        }
+        Some(Box::new(Tones {
+            settings,
+            sequence: Sequence::new(&self.performance.sequence),
+        }))
+    }
+
+    /// Sends what has changed. Whatever does not fit into the queue stays marked for the next
+    /// time. A new song needs a chain and is sent by the thread behind the scenes.
+    pub(crate) fn flush(&mut self) {
+        if self.dirty.load || self.link.is_none() {
+            return;
+        }
+        if self.dirty.sequence {
+            let sequence = Sequence::new(&self.performance.sequence);
+            let step = self.performance.step as u8;
+            if self.push(Command::Sequence { sequence, step }) {
+                self.dirty.sequence = false;
+                self.dirty.step = false;
+            }
+        }
+        while self.dirty.tones != 0 {
+            let index = self.dirty.tones.trailing_zeros() as usize;
+            if let Some(settings) = self.settings_for(index) {
+                let part = index as u8;
+                if !self.push(Command::Tone { part, settings }) {
+                    break;
+                }
+            }
+            // An unmeasured part is marked again when its loudness is known.
+            self.dirty.tones &= !(1 << index);
+        }
+        if self.dirty.setup && self.push(Command::Setup(self.setup())) {
+            self.dirty.setup = false;
+        }
+        if self.dirty.step && self.push(Command::Go(self.performance.step as u8)) {
+            self.dirty.step = false;
+        }
+    }
+
+    pub(crate) fn push(&mut self, command: Command) -> bool {
+        self.link
+            .as_mut()
+            .is_some_and(|link| link.commands.push(command).is_ok())
+    }
+
+    pub(crate) fn notice(&mut self, text: String) {
+        // The same problem again does not need another line.
+        if self.notices.last() != Some(&text) {
+            self.notices.push(text);
+        }
+        if self.notices.len() > 50 {
+            self.notices.remove(0);
+        }
+    }
+
+    fn mark_all_tones(&mut self) {
+        self.dirty.tones |= (1u64 << self.performance.parts.len()).wrapping_sub(1) as u32;
+    }
+}
+
+pub(crate) type Wake = Box<dyn Fn() + Send>;
+
+pub(crate) struct Inner {
+    pub state: Mutex<State>,
+    pub shared: Arc<Shared>,
+    pub irs: Arc<IrStore>,
+    pub paths: Paths,
+    /// Called when something changed that an interface may show.
+    pub wake: Mutex<Option<Wake>>,
+}
+
+impl Inner {
+    pub fn lock(&self) -> MutexGuard<'_, State> {
+        self.state.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    pub fn wake(&self) {
+        let wake = self.wake.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some(wake) = &*wake {
+            wake();
+        }
+    }
+}
+
+struct Worker {
+    handle: Option<JoinHandle<()>>,
+    thread: Thread,
+    stop: Arc<std::sync::atomic::AtomicBool>,
+}
+
+impl Drop for Worker {
+    fn drop(&mut self) {
+        self.stop.store(true, Relaxed);
+        self.thread.unpark();
+        if let Some(handle) = self.handle.take()
+            && handle.thread().id() != thread::current().id()
+        {
+            let _ = handle.join();
+        }
+    }
+}
+
+/// What an interface talks to. Clones share the same state.
+#[derive(Clone)]
+pub struct Session {
+    pub(crate) inner: Arc<Inner>,
+    worker: Arc<Worker>,
+}
+
+/// Everything the player types in when saving a tone.
+#[derive(Clone, Debug, Default)]
+pub struct SaveTone {
+    pub name: String,
+    pub author: Option<String>,
+    pub description: Option<String>,
+    pub license: License,
+    /// Save all parts of the song instead of only the current one.
+    pub all_parts: bool,
+}
+
+impl Session {
+    /// Reads the player's files and starts the thread behind the scenes.
+    pub fn new(paths: Paths) -> Self {
+        let mut notices = Vec::new();
+        let mut keep = |e: String| notices.push(e);
+        let prefs: Prefs = files::load(paths.prefs().as_deref()).unwrap_or_else(|e| {
+            keep(e);
+            Prefs::default()
+        });
+        let songs: Songs = files::load(paths.songs().as_deref()).unwrap_or_else(|e| {
+            keep(e);
+            Songs::default()
+        });
+        let guitars = load_guitars(paths.guitars().as_deref(), &mut keep);
+        let library = Library::open(paths.tones().as_deref());
+        for p in &library.problems {
+            keep(format!("{}: {}", p.file.display(), p.message));
+        }
+        let first = prefs
+            .last
+            .as_deref()
+            .and_then(|key| library.get(key))
+            .or_else(|| library.get("styles/edge-of-breakup"))
+            .or_else(|| library.presets.first())
+            .cloned()
+            .expect("the built-in library is never empty");
+        let guitar = prefs
+            .guitar
+            .as_deref()
+            .and_then(|name| guitars.iter().position(|g| slug(&g.name) == name));
+        let mut state = State {
+            performance: Performance::new(first),
+            library,
+            prefs,
+            guitars,
+            guitar,
+            interface_name: String::new(),
+            interface: Interface::default(),
+            muted: false,
+            meters: MeterView::default(),
+            last_midi: None,
+            notices,
+            adjust: Adjust::default(),
+            tuner_requested: false,
+            heard: Vec::new(),
+            keep_heard: 0.0,
+            songs,
+            dirty: Dirty::default(),
+            link: None,
+        };
+        recall_song(&mut state);
+        let inner = Arc::new(Inner {
+            state: Mutex::new(state),
+            shared: Arc::default(),
+            irs: Arc::default(),
+            paths,
+            wake: Mutex::new(None),
+        });
+        let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let handle = {
+            let (inner, stop) = (inner.clone(), stop.clone());
+            thread::Builder::new()
+                .name("ampwright-backstage".into())
+                .spawn(move || backstage::run(&inner, &stop))
+                .expect("the system can start a thread")
+        };
+        let worker = Worker {
+            thread: handle.thread().clone(),
+            handle: Some(handle),
+            stop,
+        };
+        let session = Self {
+            inner,
+            worker: Arc::new(worker),
+        };
+        let default_interface = session.read(|s| s.prefs.plugin_interface.clone());
+        session.use_interface(default_interface.as_deref().unwrap_or("Host audio"));
+        session.load_irs();
+        session
+    }
+
+    /// Looks at the state. Keep it short: everything else waits meanwhile, except the audio.
+    pub fn read<R>(&self, f: impl FnOnce(&State) -> R) -> R {
+        f(&self.inner.lock())
+    }
+
+    /// Changes the state and sends the consequences to the audio side.
+    fn change<R>(&self, f: impl FnOnce(&mut State) -> R) -> R {
+        let result = {
+            let mut state = self.inner.lock();
+            let result = f(&mut state);
+            state.flush();
+            result
+        };
+        self.worker.thread.unpark();
+        result
+    }
+
+    /// Sets the function that is called when something visible changed.
+    pub fn on_change(&self, wake: impl Fn() + Send + 'static) {
+        *self
+            .inner
+            .wake
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner) = Some(Box::new(wake));
+    }
+
+    pub fn paths(&self) -> &Paths {
+        &self.inner.paths
+    }
+
+    // ----- audio -----
+
+    /// Creates the audio side with the current tone ready to play. An earlier one keeps
+    /// sounding as it was but no longer hears about changes.
+    pub fn start(&self, rate: f64, adjust: Adjust, offline: bool) -> Stage {
+        // The host may be waiting, so only the first tone is measured here. Offline rendering
+        // has the time to do it properly.
+        let missing = |s: &State| match offline {
+            true => s.performance.parts.iter().any(|p| p.makeup_db.is_none()),
+            false => s.performance.current().makeup_db.is_none(),
+        };
+        while self.read(missing) && backstage::measure_one(&self.inner) {}
+        let (commands, command_queue) = RingBuffer::new(256);
+        let (message_queue, messages) = RingBuffer::new(256);
+        // Half a second at the highest rate.
+        let (tap_queue, tap) = RingBuffer::new(1 << 17);
+        let mut state = self.inner.lock();
+        let parts = StageParts {
+            tones: state.tones().expect("settled above"),
+            step: state.performance.step as u8,
+            setup: state.setup(),
+            adjust,
+            rate,
+            offline,
+            commands: command_queue,
+            messages: message_queue,
+            tap: tap_queue,
+            shared: self.inner.shared.clone(),
+            irs: self.inner.irs.clone(),
+        };
+        state.dirty = Dirty::default();
+        state.link = Some(Link {
+            commands,
+            messages,
+            tap,
+            rate,
+        });
+        drop(state);
+        let stage = Stage::new(parts);
+        self.worker.thread.unpark();
+        stage
+    }
+
+    /// Starts to collect the raw input, for calibration and tuning, and keeps at least the
+    /// last `seconds` of it. Whatever was collected before is dropped.
+    pub fn listen(&self, seconds: f64) {
+        self.inner.shared.missed.store(0, Relaxed);
+        self.change(|s| {
+            s.heard.clear();
+            s.keep_heard = seconds;
+            if let Some(link) = &mut s.link {
+                let old = link.tap.slots();
+                if let Ok(chunk) = link.tap.read_chunk(old) {
+                    chunk.commit_all();
+                }
+            }
+        });
+        self.inner.shared.listening.store(true, Relaxed);
+    }
+
+    pub fn stop_listening(&self) {
+        self.inner.shared.listening.store(false, Relaxed);
+        self.change(|s| s.heard = Vec::new());
+    }
+
+    /// Looks at the collected input and its sample rate. `None` when no audio is running.
+    pub fn heard<R>(&self, f: impl FnOnce(&[f32], f64) -> R) -> Option<R> {
+        self.read(|s| Some(f(&s.heard, s.link.as_ref()?.rate)))
+    }
+
+    // ----- songs and tones -----
+
+    pub fn open(&self, preset: &Arc<Preset>, part: Option<usize>) {
+        self.change(|s| {
+            s.performance = Performance::new(preset.clone());
+            recall_song(s);
+            if let Some(part) = part
+                && let Some(step) = s.performance.sequence.iter().position(|p| *p == part)
+            {
+                s.performance.step = step;
+            }
+            s.dirty = Dirty {
+                load: true,
+                setup: s.dirty.setup,
+                ..Dirty::default()
+            };
+            s.prefs.last = Some(preset.key.clone());
+        });
+        self.load_irs();
+        let key = preset.key.clone();
+        self.save_prefs(|p| p.last = Some(key.clone()));
+    }
+
+    /// Moves within the song. Steps beyond the ends are ignored.
+    pub fn go_to(&self, step: usize) {
+        self.change(|s| {
+            if step < s.performance.sequence.len() && step != s.performance.step {
+                s.performance.step = step;
+                s.dirty.step = true;
+            }
+        });
+    }
+
+    pub fn next(&self) {
+        self.go_to(self.read(|s| s.performance.step + 1));
+    }
+
+    pub fn previous(&self) {
+        if let Some(step) = self.read(|s| s.performance.step.checked_sub(1)) {
+            self.go_to(step);
+        }
+    }
+
+    /// The player's own playing order, as indexes of parts. It is remembered for the song.
+    pub fn set_sequence(&self, sequence: Vec<usize>) {
+        let saved = self.change(|s| {
+            let count = s.performance.parts.len();
+            let current = s.performance.current_index();
+            let sequence: Vec<usize> = sequence
+                .into_iter()
+                .filter(|p| *p < count)
+                .take(MAX_STEPS)
+                .collect();
+            if sequence.is_empty() {
+                return None;
+            }
+            // Stay on the part that is playing if it is still there.
+            let near = s.performance.step.min(sequence.len() - 1);
+            s.performance.step = if sequence[near] == current {
+                near
+            } else {
+                sequence.iter().position(|p| *p == current).unwrap_or(near)
+            };
+            s.performance.sequence = sequence;
+            s.dirty.sequence = true;
+            let default = s.performance.sequence.iter().copied().eq(0..count);
+            let ids = if default {
+                Vec::new()
+            } else {
+                s.performance.ids()
+            };
+            Some((s.performance.preset.key.clone(), ids))
+        });
+        if let Some((key, ids)) = saved {
+            self.save_song(&key, |song| song.sequence = ids);
+        }
+    }
+
+    /// Changes the tone of a part.
+    pub fn edit(&self, index: usize, f: impl FnOnce(&mut ChainSettings)) {
+        self.change(|s| {
+            let Some(part) = s.performance.parts.get_mut(index) else {
+                return;
+            };
+            let before = part.part.chain;
+            f(&mut part.part.chain);
+            part.part.chain = part.part.chain.sanitized();
+            if !same_loudness_group(&before, &part.part.chain) {
+                part.makeup_db = None;
+            }
+            s.dirty.tones |= 1 << index;
+        });
+    }
+
+    /// Puts a part back to what the library has.
+    pub fn revert(&self, index: usize) {
+        self.change(|s| {
+            let preset = s.performance.preset.clone();
+            if let (Some(state), Some(stored)) =
+                (s.performance.parts.get_mut(index), preset.parts.get(index))
+            {
+                state.part = stored.clone();
+                state.makeup_db = stored_makeup_db(&preset.key, stored);
+                s.dirty.tones |= 1 << index;
+            }
+        });
+        self.load_irs();
+    }
+
+    /// Writes the current tone into the player's folder and returns the file.
+    pub fn save_tone(&self, info: SaveTone) -> io::Result<PathBuf> {
+        let folder = self.folder(self.inner.paths.tones())?;
+        let (performance, index) =
+            self.read(|s| (s.performance.clone(), s.performance.current_index()));
+        let as_heard = |i: usize| {
+            let state = &performance.parts[i];
+            let mut part = state.part.clone();
+            if performance.is_edited(i) {
+                // The gear on the record no longer explains these settings.
+                part.confidence = Confidence::ByEar;
+                // The loudness is measured again when the tone is opened. The player should
+                // get back what they hear now, including what their changes added.
+                if let Some(now) = state.makeup_db {
+                    let later = ampwright_engine::loudness::makeup_db(&part.chain);
+                    part.chain.level_db = (part.chain.level_db + now - later).clamp(-24.0, 24.0);
+                }
+            }
+            part
+        };
+        let mut preset = (*performance.preset).clone();
+        preset.parts = if info.all_parts {
+            (0..performance.parts.len()).map(as_heard).collect()
+        } else {
+            vec![as_heard(index)]
+        };
+        let preset = Preset {
+            origin: Origin::User,
+            title: info.name.trim().to_owned(),
+            // A tone is not the song: it gets a name of its own.
+            artist: None,
+            year: None,
+            reference_hz: None,
+            tone: Some(ToneInfo {
+                author: info.author.clone().filter(|a| !a.trim().is_empty()),
+                license: info.license,
+                description: info.description.filter(|d| !d.trim().is_empty()),
+            }),
+            ..preset
+        };
+        // Reading it back applies all rules for names and lengths before anything is written.
+        read(&write(&preset), "user/new", Origin::User)
+            .map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, e.to_string()))?;
+        let file = save(&folder, &preset)?;
+        if info.author.is_some() {
+            self.save_prefs(|p| p.author = info.author.clone());
+        }
+        self.reload_library();
+        Ok(file)
+    }
+
+    /// Reads the player's tones again.
+    pub fn reload_library(&self) {
+        let Some(folder) = self.inner.paths.tones() else {
+            return;
+        };
+        let own = load_folder(&folder);
+        self.change(|s| {
+            s.library.presets.retain(|p| p.origin != Origin::User);
+            s.library.presets.extend(own.presets);
+            for p in &own.problems {
+                s.notice(format!("{}: {}", p.file.display(), p.message));
+            }
+            s.library.problems = own.problems;
+        });
+    }
+
+    /// Takes over tones from a file, a zip pack or a folder. Returns how many were added.
+    pub fn import_tones(&self, path: &Path) -> io::Result<usize> {
+        let folder = self.folder(self.inner.paths.tones())?;
+        let mut added = 0;
+        let mut problems = Vec::new();
+        if path.is_dir() {
+            let pack = load_folder(path);
+            problems = pack.problems;
+            for preset in &pack.presets {
+                save(&folder, preset)?;
+                added += 1;
+            }
+        } else if path
+            .extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("zip"))
+        {
+            let import = ampwright_presets::import_pack(fs::File::open(path)?, &folder)?;
+            added = import.added.len();
+            problems = import.problems;
+        } else {
+            match ampwright_presets::load_file(path, "user/import") {
+                Ok(preset) => {
+                    save(&folder, &preset)?;
+                    added = 1;
+                }
+                Err(e) => problems.push(e),
+            }
+        }
+        self.change(|s| {
+            for p in problems {
+                s.notice(format!("{}: {}", p.file.display(), p.message));
+            }
+        });
+        self.reload_library();
+        Ok(added)
+    }
+
+    /// Writes tones as one `.toml` file, or as a zip pack.
+    pub fn export_tones(&self, presets: &[Arc<Preset>], path: &Path) -> io::Result<()> {
+        match presets {
+            [one]
+                if path
+                    .extension()
+                    .is_none_or(|e| !e.eq_ignore_ascii_case("zip")) =>
+            {
+                files::write_whole(path, write(one).as_bytes())
+            }
+            many => {
+                let mut bytes = io::Cursor::new(Vec::new());
+                ampwright_presets::export_pack(many.iter().map(|p| &**p), &mut bytes)?;
+                files::write_whole(path, bytes.get_ref())
+            }
+        }
+    }
+
+    // ----- impulse responses -----
+
+    /// Copies a WAV file into the player's folder and uses it for a part.
+    pub fn use_ir(&self, index: usize, path: &Path) -> Result<(), IrError> {
+        let id = self.inner.irs.load(path)?;
+        let name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if let Some(folder) = self.inner.paths.irs() {
+            let target = folder.join(&name);
+            if target != path {
+                let copied = fs::create_dir_all(&folder).and_then(|()| fs::copy(path, &target));
+                if let Err(e) = copied {
+                    self.change(|s| s.notice(format!("{}: {e}", target.display())));
+                }
+            }
+        }
+        self.change(|s| {
+            if let Some(part) = s.performance.parts.get_mut(index) {
+                part.part.user_ir = Some(name);
+                part.part.chain.cab.on = true;
+                part.part.chain.cab.user_ir = id;
+                part.makeup_db = None;
+                s.dirty.tones |= 1 << index;
+            }
+        });
+        Ok(())
+    }
+
+    /// Back to the built-in cabinet.
+    pub fn clear_ir(&self, index: usize) {
+        self.change(|s| {
+            if let Some(part) = s.performance.parts.get_mut(index) {
+                part.part.user_ir = None;
+                part.part.chain.cab.user_ir = 0;
+                part.makeup_db = None;
+                s.dirty.tones |= 1 << index;
+            }
+        });
+    }
+
+    /// Loads the responses that the parts name, from the player's folder only.
+    fn load_irs(&self) {
+        let wanted: Vec<(usize, String)> = self.read(|s| {
+            let parts = s.performance.parts.iter().enumerate();
+            parts
+                .filter(|(_, p)| p.part.chain.cab.user_ir == 0)
+                .filter_map(|(i, p)| Some((i, p.part.user_ir.clone()?)))
+                .collect()
+        });
+        for (index, name) in wanted {
+            let result = match self.inner.paths.irs() {
+                Some(folder) => self.inner.irs.load(&folder.join(&name)),
+                None => Err(IrError::Unreadable(
+                    "no folder for impulse responses".into(),
+                )),
+            };
+            self.change(|s| match result {
+                Ok(id) => {
+                    let part = &mut s.performance.parts[index];
+                    part.part.chain.cab.user_ir = id;
+                    part.makeup_db = None;
+                    s.dirty.tones |= 1 << index;
+                }
+                Err(e) => s.notice(format!(
+                    "{name}: {e}. The built-in cabinet is used instead."
+                )),
+            });
+        }
+    }
+
+    // ----- guitars -----
+
+    pub fn choose_guitar(&self, index: Option<usize>) {
+        let name = self.change(|s| {
+            s.guitar = index.filter(|i| *i < s.guitars.len());
+            for part in &mut s.performance.parts {
+                part.voice = None;
+            }
+            s.mark_all_tones();
+            recall_voices(s);
+            s.active_guitar().map(|g| slug(&g.name))
+        });
+        self.save_prefs(|p| p.guitar = name.clone());
+    }
+
+    /// Adds a guitar, or replaces the one with the same name, and chooses it.
+    pub fn save_guitar(&self, guitar: Guitar) -> io::Result<()> {
+        if let Some(folder) = self.inner.paths.guitars() {
+            let text = toml::to_string_pretty(&guitar).map_err(io::Error::other)?;
+            let file = folder.join(format!("{}.toml", slug(&guitar.name)));
+            files::write_whole(&file, text.as_bytes())?;
+        }
+        let index = self.change(|s| {
+            let name = slug(&guitar.name);
+            match s.guitars.iter().position(|g| slug(&g.name) == name) {
+                Some(i) => {
+                    s.guitars[i] = guitar;
+                    i
+                }
+                None => {
+                    s.guitars.push(guitar);
+                    s.guitars.len() - 1
+                }
+            }
+        });
+        self.choose_guitar(Some(index));
+        Ok(())
+    }
+
+    /// Which pickup setting the player uses for a part; `None` goes back to the suggestion.
+    pub fn choose_voice(&self, index: usize, voice: Option<usize>) {
+        let saved = self.change(|s| {
+            let id = voice.and_then(|v| Some(s.active_guitar()?.voices.get(v)?.id()));
+            let part = s.performance.parts.get_mut(index)?;
+            part.voice = voice.filter(|_| id.is_some());
+            s.dirty.tones |= 1 << index;
+            Some((s.performance.preset.key.clone(), part.part.id.clone(), id))
+        });
+        if let Some((key, part, id)) = saved {
+            self.save_song(&key, |song| {
+                match id {
+                    Some(id) => song.voices.insert(part, id),
+                    None => song.voices.remove(&part),
+                };
+            });
+        }
+    }
+
+    // ----- interface -----
+
+    /// Loads the calibration for an interface by its device name.
+    pub fn use_interface(&self, name: &str) {
+        let all: Interfaces =
+            files::load(self.inner.paths.interfaces().as_deref()).unwrap_or_default();
+        self.change(|s| {
+            s.interface_name = name.to_owned();
+            s.interface = all.get(name).cloned().unwrap_or_default();
+            s.dirty.setup = true;
+        });
+    }
+
+    /// Stores the calibration of the interface in use.
+    pub fn save_interface(&self, interface: Interface) {
+        let name = self.change(|s| {
+            s.interface = interface.clone();
+            s.dirty.setup = true;
+            s.interface_name.clone()
+        });
+        self.report(files::update::<Interfaces>(
+            self.inner.paths.interfaces().as_deref(),
+            |all| {
+                all.insert(name, interface);
+            },
+        ));
+    }
+
+    /// Names of all calibrated interfaces.
+    pub fn interfaces(&self) -> Vec<String> {
+        let all: Interfaces =
+            files::load(self.inner.paths.interfaces().as_deref()).unwrap_or_default();
+        all.into_keys().collect()
+    }
+
+    pub fn set_muted(&self, muted: bool) {
+        self.change(|s| {
+            s.muted = muted;
+            s.dirty.setup = true;
+        });
+    }
+
+    // ----- MIDI and the app's own controls -----
+
+    /// A message from the app's MIDI input. The plugin gets its messages in the audio
+    /// callback instead, see [`Stage::midi`].
+    pub fn midi(&self, trigger: Trigger) {
+        let action = self.change(|s| {
+            s.last_midi = Some(trigger);
+            action_for(trigger, &s.prefs.bindings)
+        });
+        match action {
+            Some(Action::Next) => self.next(),
+            Some(Action::Previous) => self.previous(),
+            Some(Action::Step(n)) => self.go_to(n as usize),
+            Some(Action::Bypass) => self.adjust(|a| a.bypass = !a.bypass),
+            Some(Action::Tuner) => self.change(|s| s.tuner_requested = true),
+            Some(Action::Control(c)) => {
+                let (min, max) = c.range();
+                self.adjust(|a| a.set(c, min + (max - min) * trigger.value));
+            }
+            None => {}
+        }
+        self.inner.wake();
+    }
+
+    /// Changes the app's adjustments; the audio callback reads them with every block.
+    pub fn adjust(&self, f: impl FnOnce(&mut Adjust)) {
+        self.change(|s| f(&mut s.adjust));
+    }
+
+    pub fn set_control(&self, control: Control, value: f32) {
+        self.adjust(|a| a.set(control, value));
+    }
+
+    // ----- files -----
+
+    pub fn save_prefs(&self, f: impl Fn(&mut Prefs)) {
+        self.change(|s| {
+            f(&mut s.prefs);
+            s.dirty.setup = true;
+        });
+        self.report(files::update::<Prefs>(
+            self.inner.paths.prefs().as_deref(),
+            f,
+        ));
+    }
+
+    fn save_song(&self, key: &str, f: impl FnOnce(&mut SongPrefs)) {
+        let song = self.change(|s| {
+            let song = s.songs.entry(key.to_owned()).or_default();
+            f(song);
+            song.clone()
+        });
+        self.report(files::update::<Songs>(
+            self.inner.paths.songs().as_deref(),
+            |all| {
+                if song == SongPrefs::default() {
+                    all.remove(key);
+                } else {
+                    all.insert(key.to_owned(), song);
+                }
+            },
+        ));
+    }
+
+    fn report(&self, result: io::Result<()>) {
+        if let Err(e) = result {
+            self.change(|s| s.notice(format!("Your settings could not be saved: {e}")));
+        }
+    }
+
+    fn folder(&self, path: Option<PathBuf>) -> io::Result<PathBuf> {
+        path.ok_or_else(|| io::Error::other("there is no folder for your files on this system"))
+    }
+
+    /// Tells the player about something that went wrong.
+    pub fn notify(&self, text: String) {
+        self.change(|s| s.notice(text));
+    }
+
+    pub fn dismiss_notices(&self) {
+        self.change(|s| s.notices.clear());
+    }
+
+    /// Takes the request of a foot switch to open or close the tuner.
+    pub fn take_tuner_request(&self) -> bool {
+        self.change(|s| std::mem::take(&mut s.tuner_requested))
+    }
+
+    // ----- state of a plugin instance -----
+
+    /// Everything that belongs into a host's project file. The complete tone is part of it, so
+    /// a project sounds the same after an update of the library.
+    pub fn save_state(&self) -> String {
+        self.read(|s| {
+            let p = &s.performance;
+            let mut table = toml::Table::new();
+            let mut put = |key: &str, value: toml::Value| table.insert(key.into(), value);
+            put("version", 1.into());
+            put("key", p.preset.key.clone().into());
+            put("step", (p.step as i64).into());
+            put("sequence", p.ids().into());
+            if let Some(guitar) = s.active_guitar() {
+                put("guitar", slug(&guitar.name).into());
+            }
+            put("interface", s.interface_name.clone().into());
+            let edited = Preset {
+                parts: p.parts.iter().map(|p| p.part.clone()).collect(),
+                ..(*p.preset).clone()
+            };
+            put("preset", write(&edited).into());
+            table.to_string()
+        })
+    }
+
+    /// Restores [`Self::save_state`]. Anything that does not make sense is left as it is.
+    pub fn load_state(&self, text: &str) -> Result<(), String> {
+        let table: toml::Table = text
+            .parse()
+            .map_err(|e: toml::de::Error| e.message().to_owned())?;
+        let get = |key: &str| table.get(key).and_then(|v| v.as_str());
+        let key = get("key").unwrap_or("user/project");
+        let edited = read(get("preset").ok_or("no tone inside")?, key, Origin::User)
+            .map_err(|e| e.to_string())?;
+        if let Some(name) = get("interface") {
+            self.use_interface(name);
+        }
+        self.change(|s| {
+            // Edits stay visible as edits as long as the library still has the original.
+            let stored = s.library.get(key).cloned();
+            let base = stored.unwrap_or_else(|| Arc::new(edited.clone()));
+            let mut performance = Performance::new(base);
+            performance.parts = edited
+                .parts
+                .iter()
+                .take(MAX_PARTS)
+                .map(|part| PartState {
+                    part: part.clone(),
+                    makeup_db: stored_makeup_db(key, part),
+                    voice: None,
+                })
+                .collect();
+            performance.sequence = (0..performance.parts.len()).collect();
+            let ids: Vec<String> = table
+                .get("sequence")
+                .and_then(|v| v.as_array())
+                .into_iter()
+                .flatten()
+                .filter_map(|v| Some(v.as_str()?.to_owned()))
+                .collect();
+            performance.set_sequence_by_ids(&ids);
+            let step = table.get("step").and_then(|v| v.as_integer()).unwrap_or(0);
+            performance.step = (step.max(0) as usize).min(performance.sequence.len() - 1);
+            s.performance = performance;
+            if let Some(name) = get("guitar")
+                && let Some(i) = s.guitars.iter().position(|g| slug(&g.name) == name)
+            {
+                s.guitar = Some(i);
+            }
+            recall_voices(s);
+            s.dirty.load = true;
+        });
+        self.load_irs();
+        Ok(())
+    }
+}
+
+/// Another amp or pedal can be thirty decibels louder, so the correction has to be measured
+/// again. A knob or a switched-off effect may change the loudness; that is what they do.
+pub(crate) fn same_loudness_group(a: &ChainSettings, b: &ChainSettings) -> bool {
+    let group = |s: &ChainSettings| {
+        let cab = (s.cab.on, s.cab.model, s.cab.mic, s.cab.user_ir);
+        (s.amp.on, s.amp.model, s.drive.model, cab)
+    };
+    group(a) == group(b)
+}
+
+/// Applies the player's own order and pickup choices for the song that was just opened.
+fn recall_song(s: &mut State) {
+    if let Some(song) = s.songs.get(&s.performance.preset.key) {
+        let ids = song.sequence.clone();
+        s.performance.set_sequence_by_ids(&ids);
+    }
+    recall_voices(s);
+}
+
+fn recall_voices(s: &mut State) {
+    let Some(song) = s.songs.get(&s.performance.preset.key) else {
+        return;
+    };
+    let Some(guitar) = s.guitar.and_then(|i| s.guitars.get(i)) else {
+        return;
+    };
+    for part in &mut s.performance.parts {
+        part.voice = song
+            .voices
+            .get(&part.part.id)
+            .and_then(|id| guitar.voice_index(id));
+    }
+}
+
+fn load_guitars(folder: Option<&Path>, problem: &mut impl FnMut(String)) -> Vec<Guitar> {
+    let Some(Ok(entries)) = folder.map(fs::read_dir) else {
+        return Vec::new();
+    };
+    let mut files: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    files.retain(|f| f.extension().is_some_and(|e| e == "toml"));
+    files.sort();
+    let mut guitars = Vec::new();
+    for file in files.iter().take(500) {
+        let guitar = fs::read_to_string(file)
+            .map_err(|e| e.to_string())
+            .and_then(|text| toml::from_str::<Guitar>(&text).map_err(|e| e.message().to_owned()));
+        match guitar {
+            Ok(g) if !g.voices.is_empty() => guitars.push(g),
+            Ok(_) => problem(format!("{}: has no pickups", file.display())),
+            Err(e) => problem(format!("{}: {e}", file.display())),
+        }
+    }
+    guitars
+}
