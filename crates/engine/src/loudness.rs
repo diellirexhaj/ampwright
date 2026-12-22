@@ -80,6 +80,7 @@ pub fn measure(settings: &ChainSettings, phrase: Phrase, seconds: f64) -> f32 {
     let mut s = *settings;
     s.pickup.source = s.pickup.target;
     s.pickup.offset_db = 0.0;
+    s.retune = 0.0;
     s.level_db = 0.0;
     s.makeup_db = 0.0;
     let other = match phrase {

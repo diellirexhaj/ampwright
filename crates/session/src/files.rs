@@ -33,6 +33,7 @@ pub struct Prefs {
     /// A fuzz cleans up when the volume knob on the guitar is turned down. Works once the
     /// interface has been measured.
     pub fuzz_follows_guitar: bool,
+    pub sound_as: SoundAs,
     pub audio: AudioPrefs,
     pub bindings: Vec<Binding>,
 }
@@ -49,10 +50,24 @@ impl Default for Prefs {
             a4_hz: 440.0,
             tuner_mutes: true,
             fuzz_follows_guitar: true,
+            sound_as: SoundAs::Guitar,
             audio: AudioPrefs::default(),
             bindings: Vec::new(),
         }
     }
+}
+
+/// The tuning that comes out of the amp, whatever the guitar is tuned to.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SoundAs {
+    /// As the strings are.
+    #[default]
+    Guitar,
+    /// As in the song, part by part.
+    Song,
+    /// Always like this, in any form that [`Tuning::parse`] understands.
+    Tuning(String),
 }
 
 /// Devices of the app.

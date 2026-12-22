@@ -3,10 +3,12 @@
 //! A read pointer runs through a short history of the input at the wanted speed. Before it
 //! runs out of room it jumps by a stretch in which the waveform repeats itself, found by
 //! correlation, and the jump is crossfaded. Single notes and power chords repeat within the
-//! search range, so the splices line up; dense chords do not, and warble a little.
+//! search range, so the splices line up; dense chords do so only roughly, and warble a little.
 //!
-//! The delay is not constant, so it is not reported to the host. Shifting down, every new
-//! attack brings the pointer back to [`MIN_DELAY`]; the delay then grows until the next jump.
+//! The delay is not constant, so it is not reported to the host. Shifting down, a new stroke
+//! brings the pointer back to about [`MIN_DELAY`]; the delay then grows until the next jump,
+//! to 37 ms at most. A stroke is known by its treble, because a soft note between ringing
+//! strings hardly changes the level.
 
 use crate::dsp::filters::{Biquad, Coeffs};
 use crate::dsp::smooth::{Ramp, Smoothed};
@@ -14,12 +16,19 @@ use crate::dsp::{TINY, flush, one_pole_coeff};
 
 /// Smallest distance between writing and reading, in seconds.
 pub const MIN_DELAY: f64 = 0.0015;
-/// Range of the jump. The upper end holds the common period of a power chord on a low D.
+/// Range of the jump. The upper end holds the common period of a power chord on a low D and
+/// gives full chords some choice.
 const MIN_LAG: f64 = 0.0025;
-const MAX_LAG: f64 = 0.028;
-const WINDOW: f64 = 0.010;
-const FADE: f64 = 0.005;
-const ATTACK_FADE: f64 = 0.0015;
+const MAX_LAG: f64 = 0.035;
+const WINDOW: f64 = 0.020;
+const FADE: f64 = 0.020;
+/// After a stroke the pointer lands within this stretch behind the shortest delay, where it
+/// fits best to what is still ringing.
+const LANDING: f64 = 0.004;
+const LANDING_WINDOW: f64 = 0.010;
+const ATTACK_FADE: f64 = 0.002;
+/// Finds the pick between strings that ring on.
+const PICK_HZ: f64 = 4000.0;
 /// The correlation runs on a signal thinned out to about this rate.
 const COARSE_RATE: f64 = 6000.0;
 
@@ -46,6 +55,10 @@ pub struct PitchShifter {
     /// Peak level, and the same a moment later. A jump between the two is a new attack.
     peak: f64,
     trail: f64,
+    /// The same for the treble.
+    pick: Biquad,
+    pick_peak: f64,
+    pick_trail: f64,
     since_attack: usize,
 }
 
@@ -73,6 +86,9 @@ impl PitchShifter {
             until_search: 0,
             peak: 0.0,
             trail: 0.0,
+            pick: Biquad::new(Coeffs::highpass(PICK_HZ, 0.7, rate)),
+            pick_peak: 0.0,
+            pick_trail: 0.0,
             since_attack: 0,
         };
         shifter.update();
@@ -103,11 +119,16 @@ impl PitchShifter {
         self.mix.control();
         self.thin_filter.settle();
         self.band_limit.settle();
-        if self.trail < TINY {
-            self.trail = 0.0;
-        }
-        if self.peak < TINY {
-            self.peak = 0.0;
+        self.pick.settle();
+        for level in [
+            &mut self.trail,
+            &mut self.peak,
+            &mut self.pick_trail,
+            &mut self.pick_peak,
+        ] {
+            if *level < TINY {
+                *level = 0.0;
+            }
         }
     }
 
@@ -158,7 +179,8 @@ impl PitchShifter {
         let coarse = |samples: f64| (samples / self.thin as f64).round() as usize;
         let here = coarse(self.delay);
         let window = coarse(WINDOW * self.rate);
-        let min_lag = MIN_LAG + 2.0 * self.fade_seconds() * self.gain_on_input();
+        // A jump has to be longer than what the pointer drifts while it is faded in.
+        let min_lag = MIN_LAG + 2.0 * self.fade_seconds() * (self.ratio - 1.0).abs();
         let first = coarse(min_lag * self.rate).max(1);
         let down = self.ratio < 1.0;
         // Going down the pointer falls behind and jumps towards the present; going up it
@@ -174,8 +196,10 @@ impl PitchShifter {
             .map(|lag| {
                 let fit =
                     Self::similarity(&self.coarse, self.coarse_pos, here, target(lag), window, 1);
-                // Of equally good places the nearest is best: it keeps the delay even.
-                (lag, fit - 0.02 * lag as f32 / last as f32)
+                // Of equally good places going down the one with the shortest delay is best,
+                // going up the nearest.
+                let far = 0.02 * lag as f32 / last as f32;
+                (lag, if down { fit + far } else { fit - far })
             })
             .max_by(|a, b| a.1.total_cmp(&b.1))?;
 
@@ -213,6 +237,26 @@ impl PitchShifter {
         (to >= 1.0).then_some((to, fit))
     }
 
+    /// Where to continue after a stroke.
+    fn landing(&self) -> f64 {
+        let here = self.delay.round() as usize;
+        let first = self.shortest().ceil() as usize;
+        let last = first + (LANDING * self.rate) as usize;
+        if here <= last {
+            return self.shortest();
+        }
+        let window = (LANDING_WINDOW * self.rate) as usize;
+        let stride = self.thin;
+        let fit = |to: usize| Self::similarity(&self.buf, self.pos, here, to, window, stride);
+        (first..=last)
+            .step_by((self.thin / 2).max(1))
+            .map(|to| (to, fit(to)))
+            .max_by(|a, b| a.1.total_cmp(&b.1))
+            // Out of silence there is nothing to fit to.
+            .filter(|best| best.1 > 0.0)
+            .map_or(self.shortest(), |best| best.0 as f64)
+    }
+
     fn jump(&mut self, to: f64, seconds: f64) {
         self.old_delay = self.delay;
         self.delay = to;
@@ -227,9 +271,9 @@ impl PitchShifter {
         let shortest = 1000.0 * self.shortest() / self.rate;
         let needed = if self.ratio < 1.0 {
             match ms {
-                ms if ms < 8.0 => return,
-                ms if ms < 16.0 => 0.985,
-                ms if ms < 30.0 => 0.95,
+                ms if ms < 10.0 => return,
+                ms if ms < 22.0 => 0.99,
+                ms if ms < 37.0 => 0.96,
                 _ => -2.0,
             }
         } else {
@@ -248,6 +292,7 @@ impl PitchShifter {
 
     pub fn process(&mut self, buf: &mut [f64]) {
         let peak_decay = 1.0 - one_pole_coeff(0.045, self.rate);
+        let pick_decay = 1.0 - one_pole_coeff(0.008, self.rate);
         let trail_coeff = one_pole_coeff(0.030, self.rate);
         for x in buf {
             let dry = *x;
@@ -264,22 +309,26 @@ impl PitchShifter {
 
             self.peak = (self.peak * peak_decay).max(dry.abs());
             self.trail += (self.peak - self.trail) * trail_coeff;
+            let treble = self.pick.tick(dry).abs();
+            self.pick_peak = (self.pick_peak * pick_decay).max(treble);
+            self.pick_trail += (self.pick_peak - self.pick_trail) * trail_coeff;
             self.since_attack = self.since_attack.saturating_add(1);
 
             if self.ratio != 1.0 {
                 let drift = 1.0 - self.ratio;
                 self.delay += drift;
                 self.old_delay += drift;
-                let attack = self.ratio < 1.0
-                    && self.peak > 2.0 * self.trail + 1e-3
-                    && self.since_attack as f64 > 0.06 * self.rate;
+                let struck = self.peak > 2.0 * self.trail + 1e-3
+                    || self.pick_peak > 1.8 * self.pick_trail + 1e-3;
+                let attack =
+                    self.ratio < 1.0 && struck && self.since_attack as f64 > 0.06 * self.rate;
                 if attack {
                     self.since_attack = 0;
-                    self.jump(self.shortest(), ATTACK_FADE);
+                    self.jump(self.landing(), ATTACK_FADE);
                 } else if self.fade >= 1.0 {
                     self.until_search = self.until_search.saturating_sub(1);
                     if self.until_search == 0 {
-                        self.until_search = (0.001 * self.rate) as usize;
+                        self.until_search = (0.002 * self.rate) as usize;
                         self.steer();
                     }
                 }
@@ -300,6 +349,9 @@ impl PitchShifter {
 mod tests {
     use super::*;
     use crate::dsp::spectrum::tone_level;
+    use crate::model::{Pickup, PickupPosition, PickupType};
+    use crate::synth::{Note, Phrase, midi_hz, play};
+    use crate::tuner::Tuner;
     use std::f64::consts::TAU;
 
     fn shift(semitones: f64, mix: f64, rate: f64, notes: &[f64]) -> Vec<f64> {
@@ -398,5 +450,175 @@ mod tests {
         assert_eq!(dry, shift(-12.0, 0.0, rate, &[220.0]));
         let wet = shift(0.0, 1.0, rate, &[220.0]);
         assert!((tone_level(&wet, 220.0, rate) - tone_level(&dry, 220.0, rate)).abs() < 0.1);
+    }
+
+    const PICKUP: Pickup = Pickup {
+        kind: PickupType::Humbucker,
+        position: PickupPosition::Bridge,
+        out_of_phase: false,
+    };
+
+    fn shifted(x: &[f64], semitones: f64, rate: f64) -> Vec<f64> {
+        let mut p = PitchShifter::new(semitones, 1.0, rate);
+        let mut y = x.to_vec();
+        for b in y.chunks_mut(32) {
+            p.control();
+            p.process(b);
+        }
+        y
+    }
+
+    fn strings(notes: &[Note], seconds: f64, rate: f64) -> Vec<f64> {
+        let x = play(notes, PICKUP, seconds, rate);
+        x.iter().map(|x| *x as f64).collect()
+    }
+
+    /// Power of the signal in bins of 2 Hz.
+    fn power(x: &[f64]) -> Vec<f64> {
+        let n = x.len() as f64;
+        let mut windowed: Vec<f64> = x
+            .iter()
+            .enumerate()
+            .map(|(i, x)| {
+                let t = TAU * i as f64 / n;
+                let w = 0.35875 - 0.48829 * t.cos() + 0.14128 * (2.0 * t).cos();
+                x * (w - 0.01168 * (3.0 * t).cos())
+            })
+            .collect();
+        let fft = realfft::RealFftPlanner::<f64>::new().plan_fft_forward(x.len());
+        let mut spectrum = fft.make_output_vec();
+        fft.process(&mut windowed, &mut spectrum).unwrap();
+        spectrum.iter().map(|c| c.norm_sqr()).collect()
+    }
+
+    /// Energy in dB at frequencies that a slowed-down recording of the same strings does not
+    /// have, between 50 Hz and 5 kHz.
+    fn foreign(notes: &[f64], semitones: f64) -> f64 {
+        let rate = 48_000.0;
+        let n = 24_000;
+        let ratio = 2f64.powf(semitones / 12.0);
+        let strum: Vec<Note> = notes
+            .iter()
+            .enumerate()
+            .map(|(i, m)| Note::new(0.1 + 0.008 * i as f64, midi_hz(*m), 3.0))
+            .collect();
+        let x = strings(&strum, 2.4, rate);
+        let y = shifted(&x, semitones, rate);
+        let mut share = 0.0;
+        let starts = [16_800, 40_800, 64_800];
+        for from in starts {
+            let slowed: Vec<f64> = (0..n)
+                .map(|i| {
+                    let t = from as f64 + n as f64 * (1.0 - ratio) / 2.0 + ratio * i as f64;
+                    let (k, f) = (t as usize, t.fract());
+                    x[k] * (1.0 - f) + x[k + 1] * f
+                })
+                .collect();
+            let (wanted, got) = (power(&slowed), power(&y[from..from + n]));
+            let floor = 1e-6 * wanted.iter().fold(0f64, |m, p| m.max(*p));
+            let (mut all, mut out) = (0.0, 0.0);
+            for i in 25..2500 {
+                all += got[i];
+                if wanted[i - 3..=i + 3].iter().all(|p| *p < floor) {
+                    out += got[i];
+                }
+            }
+            share += out / all / starts.len() as f64;
+        }
+        10.0 * (share + 1e-9).log10()
+    }
+
+    #[test]
+    fn chords_stay_clean() {
+        let power_chords: [&[f64]; 3] = [
+            &[40.0, 47.0, 52.0],
+            &[45.0, 52.0, 57.0],
+            &[43.0, 50.0, 55.0],
+        ];
+        // E, G, A minor and an added ninth, all strings ringing.
+        let full: [&[f64]; 4] = [
+            &[40.0, 47.0, 52.0, 56.0, 59.0, 64.0],
+            &[43.0, 47.0, 50.0, 55.0, 59.0, 67.0],
+            &[45.0, 52.0, 57.0, 60.0, 64.0],
+            &[48.0, 52.0, 55.0, 62.0, 64.0],
+        ];
+        for semitones in [-1.0, -2.0, -3.0, -4.0, -5.0, -7.0, 1.0, 2.0, 5.0] {
+            let rate = |chords: &[&[f64]]| {
+                let all: Vec<f64> = chords.iter().map(|c| foreign(c, semitones)).collect();
+                all.iter().fold(f64::MIN, |m, x| m.max(*x))
+            };
+            let (single, fifths, full) =
+                (rate(&[&[40.0], &[57.0]]), rate(&power_chords), rate(&full));
+            println!(
+                "{semitones}: single {single:.1}, power chords {fifths:.1}, full chords {full:.1} dB"
+            );
+            assert!(single < -30.0 && fifths < -27.0 && full < -20.0);
+        }
+    }
+
+    #[test]
+    fn strokes_are_not_late() {
+        let rate = 48_000.0;
+        for (phrase, strokes) in [
+            (Phrase::Arpeggio, 0.7),
+            (Phrase::Riff, 0.8),
+            (Phrase::Lead, 0.9),
+        ] {
+            let (notes, seconds) = phrase.notes(40.0);
+            let x = strings(&notes, seconds, rate);
+            for semitones in [-1.0, -2.0, -4.0] {
+                let mut p = PitchShifter::new(semitones, 1.0, rate);
+                let mut delays = Vec::new();
+                for (i, x) in x.iter().enumerate() {
+                    if i % 32 == 0 {
+                        p.control();
+                    }
+                    p.process(&mut [*x]);
+                    delays.push(1000.0 * p.delay / rate);
+                }
+                let mut starts: Vec<f64> = notes.iter().map(|n| n.at_seconds).collect();
+                starts.dedup_by(|a, b| (*a - *b).abs() < 0.03);
+                // The delay with which the pick is heard, once it has been noticed.
+                let heard: Vec<f64> = starts
+                    .iter()
+                    .map(|t| delays[((t + 0.008) * rate) as usize])
+                    .collect();
+                let early = heard.iter().filter(|d| **d < 8.0).count() as f64 / heard.len() as f64;
+                let worst = heard.iter().fold(0f64, |m, d| m.max(*d));
+                let mean = delays.iter().sum::<f64>() / delays.len() as f64;
+                let longest = delays.iter().fold(0f64, |m, d| m.max(*d));
+                println!(
+                    "{phrase:?} {semitones}: {:.0} % of the strokes within 8 ms, worst {worst:.0} ms; \
+                     delay {mean:.0} ms on average, {longest:.0} ms at most",
+                    100.0 * early
+                );
+                assert!(early >= strokes, "{early}");
+                assert!(longest < 42.0);
+            }
+        }
+    }
+
+    #[test]
+    fn shifted_strings_are_in_tune() {
+        let rate = 48_000.0;
+        let mut worst = 0f64;
+        for semitones in [-1.0, -2.0, -4.0, -5.0] {
+            for midi in [40.0, 45.0, 52.0, 59.0, 64.0, 71.0, 76.0] {
+                let x = strings(&[Note::new(0.6, midi_hz(midi), 2.0)], 1.8, rate);
+                let y: Vec<f32> = shifted(&x, semitones, rate)
+                    .iter()
+                    .map(|x| *x as f32)
+                    .collect();
+                let mut tuner = Tuner::new(rate);
+                for block in y.chunks(480) {
+                    tuner.push(block);
+                }
+                let r = tuner.reading().unwrap();
+                let cents = 1200.0 * (r.hz / midi_hz(midi + semitones)).log2();
+                worst = worst.max(cents.abs());
+            }
+        }
+        println!("at most {worst:.2} cents off");
+        assert!(worst < 3.0);
     }
 }

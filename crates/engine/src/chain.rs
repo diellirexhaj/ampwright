@@ -27,6 +27,7 @@ pub struct Chain {
     phase: usize,
     matcher: PickupMatcher,
     sustain: Option<Sustainer>,
+    retune: Option<PitchShifter>,
     gate: Option<NoiseGate>,
     gate_threshold: Smoothed,
     pitch: Option<PitchShifter>,
@@ -146,6 +147,7 @@ impl Chain {
                 .sustain
                 .on
                 .then(|| Sustainer::new(s.sustain.mode, s.sustain.amount as f64, rate)),
+            retune: (s.retune != 0.0).then(|| PitchShifter::new(s.retune as f64, 1.0, rate)),
             gate: s.gate.on.then(|| {
                 let g = s.gate;
                 let (hold, release) = (g.hold_ms as f64, g.release_ms as f64);
@@ -277,6 +279,9 @@ impl Chain {
         if let Some(sustain) = &mut self.sustain {
             sustain.set(s.sustain.mode, s.sustain.amount as f64);
         }
+        if let Some(retune) = &mut self.retune {
+            retune.set(s.retune as f64, 1.0);
+        }
         self.gate_threshold.set(s.gate.threshold_db as f64);
         if let Some(gate) = &mut self.gate {
             gate.set_times(s.gate.hold_ms as f64, s.gate.release_ms as f64);
@@ -324,6 +329,9 @@ impl Chain {
         self.matcher.settle();
         if let Some(sustain) = &mut self.sustain {
             sustain.control();
+        }
+        if let Some(retune) = &mut self.retune {
+            retune.control();
         }
         if let Some(gate) = &mut self.gate {
             if self.gate_threshold.step() {
@@ -434,6 +442,10 @@ impl Chain {
         let mut gate_gains = [1f64; CONTROL_BLOCK];
         if let Some(gate) = &mut self.gate {
             gate.track(mono, &mut gate_gains);
+        }
+        // From here on the guitar is in the other tuning, also for an octave effect.
+        if let Some(retune) = &mut self.retune {
+            retune.process(mono);
         }
         if let Some(pitch) = &mut self.pitch {
             pitch.process(mono);

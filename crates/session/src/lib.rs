@@ -21,11 +21,11 @@ mod stage;
 
 pub use adjust::{Adjust, Control};
 pub use ampwright_engine::tuner::Reading;
-pub use files::{AudioPrefs, Interface, Prefs, SongPrefs};
+pub use files::{AudioPrefs, Interface, Prefs, SongPrefs, SoundAs};
 pub use guitar::{Guitar, Knobs, Layout, Measured, Voice};
 pub use irs::{IrError, MAX_IR_BYTES};
 pub use midi::{Action, Binding, MidiSource, Trigger};
 pub use paths::Paths;
-pub use session::{PartState, Performance, SaveTone, Session, State};
+pub use session::{PartState, Performance, Retuning, SaveTone, Session, State};
 pub use shared::MeterView;
 pub use stage::{MAX_PARTS, MAX_STEPS, Stage};

@@ -2,6 +2,7 @@
 
 use ampwright_engine::model::{AmpModel, Pickup};
 use ampwright_engine::synth::{self, Note, midi_hz, test_guitar};
+use ampwright_engine::tuner::Tuner;
 use ampwright_engine::tuning::Tuning;
 use ampwright_presets::{Confidence, License};
 use ampwright_session::*;
@@ -366,6 +367,8 @@ fn offline_rendering_waits_for_the_right_tone() {
     open(&session, "songs/eagles/hotel-california");
     let rate = 44_100.0;
     let render = || {
+        // The step that the last rendering ended on may have reached the session by now.
+        session.go_to(0);
         let mut stage = session.start(rate, Adjust::default(), true);
         let input = test_guitar(Default::default(), 0.5, rate);
         let (mut l, mut r) = (vec![0.0; input.len()], vec![0.0; input.len()]);
@@ -463,4 +466,72 @@ fn the_tuner_hears_the_guitar_next_to_everything_else() {
     assert!(r.cents.abs() < 1.0);
     session.stop_tuner();
     assert_eq!(listen(&low_e), None);
+}
+
+#[test]
+fn the_guitar_sounds_in_the_chosen_tuning() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/eagles/hotel-california");
+    let plan = |sound_as: SoundAs| {
+        session.save_prefs(|p| p.sound_as = sound_as.clone());
+        session.read(|s| s.retuning(0))
+    };
+    let named = |name: &str| plan(SoundAs::Tuning(name.into()));
+    assert_eq!(plan(SoundAs::Guitar), None);
+    // The capo of this song stays on the guitar, and its tuning is the one of the strings.
+    assert_eq!(plan(SoundAs::Song), None);
+    assert_eq!(named("E standard"), None);
+    assert_eq!(named("nonsense"), None);
+    // An even step is done by the app alone.
+    let even = named("D standard").unwrap();
+    assert_eq!((even.shift, even.by_hand), (-2, None));
+    // A drop tuning needs one string turned by hand.
+    let drop = named("drop C#").unwrap();
+    assert_eq!(drop.shift, -1);
+    assert!(drop.by_hand.unwrap().contains("low E down to D"));
+    let drop = named("drop D").unwrap();
+    assert_eq!(drop.shift, 0);
+    assert_eq!(drop.by_hand.as_deref(), Some("Tune your low E down to D."));
+    // And some do not work at all.
+    for name in ["A standard", "B standard 7-string"] {
+        if let Some(far) = named(name) {
+            println!("{name}: {far:?}");
+            assert!(far.by_hand.is_some() || (-7..=5).contains(&far.shift));
+        }
+    }
+    let eight = named("F# standard 8-string");
+    println!("{eight:?}");
+
+    // What comes out of the amp, heard by a tuner. The switch happens while playing.
+    session.save_prefs(|p| p.sound_as = SoundAs::Guitar);
+    let rate = 48_000.0;
+    let mut stage = session.start(rate, Adjust::default(), false);
+    let mut heard = |semitones: f64| {
+        let note = Note::new(0.6, midi_hz(45.0), 1.6);
+        let x = synth::play(&[note], Pickup::default(), 2.0, rate);
+        CALLS.with(|c| c.set(0));
+        let out = play(&mut stage, &x, 480, |_, _| {});
+        assert_eq!(
+            CALLS.with(Cell::get),
+            0,
+            "the audio callback used the allocator"
+        );
+        let mut tuner = Tuner::new(rate);
+        out.chunks(480).for_each(|b| {
+            tuner.push(b);
+        });
+        let r = tuner.reading().expect("a note comes out");
+        let cents = 1200.0 * (r.hz / midi_hz(45.0 + semitones)).log2();
+        assert!(cents.abs() < 4.0, "{semitones}: {cents}");
+    };
+    heard(0.0);
+    session.save_prefs(|p| p.sound_as = SoundAs::Tuning("D standard".into()));
+    sleep(Duration::from_millis(50));
+    heard(-2.0);
+    session.save_prefs(|p| p.sound_as = SoundAs::Tuning("C standard".into()));
+    sleep(Duration::from_millis(50));
+    heard(-4.0);
+    session.save_prefs(|p| p.sound_as = SoundAs::Guitar);
+    sleep(Duration::from_millis(50));
+    heard(0.0);
 }

@@ -349,6 +349,9 @@ pub struct Volume {
 pub struct ChainSettings {
     pub pickup: PickupMatch,
     pub volume: Volume,
+    /// Semitones by which the whole guitar is moved, for playing in another tuning than the
+    /// one of the strings. Belongs to the player like `volume`. 0 is off.
+    pub retune: f32,
     pub sustain: Sustain,
     pub gate: Gate,
     pub pitch: Pitch,
@@ -381,6 +384,7 @@ impl Default for ChainSettings {
                 target: Pickup::default(),
                 offset_db: 0.0,
             },
+            retune: 0.0,
             volume: Volume {
                 knob: 10.0,
                 full_volts: 0.0,
@@ -469,6 +473,7 @@ impl Default for ChainSettings {
 pub struct Structure {
     pickup: PickupMatch,
     sustain: bool,
+    retune: bool,
     gate: bool,
     pitch: bool,
     comp: bool,
@@ -487,6 +492,7 @@ impl ChainSettings {
         Structure {
             pickup: self.pickup,
             sustain: self.sustain.on,
+            retune: self.retune != 0.0,
             gate: self.gate.on,
             pitch: self.pitch.on,
             comp: self.comp.on,
@@ -515,6 +521,7 @@ impl ChainSettings {
 
         fix(&mut self.pickup.offset_db, -12.0, 12.0, 0.0);
         fix(&mut self.volume.knob, 0.0, 10.0, 10.0);
+        fix(&mut self.retune, -12.0, 12.0, 0.0);
         fix(&mut self.volume.full_volts, 0.0, 20.0, 0.0);
         knob(&mut self.sustain.amount);
         fix(&mut self.gate.threshold_db, -100.0, 0.0, -62.0);

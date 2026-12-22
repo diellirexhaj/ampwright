@@ -2,7 +2,7 @@
 
 use crate::adjust::{Adjust, Control};
 use crate::backstage;
-use crate::files::{self, Interface, Interfaces, Prefs, SongPrefs, Songs};
+use crate::files::{self, Interface, Interfaces, Prefs, SongPrefs, Songs, SoundAs};
 use crate::guitar::{Guitar, Voice};
 use crate::irs::{IrError, IrStore};
 use crate::midi::{Action, Trigger, action_for};
@@ -16,7 +16,7 @@ use ampwright_engine::loudness::makeup_db;
 use ampwright_engine::model::{ChainSettings, Pickup};
 use ampwright_engine::pickup::strum_volts;
 use ampwright_engine::tuner::Reading;
-use ampwright_engine::tuning::Tuning;
+use ampwright_engine::tuning::{Difference, Tuning};
 use ampwright_presets::{
     Confidence, Library, License, Origin, Part, Preset, ToneInfo, load_folder, read, save, slug,
     stored_makeup_db, write,
@@ -129,6 +129,21 @@ pub(crate) struct Link {
     pub rate: f64,
 }
 
+/// How the guitar gets into another tuning, see [`State::retuning`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Retuning {
+    pub wanted: Tuning,
+    /// What the app does: it moves all strings by this many semitones.
+    pub shift: i32,
+    /// What is left to the player, as a sentence, for example "Tune your low E down to D."
+    /// Single strings cannot be moved: the strings arrive mixed, and even a lone note is only
+    /// known to be on the lowest string after about 15 ms.
+    pub by_hand: Option<String>,
+}
+
+/// Shifts that the app offers. The chord test in `ampwright_engine::pitch` covers them.
+const SHIFTS: std::ops::RangeInclusive<i32> = -7..=5;
+
 /// What the tuner compares the strings with.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct TunerTarget {
@@ -219,6 +234,48 @@ impl State {
         self.dirty.tones |= part;
     }
 
+    /// What has to happen so that a part comes out in the tuning chosen in
+    /// [`Prefs::sound_as`]. `None` when the guitar already is in it, when nothing was chosen,
+    /// or when the tuning of the song is not known. A capo stays where it is: on the guitar.
+    pub fn retuning(&self, index: usize) -> Option<Retuning> {
+        let wanted = match &self.prefs.sound_as {
+            SoundAs::Guitar => return None,
+            SoundAs::Song => {
+                let preset = &self.performance.preset;
+                let (name, _capo) = preset.tuning_of(&self.performance.parts.get(index)?.part);
+                Tuning::parse(name.as_deref()?)?
+            }
+            SoundAs::Tuning(name) => Tuning::parse(name)?,
+        };
+        let strings = self
+            .active_guitar()
+            .map_or_else(Tuning::standard, Guitar::strings);
+        let (needed, has) = (wanted.strings.len(), strings.strings.len());
+        let too_far = format!(
+            "{} is too far away for the app. Tune the guitar itself: {}.",
+            wanted.name,
+            wanted.notes()
+        );
+        let (shift, by_hand) = match strings.difference(&wanted) {
+            Difference::Even(0) => return None,
+            _ if needed != has => {
+                let text = format!("{} is for {needed} strings, yours has {has}.", wanted.name);
+                (0, Some(text))
+            }
+            Difference::Even(shift) | Difference::Uneven { shift, .. }
+                if SHIFTS.contains(&shift) =>
+            {
+                (shift, strings.instructions(&wanted))
+            }
+            _ => (0, Some(too_far)),
+        };
+        Some(Retuning {
+            wanted,
+            shift,
+            by_hand,
+        })
+    }
+
     /// The complete settings for the engine, or `None` while the loudness is unknown.
     pub fn settings_for(&self, index: usize) -> Option<ChainSettings> {
         let part = &self.performance.parts[index];
@@ -232,6 +289,7 @@ impl State {
             s.pickup.source = s.pickup.target;
         }
         s.volume.full_volts = self.full_volts(index);
+        s.retune = self.retuning(index).map_or(0.0, |r| r.shift as f32);
         Some(s)
     }
 
@@ -1142,10 +1200,10 @@ impl Session {
 
     pub fn save_prefs(&self, f: impl Fn(&mut Prefs)) {
         self.change(|s| {
-            let followed = s.prefs.fuzz_follows_guitar;
+            let before = (s.prefs.fuzz_follows_guitar, s.prefs.sound_as.clone());
             f(&mut s.prefs);
             s.dirty.setup = true;
-            if s.prefs.fuzz_follows_guitar != followed {
+            if (s.prefs.fuzz_follows_guitar, &s.prefs.sound_as) != (before.0, &before.1) {
                 s.mark_all_tones();
             }
         });

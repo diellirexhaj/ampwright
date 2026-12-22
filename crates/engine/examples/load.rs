@@ -37,6 +37,8 @@ fn main() {
     // With the volume block at rest and at work.
     let mut turned_down = fuzz;
     turned_down.volume.knob = 6.0;
+    let mut retuned = simple;
+    retuned.retune = -2.0;
 
     println!(
         "{:<22} {:>8} {:>6} {:>10} {:>12} {:>9}",
@@ -46,6 +48,7 @@ fn main() {
         ("amp and cabinet", simple),
         ("with a fuzz", fuzz),
         ("guitar turned down", turned_down),
+        ("in another tuning", retuned),
         ("every block switched on", full),
     ] {
         for rate in [44_100.0, 48_000.0, 96_000.0, 192_000.0] {
