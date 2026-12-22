@@ -214,6 +214,10 @@ pub struct Gate {
     pub on: bool,
     /// Relative to the engine reference: 0 dB is a 1 V peak at the amp input.
     pub threshold_db: f32,
+    /// How long the gate stays open after the signal has fallen below the threshold.
+    pub hold_ms: f32,
+    /// How fast it closes after that. Short for riffs with dead stops.
+    pub release_ms: f32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -349,6 +353,8 @@ impl Default for ChainSettings {
             gate: Gate {
                 on: false,
                 threshold_db: -62.0,
+                hold_ms: 40.0,
+                release_ms: 60.0,
             },
             pitch: Pitch {
                 on: false,
@@ -466,6 +472,8 @@ impl ChainSettings {
         let knob = |v: &mut f32| fix(v, 0.0, 10.0, 5.0);
 
         fix(&mut self.gate.threshold_db, -100.0, 0.0, -62.0);
+        fix(&mut self.gate.hold_ms, 5.0, 500.0, 40.0);
+        fix(&mut self.gate.release_ms, 5.0, 500.0, 60.0);
         fix(&mut self.pitch.semitones, -24.0, 24.0, 0.0);
         fix(&mut self.pitch.mix, 0.0, 1.0, 1.0);
         knob(&mut self.comp.sustain);

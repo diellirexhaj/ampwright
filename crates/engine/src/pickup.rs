@@ -120,6 +120,21 @@ fn position(p: PickupPosition) -> (f64, f64) {
     }
 }
 
+/// How different two pickups sound, 0 for the same one. Used to suggest which position of the
+/// player's guitar suits a part best.
+pub fn distance(a: Pickup, b: Pickup) -> f64 {
+    let (ra, rb) = (resonance(a.kind), resonance(b.kind));
+    let octaves = (ra.freq_hz / rb.freq_hz).log2().abs();
+    let level = gain_to_db(reference_volts(a.kind) / reference_volts(b.kind)).abs();
+    let ((lean_a, scoop_a), (lean_b, scoop_b)) = (position(a.position), position(b.position));
+    let phase = if a.out_of_phase == b.out_of_phase {
+        0.0
+    } else {
+        1.2
+    };
+    2.0 * (lean_a - lean_b).abs() + 0.4 * (scoop_a - scoop_b).abs() + octaves + level / 12.0 + phase
+}
+
 const STAGES: usize = 6;
 
 /// Reshapes the source pickup into the target pickup.

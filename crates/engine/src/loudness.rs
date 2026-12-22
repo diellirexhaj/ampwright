@@ -51,7 +51,11 @@ pub fn integrated_lufs(left: &[f32], right: &[f32], rate: f64) -> Option<f64> {
 
 /// Plays the test guitar through the settings and returns left, right.
 pub fn render_test(settings: &ChainSettings, rate: f64) -> (Vec<f32>, Vec<f32>) {
-    let input = test_guitar(settings.pickup.source, TEST_SECONDS, rate);
+    render(settings, TEST_SECONDS, rate)
+}
+
+fn render(settings: &ChainSettings, seconds: f64, rate: f64) -> (Vec<f32>, Vec<f32>) {
+    let input = test_guitar(settings.pickup.source, seconds, rate);
     let mut chain = Chain::new(settings, rate, None);
     let (mut l, mut r) = (vec![0.0; input.len()], vec![0.0; input.len()]);
     chain.process(&input, &mut l, &mut r);
@@ -61,13 +65,17 @@ pub fn render_test(settings: &ChainSettings, rate: f64) -> (Vec<f32>, Vec<f32>) 
 /// The correction that brings these settings to [`TARGET_LUFS`], measured with the pickup
 /// the preset was written for and with the author's own level left out.
 pub fn makeup_db(settings: &ChainSettings) -> f32 {
+    measure(settings, TEST_SECONDS)
+}
+
+/// [`makeup_db`] with a test signal of another length. Shorter is faster and less exact.
+pub fn measure(settings: &ChainSettings, seconds: f64) -> f32 {
     let mut s = *settings;
     s.pickup.source = s.pickup.target;
     s.level_db = 0.0;
     s.makeup_db = 0.0;
-    // Loudness has to be judged on the notes, not on where a gate closes.
     let rate = 48_000.0;
-    let (l, r) = render_test(&s, rate);
+    let (l, r) = render(&s, seconds, rate);
     let measured = integrated_lufs(&l, &r, rate).unwrap_or(TARGET_LUFS);
     ((TARGET_LUFS - measured) as f32).clamp(-60.0, 60.0)
 }

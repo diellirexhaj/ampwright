@@ -22,4 +22,5 @@ pub mod reverb;
 pub mod rig;
 pub mod synth;
 pub mod tonestack;
+pub mod tuning;
 pub mod wah;

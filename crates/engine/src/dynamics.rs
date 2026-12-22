@@ -2,8 +2,11 @@
 
 use crate::dsp::{TINY, db_to_gain, gain_to_db, one_pole_coeff};
 
-/// Gate with hold and hysteresis, so that a decaying note is not chopped up.
+/// Gate with hold and hysteresis, so that a decaying note is not chopped up. It listens to
+/// one signal and acts on another: distortion squeezes notes and noise together, so the clean
+/// guitar is the better one to decide by, and the amp's output the better one to mute.
 pub struct NoiseGate {
+    rate: f64,
     open_at: f64,
     close_at: f64,
     envelope: f64,
@@ -19,20 +22,31 @@ pub struct NoiseGate {
 const CLOSED: f64 = 1e-4;
 
 impl NoiseGate {
-    pub fn new(threshold_db: f64, rate: f64) -> Self {
+    pub fn new(threshold_db: f64, hold_ms: f64, release_ms: f64, rate: f64) -> Self {
         let mut gate = Self {
+            rate,
             open_at: 0.0,
             close_at: 0.0,
             envelope: 0.0,
-            decay: 1.0 - one_pole_coeff(0.015, rate),
-            hold_samples: (0.040 * rate) as u32,
+            decay: 0.0,
+            hold_samples: 0,
             hold: 0,
             gain: CLOSED,
-            attack: one_pole_coeff(0.0008, rate),
-            release: one_pole_coeff(0.060, rate),
+            attack: one_pole_coeff(0.0004, rate),
+            release: 0.0,
         };
         gate.set(threshold_db);
+        gate.set_times(hold_ms, release_ms);
         gate
+    }
+
+    pub fn set_times(&mut self, hold_ms: f64, release_ms: f64) {
+        self.hold_samples = (0.001 * hold_ms * self.rate) as u32;
+        self.release = one_pole_coeff(0.001 * release_ms, self.rate);
+        // The level detector has to be quicker than the hold time, or it would be the one
+        // that decides. The hold bridges the gaps between the waves of a low note.
+        let decay = (0.375 * hold_ms).clamp(3.0, 15.0);
+        self.decay = 1.0 - one_pole_coeff(0.001 * decay, self.rate);
     }
 
     pub fn set(&mut self, threshold_db: f64) {
@@ -44,8 +58,9 @@ impl NoiseGate {
         self.gain > 0.5
     }
 
-    pub fn process(&mut self, buf: &mut [f64]) {
-        for x in buf {
+    /// Writes the gain that belongs to every sample of the key signal.
+    pub fn track(&mut self, key: &[f64], gains: &mut [f64]) {
+        for (x, gain) in key.iter().zip(gains) {
             self.envelope = (self.envelope * self.decay).max(x.abs());
             if self.envelope > self.open_at || (self.hold > 0 && self.envelope > self.close_at) {
                 self.hold = self.hold_samples;
@@ -58,7 +73,7 @@ impl NoiseGate {
                 (CLOSED, self.release)
             };
             self.gain += (target - self.gain) * coeff;
-            *x *= self.gain;
+            *gain = self.gain;
         }
     }
 
@@ -197,26 +212,55 @@ mod tests {
         (x.iter().map(|v| v * v).sum::<f64>() / x.len() as f64).sqrt()
     }
 
+    fn gated(gate: &mut NoiseGate, key: &[f64]) -> Vec<f64> {
+        let mut gains = vec![0.0; key.len()];
+        gate.track(key, &mut gains);
+        key.iter().zip(gains).map(|(x, gain)| x * gain).collect()
+    }
+
     #[test]
     fn the_gate_passes_notes_and_stops_noise() {
-        let mut gate = NoiseGate::new(-60.0, RATE);
-        let mut loud = sine(0.1, 9600);
-        gate.process(&mut loud);
+        let mut gate = NoiseGate::new(-60.0, 40.0, 60.0, RATE);
+        let loud = gated(&mut gate, &sine(0.1, 9600));
         assert!(rms(&loud[4800..]) > 0.99 * 0.1 / 2f64.sqrt());
-        let mut quiet = sine(0.0004, 48_000);
-        gate.process(&mut quiet);
+        let quiet = gated(&mut gate, &sine(0.0004, 48_000));
         assert!(rms(&quiet[43_000..]) < 1e-6);
     }
 
     #[test]
     fn the_gate_does_not_chatter_around_its_threshold() {
-        let mut gate = NoiseGate::new(-60.0, RATE);
-        let mut warm = sine(0.01, 4800);
-        gate.process(&mut warm);
+        let mut gate = NoiseGate::new(-60.0, 40.0, 60.0, RATE);
+        gated(&mut gate, &sine(0.01, 4800));
         // Between the closing and the opening level the gate keeps its state.
-        let mut between = sine(db_to_gain(-63.0), 48_000);
-        gate.process(&mut between);
+        gated(&mut gate, &sine(db_to_gain(-63.0), 48_000));
         assert!(gate.is_open());
+    }
+
+    /// How long after a dead stop the gain has fallen by 40 dB, with hiss 20 dB below the
+    /// threshold underneath.
+    fn closing_ms(hold: f64, release: f64) -> f64 {
+        let mut gate = NoiseGate::new(-46.0, hold, release, RATE);
+        gated(&mut gate, &sine(0.4, 9600));
+        let mut gains = vec![0.0; 48_000];
+        gate.track(&sine(0.0005, 48_000), &mut gains);
+        gains.iter().position(|g| *g < 0.01).unwrap() as f64 / RATE * 1000.0
+    }
+
+    #[test]
+    fn short_times_make_dead_stops() {
+        let (usual, short) = (closing_ms(40.0, 60.0), closing_ms(12.0, 10.0));
+        println!(
+            "40 dB down after {usual:.0} ms with the usual times, {short:.0} ms with short ones"
+        );
+        assert!(short < 85.0 && usual > 3.0 * short);
+        // Even the shortest hold keeps the gate open during a low A of a 7-string guitar.
+        let mut gate = NoiseGate::new(-46.0, 12.0, 10.0, RATE);
+        let low: Vec<f64> = (0..48_000)
+            .map(|n| 0.05 * (n as f64 * 55.0 * std::f64::consts::TAU / RATE).sin())
+            .collect();
+        let mut gains = vec![0.0; low.len()];
+        gate.track(&low, &mut gains);
+        assert!(gains[4800..].iter().all(|g| *g > 0.999));
     }
 
     #[test]

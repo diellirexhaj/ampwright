@@ -138,10 +138,11 @@ impl Chain {
         Self {
             phase: 0,
             matcher: PickupMatcher::new(s.pickup, rate),
-            gate: s
-                .gate
-                .on
-                .then(|| NoiseGate::new(s.gate.threshold_db as f64, rate)),
+            gate: s.gate.on.then(|| {
+                let g = s.gate;
+                let (hold, release) = (g.hold_ms as f64, g.release_ms as f64);
+                NoiseGate::new(g.threshold_db as f64, hold, release, rate)
+            }),
             gate_threshold: smooth(s.gate.threshold_db),
             pitch: s
                 .pitch
@@ -250,6 +251,9 @@ impl Chain {
             return;
         }
         self.gate_threshold.set(s.gate.threshold_db as f64);
+        if let Some(gate) = &mut self.gate {
+            gate.set_times(s.gate.hold_ms as f64, s.gate.release_ms as f64);
+        }
         if let Some(pitch) = &mut self.pitch {
             pitch.set(s.pitch.semitones as f64, s.pitch.mix as f64);
         }
@@ -385,8 +389,11 @@ impl Chain {
         }
 
         self.matcher.process(mono);
+        // The gate decides on the clean guitar and mutes behind the amp. The oversampler's
+        // delay gives it a head start, so a pick attack finds it open.
+        let mut gate_gains = [1f64; CONTROL_BLOCK];
         if let Some(gate) = &mut self.gate {
-            gate.process(mono);
+            gate.track(mono, &mut gate_gains);
         }
         if let Some(pitch) = &mut self.pitch {
             pitch.process(mono);
@@ -406,6 +413,11 @@ impl Chain {
                 amp.process(fast);
             }
         });
+        if self.gate.is_some() {
+            for (x, gain) in mono.iter_mut().zip(&gate_gains) {
+                *x *= gain;
+            }
+        }
         if let Some(cab) = &mut self.cab {
             cab.process(mono);
         }
