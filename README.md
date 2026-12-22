@@ -17,6 +17,7 @@ No song in mind? There are 132 general tones as well: 106 made for 16 kinds of g
 - **Holds notes.** The sustainer keeps a single note ringing as long as your finger stays down, as itself or as a high overtone, and follows bends and vibrato. Put it on a foot switch for solos.
 - **Plays in another tuning.** Leave the guitar in standard, and it comes out in E flat, D or C standard. For drop tunings you turn the lowest string down by hand, and the app moves everything else. Single notes and power chords stay clean, full chords can warble a little.
 - **Sounds right when it is quiet.** Turned down, an amp seems to lose its bass, because ears work that way. Set how loud you listen, and the app makes up for it.
+- **Finds a tone from a recording.** Open an MP3 or WAV file with a distorted guitar on its own, and the app looks for the amp, the gain and the cabinet that come closest. It does not work with a full band, and not yet with clean sounds.
 - **Tunes.** The tuner knows the tuning of the song you have open. On a simulated guitar with hum and hiss it is at most 0.4 cents off.
 - **Lets you change everything.** Ten amps, eight pedals, nine cabinets, four microphones, equaliser, seven modulation effects, three echoes and four reverbs. You can load your own impulse responses.
 - **Is open about its sources.** Every part says whether its gear is documented by the people who recorded it, reported by magazines, or our estimate, with links.
@@ -29,7 +30,7 @@ The app can be used without a mouse, and every control has a name for screen rea
 
 ## Status
 
-This is the first version. Everything was measured with a simulated guitar: the levels of all tones, the tuner, the sustainer, the tuning change, and the plugin in a small test host. It has not been tried with real guitars, interfaces and music programs yet, so please [say so](https://github.com/diellirexhaj/ampwright/issues) when something does not work with yours.
+This is the first version. Everything was measured with a simulated guitar: the levels of all tones, the tuner, the sustainer, the tuning change, the search for a tone from a recording, and the plugin in a small test host. It has not been tried with real guitars, interfaces and music programs yet, so please [say so](https://github.com/diellirexhaj/ampwright/issues) when something does not work with yours.
 
 ## How close are the tones?
 
@@ -68,6 +69,7 @@ On Linux, the packages in [ci.yml](.github/workflows/ci.yml) are needed first.
 | --- | --- |
 | `crates/engine` | The sound: pickups, pedals, amps, cabinets, effects. No dependencies on audio devices or windows |
 | `crates/presets` | Reads, checks and searches tones |
+| `crates/tonematch` | Finds a tone from a recording |
 | `crates/session` | What is loaded, guitars, saved files, switching without gaps |
 | `crates/ui` | The window, shared by the app and the plugin |
 | `crates/plugin`, `crates/app` | VST3 and CLAP plugin, and the app |
