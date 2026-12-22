@@ -33,7 +33,7 @@ name = "Livelier second half"
 player = "Carlos Santana"
 role = "lead"
 target_pickup = "p90-both"
-confidence = "documented"
+confidence = "estimated"
 gear = "The same guitar and amp as far as we know. More volume and a little wah position are our own reading of the change."
 sources = [
     "https://www.guitarplayer.com/players/how-santana-took-their-blues-rock-jazz-fusion-to-exotic-new-realms-with-abraxas",

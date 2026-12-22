@@ -12,7 +12,7 @@ name = "Tight boogie rhythm"
 player = "Rick Parfitt"
 role = "rhythm"
 target_pickup = "single-coil-bridge"
-confidence = "documented"
+confidence = "estimated"
 gear = "Rick Parfitt's strict down-strokes, close-miked with dynamics, per producer Pip Williams. The Telecaster and the valve combo are our choice."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-status-quo-rockin-all-over-world"]
 tips = "Only down-strokes, the little finger moves between two frets."
@@ -29,7 +29,7 @@ name = "Looser second rhythm"
 player = "Francis Rossi"
 role = "rhythm"
 target_pickup = "single-coil-both"
-confidence = "documented"
+confidence = "estimated"
 gear = "Francis Rossi has the looser right hand and usually doubled the basic rhythm himself. Guitar and amp are our choice again."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-status-quo-rockin-all-over-world"]
 
@@ -45,7 +45,7 @@ name = "Slide at the end"
 player = "Pip Williams"
 role = "lead"
 target_pickup = "humbucker-bridge"
-confidence = "documented"
+confidence = "estimated"
 gear = "Producer Pip Williams played the wailing slide himself. He lists old Gretsches, Les Pauls and Stratocasters and several amps for another album; for this one the gear is our guess."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-status-quo-rockin-all-over-world"]
 

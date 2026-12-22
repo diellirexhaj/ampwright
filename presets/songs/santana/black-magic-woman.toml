@@ -12,7 +12,7 @@ name = "Sustaining lead"
 player = "Carlos Santana"
 role = "lead"
 target_pickup = "humbucker-neck"
-confidence = "documented"
+confidence = "reported"
 gear = "1968 Les Paul Custom for the leads, according to the magazine. Santana himself speaks of two or three Fender Twins, no pedals except a wah, and three microphones for the album."
 sources = [
     "https://www.guitarplayer.com/gear/inside-the-magical-tone-of-carlos-santanas-1968-gibson-les-paul-custom",
@@ -50,7 +50,7 @@ name = "Fast Gypsy Queen riffing"
 player = "Carlos Santana"
 role = "riff"
 target_pickup = "humbucker-bridge"
-confidence = "documented"
+confidence = "reported"
 gear = "The magazine names the same Les Paul for the second half of the track. The brighter setting is our choice."
 sources = [
     "https://www.guitarplayer.com/gear/inside-the-magical-tone-of-carlos-santanas-1968-gibson-les-paul-custom",

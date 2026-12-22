@@ -30,7 +30,7 @@ name = "Overdubs with echo"
 player = "Chris Stein"
 role = "lead"
 target_pickup = "single-coil-bridge"
-confidence = "documented"
+confidence = "estimated"
 gear = "Chapman remembers Chris Stein's many odd guitars, his liking for Fender amps, and echo on the overdubs. Guitar, amp and echo time are our choice."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-blondie-hanging-telephone"]
 

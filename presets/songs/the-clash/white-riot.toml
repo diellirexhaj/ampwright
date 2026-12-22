@@ -29,7 +29,7 @@ name = "Overdubbed riffs"
 player = "Mick Jones"
 role = "riff"
 target_pickup = "p90-bridge"
-confidence = "documented"
+confidence = "estimated"
 gear = "Mick Jones added parts with different guitars and amps. Which ones is not said; a P-90 guitar into a Marshall is our choice."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-clash-white-riot"]
 

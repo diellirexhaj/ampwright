@@ -32,7 +32,7 @@ name = "Harmony over the intro"
 player = "John Perry"
 role = "lead"
 target_pickup = "single-coil-neck"
-confidence = "documented"
+confidence = "estimated"
 gear = "Added when the tape was copied to 24 tracks. The chain is assumed to be the same with a rounder pickup."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-only-ones-another-girl-another-planet"]
 

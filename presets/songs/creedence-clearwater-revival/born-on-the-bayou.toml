@@ -12,8 +12,8 @@ name = "Swampy riff"
 player = "John Fogerty"
 role = "riff"
 target_pickup = "single-coil-bridge"
-confidence = "reported"
-gear = "Kustom K200 transistor amp of 100 watts with its built-in tremolo, which the magazine names for this song. The pickup is our choice."
+confidence = "documented"
+gear = "John Fogerty says that he used the built-in tremolo of his Kustom, a transistor amp of about 100 watts, on this song. Guitar and pickup are our choice."
 sources = ["https://www.guitarworld.com/artists/guitarists/john-fogertys-long-lost-amp"]
 tips = "One long E7 shape, picked string by string, with the tremolo set to eighth notes."
 

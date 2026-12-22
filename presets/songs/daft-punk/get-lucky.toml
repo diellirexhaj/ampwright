@@ -37,7 +37,7 @@ name = "Second rhythm layer"
 player = "Nile Rodgers"
 role = "rhythm"
 target_pickup = "single-coil-neck-middle"
-confidence = "documented"
+confidence = "estimated"
 gear = "The engineer says that the part was made up of two. This second one through a miked amp is our way to tell them apart."
 sources = [
     "https://www.soundonsound.com/people/recording-random-access-memories-daft-punk",

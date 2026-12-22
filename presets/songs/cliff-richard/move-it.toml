@@ -30,7 +30,7 @@ name = "Plain rhythm"
 player = "Ian Samwell"
 role = "rhythm"
 target_pickup = "single-coil-neck"
-confidence = "documented"
+confidence = "estimated"
 gear = "Songwriter Ian Samwell kept the rhythm under the fills. His guitar and amp are not described, so this is a plain valve sound."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-cliff-richard-move-it"]
 

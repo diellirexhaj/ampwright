@@ -30,7 +30,7 @@ name = "Harmony and doubled parts"
 player = "Paul Weller"
 role = "lead"
 target_pickup = "single-coil-neck"
-confidence = "documented"
+confidence = "estimated"
 gear = "The producer remembers a lot of harmony guitars and double-tracking at these sessions. He does not describe their sound separately, so this is a rounder version of the main tone."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-jam-eton-rifles"]
 

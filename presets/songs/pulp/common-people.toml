@@ -31,7 +31,7 @@ name = "Jangling layer"
 player = "Jarvis Cocker"
 role = "texture"
 target_pickup = "single-coil-bridge"
-confidence = "documented"
+confidence = "estimated"
 gear = "Jarvis Cocker had a Vox Marauder and an Ovation 12-string at the session. Which bars they play is not said, and the amp is a guess."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-pulp-common-people"]
 
