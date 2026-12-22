@@ -3,7 +3,7 @@
 use crate::adjust::{Adjust, Control};
 use crate::backstage;
 use crate::files::{self, Interface, Interfaces, Prefs, SongPrefs, Songs};
-use crate::guitar::Guitar;
+use crate::guitar::{Guitar, Voice};
 use crate::irs::{IrError, IrStore};
 use crate::midi::{Action, Trigger, action_for};
 use crate::paths::Paths;
@@ -170,8 +170,12 @@ impl State {
 
     /// The pickup that is being played for a part, if a guitar is chosen.
     pub fn source_for(&self, index: usize) -> Option<Pickup> {
+        self.played_voice(index).map(Voice::pickup)
+    }
+
+    fn played_voice(&self, index: usize) -> Option<&Voice> {
         let voice = self.voice_for(index)?;
-        Some(self.active_guitar()?.voices[voice].pickup())
+        self.active_guitar()?.voices.get(voice)
     }
 
     /// The complete settings for the engine, or `None` while the loudness is unknown.
@@ -179,7 +183,12 @@ impl State {
         let part = &self.performance.parts[index];
         let mut s = part.part.chain;
         s.makeup_db = part.makeup_db?;
-        s.pickup.source = self.source_for(index).unwrap_or(s.pickup.target);
+        if let Some(voice) = self.played_voice(index) {
+            s.pickup.source = voice.pickup();
+            s.pickup.offset_db = voice.offset_db();
+        } else {
+            s.pickup.source = s.pickup.target;
+        }
         Some(s)
     }
 

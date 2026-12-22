@@ -1,7 +1,8 @@
 //! The player's guitars.
 
+use ampwright_engine::dsp::gain_to_db;
 use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
-use ampwright_engine::pickup::distance;
+use ampwright_engine::pickup::{distance, strum_volts};
 use ampwright_engine::tuning::Tuning;
 use serde::{Deserialize, Serialize};
 
@@ -51,6 +52,15 @@ impl Voice {
         Pickup::from_id(&self.pickup)
             .unwrap_or_default()
             .with_phase_out(self.out_of_phase)
+    }
+
+    /// How much louder this pickup is than its type usually is, from the guitar test. Capped,
+    /// because a larger difference points to a wrong pickup type or a half-closed volume knob.
+    pub fn offset_db(&self) -> f32 {
+        self.measured.map_or(0.0, |m| {
+            let usual = gain_to_db(strum_volts(self.pickup()));
+            ((m.level_db - usual) as f32).clamp(-6.0, 6.0)
+        })
     }
 
     /// `humbucker-neck`, or `single-coil-neck-middle-out-of-phase`: unique within a guitar.
@@ -307,5 +317,19 @@ mod tests {
         let odd: Guitar = toml::from_str("name = \"x\"\n[[voice]]\npickup = \"nonsense\"").unwrap();
         assert_eq!(odd.voices[0].pickup(), Pickup::default());
         assert_eq!(odd.strings(), Tuning::standard());
+    }
+
+    #[test]
+    fn the_guitar_test_gives_the_level_of_a_pickup() {
+        let mut voice = Voice::new(Pickup::default());
+        assert_eq!(voice.offset_db(), 0.0);
+        let usual = gain_to_db(strum_volts(Pickup::default()));
+        for (louder, offset) in [(2.5, 2.5), (-1.0, -1.0), (20.0, 6.0), (-20.0, -6.0)] {
+            voice.measured = Some(Measured {
+                level_db: usual + louder,
+                treble_db: -18.0,
+            });
+            assert!((voice.offset_db() - offset).abs() < 1e-4);
+        }
     }
 }
