@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Sober"
+artist = "Tool"
+year = 1993
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Verse figure"
+player = "Adam Jones"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "A tone template lists a Les Paul, a Phase 100, a Boss delay and a modified Marshall 1992 bass head. Dry, dark and with a lot of body."
+sources = ["https://line6.com/tone-templates-diagrams/adam-jones--sober.html"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 6.0, middle = 6.6, treble = 5.4, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "phaser", rate_hz = 0.2, depth = 3.0, mix = 0.18 }
+delay = { kind = "digital", time_ms = 340.0, feedback = 0.15, mix = 0.1 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Chorus guitars"
+player = "Adam Jones"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The Les Paul and the modified Marshall bass head from the template, driven harder for the wide chords of the chorus."
+sources = ["https://line6.com/tone-templates-diagrams/adam-jones--sober.html"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 5.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 8.6, bass = 6.0, middle = 6.4, treble = 5.8, presence = 5.4, master = 8.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -1.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.07 }
+level_db = 0.0

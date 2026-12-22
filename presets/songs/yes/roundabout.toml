@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Roundabout"
+artist = "Yes"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Acoustic introduction"
+player = "Steve Howe"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Howe played a Martin 00-18. Natural harmonics and classical runs, recorded from some distance, so the room belongs to the sound."
+sources = [
+    "https://www.guitarplayer.com/news/steve-howe-reveals-the-studio-secrets-of-the-yes-classic-roundabout",
+    "https://www.guitarplayer.com/players/fragile-at-50-steve-howe-tells-the-story-behind-yess-landmark-album",
+]
+
+[part.chain]
+comp = { sustain = 2.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.6, bass = 4.8, middle = 5.0, treble = 5.2, presence = 4.8, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 26.0 }
+eq = [{ freq_hz = 200.0, gain_db = -1.5, q = 0.9 }]
+reverb = { kind = "room", decay_s = 1.8, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "electric"
+name = "Electric riff and chords"
+player = "Steve Howe"
+role = "riff"
+target_pickup = "humbucker-both"
+confidence = "documented"
+gear = "A Gibson ES-5 Switchmaster into a Fender Dual Showman, set completely clean, as Howe describes it. The bite comes from hard picking."
+sources = ["https://www.guitarplayer.com/players/fragile-at-50-steve-howe-tells-the-story-behind-yess-landmark-album"]
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.6, bass = 4.4, middle = 5.6, treble = 6.4, presence = 6.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead lines"
+player = "Steve Howe"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The hollow-body Gibson and the clean Showman stay. For the lead lines the amp simply works a bit harder."
+sources = ["https://www.guitarplayer.com/players/fragile-at-50-steve-howe-tells-the-story-behind-yess-landmark-album"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 5.6, bass = 4.2, middle = 6.2, treble = 6.2, presence = 5.8, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 130.0, feedback = 0.1, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.3, mix = 0.1 }
+level_db = 1.5

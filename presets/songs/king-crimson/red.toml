@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Red"
+artist = "King Crimson"
+year = 1974
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main theme"
+player = "Robert Fripp"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Fripp names his 1959 Les Paul, a Hiwatt stack and a Pete Cornish board with volume pedal, fuzz and wah. Hard, dark and metallic, with every note of the chords audible."
+sources = ["https://www.guitarworld.com/artists/guitarists/robert-fripp-on-the-making-of-king-crimson-red"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "round-fuzz", drive = 3.5, tone = 5.4, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 5.4, middle = 6.6, treble = 6.0, presence = 5.6, master = 7.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "octaves"
+name = "Rising octave line"
+player = "Robert Fripp"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The Les Paul and the Hiwatt with more of the board's fuzz. A Watkins Copicat echo was part of the rig, too."
+sources = ["https://www.guitarworld.com/artists/guitarists/robert-fripp-on-the-making-of-king-crimson-red"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "round-fuzz", drive = 5.5, tone = 5.2, level = 7.5 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 4.8, middle = 6.8, treble = 5.8, presence = 5.4, master = 7.6 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 280.0, feedback = 0.15, mix = 0.1 }
+reverb = { kind = "room", decay_s = 1.1, mix = 0.09 }
+level_db = 0.5

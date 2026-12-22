@@ -1,0 +1,71 @@
+schema = 1
+
+[song]
+title = "Pull Me Under"
+artist = "Dream Theater"
+year = 1992
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Introduction arpeggio"
+player = "John Petrucci"
+role = "clean"
+target_pickup = "split-coil-both"
+confidence = "estimated"
+gear = "A clean, slightly glassy arpeggio with chorus and a wide hall opens the song."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.4, middle = 5.0, treble = 6.0, presence = 5.6, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 4.0, mix = 0.35 }
+delay = { kind = "digital", time_ms = 480.0, feedback = 0.28, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.5, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "John Petrucci"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A gear database lists the Mesa/Boogie Quad Preamp for this album; a tour rig template names an Ibanez JPM100, a compressor, a TC 2290 and a Lexicon PCM 70. Liquid, dense and tightly muted."
+sources = [
+    "https://equipboard.com/items/mesa-boogie-quad-preamp",
+    "https://line6.com/tone-templates-diagrams/john-petrucci--images-and-words-tour-rig.html",
+]
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 17.0, release_ms = 18.0 }
+amp = { model = "us-lead", gain = 7.6, bass = 5.2, middle = 4.2, treble = 6.6, presence = 6.2, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 750.0, gain_db = -2.5, q = 0.9 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "John Petrucci"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The Quad Preamp that is listed for the album, with rack delay and reverb as in the template. A smooth lead that sustains without a pedal."
+sources = [
+    "https://equipboard.com/items/mesa-boogie-quad-preamp",
+    "https://line6.com/tone-templates-diagrams/john-petrucci--images-and-words-tour-rig.html",
+]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-lead", gain = 7.8, bass = 4.4, middle = 6.8, treble = 5.6, presence = 5.2, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 430.0, feedback = 0.28, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.17 }
+level_db = 1.5

@@ -1,0 +1,73 @@
+schema = 1
+
+[song]
+title = "Aqualung"
+artist = "Jethro Tull"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Martin Barre"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Martin Barre played a 1958 Les Paul Junior into a 100-watt Hiwatt, sometimes with a treble booster. Direct, loud and dry, with the growl of a P-90."
+sources = [
+    "https://www.guitarplayer.com/players/martin-barre-reflects-on-the-recording-of-jethro-tulls-1971-prog-milestone-aqualung",
+    "https://line6.com/tone-templates-diagrams/martin-barre--aqualung.html",
+]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 3.5, tone = 5.0, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 5.0, middle = 6.6, treble = 6.0, presence = 5.6, master = 7.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Martin Barre"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Les Paul Junior and Hiwatt with the booster further up. Thick, singing and hardly any effect."
+sources = [
+    "https://www.guitarplayer.com/players/martin-barre-reflects-on-the-recording-of-jethro-tulls-1971-prog-milestone-aqualung",
+    "https://line6.com/tone-templates-diagrams/martin-barre--aqualung.html",
+]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 5.5, tone = 4.8, level = 7.8 }
+amp = { model = "brit-loud-clean", gain = 7.8, bass = 4.8, middle = 7.0, treble = 5.6, presence = 5.2, master = 7.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.11 }
+level_db = 1.5
+
+[[part]]
+id = "acoustic"
+name = "Quiet acoustic verse"
+player = "Ian Anderson"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+capo = 3
+confidence = "reported"
+gear = "Ian Anderson played the acoustic guitars. A tone template gives an Aria acoustic with a capo on the third fret. Small, telephone-like and intimate."
+sources = [
+    "https://www.guitarplayer.com/players/martin-barre-reflects-on-the-recording-of-jethro-tulls-1971-prog-milestone-aqualung",
+    "https://line6.com/tone-templates-diagrams/martin-barre--aqualung.html",
+]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.6, bass = 3.4, middle = 6.0, treble = 5.4, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 12.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 1300.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 6000.0, gain_db = -3.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = 0.0

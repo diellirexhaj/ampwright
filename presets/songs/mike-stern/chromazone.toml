@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Chromazone"
+artist = "Mike Stern"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "theme"
+name = "Theme with chorus"
+player = "Mike Stern"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "A tone template lists a Yamaha signature guitar, a Boss DS-1, a DD-3 and a Yamaha SPX90 with a Yamaha G100 amp. The theme uses only the wide, detuned clean sound."
+sources = ["https://line6.com/tone-templates-diagrams/mike-stern--chromozone.html"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.8, bass = 5.0, middle = 5.4, treble = 5.0, presence = 4.6, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.35, depth = 6.0, mix = 0.5 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.28, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Overdriven solo"
+player = "Mike Stern"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "The DS-1 from the template comes on; chorus and delay stay. Bebop lines with rock energy."
+sources = ["https://line6.com/tone-templates-diagrams/mike-stern--chromozone.html"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 5.5, tone = 4.6, level = 7.5 }
+amp = { model = "solid-state-clean", gain = 4.6, bass = 5.0, middle = 6.4, treble = 4.8, presence = 4.4, master = 5.8 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "chorus", rate_hz = 0.35, depth = 5.0, mix = 0.38 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.17 }
+level_db = 1.5
