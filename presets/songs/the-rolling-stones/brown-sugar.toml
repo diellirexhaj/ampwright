@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Brown Sugar"
+artist = "The Rolling Stones"
+year = 1971
+tuning = "Open G"
+
+[[part]]
+id = "riff"
+name = "Open-tuned riff"
+player = "Keith Richards"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Five strings in open G. MusicRadar connects the riff with his fifties Telecaster; the amp is not stated and is our choice."
+sources = [
+    "https://www.guitarworld.com/features/the-rolling-stones-best-riffs",
+    "https://www.musicradar.com/news/11-great-fender-golden-age-tele-and-strat-guitar-tones",
+]
+tips = "Leave out the sixth string and hammer the chord shapes with two fingers."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 7.2, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "second"
+name = "Second guitar"
+player = "Mick Taylor"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+tuning = "E standard"
+confidence = "estimated"
+gear = "The article says only that Mick Taylor fills in the chords. A Gibson type into a bigger, rounder amp is our guess."
+sources = ["https://www.guitarworld.com/features/the-rolling-stones-best-riffs"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.8, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = -1.0

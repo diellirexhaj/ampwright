@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Something"
+artist = "The Beatles"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Gliding lead"
+player = "George Harrison"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "The red Les Paul called Lucy. The article does not settle the amp, so the soft Fender type and the slow rotary are our choice."
+sources = ["https://www.musicradar.com/news/guitars/the-fab-four-beatles-guitar-solos-593869"]
+tips = "Slide into every phrase from far away, almost like a lap steel."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+amp = { model = "us-clean", gain = 5.5, bass = 4.5, middle = 6.5, treble = 5.0, presence = 4.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "rotary", rate_hz = 1.1, depth = 4.0, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Soft picked chords"
+player = "George Harrison"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "No reliable details found for the backing part; a small clean amp with a slow rotary speaker fits the period."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 5.5, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+mod = { kind = "rotary", rate_hz = 0.9, depth = 5.0, mix = 0.45 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = -1.0

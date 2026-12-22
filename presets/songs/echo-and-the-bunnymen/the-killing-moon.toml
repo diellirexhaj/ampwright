@@ -1,0 +1,66 @@
+schema = 1
+
+[song]
+title = "The Killing Moon"
+artist = "Echo & the Bunnymen"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "twelve-string-solo"
+name = "Miked 12-string solo"
+player = "Will Sergeant"
+role = "lead"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Vox electric 12-string recorded with two microphones in front of the guitar itself, without an amp."
+sources = ["https://www.guitarworld.com/artists/guitarists/will-sergeant-on-echo-and-the-bunnymen-ocean-rain"]
+tips = "Dive with the vibrato arm on the last note and tune again afterwards, as he had to."
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.35 }
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 3.0, middle = 5.0, treble = 7.0, presence = 6.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 380.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.28 }
+level_db = 1.0
+
+[[part]]
+id = "outro"
+name = "Ringing 12-string at the end"
+player = "Will Sergeant"
+role = "texture"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Hired Rickenbacker 12-string; his amps for the album were a Fender Twin and a Dual Showman."
+sources = ["https://www.guitarworld.com/artists/guitarists/will-sergeant-on-echo-and-the-bunnymen-ocean-rain"]
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.25 }
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.5, bass = 3.5, middle = 5.0, treble = 7.0, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "vibrato", rate_hz = 3.5, depth = 2.0, mix = 0.3 }
+delay = { kind = "tape", time_ms = 380.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Muted, shadowy rhythm"
+player = "Will Sergeant"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Mostly a Telecaster and the Vox on this album, into the Fenders. The effects of this part are our choice."
+sources = ["https://www.guitarworld.com/artists/guitarists/will-sergeant-on-echo-and-the-bunnymen-ocean-rain"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.8, bass = 4.0, middle = 5.0, treble = 5.5, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 4.0, mix = 0.3 }
+delay = { kind = "tape", time_ms = 190.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.2 }
+level_db = -1.0

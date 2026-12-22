@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Couldn't Stand the Weather"
+artist = "Stevie Ray Vaughan and Double Trouble"
+year = 1984
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Funky riff and rhythm"
+player = "Stevie Ray Vaughan"
+role = "riff"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "The battered Stratocaster known as Number One into a mix of Fender and Marshall amps, with a green overdrive as a clean boost."
+sources = ["https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"]
+tips = "Heavy strings, loose wrist, and mute with the left thumb."
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "us-clean", gain = 6.8, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.0, master = 7.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 8.0 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Stevie Ray Vaughan"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "The same rig with a Fender Vibratone rotating speaker, which the magazine lists for the album. That it turns during this solo is our reading."
+sources = ["https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"]
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.5, level = 8.0 }
+amp = { model = "us-clean", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 8.0 }
+mod = { kind = "rotary", rate_hz = 5.8, depth = 3.0, mix = 0.22 }
+reverb = { kind = "spring", decay_s = 1.6, mix = 0.15 }
+level_db = 1.5

@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "American Girl"
+artist = "Tom Petty and the Heartbreakers"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "jangle"
+name = "Ringing opening rhythm"
+player = "Tom Petty"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Mike Campbell says the first album was mostly Tom Petty with a 1964 Stratocaster and himself with a fifties Broadcaster into a tweed Deluxe. The guitars here are not told apart further."
+sources = ["https://www.premierguitar.com/artists/runnin-down-a-dream-mike-campbell"]
+tips = "Eighth notes on the open D shape, doubled by a second guitar."
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.8, bass = 3.5, middle = 5.0, treble = 7.0, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Double-stop lead at the end"
+player = "Mike Campbell"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Broadcaster into a small tweed Fender, or a larger Fender Super Six, which he also names."
+sources = ["https://www.premierguitar.com/artists/runnin-down-a-dream-mike-campbell"]
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "us-tweed", gain = 6.8, bass = 3.5, middle = 6.5, treble = 7.0, presence = 6.0, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 120.0, feedback = 0.05, mix = 0.12 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.0

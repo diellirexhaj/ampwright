@@ -1,0 +1,60 @@
+schema = 1
+
+[song]
+title = "Ticket to Ride"
+artist = "The Beatles"
+year = 1965
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "12-string riff"
+player = "George Harrison"
+role = "riff"
+target_pickup = "single-coil-both"
+confidence = "reported"
+gear = "Rickenbacker 360/12 into a Vox AC100 with a lot of treble and hardly any bass."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+tips = "Pick the open A chord evenly and let everything ring."
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.2 }
+comp = { sustain = 6.5, level_db = 1.5 }
+amp = { model = "brit-chime", gain = 4.5, bass = 1.5, middle = 5.0, treble = 7.5, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Fills and ending lead"
+player = "Paul McCartney"
+role = "lead"
+target_pickup = "p90-neck-middle"
+confidence = "reported"
+gear = "Paul McCartney played lead on an Epiphone Casino, probably through John Lennon's Vox with the tone rolled back."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 7.0, bass = 4.0, middle = 6.5, treble = 5.5, presence = 4.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.1 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Steady rhythm"
+player = "John Lennon"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "Stratocaster from 1961 into the same kind of Vox."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 4.5, bass = 4.0, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 0.9, mix = 0.07 }
+level_db = -1.0

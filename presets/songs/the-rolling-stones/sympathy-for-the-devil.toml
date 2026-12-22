@@ -1,0 +1,26 @@
+schema = 1
+
+[song]
+title = "Sympathy for the Devil"
+artist = "The Rolling Stones"
+year = 1968
+tuning = "E standard"
+
+[[part]]
+id = "solo"
+name = "Sharp, spiky solo"
+player = "Keith Richards"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Three-pickup Les Paul Custom into a Vox AC30."
+sources = ["https://www.guitarworld.com/features/the-rolling-stones-best-riffs"]
+tips = "Attack single notes as if they were drum hits."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 5.0, tone = 6.5, level = 6.0 }
+amp = { model = "brit-chime", gain = 8.0, bass = 2.5, middle = 6.5, treble = 7.5, presence = 6.0, master = 8.0 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [{ freq_hz = 2800.0, gain_db = 2.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.5, mix = 0.07 }
+level_db = 1.5

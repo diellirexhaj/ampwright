@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "Hunger Strike"
+artist = "Temple of the Dog"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Clean picked figure"
+player = "Mike McCready"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "1962 reissue Stratocaster with the switch in the fourth position, as Mike McCready recalls. The amp settings are our choice."
+sources = ["https://www.guitarworld.com/features/mike-mccready-pearl-jam-15-tracks"]
+tips = "Hold the shape and let the notes run into each other."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.8, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "heavy"
+name = "Heavy choruses"
+player = "Stone Gossard"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Only Mike McCready's guitar is described in the article. A Les Paul into a Marshall is our guess for the second guitar."
+sources = ["https://www.guitarworld.com/features/mike-mccready-pearl-jam-15-tracks"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead lines"
+player = "Mike McCready"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "He names the Stratocaster for the song, but not a setting for the lead."
+sources = ["https://www.guitarworld.com/features/mike-mccready-pearl-jam-15-tracks"]
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 5.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 360.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 1.0

@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Love Me Two Times"
+artist = "The Doors"
+year = 1967
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Blues riff"
+player = "Robby Krieger"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Engineer Bruce Botnick put a valve condenser on Robby Krieger's amp for this album. The amp and pickup are not named for the song, so those are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-doors-strange-days"]
+tips = "Play it with bare fingers and hook the strings."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.6, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = 0.0
