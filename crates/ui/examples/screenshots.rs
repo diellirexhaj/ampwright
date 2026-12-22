@@ -7,7 +7,8 @@
 use ampwright_engine::model::{DriveModel, Pickup, PickupPosition, PickupType};
 use ampwright_engine::synth::{self, Note, Phrase};
 use ampwright_session::{
-    Adjust, AudioPrefs, Control, Guitar, Interface, Knobs, Layout, Measured, Paths, Session, Stage,
+    Adjust, AudioPrefs, Control, Guitar, Interface, Knobs, Layout, Measured, Paths, Session,
+    SoundAs, Stage,
 };
 use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
@@ -285,5 +286,39 @@ fn main() -> Result<(), Box<dyn Error>> {
         std::thread::sleep(Duration::from_millis(2));
     }
     c.shoot("tuner")?;
+
+    // A song in drop C on a guitar in standard tuning, played at home in the evening.
+    c.song("songs/system-of-a-down/chop-suey")?;
+    session.save_prefs(|p| {
+        p.sound_as = SoundAs::Song;
+        p.listening_level = 4.0;
+    });
+    session.go_to(1);
+    c.window.open_sheet(None);
+    c.shoot("drop-c")?;
+    c.window.open_sheet(Some(Sheet::Guitar));
+    c.shoot("drop-c-guitar")?;
+    let string = synth::play(
+        &[Note::new(0.0, synth::midi_hz(39.8), 6.0)],
+        pickup,
+        6.0,
+        RATE,
+    );
+    c.guitar = string.iter().map(|x| x / volts).collect();
+    c.played = 0;
+    c.window.open_sheet(Some(Sheet::Tuner));
+    while c.played < 2 * RATE as usize {
+        c.send(Vec::new());
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    c.shoot("drop-c-tuner")?;
+    c.window.open_sheet(None);
+    c.shoot("drop-c-room")?;
+    c.click(pos2(1110.0, 748.0));
+    c.shoot("listening")?;
+    c.click(pos2(600.0, 100.0));
+    // Many strings to turn, which takes the most room.
+    session.save_prefs(|p| p.sound_as = SoundAs::Tuning("Open C".into()));
+    c.shoot("by-hand")?;
     Ok(())
 }

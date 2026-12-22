@@ -2,8 +2,9 @@
 //! reads out. A synthetic guitar plays into the amp meanwhile.
 
 use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
-use ampwright_engine::synth::{Noise, Note, hard_strums, play};
-use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session, Stage};
+use ampwright_engine::synth::{Noise, Note, hard_strums, midi_hz, play};
+use ampwright_engine::tuner::Tuner;
+use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session, SoundAs, Stage};
 use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::accesskit::{Node, NodeId, Role};
@@ -53,6 +54,8 @@ struct Player {
     /// What the guitar plays, over and over, in volts. Empty: only the noise of the interface.
     guitar: Vec<f32>,
     played: usize,
+    /// What came out of the amp last, one channel.
+    out: Vec<f32>,
     nodes: Vec<(NodeId, Node)>,
 }
 
@@ -70,6 +73,7 @@ impl Player {
             noise: Noise::new(3),
             guitar: Vec::new(),
             played: 0,
+            out: Vec::new(),
             nodes: Vec::new(),
         }
     }
@@ -87,6 +91,7 @@ impl Player {
         self.played += BLOCK;
         let (mut left, mut right) = (vec![0.0; BLOCK], vec![0.0; BLOCK]);
         self.stage.process(&input, &mut left, &mut right);
+        self.out.extend(left);
         let output = self
             .screen
             .frame(0.05, events, |ui| self.window.show(ui, &mut self.host));
@@ -151,6 +156,42 @@ impl Player {
 
     fn write(&mut self, text: &str) {
         self.frame(vec![Event::Text(text.into())]);
+    }
+
+    /// Everything that is written in the window.
+    fn text(&self) -> String {
+        let texts = self.nodes.iter().map(|(_, n)| {
+            let text = n.label().or(n.value()).unwrap_or_default();
+            text.to_owned()
+        });
+        texts.collect::<Vec<_>>().join("\n")
+    }
+
+    /// Plucks an open string, waits until `ready` and gives back the text of the window.
+    fn pluck(&mut self, midi: f64, seconds: f64) -> String {
+        self.guitar = play(
+            &[Note::new(0.0, midi_hz(midi), 6.0)],
+            Pickup::default(),
+            6.0,
+            RATE,
+        );
+        self.played = 0;
+        self.out.clear();
+        while (self.played as f64) < seconds * RATE {
+            self.frame(Vec::new());
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        self.text()
+    }
+
+    /// The pitch that comes out of the amp, in semitones from a MIDI note.
+    fn above(&self, midi: f64) -> f64 {
+        let mut tuner = Tuner::new(RATE);
+        for block in self.out.chunks(480) {
+            tuner.push(block);
+        }
+        let hz = tuner.reading().expect("a note comes out").hz;
+        12.0 * (hz / midi_hz(midi)).log2()
     }
 
     fn strum(&mut self, pickup: Pickup, gain: f32) {
@@ -408,4 +449,117 @@ fn the_sustainer_is_switched_without_changing_the_tone() {
     assert_eq!(state(&p), (true, true));
     p.press("Hold single notes");
     assert_eq!(state(&p), (false, true));
+}
+
+/// A song in drop C on a guitar in standard tuning, from choosing it to the note that comes
+/// out of the amp.
+#[test]
+fn a_song_in_drop_c_on_a_guitar_in_standard_tuning() {
+    const LOW_E: f64 = 40.0;
+    const LOW_D: f64 = 38.0;
+    const LOW_C: f64 = 36.0;
+    let mut p = Player::new();
+    p.window.open_start(None);
+    let guitar = Guitar::new("Mine", Layout::TwoHumbuckers);
+    p.session.save_guitar(guitar).unwrap();
+
+    p.press("Library");
+    p.press("Search the library");
+    p.write("chop suey");
+    p.settle();
+    let text = p.text();
+    let row = text.lines().find(|l| l.contains("Chop Suey")).unwrap();
+    p.press(row);
+    p.press("Close this page");
+    p.settle();
+    assert!(p.text().contains("Tuning: Drop C"));
+    assert!(!p.text().contains("Sounds as"), "nothing was asked for yet");
+    p.pluck(LOW_E, 1.5);
+    assert!(p.above(LOW_E).abs() < 0.05, "{}", p.above(LOW_E));
+
+    p.press("Guitar");
+    p.press("As in the song");
+    p.press("Close this page");
+    p.settle();
+    let room = p.text();
+    assert!(
+        room.contains("Sounds as Drop C, 2 semitones down"),
+        "{room}"
+    );
+    assert!(room.contains("Tune your low E down to D"), "{room}");
+
+    // The tuner asks for the D that the string must have, not for the C that will sound, and
+    // it measures the string and not the amp.
+    p.press("Open the tuner for this");
+    assert!(p.text().contains("Needed now, Drop D"));
+    let text = p.pluck(LOW_E, 1.5);
+    assert!(text.contains("low string, 200 cents too high"), "{text}");
+    let text = p.pluck(LOW_D, 1.5);
+    assert!(text.contains("low string, in tune"), "{text}");
+    let loudest = p.out.iter().fold(0.0f32, |a, b| a.max(b.abs()));
+    assert!(loudest < 1e-3, "the amp is silent while tuning: {loudest}");
+
+    p.press("Done, my strings are in Drop D");
+    assert!(!p.text().contains("Tune your low"), "{}", p.text());
+    p.press("Close this page");
+    p.settle();
+    let room = p.text();
+    assert!(
+        room.contains("Sounds as Drop C, 2 semitones down"),
+        "{room}"
+    );
+    assert!(!room.contains("Open the tuner for this"), "{room}");
+    p.pluck(LOW_D, 1.5);
+    assert!(p.above(LOW_C).abs() < 0.05, "{}", p.above(LOW_C));
+    p.pluck(45.0, 1.5);
+    assert!(p.above(43.0).abs() < 0.05, "{}", p.above(43.0));
+    // It holds for the distorted part as well.
+    p.press("Next part: Heavy riffs");
+    p.pluck(LOW_D, 1.5);
+    assert!(p.above(LOW_C).abs() < 0.05, "{}", p.above(LOW_C));
+
+    p.press("Guitar");
+    p.press("As the strings are");
+    p.pluck(LOW_D, 1.5);
+    assert!(p.above(LOW_D).abs() < 0.05, "{}", p.above(LOW_D));
+}
+
+#[test]
+fn any_notes_can_be_asked_for() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.press("Guitar");
+    p.press("Any notes, from the low string up");
+    p.write("C G C F A D");
+    p.press("As the strings are");
+    let sound_as = |p: &Player| p.session.read(|s| s.prefs.sound_as.clone());
+    assert_eq!(sound_as(&p), SoundAs::Guitar);
+    p.press("Any notes, from the low string up");
+    p.write("D G C F A D");
+    p.press("Guitar volume");
+    assert_eq!(sound_as(&p), SoundAs::Tuning("D G C F A D".into()));
+    p.press("Close this page");
+    assert!(p.text().contains("Sounds as D G C F A D, 2 semitones down"));
+    assert!(!p.text().contains("Open the tuner for this"));
+}
+
+#[test]
+fn the_listening_level_can_be_seen_while_it_works() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.press("Listening level");
+    p.press("How loud you play it");
+    let level = p.session.read(|s| s.prefs.listening_level);
+    assert!((level - 5.0).abs() < 0.6, "{level}");
+    let word = format!("Listening level {level:.1}");
+    assert!(p.find(&word).is_some());
+    p.press("On. Switch it off for recording");
+    assert!(!p.session.read(|s| s.prefs.listening_on));
+    p.press("On. Switch it off for recording");
+    // Also when a page covers the output.
+    p.window.open_sheet(Some(Sheet::Guitar));
+    p.settle();
+    assert!(p.find(&word).is_some());
+    p.press("Close this page");
+    assert!(p.find(&word).is_some());
 }

@@ -8,6 +8,7 @@
 mod assets;
 mod gallery;
 mod guitar_test;
+mod listening;
 mod manifest;
 mod objects;
 pub mod offscreen;
@@ -19,8 +20,9 @@ mod view;
 mod widgets;
 
 use ampwright_engine::model::Pickup;
+use ampwright_engine::tuning::Tuning;
 use ampwright_session::{
-    Adjust, AudioPrefs, Control, MeterView, Performance, Prefs, Session, Trigger,
+    Adjust, AudioPrefs, Control, MeterView, Performance, Prefs, Retuning, Session, Trigger,
 };
 use egui::{Context, Key, Rect, Ui, Vec2, pos2};
 
@@ -91,6 +93,10 @@ pub(crate) struct Snapshot {
     pub muted: bool,
     /// Whether the sustainer is on for the current part.
     pub sustains: bool,
+    /// How the strings are tuned.
+    pub strings: Tuning,
+    /// How they get to the tuning that was chosen.
+    pub retuning: Option<Retuning>,
 }
 
 impl Snapshot {
@@ -109,6 +115,10 @@ impl Snapshot {
             last_midi: s.last_midi,
             muted: s.muted,
             sustains: s.sustains(s.performance.current_index()),
+            strings: s
+                .active_guitar()
+                .map_or_else(Tuning::standard, |g| g.strings()),
+            retuning: s.retuning(s.performance.current_index()),
         })
     }
 }

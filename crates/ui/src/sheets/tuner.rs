@@ -1,6 +1,7 @@
 //! The tuner: a large display in the room that can be read from where one plays, and next to
 //! it the strings one by one.
 
+use super::sound_as::needed_strings;
 use crate::gallery::{Layout as Picture, Look};
 use crate::manifest::Kind;
 use crate::objects::{Control, Object, Unit};
@@ -23,7 +24,7 @@ const SURE: f32 = 0.5;
 const FRESH: f64 = 1.0;
 
 /// Tunings to choose from when neither the song nor the guitar has the right one.
-const TUNINGS: &[&str] = &[
+pub(super) const TUNINGS: &[&str] = &[
     "E standard",
     "Eb standard",
     "D standard",
@@ -59,6 +60,7 @@ const REFERENCE: Control = Control {
 
 #[derive(Clone, Default, PartialEq)]
 enum Choice {
+    /// What the strings need for the current song, see [`needed_strings`].
     #[default]
     Song,
     Guitar,
@@ -85,6 +87,35 @@ pub struct Form {
     heard: Option<(Reading, f64)>,
     /// How far every string was off when it was heard last, in cents.
     strings: Vec<Option<f32>>,
+}
+
+impl Form {
+    pub(super) fn is_automatic(&self) -> bool {
+        self.choice == Choice::Song
+    }
+
+    pub(super) fn automatic(&mut self) {
+        self.choice = Choice::Song;
+        self.only = None;
+    }
+}
+
+/// These strings with the name of the tuning, or with their notes if it has none here.
+pub(super) fn named(strings: Vec<u8>) -> Tuning {
+    let known = TUNINGS.iter().filter_map(|name| Tuning::parse(name));
+    known
+        .into_iter()
+        .find(|t| t.strings == strings)
+        .unwrap_or_else(|| {
+            let unnamed = Tuning {
+                name: String::new(),
+                strings,
+            };
+            Tuning {
+                name: unnamed.notes(),
+                ..unnamed
+            }
+        })
 }
 
 fn in_words(cents: f32) -> String {
@@ -179,7 +210,7 @@ impl Window {
                 .read(|s| s.active_guitar().map(|g| g.strings()))
         };
         let chosen = match &self.forms.tuner.choice {
-            Choice::Song => song().or_else(guitar),
+            Choice::Song => needed_strings(shot).or_else(song).or_else(guitar),
             Choice::Guitar => guitar(),
             Choice::Other(name) => Tuning::parse(name),
             Choice::Chromatic => return None,
@@ -298,6 +329,8 @@ impl Window {
             self.strings(ui, &tuning);
         }
         rule(ui);
+        self.sound_as(ui, shot);
+        rule(ui);
 
         let mut mutes = shot.prefs.tuner_mutes;
         if toggle(ui, "Silence the amp while tuning", &mut mutes) {
@@ -375,7 +408,9 @@ impl Window {
 
     fn tuning_choice(&mut self, ui: &mut Ui, shot: &Snapshot) {
         let p = &shot.performance;
-        let song = p.preset.sounding_tuning(&p.current().part);
+        let needed = needed_strings(shot);
+        let shifted = needed.is_some();
+        let song = needed.or_else(|| p.preset.sounding_tuning(&p.current().part));
         let guitar = self
             .session
             .read(|s| s.active_guitar().map(|g| g.strings()));
@@ -384,7 +419,8 @@ impl Window {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = 18.0;
             if let Some(t) = &song {
-                let text = format!("This song, {}", t.name);
+                let what = if shifted { "Needed now" } else { "This song" };
+                let text = format!("{what}, {}", t.name);
                 if option(ui, &text, *choice == Choice::Song).clicked() {
                     *choice = Choice::Song;
                 }
@@ -420,11 +456,14 @@ impl Window {
                 .response
                 .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Another tuning"));
         });
-        if let (Some(guitar), Some(song)) = (&guitar, &song)
+        if !shifted
             && *choice == Choice::Song
-            && let Some(text) = guitar.instructions(song)
+            && song.is_some_and(|s| s.strings != shot.strings.strings)
         {
-            note(ui, text);
+            note(
+                ui,
+                "Your strings are in another tuning. Tune them like this, or let the app do it: choose \"As in the song\" below.",
+            );
         }
     }
 }

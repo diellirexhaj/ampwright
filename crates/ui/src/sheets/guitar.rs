@@ -44,6 +44,13 @@ pub struct Form {
     confirm_removal: bool,
 }
 
+impl Form {
+    /// Takes the tuning from the guitar again, after it was changed elsewhere.
+    pub(super) fn forget_tuning(&mut self) {
+        self.tuning_of = None;
+    }
+}
+
 impl Window {
     pub(super) fn guitar(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
         let first = self.session.read(|s| s.guitars.is_empty());
@@ -61,6 +68,8 @@ impl Window {
         if let Some(guitar) = &guitar {
             self.pickup_choice(ui, shot, host, guitar);
         }
+        rule(ui);
+        self.sound_as(ui, shot);
         self.sustainer(ui, shot, host);
         self.guitar_volume(ui, shot, host);
         if let Some(guitar) = &guitar {

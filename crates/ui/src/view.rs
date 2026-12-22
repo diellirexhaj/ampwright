@@ -1,8 +1,10 @@
 //! The room and the close-up.
 
 use crate::gallery::{self, Layout, Look, Placed};
+use crate::listening::is_active;
 use crate::manifest::Kind;
 use crate::objects::{Control as Dial, Object, Unit, mic_picture};
+use crate::sheets::{moved, needed_strings};
 use crate::theme::{self, ACCENT, FLOOR, INK, MARGIN, PLINTH, PLINTH_TOP, QUIET, SHEET, WALL};
 use crate::widgets::{self, caption, word};
 use crate::{Host, Sheet, Snapshot, Window};
@@ -166,6 +168,10 @@ impl Window {
         .clicked()
         {
             host.set_bypass(!shot.adjust.bypass);
+        }
+        if self.sheet.is_some() && is_active(&shot.prefs) {
+            let at = pos2(name.right() + 110.0, y);
+            self.listening(ui, shot, host, at, Align2::LEFT_CENTER);
         }
 
         let items = [
@@ -466,7 +472,32 @@ impl Window {
             (Some(name), Some(p)) => format!("{name}: {}", p.label().to_lowercase()),
             _ => "Your guitar: not chosen yet".into(),
         };
-        line(ui, &yours, theme::text(13.5), QUIET, 12.0);
+        line(ui, &yours, theme::text(13.5), QUIET, 3.0);
+        if let Some(text) = shot.retuning.as_ref().and_then(moved) {
+            line(
+                ui,
+                &format!("Sounds as {text}"),
+                theme::medium(13.5),
+                INK,
+                3.0,
+            );
+        }
+        // Without this the notes would be wrong, so it is always in sight.
+        let by_hand = shot.retuning.as_ref().and_then(|r| r.by_hand.as_deref());
+        if let Some(text) = by_hand {
+            line(ui, text, theme::medium(13.5), INK, 3.0);
+            if needed_strings(shot).is_some_and(|t| t.strings != shot.strings.strings) {
+                let at = pos2(left, y + 9.0);
+                let id = Id::unique("tune for this");
+                let font = theme::medium(13.5);
+                let name = "Open the tuner for this";
+                if word(ui, id, at, Align2::LEFT_CENTER, name, font, ACCENT, name).clicked() {
+                    self.tune_for_this();
+                }
+                y += 21.0;
+            }
+        }
+        y += 9.0;
         let confidence = match part.confidence.id() {
             "by-ear" => "Set by ear".to_owned(),
             id => capital(id),
@@ -488,7 +519,12 @@ impl Window {
         if word(ui, id, about, Align2::LEFT_CENTER, name, font, ACCENT, name).clicked() {
             self.toggle_sheet(Sheet::Tone);
         }
-        let area = Rect::from_min_size(pos2(left, rect.bottom() + 14.0), vec2(width, 28.0));
+        // Below that, unless long instructions have pushed it down to the pedals.
+        let mut corner = pos2(left, rect.bottom() + 14.0);
+        if corner.y + 28.0 > stage.top() + 430.0 {
+            corner = pos2(about.x + 122.0, about.y - 14.0);
+        }
+        let area = Rect::from_min_size(corner, vec2(width, 28.0));
         let mut child = ui.new_child(UiBuilder::new().max_rect(area));
         let mut on = shot.sustains;
         if widgets::toggle(&mut child, "Sustainer", &mut on) {
@@ -773,10 +809,15 @@ impl Window {
     fn parts(&mut self, ui: &mut Ui, stage: Rect, shot: &Snapshot) {
         let p = &shot.performance;
         let y = stage.top() + 722.0;
-        let center = stage.center().x;
+        // Next to a sheet there is only room for the current part.
+        let (center, width) = if self.sheet.is_none() {
+            (stage.center().x, 260.0)
+        } else {
+            (stage.left() + 460.0, 400.0)
+        };
         let name = |step: usize| p.parts[p.sequence[step]].part.name.clone();
         let steps = p.sequence.len();
-        let current = elide(ui, &name(p.step), theme::medium(18.0), 260.0);
+        let current = elide(ui, &name(p.step), theme::medium(18.0), width);
         let half = {
             let rect = caption(
                 ui,
@@ -793,7 +834,9 @@ impl Window {
             return;
         }
         let font = theme::text(13.5);
-        if let Some(step) = p.step.checked_sub(1) {
+        if let Some(step) = p.step.checked_sub(1)
+            && self.sheet.is_none()
+        {
             let text = elide(ui, &name(step), font.clone(), 170.0);
             let at = pos2(center - half - 28.0, y);
             let say = format!("Previous part: {}", name(step));
@@ -813,7 +856,7 @@ impl Window {
                 self.session.go_to(step);
             }
         }
-        if p.step + 1 < steps {
+        if p.step + 1 < steps && self.sheet.is_none() {
             let step = p.step + 1;
             // The volume begins to the right of it.
             let room = VOLUME_X - 16.0 - (stage.width() / 2.0 + half + 28.0);
@@ -887,6 +930,11 @@ impl Window {
             host.set_control(Control::Volume, 0.0);
         } else if let Some(v) = turned.value {
             host.set_control(Control::Volume, v);
+        }
+        // A sheet hides this corner.
+        if self.sheet.is_none() {
+            let at = pos2(right, y + 32.0);
+            self.listening(ui, shot, host, at, Align2::RIGHT_CENTER);
         }
     }
 }

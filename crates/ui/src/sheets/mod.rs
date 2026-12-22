@@ -5,10 +5,12 @@ mod input;
 mod library;
 mod order;
 mod settings;
+mod sound_as;
 mod test;
 mod tone;
 mod tuner;
 
+pub(crate) use sound_as::{moved, needed_strings};
 pub use test::is_tested;
 
 use crate::theme::{self, INK, SHEET, SHEET_QUIET};
@@ -76,6 +78,7 @@ pub struct Forms {
     settings: settings::Form,
     test: test::Form,
     tuner: tuner::Form,
+    sound_as: sound_as::Form,
     /// The amp is silent because something listens to the guitar.
     muted_by_us: bool,
     dialog: Option<Receiver<(Purpose, Option<PathBuf>)>>,
@@ -94,6 +97,7 @@ impl Forms {
             settings: settings::Form::default(),
             test: test::Form::default(),
             tuner: tuner::Form::default(),
+            sound_as: sound_as::Form::default(),
             muted_by_us: false,
             dialog: None,
             message: String::new(),
