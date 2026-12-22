@@ -35,11 +35,11 @@ role = "rhythm"
 target_pickup = "humbucker-bridge"
 tuning = "E standard"
 confidence = "estimated"
-gear = "The article says only that Mick Taylor fills in the chords. A Gibson type into a bigger, rounder amp is our guess."
+gear = "The article says only that Mick Taylor fills in the chords. A Gibson type into a round American combo is our guess."
 sources = ["https://www.guitarworld.com/features/the-rolling-stones-best-riffs"]
 
 [part.chain]
-amp = { model = "brit-plexi", gain = 5.8, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
-cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+amp = { model = "us-clean", gain = 7.0, bass = 5.5, middle = 6.5, treble = 5.5, presence = 5.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
 reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
 level_db = -1.0

@@ -13,7 +13,7 @@ player = "Joe Strummer"
 role = "rhythm"
 target_pickup = "single-coil-bridge"
 confidence = "reported"
-gear = "His worn 1966 Telecaster. The article discusses Fender Twin and Music Man amps for this time; we chose the Fender type."
+gear = "His worn 1966 Telecaster. The article repeats the claim that his clean tones came from a Fender Twin, without a firm source."
 sources = ["https://mixdownmag.com.au/features/gear-rundown-the-clashs-london-calling/"]
 tips = "Marching down-strokes on all four beats."
 
@@ -30,7 +30,7 @@ player = "Mick Jones"
 role = "lead"
 target_pickup = "humbucker-bridge"
 confidence = "reported"
-gear = "Les Paul into a Mesa/Boogie combo that fed a Marshall cabinet, with a Roland Space Echo and an MXR phaser on hand. Parts of the solo on the record run backwards, which no pedal here does."
+gear = "Les Paul into a Mesa/Boogie combo that fed a Marshall cabinet, with a Roland Space Echo and an MXR phaser on hand. They are listed for the album, not for this song alone."
 sources = ["https://mixdownmag.com.au/features/gear-rundown-the-clashs-london-calling/"]
 
 [part.chain]

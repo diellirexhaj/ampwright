@@ -13,7 +13,7 @@ player = "Randy Bachman"
 role = "lead"
 target_pickup = "humbucker-neck"
 confidence = "documented"
-gear = "Les Paul into the Herzog, a little Garnet amp used as a preamp for the main amp, which gives a long violin-like tone. The solo was recorded twice."
+gear = "Les Paul into the Herzog, one Garnet amp used as a preamp for another. Randy Bachman says he doubled the solo."
 sources = ["https://www.guitarplayer.com/players/randy-bachman-the-guess-who-american-woman"]
 tips = "Roll the tone knob back and let every note sing."
 
@@ -32,7 +32,7 @@ player = "Randy Bachman"
 role = "riff"
 target_pickup = "humbucker-bridge"
 confidence = "documented"
-gear = "One rhythm guitar through a different amp from the lead, as Randy Bachman tells it."
+gear = "One rhythm guitar through a different amp, a Fender Concert with four 10-inch speakers, as Randy Bachman tells it."
 sources = ["https://www.guitarplayer.com/players/randy-bachman-the-guess-who-american-woman"]
 
 [part.chain]

@@ -32,7 +32,7 @@ player = "Russell DaShiell"
 role = "lead"
 target_pickup = "single-coil-neck"
 confidence = "documented"
-gear = "Russell DaShiell played two cleaner solos that were combined, plus the echo effects. His guitar and amp are not repeated here; this chain is our estimate."
+gear = "Russell DaShiell was asked for a clean tone, played two solos and added the echoing effects. His guitar and amp are not named, so this chain is our estimate."
 sources = ["https://www.guitarplayer.com/music/norman-greenbaum-the-story-behind-spirit-in-the-sky"]
 tips = "Switch the pickup selector on and off in rhythm for the stutter."
 

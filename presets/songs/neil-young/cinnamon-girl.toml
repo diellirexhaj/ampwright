@@ -12,8 +12,8 @@ name = "Fat riff"
 player = "Neil Young"
 role = "riff"
 target_pickup = "p90-bridge"
-confidence = "reported"
-gear = "Old Black, a changed 1953 Les Paul, is named for this song. The well-known mini-humbucker came into the bridge position later. The Fender tweed amp is our choice."
+confidence = "estimated"
+gear = "Old Black, a much changed 1953 Les Paul, was becoming his main guitar, but the article does not say outright that it plays here. Its well-known Firebird pickup came later. The Fender tweed amp is our choice."
 sources = ["https://www.guitarworld.com/artists/guitarists/neil-young-story-of-old-black-les-paul"]
 tips = "Both E strings are tuned to D. The solo is one note, so make every stroke different."
 

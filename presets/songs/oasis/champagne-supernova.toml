@@ -49,7 +49,7 @@ player = "Paul “Bonehead” Arthurs"
 role = "rhythm"
 target_pickup = "p90-bridge"
 confidence = "documented"
-gear = "Epiphone Casino into a Marshall with a dynamic and a condenser mic. He was quick at getting his takes down."
+gear = "Epiphone Casino into a Marshall with a dynamic and a condenser mic, which the producer describes for the sessions as a whole and not for this song alone."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-oasis-wonderwall"]
 
 [part.chain]
@@ -65,11 +65,11 @@ player = "Paul Weller"
 role = "lead"
 target_pickup = "humbucker-bridge"
 confidence = "documented"
-gear = "Guest Paul Weller with a white Gibson SG straight into an old Vox AC30, no pedals, one dynamic mic. He played about four solos to choose from."
+gear = "Guest Paul Weller with a white Gibson SG straight into an old Vox AC30 with the volume only on three, no pedals, one dynamic mic. He played about four solos to choose from."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-oasis-wonderwall"]
 
 [part.chain]
-amp = { model = "brit-chime", gain = 9.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 4.5, master = 9.0 }
+amp = { model = "brit-chime", gain = 7.4, bass = 4.5, middle = 6.5, treble = 6.0, presence = 4.5, master = 7.5 }
 cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 5.0 }
 delay = { kind = "tape", time_ms = 400.0, feedback = 0.2, mix = 0.12 }
 reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }

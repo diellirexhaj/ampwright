@@ -13,7 +13,7 @@ player = "John Fogerty"
 role = "rhythm"
 target_pickup = "humbucker-both"
 confidence = "estimated"
-gear = "John Fogerty describes a Les Paul Custom tuned a whole tone down into a Fender Vibrolux and a Kustom cabinet with 15-inch speakers. The interview does not tie it to this song, but the low key fits."
+gear = "The interview names a Les Paul Custom tuned a whole tone down into a Fender Vibrolux, but for The Midnight Special. That he did the same here is our assumption."
 sources = ["https://www.premierguitar.com/artists/john-fogerty-that-old-travelin-bone"]
 tips = "Think in E shapes; the guitar sounds in D."
 

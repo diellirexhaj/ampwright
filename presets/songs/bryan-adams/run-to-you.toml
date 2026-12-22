@@ -14,7 +14,7 @@ target_pickup = "single-coil-bridge"
 confidence = "estimated"
 gear = "The article on the recording does not describe this part. Single-coils into a clean Fender type with chorus is our guess."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-bryan-adams-run-you"]
-tips = "Palm-mute the low strings and let the top notes ring."
+tips = "With a capo at fret 2 the open shapes fall into place. Palm-mute the low strings and let the top notes ring."
 
 [part.chain]
 gate = { threshold_db = -60.0 }

@@ -13,7 +13,7 @@ player = "Robert Smith"
 role = "clean"
 target_pickup = "single-coil-bridge"
 confidence = "documented"
-gear = "Fender Jazzmaster into a Roland JC-120 with a dynamic mic close and a valve condenser for stereo and room, plus flanging, as producer Mike Hedges tells it. The pickup choice is ours."
+gear = "Mike Hedges, the producer, thinks it was a Fender Jazzmaster by then, into a Roland JC-120 with a close dynamic mic and a condenser about a metre away for a stereo chorus effect, plus flanging. The pickup choice is ours."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-cure-a-forest"]
 tips = "Even eighth notes with a light, dry pick; let the flanger do the moving."
 

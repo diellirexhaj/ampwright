@@ -55,8 +55,8 @@ name = "Strummed acoustic"
 player = "David Bowie"
 role = "acoustic"
 target_pickup = "piezo-bridge"
-confidence = "documented"
-gear = "David Bowie on acoustic guitar, per the producer. Details of the guitar are our choice."
+confidence = "reported"
+gear = "David Bowie on acoustic guitar, as the album credits in the article say. Details of the guitar are our choice."
 sources = ["https://www.guitarworld.com/features/interview-its-40th-anniversary-ziggy-stardust-co-producer-ken-scott-discusses-working-david-bowie"]
 
 [part.chain]

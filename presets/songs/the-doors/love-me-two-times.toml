@@ -13,7 +13,7 @@ player = "Robby Krieger"
 role = "riff"
 target_pickup = "humbucker-bridge"
 confidence = "documented"
-gear = "Engineer Bruce Botnick put a valve condenser on Robby Krieger's amp for this album. The amp and pickup are not named for the song, so those are our choice."
+gear = "A valve condenser was used for Robby Krieger's guitar on this album, says the article with engineer Bruce Botnick. The amp and pickup are not named for the song, so those are our choice."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-doors-strange-days"]
 tips = "Play it with bare fingers and hook the strings."
 

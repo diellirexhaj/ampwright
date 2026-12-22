@@ -13,7 +13,7 @@ player = "Ernie Isley"
 role = "lead"
 target_pickup = "single-coil-neck"
 confidence = "reported"
-gear = "Early seventies Stratocaster on the neck pickup, a Big Muff type of fuzz, a Maestro phaser turning slowly and a Fender Twin with a lot of mids."
+gear = "Early seventies Stratocaster on the neck pickup, a Big Muff type of fuzz, a Maestro phaser turning slowly and a Fender Twin with the treble at 7 and the mids at 6."
 sources = ["https://www.guitarworld.com/features/ernie-isley-that-lady-guitar-tone"]
 tips = "Play long notes and let the phaser move underneath."
 

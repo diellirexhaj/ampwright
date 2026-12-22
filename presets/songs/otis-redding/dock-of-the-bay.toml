@@ -11,9 +11,9 @@ id = "rhythm"
 name = "Chords and answering fills"
 player = "Steve Cropper"
 role = "clean"
-target_pickup = "single-coil-both"
+target_pickup = "single-coil-bridge"
 confidence = "documented"
-gear = "Steve Cropper says he used a 1961 Esquire on this song. That guitar has a single pickup and three switch positions, and he likes the middle one. The Harvard amp comes from a general statement about his Stax years."
+gear = "Steve Cropper says he took out a 1961 Fender Esquire, which has only a bridge pickup, for the licks. The small Fender Harvard is listed for this song too."
 sources = [
     "https://www.guitarworld.com/features/steve-cropper-2024",
     "https://en.wikipedia.org/wiki/Fender_Harvard",
@@ -22,7 +22,7 @@ tips = "Let the major chords ring and answer the voice with sliding sixths."
 
 [part.chain]
 comp = { sustain = 3.5, level_db = 1.0 }
-amp = { model = "us-tweed", gain = 3.5, bass = 4.0, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.0 }
+amp = { model = "us-tweed", gain = 3.5, bass = 5.0, middle = 5.5, treble = 5.0, presence = 4.0, master = 5.0 }
 cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 10.0 }
 reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
 level_db = 0.0

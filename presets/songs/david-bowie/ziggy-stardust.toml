@@ -33,8 +33,8 @@ name = "Acoustic underneath"
 player = "David Bowie"
 role = "acoustic"
 target_pickup = "piezo-bridge"
-confidence = "documented"
-gear = "Ken Scott credits David Bowie with the acoustic rhythm. Make and mic are not named in what we read."
+confidence = "reported"
+gear = "The article's credits give David Bowie the acoustic guitar. Make and mic are not named in what we read."
 sources = ["https://www.guitarworld.com/features/interview-its-40th-anniversary-ziggy-stardust-co-producer-ken-scott-discusses-working-david-bowie"]
 
 [part.chain]

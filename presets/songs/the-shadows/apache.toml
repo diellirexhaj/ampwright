@@ -32,7 +32,7 @@ player = "Bruce Welch"
 role = "acoustic"
 target_pickup = "piezo-bridge"
 confidence = "reported"
-gear = "Gibson J-200 borrowed from Cliff Richard."
+gear = "Gibson J-200 that belonged to Cliff Richard."
 sources = ["https://thompsong.domains.skidmore.edu/dept/courses/mu220/campus/05-Groups/Shadows/Apache.html"]
 
 [part.chain]

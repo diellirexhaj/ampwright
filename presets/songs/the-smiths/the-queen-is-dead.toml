@@ -13,7 +13,7 @@ player = "Johnny Marr"
 role = "rhythm"
 target_pickup = "humbucker-bridge"
 confidence = "documented"
-gear = "A Fender Twin or a Marshall stack with a cheap dynamic and a good valve condenser, per engineer Stephen Street. He does not say which amp it was here, or which guitar; both are our choice."
+gear = "A Fender Twin or a Marshall stack with a cheap dynamic and a good valve condenser, according to the article with engineer Stephen Street. Which amp it was here, and which guitar, is not said; both are our choice."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-smiths-the-queen-is-dead"]
 tips = "Fast sixteenths; open and close the wah over whole bars."
 
@@ -31,7 +31,7 @@ player = "Johnny Marr"
 role = "texture"
 target_pickup = "humbucker-neck"
 confidence = "documented"
-gear = "One note fed back from standing close to the speakers, with the wah pedal picking out the overtones. Street calls it a happy accident that was used as much as possible."
+gear = "Howling feedback whose pitch is changed with a wah pedal, added after the band take and woven through the whole song. Engineer Stephen Street calls it a happy accident."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-smiths-the-queen-is-dead"]
 tips = "Hold one note near the amp and move the wah slowly."
 

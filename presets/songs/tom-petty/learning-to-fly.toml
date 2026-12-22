@@ -13,7 +13,7 @@ player = "Tom Petty"
 role = "rhythm"
 target_pickup = "single-coil-both"
 confidence = "documented"
-gear = "Tom Petty on acoustic and Telecaster, played in the control room with the amp in a booth and one dynamic mic on it, per engineer Richard Dodd. The amp model is not given."
+gear = "Tom Petty on acoustic and Telecaster, played in the control room with a dynamic and a condenser mic on his amp, per engineer Richard Dodd. The amp model is not given."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-tom-petty-learning-fly"]
 
 [part.chain]
@@ -25,14 +25,14 @@ level_db = 0.0
 
 [[part]]
 id = "twelve-string"
-name = "12-string and slide lines"
+name = "12-string lead lines"
 player = "Mike Campbell"
 role = "lead"
 target_pickup = "single-coil-bridge"
 confidence = "documented"
 gear = "Mike Campbell through an open-backed Ampeg with a dynamic mic and a cheap boundary mic for the lows. Dodd thinks he took the 12-string and lead work."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-tom-petty-learning-fly"]
-tips = "Try the slide melody here too, with a little more gain."
+tips = "Double the melody an octave apart if you have only six strings."
 
 [part.chain]
 comp = { sustain = 6.0, level_db = 1.5 }

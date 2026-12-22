@@ -13,7 +13,7 @@ player = "Ernie Shear"
 role = "lead"
 target_pickup = "single-coil-bridge"
 confidence = "documented"
-gear = "Session player Ernie Shear on a Höfner President with a brightened pickup, valve mics almost touching the speakers, per engineer Malcolm Addey. The amp is not named; a small valve combo is our choice."
+gear = "Session player Ernie Shear on a Höfner President with the treble turned up and the mics extremely close to the speakers, per engineer Malcolm Addey. The amp is not named; a small valve combo is our choice."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-cliff-richard-move-it"]
 tips = "Descending double stops, picked close to the bridge."
 
@@ -26,7 +26,7 @@ level_db = 0.5
 
 [[part]]
 id = "rhythm"
-name = "Palm-muted rhythm"
+name = "Plain rhythm"
 player = "Ian Samwell"
 role = "rhythm"
 target_pickup = "single-coil-neck"

@@ -13,7 +13,7 @@ player = "Dick Dale"
 role = "lead"
 target_pickup = "single-coil-bridge"
 confidence = "documented"
-gear = "Dick Dale tells of very thick strings, fast alternate picking and a 100-watt Fender amp built for his volume. He also says his first album had no reverb at all, so there is only a hint of it here."
+gear = "Dick Dale tells of very thick strings, fast alternate picking and the 100-watt transformers he and Leo Fender worked out for more volume. He also says his first album had no reverb at all, so there is only a hint of it here."
 sources = ["https://www.guitarplayer.com/players/i-dont-come-onstage-to-pose-and-play-some-pyrotechnic-scales-its-to-kick-some-serious-ass-dick-dale-talks-gigs-and-gear"]
 tips = "One low string, tremolo picking without a break, sliding between the notes."
 

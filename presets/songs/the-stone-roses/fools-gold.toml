@@ -13,7 +13,7 @@ player = "John Squire"
 role = "riff"
 target_pickup = "single-coil-neck-middle"
 confidence = "documented"
-gear = "Rhythm on a pink Stratocaster through a hired Fender Twin with JBL speakers, a dynamic mic and a valve condenser, and a short digital reverb on the riff, according to the session's engineers."
+gear = "Rhythm on a pink Stratocaster through a hired Fender Twin with JBL speakers, a dynamic mic and a condenser, and a digital reverb on the riff, according to the article on the recording."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-stone-roses-fools-gold"]
 tips = "Keep it behind the beat; a wah moved slowly by foot adds the growl."
 
@@ -51,7 +51,7 @@ player = "John Squire"
 role = "lead"
 target_pickup = "humbucker-neck"
 confidence = "documented"
-gear = "Squire kept a hand-painted Höfner copy of a semi-hollow Gibson for lead, into the same Twin. The amount of drive is our estimate."
+gear = "Squire kept a custom-painted Höfner copy of a semi-hollow guitar for lead, into the same Twin. The amount of drive is our estimate."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-stone-roses-fools-gold"]
 
 [part.chain]

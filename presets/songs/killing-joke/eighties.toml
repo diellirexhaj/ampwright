@@ -13,7 +13,7 @@ player = "Geordie Walker"
 role = "riff"
 target_pickup = "p90-both"
 confidence = "reported"
-gear = "1952 Gibson ES-295 tuned a whole tone down with both pickups on, two Burman valve heads, an analogue chorus and two short doubling units."
+gear = "1952 Gibson ES-295 tuned a whole tone down with the pickup switch in the middle, two Burman valve heads, the chorus of a Memory Man and two automatic double-tracking units."
 sources = ["https://www.guitarworld.com/features/the-secrets-behind-geordie-walkers-guitar-tone-on-eighties"]
 tips = "Hold the drone string through all chord changes."
 

@@ -18,9 +18,9 @@ sources = ["https://www.guitarworld.com/lessons/freddie-king-lesson-texas-blues-
 tips = "Snap the high strings with the index finger; open strings make the shuffle work."
 
 [part.chain]
-amp = { model = "us-tweed", gain = 6.0, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.0, master = 6.0 }
-cab = { model = "1x12-us", mic = "ribbon", distance_cm = 15.0 }
-reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+amp = { model = "us-tweed", gain = 6.4, bass = 4.8, middle = 7.0, treble = 6.2, presence = 4.5, master = 6.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.13 }
 level_db = 1.0
 
 [[part]]

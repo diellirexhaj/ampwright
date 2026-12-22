@@ -34,7 +34,7 @@ player = "Eddie Cochran"
 role = "riff"
 target_pickup = "single-coil-hot-bridge"
 confidence = "estimated"
-gear = "His electric was a Gretsch 6120 with a changed neck pickup. How far it can be heard here is not told, so this tone is our own take on the riff for electric guitar."
+gear = "The magazine says he used only this Martin and a Gretsch 6120 on nearly all his records. How far the Gretsch can be heard here is not told, so this tone is our own take on the riff."
 sources = ["https://www.guitarplayer.com/gear/eddie-cochran-and-the-gretsch-guitar"]
 
 [part.chain]
