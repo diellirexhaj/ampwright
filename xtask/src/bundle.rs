@@ -7,11 +7,13 @@ use std::{env, fs};
 
 const NAME: &str = "Ampwright";
 
-/// Returns the folder with the results.
+/// Returns the folder with the results: the plugin in two formats and the app.
 pub fn bundle(root: &Path) -> Result<PathBuf> {
     let target = env::var_os("CARGO_TARGET_DIR").map_or_else(|| root.join("target"), PathBuf::from);
+    let packages = ["-p", "ampwright-plugin", "-p", "ampwright-app"];
     let status = Command::new(env::var_os("CARGO").unwrap_or("cargo".into()))
-        .args(["build", "--release", "--locked", "-p", "ampwright-plugin"])
+        .args(["build", "--release", "--locked"])
+        .args(packages)
         .current_dir(root)
         .status()?;
     if !status.success() {
@@ -19,23 +21,73 @@ pub fn bundle(root: &Path) -> Result<PathBuf> {
     }
     let release = target.join("release");
     let out = target.join("bundled");
-    fs::create_dir_all(&out)?;
+    if out.exists() {
+        fs::remove_dir_all(&out)?;
+    }
 
     let library = release.join(format!(
         "{}ampwright_plugin{}",
         env::consts::DLL_PREFIX,
         env::consts::DLL_SUFFIX
     ));
-    let vst3 = vst3_file(&out);
-    fs::create_dir_all(vst3.parent().ok_or("no folder")?)?;
-    fs::copy(&library, &vst3)?;
-    println!("{}", vst3.display());
-    if !cfg!(target_os = "macos") {
-        let clap = out.join(format!("{NAME}.clap"));
-        fs::copy(&library, &clap)?;
-        println!("{}", clap.display());
+    let app = release.join(format!("ampwright{}", env::consts::EXE_SUFFIX));
+    if cfg!(target_os = "macos") {
+        for (kind, from) in [("vst3", &library), ("clap", &library), ("app", &app)] {
+            mac_bundle(&out.join(format!("{NAME}.{kind}")), kind, from)?;
+        }
+    } else {
+        put(&library, &vst3_file(&out))?;
+        put(&library, &out.join(format!("{NAME}.clap")))?;
+        put(&app, &out.join(app.file_name().ok_or("no name")?))?;
     }
     Ok(out)
+}
+
+fn put(from: &Path, to: &Path) -> Result<()> {
+    fs::create_dir_all(to.parent().ok_or("no folder")?)?;
+    fs::copy(from, to)?;
+    println!("{}", to.display());
+    Ok(())
+}
+
+/// On macOS, plugins and apps are folders with a description, and have to be signed. The
+/// signature is one without a name, so macOS asks before it opens a downloaded copy.
+fn mac_bundle(bundle: &Path, kind: &str, from: &Path) -> Result<()> {
+    put(from, &bundle.join("Contents/MacOS").join(NAME))?;
+    let package = if kind == "app" { "APPL" } else { "BNDL" };
+    let version = env!("CARGO_PKG_VERSION");
+    fs::write(
+        bundle.join("Contents/Info.plist"),
+        format!(
+            r#"<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>{NAME}</string>
+  <key>CFBundleIdentifier</key><string>io.github.diellirexhaj.ampwright.{kind}</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>{NAME}</string>
+  <key>CFBundlePackageType</key><string>{package}</string>
+  <key>CFBundleSignature</key><string>????</string>
+  <key>CFBundleShortVersionString</key><string>{version}</string>
+  <key>CFBundleVersion</key><string>{version}</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Ampwright plays the guitar that is connected to your audio interface.</string>
+</dict>
+</plist>
+"#
+        ),
+    )?;
+    fs::write(bundle.join("Contents/PkgInfo"), format!("{package}????"))?;
+    let status = Command::new("codesign")
+        .args(["--force", "--sign", "-"])
+        .arg(bundle)
+        .status()?;
+    if !status.success() {
+        return Err(format!("{} could not be signed", bundle.display()).into());
+    }
+    Ok(())
 }
 
 /// Where the plugin itself lies inside the `.vst3` folder.

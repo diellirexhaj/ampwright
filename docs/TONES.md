@@ -77,6 +77,7 @@ Everything is optional; what is not in the file is off. Knobs go from 0 to 10. T
 
 | Section | Settings |
 | --- | --- |
+| `sustain` | `mode`: `natural`, `mix`, `harmonic`; `amount`. Holds single notes, for parts played with a sustainer or in front of a loud amp |
 | `gate` | `threshold_db`, `hold_ms`, `release_ms` |
 | `pitch` | `semitones` (-24 to 24), `mix` |
 | `comp` | `sustain`, `level_db` |

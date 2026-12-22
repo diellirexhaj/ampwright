@@ -1,0 +1,26 @@
+AMPWRIGHT
+
+The app needs no installation. It is the file "ampwright" (on macOS "Ampwright").
+
+The plugin is the same amp inside a music program. Copy one of the two, whichever format your
+program uses, and let the program search for new plugins:
+
+  Windows   Ampwright.vst3   to   C:\Program Files\Common Files\VST3
+            Ampwright.clap   to   C:\Program Files\Common Files\CLAP
+  macOS     Ampwright.vst3   to   ~/Library/Audio/Plug-Ins/VST3
+            Ampwright.clap   to   ~/Library/Audio/Plug-Ins/CLAP
+  Linux     Ampwright.vst3   to   ~/.vst3
+            Ampwright.clap   to   ~/.clap
+
+The files are not signed with a paid certificate, so the first start needs a yes from you:
+
+  Windows   "Windows protected your PC": More info, then Run anyway.
+  macOS     Open the app once, then System Settings, Privacy & Security, Open Anyway.
+            For the plugin, run this in Terminal after copying it:
+            xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Ampwright.vst3
+
+Then choose your audio interface in the app and follow the first page. Turn on the 48V or
+"phantom power" switch only for microphones, never for a guitar, and use the input marked
+"Inst" or "Hi-Z" if there is one.
+
+Help and source code: https://github.com/diellirexhaj/ampwright

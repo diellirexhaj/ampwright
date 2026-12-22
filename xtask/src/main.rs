@@ -16,7 +16,7 @@ Usage: cargo xtask <command>
 
   check-presets [folder]   check every preset below presets/ (or below a folder)
   levels                   measure the loudness of all built-in presets again
-  bundle                   build the plugin into target/bundled
+  bundle                   build the plugin and the app into target/bundled
   check-vst3               load the bundled plugin in a small test host
   check-window [folder]    open its window there, click, resize, and take pictures
                            (Windows; into target/window)

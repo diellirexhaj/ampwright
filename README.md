@@ -9,8 +9,11 @@ Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapso
 ## What it does
 
 - **Knows your guitar.** Tell it which pickups you have, and it changes the signal towards the pickup the tone was made for. Single coil, P90, humbucker, split coil, active, mini humbucker and more, in every switch position. Keep as many guitars as you own.
-- **Levels your audio interface.** You play hard for a few seconds, and the app measures how loud your guitar arrives. Every tone then gets the level it was made for.
+- **Tests your guitar.** On the first start you play hard for a few seconds, then try each pickup and knob. The app measures how loud your guitar arrives and how strong each pickup is, and every tone gets the level it was made for.
 - **Switches while you play.** Put the parts of a song in order and go through them with the keyboard, a foot switch or the plugin's part control. Echoes ring out over the change.
+- **Lets a fuzz clean up from the guitar.** On a real fuzz you turn down the volume knob and the sound becomes clean. An audio interface normally takes that away, because it loads the pickup differently. Ampwright calculates the missing circuit.
+- **Holds notes.** The sustainer keeps a single note ringing as long as your finger stays down, as itself or as a high overtone, and follows bends and vibrato. Put it on a foot switch for solos.
+- **Tunes.** The tuner knows the tuning of the song you have open. On a simulated guitar with hum and hiss it is at most 0.4 cents off.
 - **Lets you change everything.** Ten amps, eight pedals, nine cabinets, four microphones, equaliser, seven modulation effects, three echoes and four reverbs. You can load your own impulse responses.
 - **Is open about its sources.** Every part says whether its gear is documented by the people who recorded it, reported by magazines, or our estimate, with links.
 
@@ -24,12 +27,12 @@ If you know better, please [send a better tone](docs/TONES.md).
 
 Get the latest version from [Releases](https://github.com/diellirexhaj/ampwright/releases).
 
-- **App:** unpack and start `Ampwright`.
+- **App:** unpack and start `ampwright`.
 - **Plugin on Windows:** copy `Ampwright.vst3` to `C:\Program Files\Common Files\VST3`.
 - **Plugin on macOS:** copy `Ampwright.vst3` to `~/Library/Audio/Plug-Ins/VST3`.
 - **Plugin on Linux:** copy `Ampwright.vst3` to `~/.vst3`.
 
-The files are not signed, so Windows and macOS warn you at the first start.
+The files are not signed, so Windows and macOS warn you at the first start. [INSTALL.txt](docs/INSTALL.txt) says what to do then.
 
 You need an audio interface with a guitar input. On Windows, choose the smallest buffer that plays without crackling.
 
@@ -39,7 +42,7 @@ You need a current stable [Rust](https://rustup.rs).
 
 ```console
 cargo run --release -p ampwright-app      # the app
-cargo xtask bundle                        # the plugin, into target/bundled
+cargo xtask bundle                        # plugin and app, into target/bundled
 cargo xtask demo "bohemian rhapsody"      # hear every part of a song as WAV files, without a guitar
 ```
 
