@@ -319,10 +319,22 @@ pub struct Reverb {
     pub mix: f32,
 }
 
+/// The volume knob of the guitar. It belongs to the player and not to the tone, so preset
+/// files know nothing about it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Volume {
+    /// Software knob between guitar and first pedal, 0 to 10. At 10 it does nothing.
+    pub knob: f32,
+    /// Peak volts of a hard strum of the player's guitar with its volume at full. With it, a
+    /// fuzz can react to the knob on the guitar; 0 when it is unknown or not wanted.
+    pub full_volts: f32,
+}
+
 /// One complete tone.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ChainSettings {
     pub pickup: PickupMatch,
+    pub volume: Volume,
     pub gate: Gate,
     pub pitch: Pitch,
     pub comp: Comp,
@@ -353,6 +365,10 @@ impl Default for ChainSettings {
                 source: Pickup::default(),
                 target: Pickup::default(),
                 offset_db: 0.0,
+            },
+            volume: Volume {
+                knob: 10.0,
+                full_volts: 0.0,
             },
             gate: Gate {
                 on: false,
@@ -476,6 +492,8 @@ impl ChainSettings {
         let knob = |v: &mut f32| fix(v, 0.0, 10.0, 5.0);
 
         fix(&mut self.pickup.offset_db, -12.0, 12.0, 0.0);
+        fix(&mut self.volume.knob, 0.0, 10.0, 10.0);
+        fix(&mut self.volume.full_volts, 0.0, 20.0, 0.0);
         fix(&mut self.gate.threshold_db, -100.0, 0.0, -62.0);
         fix(&mut self.gate.hold_ms, 5.0, 500.0, 40.0);
         fix(&mut self.gate.release_ms, 5.0, 500.0, 60.0);

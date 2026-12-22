@@ -16,7 +16,7 @@ use crate::model::{Pickup, PickupMatch, PickupPosition, PickupType};
 use std::f64::consts::PI;
 
 /// Guitar cable plus amp input.
-const CABLE_F: f64 = 550e-12;
+pub(crate) const CABLE_F: f64 = 550e-12;
 /// The matcher never raises any frequency by more than this, because that also raises hiss.
 pub const MAX_TONE_BOOST_DB: f64 = 7.0;
 /// Limit for the level difference between two pickup families.
@@ -29,12 +29,12 @@ pub struct Resonance {
     pub q: f64,
 }
 
-struct Coil {
-    henry: f64,
-    ohm: f64,
-    farad: f64,
+pub(crate) struct Coil {
+    pub henry: f64,
+    pub ohm: f64,
+    pub farad: f64,
     /// Pots in parallel with the losses in covers and pole pieces.
-    load_ohm: f64,
+    pub load_ohm: f64,
 }
 
 /// Peak volts of a hard strum, the level the amp models are built around.
@@ -62,14 +62,15 @@ pub fn strum_volts(pickup: Pickup) -> f64 {
     reference_volts(pickup.kind) * if pickup.out_of_phase { 0.6 } else { 1.0 }
 }
 
-pub fn resonance(kind: PickupType) -> Resonance {
+/// The coil, or `None` for a pickup with a preamp of its own.
+pub(crate) fn coil(kind: PickupType) -> Option<Coil> {
     let coil = |henry, kohm: f64, pf: f64, load_kohm: f64| Coil {
         henry,
         ohm: kohm * 1e3,
         farad: pf * 1e-12,
         load_ohm: load_kohm * 1e3,
     };
-    let c = match kind {
+    Some(match kind {
         PickupType::SingleCoil => coil(2.4, 6.2, 110.0, 115.0),
         PickupType::SingleCoilHot => coil(4.2, 9.5, 150.0, 120.0),
         PickupType::SingleCoilStacked => coil(3.4, 9.0, 180.0, 90.0),
@@ -82,19 +83,18 @@ pub fn resonance(kind: PickupType) -> Resonance {
         PickupType::Filtertron => coil(1.7, 4.2, 100.0, 110.0),
         PickupType::Lipstick => coil(1.6, 4.4, 90.0, 80.0),
         PickupType::GoldFoil => coil(2.6, 6.0, 100.0, 90.0),
+        PickupType::HumbuckerActive | PickupType::Piezo => return None,
+    })
+}
+
+pub fn resonance(kind: PickupType) -> Resonance {
+    let Some(c) = coil(kind) else {
         // Buffered by a preamp, so the cable has no say in these two.
-        PickupType::HumbuckerActive => {
-            return Resonance {
-                freq_hz: 2600.0,
-                q: 0.75,
-            };
-        }
-        PickupType::Piezo => {
-            return Resonance {
-                freq_hz: 9000.0,
-                q: 0.7,
-            };
-        }
+        let (freq_hz, q) = match kind {
+            PickupType::Piezo => (9000.0, 0.7),
+            _ => (2600.0, 0.75),
+        };
+        return Resonance { freq_hz, q };
     };
     let cap = c.farad + CABLE_F;
     let dc = 1.0 + c.ohm / c.load_ohm;

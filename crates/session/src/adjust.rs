@@ -49,6 +49,7 @@ controls! {
     DriveLevel = "drive_level", "Pedal level offset", "", -10.0, 10.0, 0.0;
     DelayMix = "delay_mix", "Delay mix offset", "", -1.0, 1.0, 0.0;
     ReverbMix = "reverb_mix", "Reverb mix offset", "", -1.0, 1.0, 0.0;
+    GuitarVolume = "guitar_volume", "Guitar volume", "", 0.0, 10.0, 10.0;
 }
 
 impl Control {
@@ -105,6 +106,7 @@ impl Adjust {
         s.drive.level += get(Control::DriveLevel);
         s.delay.mix += get(Control::DelayMix);
         s.reverb.mix += get(Control::ReverbMix);
+        s.volume.knob = get(Control::GuitarVolume);
         s
     }
 }

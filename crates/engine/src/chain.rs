@@ -15,6 +15,7 @@ use crate::modulation::Modulator;
 use crate::pickup::PickupMatcher;
 use crate::pitch::PitchShifter;
 use crate::reverb::ReverbTank;
+use crate::volume::GuitarVolume;
 use crate::wah::WahFilter;
 
 /// Building a chain allocates and takes a few milliseconds; do it off the audio thread.
@@ -27,6 +28,7 @@ pub struct Chain {
     gate: Option<NoiseGate>,
     gate_threshold: Smoothed,
     pitch: Option<PitchShifter>,
+    volume: GuitarVolume,
     comp: Option<Compressor>,
     comp_sustain: Smoothed,
     comp_level: Smoothed,
@@ -148,6 +150,13 @@ impl Chain {
                 .pitch
                 .on
                 .then(|| PitchShifter::new(s.pitch.semitones as f64, s.pitch.mix as f64, rate)),
+            volume: {
+                // Behind a compressor or a wah, the pedal is driven by their output and no
+                // longer by the pickup.
+                let first = s.drive.on && !s.comp.on && !s.wah.on;
+                let into = first.then_some(s.drive.model);
+                GuitarVolume::new(s.pickup, into, s.volume.knob as f64, rate)
+            },
             comp: s
                 .comp
                 .on
@@ -224,6 +233,15 @@ impl Chain {
         self.send.is_closed() && (!echoes || self.tail_peak < 3e-5)
     }
 
+    /// How hard the guitar comes in, see [`crate::volume::PlayingLevel`].
+    pub fn set_heard(&mut self, level_db: f64) {
+        if self.warming {
+            self.volume.jump(level_db);
+        } else {
+            self.volume.set_heard(level_db);
+        }
+    }
+
     pub fn settings(&self) -> &ChainSettings {
         &self.settings
     }
@@ -256,6 +274,10 @@ impl Chain {
         }
         if let Some(pitch) = &mut self.pitch {
             pitch.set(s.pitch.semitones as f64, s.pitch.mix as f64);
+        }
+        self.volume.set_knob(s.volume.knob as f64);
+        if s.volume.full_volts == 0.0 {
+            self.volume.set_heard(0.0);
         }
         self.comp_sustain.set(s.comp.sustain as f64);
         self.comp_level.set(s.comp.level_db as f64);
@@ -300,6 +322,7 @@ impl Chain {
         if let Some(pitch) = &mut self.pitch {
             pitch.control();
         }
+        self.volume.control();
         if let Some(comp) = &mut self.comp {
             if self.comp_sustain.step() | self.comp_level.step() {
                 comp.set(self.comp_sustain.get(), self.comp_level.get());
@@ -310,6 +333,7 @@ impl Chain {
             wah.control();
         }
         if let Some(drive) = &mut self.drive {
+            drive.set_grip(self.volume.grip());
             drive.control();
         }
         if let Some(amp) = &mut self.amp {
@@ -398,6 +422,7 @@ impl Chain {
         if let Some(pitch) = &mut self.pitch {
             pitch.process(mono);
         }
+        self.volume.process(mono);
         if let Some(comp) = &mut self.comp {
             comp.process(mono);
         }

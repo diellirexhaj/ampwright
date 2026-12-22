@@ -37,7 +37,12 @@ pub struct DrivePedal {
     bias: f64,
     bias_up: f64,
     bias_down: f64,
+    /// Share of its usual load that a round fuzz puts on the pickup, 1 at full volume.
+    grip: f64,
 }
+
+/// Treble that a round fuzz leaves of a pickup at full volume, as the corner of a low-pass.
+const LOADED_HZ: f64 = 3600.0;
 
 #[derive(Clone, Copy, Debug, Default)]
 struct Values {
@@ -79,6 +84,7 @@ impl DrivePedal {
             bias: 0.0,
             bias_up: one_pole_coeff(0.004, rate),
             bias_down: one_pole_coeff(0.060, rate),
+            grip: 1.0,
         };
         pedal.fixed_filters();
         pedal.update();
@@ -90,6 +96,17 @@ impl DrivePedal {
         self.drive.set(knobs.drive);
         self.tone.set(knobs.tone);
         self.level.set(level_gain(knobs.level));
+    }
+
+    /// How firmly the pedal still loads the pickup, see [`crate::volume::GuitarVolume::grip`].
+    pub fn set_grip(&mut self, grip: f64) {
+        if grip != self.grip && self.model == DriveModel::RoundFuzz {
+            self.grip = grip;
+            // The load on the coil is calculated in front of the pedal as soon as the volume
+            // is down, so the fixed one has to go.
+            let corner = (LOADED_HZ / grip.max(1e-3)).min(40e3);
+            self.pre[0].c = Coeffs::lowpass1(corner, self.rate);
+        }
     }
 
     /// Starts the next control block.
@@ -145,7 +162,7 @@ impl DrivePedal {
             }
             DriveModel::RoundFuzz => {
                 // The low input impedance loads the pickup, which takes the top off.
-                self.pre[0].c = Coeffs::lowpass1(3600.0, r);
+                self.pre[0].c = Coeffs::lowpass1(LOADED_HZ, r);
                 self.pre[1].c = Coeffs::highpass1(20.0, r);
                 self.mid[0].c = Coeffs::highpass1(25.0, r);
                 self.post[0].c = Coeffs::highpass1(45.0, r);

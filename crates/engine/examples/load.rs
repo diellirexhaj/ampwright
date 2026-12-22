@@ -30,12 +30,21 @@ fn main() {
     full.delay.on = true;
     full.reverb.on = true;
 
+    let mut fuzz = simple;
+    fuzz.drive.on = true;
+    fuzz.drive.model = DriveModel::RoundFuzz;
+    // With the volume block at rest and at work.
+    let mut turned_down = fuzz;
+    turned_down.volume.knob = 6.0;
+
     println!(
         "{:<22} {:>8} {:>6} {:>10} {:>12} {:>9}",
         "chain", "rate", "block", "mean load", "worst block", "build ms"
     );
     for (name, s) in [
         ("amp and cabinet", simple),
+        ("with a fuzz", fuzz),
+        ("guitar turned down", turned_down),
         ("every block switched on", full),
     ] {
         for rate in [44_100.0, 48_000.0, 96_000.0, 192_000.0] {

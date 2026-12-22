@@ -340,3 +340,30 @@ fn listening_collects_the_input_as_it_came() {
     });
     session.stop_listening();
 }
+
+#[test]
+fn a_fuzz_follows_the_guitar_only_when_the_level_means_something() {
+    let session = Session::new(Paths::none());
+    session
+        .save_guitar(Guitar::new("Test", Layout::ThreeSingles))
+        .unwrap();
+    let mut stage = session.start(48_000.0, Adjust::default(), false);
+    let mut full_volts = || {
+        // A new structure is not needed, so the next block is enough.
+        stage.process(&[0.0; 64], &mut [0.0; 64], &mut [0.0; 64]);
+        session.read(|s| {
+            s.settings_for(s.performance.current_index())
+                .unwrap()
+                .volume
+                .full_volts
+        })
+    };
+    assert_eq!(full_volts(), 0.0, "the interface has not been measured");
+    session.save_interface(Interface {
+        measured: true,
+        ..Interface::default()
+    });
+    assert!((full_volts() - 0.45).abs() < 1e-6);
+    session.save_prefs(|p| p.fuzz_follows_guitar = false);
+    assert_eq!(full_volts(), 0.0);
+}

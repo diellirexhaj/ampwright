@@ -44,6 +44,10 @@ impl Smoothed {
     pub fn get(&self) -> f64 {
         self.value
     }
+
+    pub fn target(&self) -> f64 {
+        self.target
+    }
 }
 
 /// A smoothed value that moves in a straight line within each control block. Gains need this:
@@ -79,6 +83,15 @@ impl Ramp {
         self.value = self.smoothed.get();
         self.smoothed.step();
         self.step = (self.smoothed.get() - self.value) * self.per_sample;
+    }
+
+    pub fn target(&self) -> f64 {
+        self.smoothed.target()
+    }
+
+    /// True when the ramp rests at this value.
+    pub fn is_at(&self, value: f64) -> bool {
+        self.value == value && self.step == 0.0 && self.smoothed.target() == value
     }
 
     /// The value for the next sample.

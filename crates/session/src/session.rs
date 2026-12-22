@@ -11,8 +11,10 @@ use crate::shared::{MeterView, Shared};
 use crate::stage::{
     Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts, Tones,
 };
+use ampwright_engine::dsp::db_to_gain;
 use ampwright_engine::loudness::makeup_db;
 use ampwright_engine::model::{ChainSettings, Pickup};
+use ampwright_engine::pickup::strum_volts;
 use ampwright_presets::{
     Confidence, Library, License, Origin, Part, Preset, ToneInfo, load_folder, read, save, slug,
     stored_makeup_db, write,
@@ -179,7 +181,7 @@ impl State {
     }
 
     /// The complete settings for the engine, or `None` while the loudness is unknown.
-    pub(crate) fn settings_for(&self, index: usize) -> Option<ChainSettings> {
+    pub fn settings_for(&self, index: usize) -> Option<ChainSettings> {
         let part = &self.performance.parts[index];
         let mut s = part.part.chain;
         s.makeup_db = part.makeup_db?;
@@ -189,7 +191,20 @@ impl State {
         } else {
             s.pickup.source = s.pickup.target;
         }
+        s.volume.full_volts = self.full_volts(index);
         Some(s)
+    }
+
+    /// Peak of a hard strum with everything up, for a fuzz that follows the volume knob of the
+    /// guitar. Without a chosen guitar and a measured interface, a low level could mean
+    /// anything, so then it is 0 and nothing is followed.
+    fn full_volts(&self, index: usize) -> f32 {
+        if !(self.prefs.fuzz_follows_guitar && self.interface.measured) {
+            return 0.0;
+        }
+        self.played_voice(index).map_or(0.0, |voice| {
+            (strum_volts(voice.pickup()) * db_to_gain(voice.offset_db() as f64)) as f32
+        })
     }
 
     pub(crate) fn setup(&self) -> Setup {
@@ -959,6 +974,7 @@ impl Session {
             s.interface_name = name.to_owned();
             s.interface = all.get(name).cloned().unwrap_or_default();
             s.dirty.setup = true;
+            s.mark_all_tones();
         });
     }
 
@@ -967,6 +983,7 @@ impl Session {
         let name = self.change(|s| {
             s.interface = interface.clone();
             s.dirty.setup = true;
+            s.mark_all_tones();
             s.interface_name.clone()
         });
         self.report(files::update::<Interfaces>(
@@ -1033,8 +1050,12 @@ impl Session {
 
     pub fn save_prefs(&self, f: impl Fn(&mut Prefs)) {
         self.change(|s| {
+            let followed = s.prefs.fuzz_follows_guitar;
             f(&mut s.prefs);
             s.dirty.setup = true;
+            if s.prefs.fuzz_follows_guitar != followed {
+                s.mark_all_tones();
+            }
         });
         self.report(files::update::<Prefs>(
             self.inner.paths.prefs().as_deref(),

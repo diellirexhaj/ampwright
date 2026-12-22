@@ -30,6 +30,9 @@ pub struct Prefs {
     /// Pitch of A4 for the tuner.
     pub a4_hz: f64,
     pub tuner_mutes: bool,
+    /// A fuzz cleans up when the volume knob on the guitar is turned down. Works once the
+    /// interface has been measured.
+    pub fuzz_follows_guitar: bool,
     pub audio: AudioPrefs,
     pub bindings: Vec<Binding>,
 }
@@ -45,6 +48,7 @@ impl Default for Prefs {
             author: None,
             a4_hz: 440.0,
             tuner_mutes: true,
+            fuzz_follows_guitar: true,
             audio: AudioPrefs::default(),
             bindings: Vec::new(),
         }

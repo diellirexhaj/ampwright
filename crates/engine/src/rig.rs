@@ -5,6 +5,7 @@ use crate::chain::Chain;
 use crate::dsp::one_pole_coeff;
 use crate::dynamics::Limiter;
 use crate::model::ChainSettings;
+use crate::volume::PlayingLevel;
 
 /// A new chain runs unheard for a moment, so that its filters and gate have settled. Its
 /// input starts from silence: a note that is already ringing would hit the new amp as a click.
@@ -21,6 +22,9 @@ const MAX_TAILS: usize = 4;
 const MAX_TAIL_SECONDS: f64 = 12.0;
 /// Input is processed in pieces of at most this size, whatever the host sends.
 const PIECE: usize = 256;
+/// The playing level is passed on this often. Counted from the start and not from the host's
+/// blocks, so that the block size does not change the sound.
+const LEVEL_STEP: usize = 64;
 
 /// Peak levels since the last call of [`Rig::take_meters`].
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -66,6 +70,8 @@ pub struct Rig {
     dry_pos: usize,
     limiter: Limiter,
     meters: Meters,
+    playing: PlayingLevel,
+    level_phase: usize,
 }
 
 impl Rig {
@@ -95,7 +101,20 @@ impl Rig {
             dry_pos: 0,
             limiter: Limiter::new(rate),
             meters: Meters::default(),
+            playing: PlayingLevel::new(rate),
+            level_phase: 0,
         }
+    }
+
+    /// Level of the latest attacks in dB relative to a hard strum at full volume.
+    pub fn playing_level(&self) -> f64 {
+        self.playing.get()
+    }
+
+    /// The reference level of the player's guitar, if its volume knob is to be followed.
+    fn full_volts(&self) -> Option<f64> {
+        let volts = self.target().settings().volume.full_volts as f64;
+        (volts > 0.0).then_some(volts)
     }
 
     pub fn latency(&self) -> usize {
@@ -180,6 +199,9 @@ impl Rig {
         let mut done = 0;
         while done < input.len() {
             let mut n = PIECE.min(input.len() - done);
+            if self.full_volts().is_some() {
+                n = n.min(LEVEL_STEP - self.level_phase);
+            }
             if self.incoming.is_some() {
                 // The handover happens on an exact sample, not at the edge of a block.
                 n = n.min(self.warm_up - self.progress);
@@ -231,6 +253,20 @@ impl Rig {
             *v = x * self.trim;
             self.meters.input = self.meters.input.max(x.abs());
             self.meters.volts = self.meters.volts.max(v.abs());
+        }
+        if let Some(full_volts) = self.full_volts() {
+            if self.level_phase == 0 {
+                let level = self.playing.get();
+                self.current.set_heard(level);
+                if let Some(incoming) = &mut self.incoming {
+                    incoming.set_heard(level);
+                }
+                for tail in self.tails.iter_mut().flatten() {
+                    tail.chain.set_heard(level);
+                }
+            }
+            self.playing.track(&volts[..n], full_volts);
+            self.level_phase = (self.level_phase + n) % LEVEL_STEP;
         }
         self.current.process(&volts[..n], left, right);
 
