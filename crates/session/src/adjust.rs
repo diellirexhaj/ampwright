@@ -1,6 +1,7 @@
 //! Controls that lie on top of the tone: they stay where they are when the part changes. The
 //! plugin offers them to the host for automation, the app can map them to MIDI controllers.
 
+use ampwright_engine::dsp::db_to_gain;
 use ampwright_engine::model::ChainSettings;
 
 macro_rules! controls {
@@ -50,6 +51,7 @@ controls! {
     DelayMix = "delay_mix", "Delay mix offset", "", -1.0, 1.0, 0.0;
     ReverbMix = "reverb_mix", "Reverb mix offset", "", -1.0, 1.0, 0.0;
     GuitarVolume = "guitar_volume", "Guitar volume", "", 0.0, 10.0, 10.0;
+    InputLevel = "input_level", "Input level", " dB", -24.0, 24.0, 0.0;
 }
 
 impl Control {
@@ -90,6 +92,11 @@ impl Adjust {
         }
     }
 
+    /// How much of the guitar goes in, on top of the measured level of the interface.
+    pub fn input_gain(&self) -> f32 {
+        db_to_gain(self.get(Control::InputLevel) as f64) as f32
+    }
+
     /// The tone as it is played. Values that leave their range are clamped by the engine.
     pub fn apply(&self, tone: &ChainSettings) -> ChainSettings {
         let mut s = *tone;
@@ -107,6 +114,8 @@ impl Adjust {
         s.delay.mix += get(Control::DelayMix);
         s.reverb.mix += get(Control::ReverbMix);
         s.volume.knob = get(Control::GuitarVolume);
+        // The guitar at full volume arrives louder as well, and is still at full volume.
+        s.volume.full_volts *= self.input_gain();
         s
     }
 }

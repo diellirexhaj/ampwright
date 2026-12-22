@@ -105,6 +105,9 @@ pub struct Interface {
     pub gate_db: Option<f64>,
     /// False while the default is in use.
     pub measured: bool,
+    /// What the player adds to the level by hand, see [`crate::Control::InputLevel`]. Only the
+    /// app uses it; a plugin keeps this in its project.
+    pub level_db: f32,
 }
 
 impl Default for Interface {
@@ -115,6 +118,7 @@ impl Default for Interface {
             noise_dbfs: None,
             gate_db: None,
             measured: false,
+            level_db: 0.0,
         }
     }
 }

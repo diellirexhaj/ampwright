@@ -91,6 +91,7 @@ impl Player {
             .collect();
         self.played += BLOCK;
         let (mut left, mut right) = (vec![0.0; BLOCK], vec![0.0; BLOCK]);
+        self.stage.set_adjust(self.host.adjust());
         self.stage.process(&input, &mut left, &mut right);
         self.out.extend(left);
         let output = self
@@ -171,6 +172,24 @@ impl Player {
                 modifiers: Modifiers::NONE,
             }]);
         }
+    }
+
+    /// The name of what has the keyboard.
+    fn focused(&self) -> Option<String> {
+        let focus = self.screen.ctx.memory(|m| m.focused())?;
+        let node = self.nodes.iter().find(|n| n.0 == focus.accesskit_id())?;
+        Some(self.name(&node.1))
+    }
+
+    /// Goes to something with the Tab key.
+    fn tab_to(&mut self, name: &str) {
+        for _ in 0..60 {
+            if self.focused().as_deref() == Some(name) {
+                return;
+            }
+            self.key(Key::Tab);
+        }
+        panic!("the Tab key does not lead to {name:?}");
     }
 
     /// Presses the first thing whose name begins like this.
@@ -578,6 +597,66 @@ fn any_notes_can_be_asked_for() {
 }
 
 #[test]
+fn the_input_level_is_set_by_hand_and_survives_a_measurement() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    let bridge = Pickup::new(PickupType::Humbucker, PickupPosition::Bridge);
+    let level = |p: &Player| p.session.read(|s| s.adjust.get(Control::InputLevel));
+
+    // In the main view, with the mouse and with the keyboard.
+    p.press("Input level");
+    assert!(level(&p).abs() < 0.6, "the middle is 0 dB");
+    p.tab_to("Input level");
+    p.key(Key::End);
+    assert_eq!(level(&p), 24.0);
+    for _ in 0..40 {
+        p.key(Key::ArrowLeft);
+    }
+    assert_eq!(level(&p), 4.0);
+
+    // The meter shows what reaches the amp, and says in words where that is.
+    p.press("The input is not measured yet. Measure it");
+    let value = |p: &Player, name: &str| {
+        let nodes = p.nodes.iter().map(|n| &n.1);
+        let mut meters = nodes.filter(|n| n.role() == Role::Meter);
+        let node = meters.find(|n| p.name(n) == name).unwrap();
+        (
+            node.numeric_value().unwrap(),
+            node.value().unwrap().to_owned(),
+        )
+    };
+    assert!(!value(&p, "Into the amp").1.contains("in the good range"));
+    p.strum(bridge, 1.0);
+    let (mut most, mut words) = (-90.0, String::new());
+    for _ in 0..60 {
+        p.frame(Vec::new());
+        std::thread::sleep(Duration::from_millis(50));
+        let (db, text) = value(&p, "Into the amp");
+        if db > most {
+            (most, words) = (db, text);
+        }
+    }
+    p.guitar.clear();
+    assert!(words.contains("in the good range"), "{most} dB: {words}");
+
+    // Measuring looks at the interface alone and leaves the level as it is.
+    p.press("Start");
+    p.wait_for("I am ready");
+    p.strum(bridge, 1.0);
+    p.press("I am ready");
+    p.wait_for("Use this");
+    assert!(p.text().contains("+4.0 dB stays on top"), "{}", p.text());
+    p.press("Use this");
+    p.guitar.clear();
+    let volts = p.session.read(|s| s.interface.volts_at_full_scale) as f32;
+    let error = 20.0 * (volts / FULL_SCALE).log10();
+    assert!(error.abs() < 2.5, "{error} dB off");
+    assert_eq!(level(&p), 4.0);
+    p.press("Back to the measured level");
+    assert_eq!(level(&p), 0.0);
+}
+
+#[test]
 fn the_listening_level_can_be_seen_while_it_works() {
     let mut p = Player::new();
     p.window.open_start(None);
@@ -689,18 +768,13 @@ fn the_library_works_with_the_keyboard_alone() {
     let mut p = Player::new();
     p.window.open_start(None);
     p.press("Library");
-    let focused = |p: &Player| {
-        let focus = p.screen.ctx.memory(|m| m.focused())?;
-        let node = p.nodes.iter().find(|n| n.0 == focus.accesskit_id())?;
-        Some(p.name(&node.1))
-    };
-    assert_eq!(focused(&p).as_deref(), Some("Search the library"));
+    assert_eq!(p.focused().as_deref(), Some("Search the library"));
     // Far below what is visible at first.
     let mut last = None;
     for _ in 0..40 {
         p.key(Key::ArrowDown);
         p.frame(Vec::new());
-        let now = focused(&p);
+        let now = p.focused();
         assert!(now.is_some() && now != last, "{now:?} after {last:?}");
         last = now;
     }
@@ -719,10 +793,10 @@ fn the_library_works_with_the_keyboard_alone() {
     p.frame(Vec::new());
     p.key(Key::ArrowUp);
     p.frame(Vec::new());
-    assert_eq!(focused(&p).as_deref(), Some("Search the library"));
+    assert_eq!(p.focused().as_deref(), Some("Search the library"));
 
     // The choices: into the list, to the second one, and back to the button with it.
-    while focused(&p).as_deref() != Some("Style: Any") {
+    while p.focused().as_deref() != Some("Style: Any") {
         p.key(Key::Tab);
         p.frame(Vec::new());
     }
@@ -730,12 +804,12 @@ fn the_library_works_with_the_keyboard_alone() {
     p.frame(Vec::new());
     p.key(Key::ArrowDown);
     p.frame(Vec::new());
-    assert!(focused(&p).unwrap().starts_with("Any style, "));
+    assert!(p.focused().unwrap().starts_with("Any style, "));
     p.key(Key::ArrowDown);
     p.frame(Vec::new());
     p.key(Key::Enter);
     p.settle();
-    assert_eq!(focused(&p).as_deref(), Some("Style: Rock ’n’ roll"));
+    assert_eq!(p.focused().as_deref(), Some("Style: Rock ’n’ roll"));
 
     // Another list starts at its top again.
     p.press("Show all again");

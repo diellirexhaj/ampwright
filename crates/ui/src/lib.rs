@@ -9,6 +9,7 @@ mod assets;
 mod delay;
 mod gallery;
 mod guitar_test;
+mod level;
 mod listening;
 mod manifest;
 mod objects;

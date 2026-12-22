@@ -323,32 +323,69 @@ pub fn slider(
     turned
 }
 
-/// A level from -60 to 0 dB as a thin line, with its number.
-pub fn meter(ui: &mut Ui, rect: Rect, name: &str, db: f32, warning: Option<&str>) {
+/// What a meter covers, in decibels.
+#[derive(Clone, Copy)]
+pub struct Scale {
+    pub min: f32,
+    pub max: f32,
+    /// Where the peaks of hard playing belong.
+    pub good: Option<(f32, f32)>,
+}
+
+impl Scale {
+    /// Up to the most that a converter can take.
+    pub const DIGITAL: Self = Self {
+        min: -60.0,
+        max: 0.0,
+        good: None,
+    };
+
+    fn position(&self, db: f32) -> f32 {
+        ((db - self.min) / (self.max - self.min)).clamp(0.0, 1.0)
+    }
+
+    /// Where a level lies, for those who do not see the marks.
+    fn verdict(&self, db: f32) -> &'static str {
+        match self.good {
+            Some((low, _)) if db < low => ", below the good range",
+            Some((_, high)) if db > high => ", above the good range",
+            Some(_) => ", in the good range",
+            None => "",
+        }
+    }
+}
+
+/// A level as a thin line, with its number.
+pub fn meter(ui: &mut Ui, rect: Rect, name: &str, scale: Scale, db: f32, warning: Option<&str>) {
     let id = ui.make_persistent_id(("meter", name));
     let response = ui.interact(rect, id, Sense::hover());
-    let shown = if db <= -60.0 {
+    let silent = db <= scale.min;
+    let shown = if silent {
         "silent".to_owned()
     } else {
-        format!("{db:.0} dB")
+        format!("{db:.0} dB").replace("-0 ", "0 ")
     };
     response.widget_info(|| WidgetInfo::labeled(Role::Meter, true, name));
     ui.ctx().accesskit_node_builder(id, |node| {
-        node.set_value(warning.map_or_else(|| shown.clone(), str::to_owned));
-        node.set_min_numeric_value(-60.0);
-        node.set_max_numeric_value(0.0);
-        node.set_numeric_value(db.clamp(-60.0, 0.0) as f64);
+        let verdict = if silent { "" } else { scale.verdict(db) };
+        node.set_value(warning.map_or_else(|| format!("{shown}{verdict}"), str::to_owned));
+        node.set_min_numeric_value(scale.min as f64);
+        node.set_max_numeric_value(scale.max as f64);
+        node.set_numeric_value(db.clamp(scale.min, scale.max) as f64);
     });
     let painter = ui.painter();
     let y = rect.bottom() - 3.0;
-    let t = ((db + 60.0) / 60.0).clamp(0.0, 1.0);
+    let x = |db: f32| rect.left() + rect.width() * scale.position(db);
     let color = if warning.is_some() { theme::ALARM } else { INK };
     painter.hline(rect.x_range(), y, Stroke::new(1.0, QUIET));
-    painter.hline(
-        rect.left()..=rect.left() + rect.width() * t,
-        y,
-        Stroke::new(3.0, color),
-    );
+    if let Some((low, high)) = scale.good {
+        let marks = Rect::from_x_y_ranges(x(low)..=x(high), y - 4.0..=y + 4.0);
+        painter.rect_filled(marks, 0, QUIET.gamma_multiply(0.2));
+        for end in [marks.left(), marks.right()] {
+            painter.vline(end, marks.y_range(), Stroke::new(1.5, QUIET));
+        }
+    }
+    painter.hline(rect.left()..=x(db), y, Stroke::new(3.0, color));
     painter.text(
         rect.left_top(),
         Align2::LEFT_TOP,

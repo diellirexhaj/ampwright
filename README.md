@@ -48,7 +48,7 @@ Get the latest version from [Releases](https://github.com/diellirexhaj/ampwright
 
 The files are not signed, so Windows and macOS warn you at the first start. [INSTALL.txt](docs/INSTALL.txt) says what to do then.
 
-You need an audio interface with a guitar input. On Windows, choose the smallest buffer that plays without crackling.
+You need an audio interface with a guitar input. The app looks for the shortest delay that plays without gaps and shows it in the settings. How much of the guitar goes in is measured on the Input page; the level at the bottom left goes on top of that.
 
 ## Build it yourself
 

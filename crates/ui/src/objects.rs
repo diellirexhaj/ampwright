@@ -104,6 +104,21 @@ impl Control {
     }
 }
 
+/// A control on top of the tone, for a slider. Its value is with the host.
+pub fn on_top(control: ampwright_session::Control) -> Control {
+    let (min, max) = control.range();
+    Control {
+        id: control.id(),
+        label: control.label(),
+        min,
+        max,
+        log: false,
+        unit: Unit::Decibel,
+        get: |_| 0.0,
+        set: |_, _| {},
+    }
+}
+
 macro_rules! control {
     ($id:literal, $label:literal, $min:literal..$max:literal, $unit:ident, $log:literal, $($path:tt)+) => {
         Control {

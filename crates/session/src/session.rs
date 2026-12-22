@@ -30,6 +30,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering::Relaxed;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread::{self, JoinHandle, Thread};
+use std::time::Instant;
 
 /// One part with the player's changes.
 #[derive(Clone, Debug, PartialEq)]
@@ -174,6 +175,8 @@ pub struct State {
     pub notices: Vec<String>,
     /// Adjustments of the app. The plugin keeps its own in host parameters.
     pub adjust: Adjust,
+    /// When the input level of the interface was moved last, until that is written down.
+    pub level_moved: Option<Instant>,
     /// Set by a foot switch, taken by the interface.
     pub tuner_requested: bool,
     /// Parts whose sustainer was switched while playing, one bit each. That is no edit of the
@@ -519,6 +522,7 @@ impl Session {
             last_midi: None,
             notices,
             adjust: Adjust::default(),
+            level_moved: None,
             tuner_requested: false,
             sustain_switched: 0,
             heard: Vec::new(),
@@ -1138,25 +1142,38 @@ impl Session {
 
     // ----- interface -----
 
-    /// Loads the calibration for an interface by its device name.
+    /// Loads the calibration for an interface by its device name, and the input level that the
+    /// player has set for it.
     pub fn use_interface(&self, name: &str) {
+        self.save_level();
         let all: Interfaces =
             files::load(self.inner.paths.interfaces().as_deref()).unwrap_or_default();
         self.change(|s| {
+            let mut interface = all.get(name).cloned().unwrap_or_default();
+            if s.interface_name == name {
+                // Opened again. The level stays even if the file could not be written.
+                interface.level_db = s.interface.level_db;
+            }
             s.interface_name = name.to_owned();
-            s.interface = all.get(name).cloned().unwrap_or_default();
+            s.interface = interface;
+            s.adjust.set(Control::InputLevel, s.interface.level_db);
             s.dirty.setup = true;
             s.mark_all_tones();
         });
     }
 
-    /// Stores the calibration of the interface in use.
+    /// Stores the calibration of the interface in use. The input level that the player has set
+    /// by hand stays: only [`Control::InputLevel`] changes it.
     pub fn save_interface(&self, interface: Interface) {
-        let name = self.change(|s| {
-            s.interface = interface.clone();
+        let (name, interface) = self.change(|s| {
+            s.interface = Interface {
+                level_db: s.interface.level_db,
+                ..interface
+            };
+            s.level_moved = None;
             s.dirty.setup = true;
             s.mark_all_tones();
-            s.interface_name.clone()
+            (s.interface_name.clone(), s.interface.clone())
         });
         self.report(files::update::<Interfaces>(
             self.inner.paths.interfaces().as_deref(),
@@ -1164,6 +1181,14 @@ impl Session {
                 all.insert(name, interface);
             },
         ));
+    }
+
+    /// Writes the input level down if it has been moved. The app calls this once it has come
+    /// to rest, so that not every step of a movement ends up on the disk.
+    pub fn save_level(&self) {
+        if self.read(|s| s.level_moved.is_some()) {
+            self.save_interface(self.read(|s| s.interface.clone()));
+        }
     }
 
     /// Names of all calibrated interfaces.
@@ -1218,7 +1243,14 @@ impl Session {
 
     /// Changes the app's adjustments; the audio callback reads them with every block.
     pub fn adjust(&self, f: impl FnOnce(&mut Adjust)) {
-        self.change(|s| f(&mut s.adjust));
+        self.change(|s| {
+            f(&mut s.adjust);
+            let level = s.adjust.get(Control::InputLevel);
+            if level != s.interface.level_db {
+                s.interface.level_db = level;
+                s.level_moved = Some(Instant::now());
+            }
+        });
     }
 
     pub fn set_control(&self, control: Control, value: f32) {

@@ -6,6 +6,10 @@ use ampwright_session::{Adjust, AudioPrefs, Control, Session};
 use ampwright_ui::{AudioView, Host, Window};
 use eframe::egui::{Color32, Context, Ui, ViewportCommand, Visuals};
 use std::sync::Arc;
+use std::time::Duration;
+
+/// The input level is written down when it has not moved for this long.
+const LEVEL_AT_REST: Duration = Duration::from_millis(600);
 
 pub struct App {
     window: Window,
@@ -48,6 +52,11 @@ impl App {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         self.window.show(ui, &mut self.desk);
+        self.desk.keep_level();
+    }
+
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        self.desk.session.save_level();
     }
 
     fn clear_color(&self, _visuals: &Visuals) -> [f32; 4] {
@@ -60,6 +69,17 @@ impl Desk {
     fn adjust_all(&self, change: impl FnOnce(&mut Adjust)) {
         self.session.adjust(change);
         self.controls.set(&self.adjust());
+    }
+
+    fn keep_level(&self) {
+        let Some(moved) = self.session.read(|s| s.level_moved) else {
+            return;
+        };
+        if moved.elapsed() >= LEVEL_AT_REST {
+            self.session.save_level();
+        } else {
+            self.ctx.request_repaint_after(LEVEL_AT_REST);
+        }
     }
 }
 

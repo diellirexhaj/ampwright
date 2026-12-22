@@ -358,6 +358,8 @@ impl Engineer {
             return;
         };
         self.session.use_interface(input);
+        // Its input level comes with it.
+        self.controls.set(&self.session.read(|s| s.adjust));
         let failed: Failed = {
             let (orders, number) = (self.orders.clone(), self.number);
             let told = AtomicBool::new(false);
@@ -557,6 +559,27 @@ mod tests {
         // Another one works after that.
         audio.start(&wish());
         wait_for("running", || audio.view().running);
+    }
+
+    #[test]
+    fn the_input_level_comes_with_the_interface() {
+        let (session, controls, mut audio) = setup();
+        audio.start(&wish());
+        wait_for("running", || audio.view().running);
+        session.set_control(Control::InputLevel, 5.0);
+        controls.set(&session.read(|s| s.adjust));
+        // The same one again, as after a change of the buffer.
+        audio.stop();
+        wait_for("the end", || !audio.view().running);
+        audio.start(&wish());
+        wait_for("running", || audio.view().running);
+        assert_eq!(controls.get().get(Control::InputLevel), 5.0);
+        audio.start(&AudioPrefs {
+            input: Some(simulated::BROKEN.into()),
+            ..AudioPrefs::default()
+        });
+        wait_for("the other one", || audio.view().status == simulated::REASON);
+        assert_eq!(controls.get().get(Control::InputLevel), 0.0);
     }
 
     #[test]

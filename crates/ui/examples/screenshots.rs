@@ -69,6 +69,7 @@ impl Camera {
             let sample = |i: usize| self.guitar[(self.played + i) % self.guitar.len()];
             let input: Vec<f32> = (0..BLOCK).map(sample).collect();
             let (mut left, mut right) = (vec![0.0; BLOCK], vec![0.0; BLOCK]);
+            stage.set_adjust(self.host.session.read(|s| s.adjust));
             stage.process(&input, &mut left, &mut right);
             self.played += BLOCK;
         }
@@ -363,5 +364,15 @@ fn main() -> Result<(), Box<dyn Error>> {
     // Many strings to turn, which takes the most room.
     session.save_prefs(|p| p.sound_as = SoundAs::Tuning("Open C".into()));
     c.shoot("by-hand")?;
+
+    // The input level raised, with an interface that is turned up too far.
+    for x in &mut c.guitar {
+        *x = (*x * 10.0).clamp(-1.0, 1.0);
+    }
+    c.host.set_control(Control::InputLevel, 4.0);
+    c.window.open_sheet(Some(Sheet::Input));
+    c.shoot("input-clips")?;
+    c.window.open_sheet(None);
+    c.shoot("room-clips")?;
     Ok(())
 }
