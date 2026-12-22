@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Perpetual Burn"
+artist = "Jason Becker"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Fast rhythm"
+player = "Jason Becker"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Marshall JCM800 with an overdrive in front and a superstrat with a hot bridge humbucker. Short gate times and lean bass keep the speed under control."
+sources = ["https://equipboard.com/pros/jason-becker"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 20.0, release_ms = 25.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.5, middle = 5.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead lines"
+player = "Jason Becker"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A JCM800 pushed by a Super Overdrive type pedal. For the fast unison and harmony lines the sound stays direct, with only a short echo."
+sources = ["https://equipboard.com/pros/jason-becker"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.0, middle = 6.5, treble = 5.8, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.11 }
+level_db = 1.5

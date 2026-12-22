@@ -1,0 +1,66 @@
+schema = 1
+
+[song]
+title = "Stargazer"
+artist = "Rainbow"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Ritchie Blackmore"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Stratocaster with a treble booster into a very loud Marshall. Blackmore mostly played a sunburst Strat with Rainbow, and the magazines report the same set-up for this album."
+sources = [
+    "https://rainbowfanclan.com/interviews/blackmore240.html",
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+]
+tips = "Let the chords breathe; the size comes from the timing and the drums."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.5, tone = 5.5, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.5, middle = 6.5, treble = 5.5, presence = 4.8, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "hall", decay_s = 1.6, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Ritchie Blackmore"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Neck pickup, treble booster and tape recorder preamp into the cranked Marshall. The sound is thick and vocal with hardly any fizz."
+sources = [
+    "https://rainbowfanclan.com/interviews/blackmore240.html",
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.0, tone = 4.8, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 7.2, treble = 5.0, presence = 4.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 350.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.15 }
+level_db = 1.5
+
+[[part]]
+id = "slide"
+name = "Slide parts"
+role = "lead"
+target_pickup = "single-coil-middle"
+confidence = "estimated"
+gear = "Smooth slide phrases above the orchestra. A darker setting with a compressor hides the attack."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+drive = { model = "treble-boost", drive = 4.5, tone = 4.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.5, middle = 6.5, treble = 4.8, presence = 4.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 10.0 }
+delay = { kind = "tape", time_ms = 380.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.18 }
+level_db = 1.0

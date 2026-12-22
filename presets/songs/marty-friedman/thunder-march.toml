@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Thunder March"
+artist = "Marty Friedman"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Marching rhythm"
+player = "Marty Friedman"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The Jackson Kelly from 1985, which came with two humbuckers, was played on this album. The amp is an estimate: a firm British high-gain sound for the march rhythm."
+sources = ["https://guitarworld.com/news/marty-friedman-1985-jackson-kelly-san-dimas-up-for-auction"]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.8, level = 7.0 }
+amp = { model = "brit-800", gain = 7.2, bass = 5.2, middle = 5.5, treble = 6.2, presence = 5.8, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = -0.5
+
+[[part]]
+id = "melody"
+name = "Melody"
+player = "Marty Friedman"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The Jackson Kelly again, now with a vocal lead sound. High mids and a long echo carry the wide, slow bends."
+sources = ["https://guitarworld.com/news/marty-friedman-1985-jackson-kelly-san-dimas-up-for-auction"]
+tips = "Pay attention to the end of each note; vibrato and release matter more than speed."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.5, middle = 7.2, treble = 5.2, presence = 4.8, master = 6.8 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "digital", time_ms = 410.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.18 }
+level_db = 1.5

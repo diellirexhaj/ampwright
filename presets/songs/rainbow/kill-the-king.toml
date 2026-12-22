@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Kill the King"
+artist = "Rainbow"
+year = 1978
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Fast riff"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "A forerunner of power metal, played with a boosted Stratocaster and a loud Marshall. Not much saturation, so the picking hand supplies the drive."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.5, tone = 6.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.5, middle = 6.0, treble = 6.2, presence = 5.2, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Ritchie Blackmore"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Blackmore's Rainbow set-up with scalloped Stratocaster, tape recorder preamp and modified Marshall Major on the neck pickup, a little brighter than on the slow songs."
+sources = ["https://rainbowfanclan.com/interviews/blackmore240.html"]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 7.0, treble = 5.8, presence = 4.8, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 300.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.12 }
+level_db = 1.5

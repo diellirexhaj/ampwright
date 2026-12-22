@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Altitudes"
+artist = "Jason Becker"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "clean-arpeggios"
+name = "Clean backing arpeggios"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Shimmering clean chords under the melody. A nearly flat clean sound with chorus and a wide hall suits them better than a sparkling tube amp."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 15.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 4.5, mix = 0.4 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.24 }
+level_db = -1.0
+
+[[part]]
+id = "melody"
+name = "Main melody"
+player = "Jason Becker"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "Becker recorded the album with a Hurricane superstrat and a Marshall JCM800, and he has also named a Boss Super Overdrive. The melody uses the round neck pickup with a lot of space around it."
+sources = ["https://equipboard.com/pros/jason-becker"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 4.8, level = 8.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.0, middle = 6.5, treble = 5.5, presence = 4.8, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 10.0 }
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.2 }
+level_db = 1.0
+
+[[part]]
+id = "sweeps"
+name = "Sweep-picked arpeggios"
+player = "Jason Becker"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The same Hurricane and JCM800 combination on the bridge pickup. Less echo and tighter bass keep the famous arpeggio climb clear."
+sources = ["https://equipboard.com/pros/jason-becker"]
+tips = "Roll the picking hand along with the sweep and keep only one string ringing."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 7.8, bass = 3.5, middle = 6.5, treble = 5.8, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.18, mix = 0.1 }
+reverb = { kind = "hall", decay_s = 1.9, mix = 0.13 }
+level_db = 1.5

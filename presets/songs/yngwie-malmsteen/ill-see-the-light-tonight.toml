@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "I'll See the Light Tonight"
+artist = "Yngwie Malmsteen"
+year = 1985
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "A stacked single coil pushes a hot Marshall through a pedal booster. The riff is bright and open rather than thick, which keeps the fast sixteenth notes readable."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 2.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 5.0, middle = 6.0, treble = 7.0, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "estimated"
+gear = "Neck and bridge pickup in turn, a hotter setting and a clear echo behind the harmonic minor runs."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.2, level = 8.5 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 390.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.1, mix = 0.15 }
+level_db = 1.5

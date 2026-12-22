@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Set the World on Fire (The Lie of Lies)"
+artist = "Symphony X"
+year = 2007
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Michael Romeo"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "For Paradise Lost, Romeo used an Engl Fireball on a few songs and a JCM800 on the others, with a TS9 to push tube amps. His Caparison had a hot DiMarzio X2N in the bridge."
+sources = ["https://guitarmessenger.com/?p=327"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 12.0, release_ms = 15.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.8, bass = 4.8, middle = 5.0, treble = 6.5, presence = 6.2, master = 5.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Michael Romeo"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "documented"
+gear = "Caparison with a DiMarzio Tone Zone in the neck position, tube amp and TS9. Fat and even for legato and sweeps."
+sources = ["https://guitarmessenger.com/?p=327"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.0, middle = 7.0, treble = 5.5, presence = 5.0, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.2, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.11 }
+level_db = 1.5
