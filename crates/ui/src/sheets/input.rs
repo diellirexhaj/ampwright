@@ -1,7 +1,7 @@
 use crate::objects::Control;
 use crate::objects::Unit;
 use crate::theme::{self, INK};
-use crate::widgets::{self, heading, link, meter, note, option, primary, rule, slider, toggle};
+use crate::widgets::{heading, link, meter, note, option, primary, rule, slider, toggle};
 use crate::{Host, Snapshot, Window};
 use ampwright_engine::calibration::{
     Calibration, NoiseReport, Problem, analyze_noise, analyze_strums, calibrate,
@@ -31,7 +31,6 @@ pub struct Form {
     kind: PickupType,
     use_figure: bool,
     figure: f32,
-    muted_by_us: bool,
 }
 
 impl Form {
@@ -42,7 +41,6 @@ impl Form {
             kind: PickupType::Humbucker,
             use_figure: figure.is_some(),
             figure: figure.unwrap_or(12.0) as f32,
-            muted_by_us: false,
         }
     }
 }
@@ -136,7 +134,7 @@ impl Window {
         );
     }
 
-    fn measure(&mut self, ui: &mut Ui, shot: &Snapshot) {
+    pub(crate) fn measure(&mut self, ui: &mut Ui, shot: &Snapshot) {
         let running = shot.meters.running;
         let form = &mut self.forms.input;
         match form.step.clone() {
@@ -144,7 +142,8 @@ impl Window {
                 heading(ui, "Measure the level");
                 ui.label("Two short steps: a few seconds of silence, then a few hard chords. Turn the volume and tone knobs on the guitar all the way up first.");
                 if let Some(pickup) = shot.source {
-                    note(ui, format!("Pickup: {}", pickup.label().to_lowercase()));
+                    let pickup = pickup.label().to_lowercase();
+                    ui.label(format!("Set the pickup selector to {pickup}."));
                 } else {
                     note(ui, "Which pickup is switched on?");
                     ui.horizontal_wrapped(|ui| {
@@ -245,18 +244,22 @@ impl Window {
     }
 
     fn start_measuring(&mut self, step: Step, seconds: f64) {
-        // The player should hear nothing while the noise is measured, and the chords do not
-        // have to be loud either.
-        if !self.session.read(|s| s.muted) {
-            self.session.set_muted(true);
-            self.forms.input.muted_by_us = true;
-        }
-        self.session.listen(seconds + 1.0);
+        self.begin_listening(seconds);
         self.forms.input.step = step;
     }
 
+    /// Collects the input in silence: the player should hear nothing while the noise is
+    /// measured, and hard chords do not have to be loud either.
+    pub(super) fn begin_listening(&mut self, seconds: f64) {
+        if !self.session.read(|s| s.muted) {
+            self.session.set_muted(true);
+            self.forms.muted_by_us = true;
+        }
+        self.session.listen(seconds + 1.0);
+    }
+
     /// A line that fills up while the amp listens. Returns true at the end.
-    fn progress(&mut self, ui: &mut Ui, seconds: f64) -> bool {
+    pub(super) fn progress(&mut self, ui: &mut Ui, seconds: f64) -> bool {
         let heard = self
             .session
             .heard(|x, rate| x.len() as f64 / rate)
@@ -280,7 +283,6 @@ impl Window {
         ui.painter().rect_filled(filled, 0, theme::ACCENT);
         if link(ui, "Stop").clicked() {
             self.stop_measuring();
-            self.forms.input.step = Step::Ready;
             return false;
         }
         ui.ctx()
@@ -288,15 +290,16 @@ impl Window {
         heard >= seconds
     }
 
-    pub(super) fn stop_measuring(&mut self) {
+    /// Ends whatever is listening, finished or not.
+    pub(crate) fn stop_measuring(&mut self) {
         let form = &mut self.forms.input;
         if matches!(form.step, Step::Silence | Step::Strums(_)) {
             form.step = Step::Ready;
         }
+        self.forms.test.listening = false;
         self.session.stop_listening();
-        if std::mem::take(&mut form.muted_by_us) {
+        if std::mem::take(&mut self.forms.muted_by_us) {
             self.session.set_muted(false);
         }
-        let _ = widgets::rule;
     }
 }

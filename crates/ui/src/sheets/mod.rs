@@ -5,7 +5,10 @@ mod input;
 mod library;
 mod order;
 mod settings;
+mod test;
 mod tone;
+
+pub use test::is_tested;
 
 use crate::theme::{self, INK, SHEET, SHEET_QUIET};
 use crate::widgets::{self, note};
@@ -70,6 +73,9 @@ pub struct Forms {
     guitar: guitar::Form,
     input: input::Form,
     settings: settings::Form,
+    test: test::Form,
+    /// The amp is silent because something listens to the guitar.
+    muted_by_us: bool,
     dialog: Option<Receiver<(Purpose, Option<PathBuf>)>>,
     /// Result of the last file operation.
     message: String,
@@ -84,6 +90,8 @@ impl Forms {
             guitar: guitar::Form::default(),
             input: input::Form::new(session),
             settings: settings::Form::default(),
+            test: test::Form::default(),
+            muted_by_us: false,
             dialog: None,
             message: String::new(),
         }
@@ -188,8 +196,13 @@ impl Window {
         }
     }
 
+    /// Result of the last file operation.
+    pub(crate) fn message(&self) -> &str {
+        &self.forms.message
+    }
+
     fn close_input(&mut self, sheet: Sheet) {
-        if sheet == Sheet::Input {
+        if matches!(sheet, Sheet::Input | Sheet::Guitar) {
             self.stop_measuring();
         }
     }

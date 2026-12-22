@@ -4,15 +4,26 @@
 //! cargo run --release -p ampwright-ui --example screenshots -- <folder> [pixels per point]
 //! ```
 
-use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session};
+use ampwright_engine::model::Pickup;
+use ampwright_engine::synth::{self, Phrase};
+use ampwright_session::{
+    Adjust, AudioPrefs, Control, Guitar, Interface, Knobs, Layout, Measured, Paths, Session, Stage,
+};
 use ampwright_ui::offscreen::Offscreen;
-use ampwright_ui::{Host, Object, STAGE, Sheet, Window};
+use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::{Event, Modifiers, PointerButton, Pos2, pos2};
 use std::error::Error;
 use std::path::PathBuf;
 use std::time::Duration;
 
-struct Demo(Session);
+const RATE: f64 = 48000.0;
+/// Audio that belongs to one frame.
+const BLOCK: usize = 2400;
+
+struct Demo {
+    session: Session,
+    audio: AudioView,
+}
 
 impl Host for Demo {
     fn is_plugin(&self) -> bool {
@@ -20,15 +31,19 @@ impl Host for Demo {
     }
 
     fn adjust(&self) -> Adjust {
-        self.0.read(|s| s.adjust)
+        self.session.read(|s| s.adjust)
     }
 
     fn set_control(&mut self, control: Control, value: f32) {
-        self.0.set_control(control, value);
+        self.session.set_control(control, value);
     }
 
     fn set_bypass(&mut self, bypass: bool) {
-        self.0.adjust(|a| a.bypass = bypass);
+        self.session.adjust(|a| a.bypass = bypass);
+    }
+
+    fn audio(&mut self) -> Option<AudioView> {
+        Some(self.audio.clone())
     }
 }
 
@@ -37,10 +52,21 @@ struct Camera {
     screen: Offscreen,
     window: Window,
     host: Demo,
+    /// A synthetic guitar that plays into the amp while the pictures are taken.
+    stage: Option<Stage>,
+    guitar: Vec<f32>,
+    played: usize,
 }
 
 impl Camera {
     fn send(&mut self, events: Vec<Event>) -> egui::FullOutput {
+        if let Some(stage) = &mut self.stage {
+            let sample = |i: usize| self.guitar[(self.played + i) % self.guitar.len()];
+            let input: Vec<f32> = (0..BLOCK).map(sample).collect();
+            let (mut left, mut right) = (vec![0.0; BLOCK], vec![0.0; BLOCK]);
+            stage.process(&input, &mut left, &mut right);
+            self.played += BLOCK;
+        }
         self.screen
             .frame(0.05, events, |ui| self.window.show(ui, &mut self.host))
     }
@@ -71,7 +97,7 @@ impl Camera {
             if n > 12 && !self.window.is_loading() {
                 break;
             }
-            std::thread::sleep(Duration::from_millis(2));
+            std::thread::sleep(Duration::from_millis(8));
         }
         let picture = self.screen.draw(output);
         let file = self.folder.join(format!("{name}.png"));
@@ -87,7 +113,7 @@ impl Camera {
     }
 
     fn song(&mut self, key: &str) -> Result<(), Box<dyn Error>> {
-        let session = &self.host.0;
+        let session = &self.host.session;
         let song = session.read(|s| s.library.get(key).cloned());
         session.open(&song.ok_or_else(|| format!("{key} is missing"))?, None);
         Ok(())
@@ -101,16 +127,80 @@ fn main() -> Result<(), Box<dyn Error>> {
     std::fs::create_dir_all(&folder)?;
 
     let session = Session::new(Paths::none());
-    session.save_guitar(Guitar::new("Red one", Layout::ThreeSingles))?;
+    let input = "Analogue 1 + 2 (USB interface)";
+    session.save_prefs(|p| {
+        p.audio = AudioPrefs {
+            input: Some(input.into()),
+            ..AudioPrefs::default()
+        };
+    });
+    session.use_interface(input);
+    let (notes, seconds) = Phrase::Riff.notes(synth::midi_hz(40.0));
+    let volts = Interface::default().volts_at_full_scale as f32;
+    let guitar = synth::play(&notes, Pickup::default(), seconds, RATE);
     let screen = Offscreen::new(STAGE, scale);
     let mut c = Camera {
         folder,
         window: Window::new(&screen.ctx, session.clone()),
         screen,
-        host: Demo(session.clone()),
+        host: Demo {
+            session: session.clone(),
+            audio: AudioView {
+                inputs: vec![(input.into(), 2), ("Microphone (built in)".into(), 2)],
+                outputs: vec!["Headphones (USB interface)".into(), "Speakers".into()],
+                midi_inputs: vec!["Foot controller".into()],
+                microphones: vec!["Microphone (built in)".into()],
+                status: "The audio is switched off.".into(),
+                ..AudioView::default()
+            },
+        },
+        stage: None,
+        guitar: guitar.iter().map(|x| x / volts).collect(),
+        played: 0,
     };
 
     c.song("songs/queen/bohemian-rhapsody")?;
+    c.shoot("start-1-interface")?;
+    c.stage = Some(session.start(RATE, Adjust::default(), false));
+    c.host.audio.running = true;
+    c.host.audio.delay_ms = Some(11.4);
+    c.host.audio.status =
+        "Running at 48 kHz, from input 1 of Analogue 1 + 2 (USB interface) to Headphones (USB interface). The amp itself takes 0.8 ms.".into();
+    c.shoot("start-1-interface-running")?;
+    c.window.open_start(Some(StartStep::Guitar));
+    c.shoot("start-2-guitar")?;
+    let mut red = Guitar::new("Red one", Layout::ThreeSingles);
+    session.save_guitar(Guitar::new("Black one", Layout::TwoHumbuckers))?;
+    session.save_guitar(red.clone())?;
+    c.shoot("start-2-guitars")?;
+    c.window.open_start(Some(StartStep::Level));
+    c.shoot("start-3-level")?;
+    for (voice, (level_db, treble_db)) in red.voices.iter_mut().zip([
+        (-6.1, -21.0),
+        (-7.9, -19.5),
+        (-7.0, -18.2),
+        (-8.3, -16.4),
+        (-9.8, -13.1),
+    ]) {
+        voice.measured = Some(Measured {
+            level_db,
+            treble_db,
+        });
+    }
+    red.voices[4].measured = None;
+    session.save_guitar(red.clone())?;
+    c.window.open_start(Some(StartStep::Test));
+    c.shoot("start-4-test")?;
+    red.voices[4].measured = Some(Measured {
+        level_db: -9.8,
+        treble_db: -13.1,
+    });
+    red.knobs = Some(Knobs {
+        volume_half_db: Some(-13.8),
+        tone_off_db: Some(-11.2),
+    });
+    session.save_guitar(red)?;
+    c.window.open_start(None);
     c.shoot("room")?;
     for (name, object) in [
         ("amp", Object::Amp),

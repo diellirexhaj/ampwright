@@ -21,7 +21,7 @@ mod stage;
 
 pub use adjust::{Adjust, Control};
 pub use files::{AudioPrefs, Interface, Prefs, SongPrefs};
-pub use guitar::{Guitar, Layout, Voice};
+pub use guitar::{Guitar, Knobs, Layout, Measured, Voice};
 pub use irs::{IrError, MAX_IR_BYTES};
 pub use midi::{Action, Binding, MidiSource, Trigger};
 pub use paths::Paths;

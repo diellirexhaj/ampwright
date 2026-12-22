@@ -24,6 +24,7 @@ const ACTIONS: [Action; 7] = [
 impl Window {
     pub(super) fn settings(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
         if let Some(audio) = host.audio() {
+            heading(ui, "Audio");
             self.devices(ui, shot, host, &audio);
             rule(ui);
         }
@@ -76,6 +77,9 @@ impl Window {
         }
 
         rule(ui);
+        if link(ui, "Open the start page again").clicked() {
+            self.start = Some(crate::StartStep::first(host));
+        }
         heading(ui, "Ampwright");
         note(
             ui,
@@ -86,8 +90,13 @@ impl Window {
         );
     }
 
-    fn devices(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host, audio: &AudioView) {
-        heading(ui, "Audio");
+    pub(crate) fn devices(
+        &mut self,
+        ui: &mut Ui,
+        shot: &Snapshot,
+        host: &mut dyn Host,
+        audio: &AudioView,
+    ) {
         let mut prefs = shot.prefs.audio.clone();
         let before = prefs.clone();
         let input = pick(
@@ -150,10 +159,26 @@ impl Window {
             }
         });
         note(ui, audio.status.clone());
-        if !audio.running {
+        if let Some(ms) = audio.delay_ms {
+            let gaps = match audio.gaps {
+                0 => String::new(),
+                1 => " The sound broke off once.".into(),
+                n => format!(" The sound broke off {n} times."),
+            };
             note(
                 ui,
-                "Use headphones, or turn the speakers down first. A microphone next to a loudspeaker feeds back.",
+                format!(
+                    "{ms:.0} ms pass between input and output inside the program. The devices and the system add their own time.{gaps}"
+                ),
+            );
+        }
+        let chosen = prefs.input.as_ref();
+        if chosen.is_some_and(|i| audio.microphones.contains(i)) {
+            ui.label("This input is a microphone and not made for a guitar. With loudspeakers it will howl, so turn them down before you start.");
+        } else if !audio.running {
+            note(
+                ui,
+                "Use headphones, or turn the speakers down before you start.",
             );
         }
     }
@@ -236,10 +261,10 @@ fn pick<'a>(
 ) -> Option<String> {
     ui.horizontal(|ui| {
         let label = cell(ui, 90.0, name.into());
-        let none = if name == "MIDI input" {
-            "none"
-        } else {
-            "system default"
+        let none = match name {
+            "Input" => "not chosen yet",
+            "Output" => "system default",
+            _ => "none",
         };
         let text = chosen.clone().unwrap_or_else(|| none.into());
         let combo = egui::ComboBox::from_id_salt(name)

@@ -1,0 +1,304 @@
+//! Uses the window the way a player does, finding everything by the names that a screen reader
+//! reads out. A synthetic guitar plays into the amp meanwhile.
+
+use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
+use ampwright_engine::synth::{Noise, hard_strums};
+use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session, Stage};
+use ampwright_ui::offscreen::Offscreen;
+use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
+use egui::accesskit::{Node, NodeId, Role};
+use egui::{Event, Modifiers, PointerButton, Pos2, pos2};
+use std::time::{Duration, Instant};
+
+const RATE: f64 = 48000.0;
+const BLOCK: usize = 2400;
+/// Volts of a full-scale sample of the interface in these tests.
+const FULL_SCALE: f32 = 5.0;
+
+struct Desk(Session);
+
+impl Host for Desk {
+    fn is_plugin(&self) -> bool {
+        false
+    }
+
+    fn adjust(&self) -> Adjust {
+        self.0.read(|s| s.adjust)
+    }
+
+    fn set_control(&mut self, control: Control, value: f32) {
+        self.0.set_control(control, value);
+    }
+
+    fn set_bypass(&mut self, bypass: bool) {
+        self.0.adjust(|a| a.bypass = bypass);
+    }
+
+    fn audio(&mut self) -> Option<AudioView> {
+        Some(AudioView {
+            inputs: vec![("Interface".into(), 2)],
+            running: true,
+            ..AudioView::default()
+        })
+    }
+}
+
+struct Player {
+    session: Session,
+    window: Window,
+    screen: Offscreen,
+    host: Desk,
+    stage: Stage,
+    noise: Noise,
+    /// What the guitar plays, over and over, in volts. Empty: only the noise of the interface.
+    guitar: Vec<f32>,
+    played: usize,
+    nodes: Vec<(NodeId, Node)>,
+}
+
+impl Player {
+    fn new() -> Self {
+        let session = Session::new(Paths::none());
+        let screen = Offscreen::new(STAGE, 1.0);
+        screen.ctx.enable_accesskit();
+        Self {
+            window: Window::new(&screen.ctx, session.clone()),
+            stage: session.start(RATE, Adjust::default(), false),
+            host: Desk(session.clone()),
+            session,
+            screen,
+            noise: Noise::new(3),
+            guitar: Vec::new(),
+            played: 0,
+            nodes: Vec::new(),
+        }
+    }
+
+    fn frame(&mut self, events: Vec<Event>) {
+        let input: Vec<f32> = (self.played..self.played + BLOCK)
+            .map(|i| {
+                let string = self
+                    .guitar
+                    .get(i % self.guitar.len().max(1))
+                    .unwrap_or(&0.0);
+                string / FULL_SCALE + 1e-4 * self.noise.sample() as f32
+            })
+            .collect();
+        self.played += BLOCK;
+        let (mut left, mut right) = (vec![0.0; BLOCK], vec![0.0; BLOCK]);
+        self.stage.process(&input, &mut left, &mut right);
+        let output = self
+            .screen
+            .frame(0.05, events, |ui| self.window.show(ui, &mut self.host));
+        let update = output.platform_output.accesskit_update;
+        self.nodes = update.map_or(Vec::new(), |u| u.nodes);
+    }
+
+    /// Lets everything come to rest that moves.
+    fn settle(&mut self) {
+        for _ in 0..8 {
+            self.frame(Vec::new());
+        }
+    }
+
+    fn find(&self, name: &str) -> Option<Pos2> {
+        let mut nodes = self.nodes.iter().map(|n| &n.1);
+        let node = nodes.find(|n| n.role() != Role::Label && self.name(n) == name)?;
+        let b = node.bounds()?;
+        (!node.is_disabled()).then(|| pos2((b.x0 + b.x1) as f32, (b.y0 + b.y1) as f32) / 2.0)
+    }
+
+    /// The name of its own, or the one in front of it.
+    fn name(&self, node: &Node) -> String {
+        if let Some(name) = node.label() {
+            return name.trim().into();
+        }
+        let labels = node.labelled_by().iter();
+        let labels = labels.filter_map(|id| self.nodes.iter().find(|n| n.0 == *id));
+        let texts: Vec<&str> = labels.filter_map(|n| n.1.value().or(n.1.label())).collect();
+        texts.join(" ")
+    }
+
+    /// Waits until something with this name can be used.
+    fn wait_for(&mut self, name: &str) -> Pos2 {
+        let started = Instant::now();
+        loop {
+            self.frame(Vec::new());
+            if let Some(at) = self.find(name) {
+                return at;
+            }
+            if started.elapsed() > Duration::from_secs(20) {
+                let labels: Vec<_> = self.nodes.iter().map(|n| self.name(&n.1)).collect();
+                panic!("{name:?} did not appear among {labels:?}");
+            }
+            std::thread::sleep(Duration::from_millis(3));
+        }
+    }
+
+    fn press(&mut self, name: &str) {
+        let pos = self.wait_for(name);
+        for pressed in [true, false] {
+            let button = Event::PointerButton {
+                pos,
+                button: PointerButton::Primary,
+                pressed,
+                modifiers: Modifiers::NONE,
+            };
+            self.frame(vec![Event::PointerMoved(pos), button]);
+        }
+        self.settle();
+    }
+
+    fn write(&mut self, text: &str) {
+        self.frame(vec![Event::Text(text.into())]);
+    }
+
+    fn strum(&mut self, pickup: Pickup, gain: f32) {
+        let chords = hard_strums(pickup, 6, RATE);
+        self.guitar = chords.iter().map(|x| x * gain).collect();
+        self.played = 0;
+    }
+}
+
+#[test]
+fn the_first_run_ends_with_a_measured_guitar() {
+    let mut p = Player::new();
+    let bridge = Pickup::new(PickupType::Humbucker, PickupPosition::Bridge);
+    p.press("1  Interface");
+    p.press("Next");
+
+    p.press("Add a guitar");
+    p.press("Name");
+    p.write("Test one");
+    p.press("One humbucker");
+    p.press("Add");
+    p.press("Next");
+
+    p.press("Start");
+    p.wait_for("I am ready");
+    p.strum(bridge, 1.0);
+    p.press("I am ready");
+    p.press("Use this");
+    let volts = p.session.read(|s| s.interface.volts_at_full_scale) as f32;
+    let error = 20.0 * (volts / FULL_SCALE).log10();
+    assert!(error.abs() < 2.5, "{error} dB off");
+    p.press("Next");
+
+    p.press("Listen");
+    let measured = |p: &Player| p.session.read(|s| s.guitars[0].voices[0].measured);
+    let wait = Instant::now();
+    while measured(&p).is_none() {
+        assert!(wait.elapsed() < Duration::from_secs(20));
+        p.frame(Vec::new());
+        std::thread::sleep(Duration::from_millis(3));
+    }
+    p.strum(bridge, 0.2);
+    p.press("Listen");
+    while p.session.read(|s| s.guitars[0].knobs).is_none() {
+        assert!(wait.elapsed() < Duration::from_secs(40));
+        p.frame(Vec::new());
+        std::thread::sleep(Duration::from_millis(3));
+    }
+    let knobs = p.session.read(|s| s.guitars[0].knobs.unwrap());
+    let volume = knobs.volume_half_db.unwrap();
+    assert!((volume + 14.0).abs() < 1.5, "{volume}");
+
+    p.press("Choose a song");
+    assert!(p.find("Search the library").is_some());
+    assert!(p.session.read(|s| s.prefs.first_run_done && !s.muted));
+}
+
+#[test]
+fn leaving_the_start_page_while_it_listens_gives_the_sound_back() {
+    let mut p = Player::new();
+    p.press("3  Level");
+    p.press("Start");
+    assert!(p.session.read(|s| s.muted));
+    p.press("Skip the start page");
+    assert!(!p.session.read(|s| s.muted));
+    assert!(p.find("Library").is_some());
+}
+
+#[test]
+fn everything_that_can_be_used_has_a_name() {
+    let mut p = Player::new();
+    let guitar = Guitar::new("Red one", Layout::ThreeSingles);
+    p.session.save_guitar(guitar).unwrap();
+    let song = p
+        .session
+        .read(|s| s.library.get("songs/queen/bohemian-rhapsody").cloned());
+    p.session.open(&song.unwrap(), None);
+
+    let mut seen = 0;
+    let mut check = |p: &mut Player, place: String| {
+        p.settle();
+        for (_, node) in &p.nodes {
+            let role = node.role();
+            let usable = matches!(
+                role,
+                Role::Button
+                    | Role::CheckBox
+                    | Role::ComboBox
+                    | Role::Meter
+                    | Role::RadioButton
+                    | Role::SearchInput
+                    | Role::Slider
+                    | Role::Switch
+                    | Role::TextInput
+            );
+            if !usable {
+                continue;
+            }
+            seen += 1;
+            assert!(!p.name(node).is_empty(), "{place}: {node:?}");
+            if role == Role::Slider {
+                assert!(node.numeric_value().is_some(), "{place}: {node:?}");
+                assert!(node.value().is_some(), "{place}: {node:?}");
+            }
+        }
+    };
+    for step in StartStep::ALL {
+        p.window.open_start(Some(step));
+        check(&mut p, format!("{step:?}"));
+    }
+    p.window.open_start(None);
+    check(&mut p, "room".into());
+    for sheet in Sheet::ALL {
+        p.window.open_sheet(Some(sheet));
+        check(&mut p, format!("{sheet:?}"));
+    }
+    for object in Object::ALL {
+        p.window.open(object);
+        check(&mut p, format!("{object:?}"));
+    }
+    assert!(seen > 300, "{seen}");
+}
+
+#[test]
+fn parts_are_switched_with_the_mouse_and_with_keys() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    let song = p
+        .session
+        .read(|s| s.library.get("songs/queen/bohemian-rhapsody").cloned());
+    p.session.open(&song.unwrap(), None);
+    p.settle();
+    let step = |p: &Player| p.session.read(|s| s.performance.step);
+    assert_eq!(step(&p), 0);
+    for (key, expected) in [
+        (egui::Key::PageDown, 1),
+        (egui::Key::Space, 2),
+        (egui::Key::PageUp, 1),
+    ] {
+        let event = |pressed| Event::Key {
+            key,
+            physical_key: None,
+            pressed,
+            repeat: false,
+            modifiers: Modifiers::NONE,
+        };
+        p.frame(vec![event(true)]);
+        p.frame(vec![event(false)]);
+        assert_eq!(step(&p), expected, "{key:?}");
+    }
+}

@@ -58,7 +58,7 @@ impl Window {
         self.levels(ui, stage, shot, host);
     }
 
-    fn background(&mut self, ui: &mut Ui, stage: Rect, shot: &Snapshot, near: f32) {
+    pub(crate) fn background(&mut self, ui: &mut Ui, stage: Rect, shot: &Snapshot, near: f32) {
         let window = ui.max_rect();
         let dimmed = shot.adjust.bypass;
         let tint = Color32::from_gray(if dimmed { 178 } else { 255 });
@@ -271,6 +271,23 @@ impl Window {
                 };
                 mic.paint(ui, &mut self.assets, &placed, Object::Cab, &s, &look);
             }
+        }
+    }
+
+    /// Amp and cabinet of the current tone, only to look at.
+    pub(crate) fn still_life(&mut self, ui: &Ui, stage: Rect, shot: &Snapshot, x: f32) {
+        let s = shot.performance.current().part.chain;
+        let mut foot = pos2(stage.left() + x, stage.top() + CABINET_Y);
+        for object in [Object::Cab, Object::Amp] {
+            let layout = Layout::of(&self.assets, &object.picture(&s), object);
+            let look = Look {
+                name: object.name(&s),
+                light: 1.0,
+                opacity: 1.0,
+            };
+            let placed = layout.place(foot, 0.0);
+            layout.paint(ui, &mut self.assets, &placed, object, &s, &look);
+            foot.y -= layout.body_size(0.0).y * if layout.is_plain() { 1.0 } else { 0.933 };
         }
     }
 
@@ -798,7 +815,8 @@ impl Window {
         let m = &shot.meters;
         let size = vec2(150.0, 22.0);
         let y = stage.top() + 716.0;
-        let input = Rect::from_min_size(pos2(stage.left() + MARGIN, y), size);
+        let at = pos2(stage.left() + MARGIN, y);
+        let input = Rect::from_min_size(at, vec2(184.0, size.y));
         let warning = m.clipped.then_some("too hot, turn the interface down");
         let name = if shot.calibrated {
             "Input"

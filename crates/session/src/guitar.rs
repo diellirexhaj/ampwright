@@ -5,6 +5,27 @@ use ampwright_engine::pickup::distance;
 use ampwright_engine::tuning::Tuning;
 use serde::{Deserialize, Serialize};
 
+/// What the guitar test has heard of one selector position, with all knobs fully up. Only
+/// these numbers are kept, never the sound.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Measured {
+    /// Peak of a full chord in dB, 0 dB being 1 V.
+    pub level_db: f64,
+    /// Share of the treble above 1.5 kHz in the whole signal, in dB.
+    pub treble_db: f64,
+}
+
+/// What the knobs of the guitar do, compared with both of them fully up.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Knobs {
+    /// Change of the level with the volume at 5.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub volume_half_db: Option<f64>,
+    /// Change of the treble with the tone at 0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tone_off_db: Option<f64>,
+}
+
 /// One position of the pickup selector.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Voice {
@@ -12,6 +33,8 @@ pub struct Voice {
     pub pickup: String,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub out_of_phase: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub measured: Option<Measured>,
 }
 
 impl Voice {
@@ -19,6 +42,7 @@ impl Voice {
         Self {
             pickup: pickup.id(),
             out_of_phase: pickup.out_of_phase,
+            measured: None,
         }
     }
 
@@ -45,6 +69,8 @@ pub struct Guitar {
     pub tuning: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub string_gauge: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub knobs: Option<Knobs>,
     /// Selector positions from neck to bridge.
     #[serde(rename = "voice", default)]
     pub voices: Vec<Voice>,
@@ -60,6 +86,7 @@ impl Guitar {
             name: name.to_owned(),
             tuning: standard(),
             string_gauge: None,
+            knobs: None,
             voices: layout.pickups().into_iter().map(Voice::new).collect(),
         }
     }
@@ -261,7 +288,15 @@ mod tests {
     #[test]
     fn guitars_are_readable_files() {
         for layout in Layout::ALL {
-            let g = Guitar::new("My \"old\" one", layout);
+            let mut g = Guitar::new("My \"old\" one", layout);
+            g.knobs = Some(Knobs {
+                volume_half_db: Some(-14.5),
+                tone_off_db: None,
+            });
+            g.voices[0].measured = Some(Measured {
+                level_db: -2.0,
+                treble_db: -18.25,
+            });
             let text = toml::to_string(&g).unwrap();
             assert_eq!(toml::from_str::<Guitar>(&text).unwrap(), g);
             let mut ids: Vec<_> = g.voices.iter().map(Voice::id).collect();

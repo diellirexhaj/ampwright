@@ -3,7 +3,7 @@
 
 use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session};
 use ampwright_ui::offscreen::Offscreen;
-use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, Window};
+use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
 use std::sync::mpsc::{RecvTimeoutError, channel};
 use std::thread;
 use std::time::Duration;
@@ -61,7 +61,7 @@ impl Host for Nosy {
 
     fn audio(&mut self) -> Option<AudioView> {
         self.look();
-        None
+        Some(AudioView::default())
     }
 }
 
@@ -82,6 +82,11 @@ fn a_host_may_read_the_session_in_every_view() {
         let mut host = Nosy(session.clone());
         let mut screen = Offscreen::new(STAGE, 1.0);
         let mut window = Window::new(&screen.ctx, session.clone());
+        for step in StartStep::ALL {
+            window.open_start(Some(step));
+            screen.frame(0.05, Vec::new(), |ui| window.show(ui, &mut host));
+        }
+        window.open_start(None);
         screen.frame(0.05, Vec::new(), |ui| window.show(ui, &mut host));
         for object in Object::ALL {
             window.open(object);
@@ -95,6 +100,6 @@ fn a_host_may_read_the_session_in_every_view() {
         window.open_sheet(None);
         session.next();
         screen.frame(0.05, Vec::new(), |ui| window.show(ui, &mut host));
-        assert!(window.frames() >= 15);
+        assert!(window.frames() >= 19);
     });
 }

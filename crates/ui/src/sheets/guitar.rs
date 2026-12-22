@@ -21,51 +21,21 @@ pub struct Form {
 
 impl Window {
     pub(super) fn guitar(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
-        let (guitars, current) = self.session.read(|s| (s.guitars.clone(), s.guitar));
-        if guitars.is_empty() && !self.forms.guitar.adding {
+        let first = self.session.read(|s| s.guitars.is_empty());
+        if first && !self.forms.guitar.adding {
             note(
                 ui,
                 "Tell the amp which guitar you play. Every tone was made for a certain pickup; knowing yours, the amp corrects the difference as far as that is possible.",
             );
-            if primary(ui, "Add a guitar").clicked() {
-                self.forms.guitar.adding = true;
-            }
-            ui.horizontal(|ui| {
-                if link(ui, "Add from a file").clicked() {
-                    self.ask_for_file(ui, Purpose::ImportGuitar, "");
-                }
-            });
+        }
+        if !self.choose_guitar(ui, host) {
             return;
         }
-        if self.forms.guitar.adding {
-            self.new_guitar(ui);
-            return;
-        }
-
-        for (i, guitar) in guitars.iter().enumerate() {
-            ui.push_id(i, |ui| {
-                if option(ui, &guitar.name, current == Some(i)).clicked() {
-                    self.session.choose_guitar(Some(i));
-                    host.edited();
-                }
-            });
-        }
-        ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 20.0;
-            if link(ui, "Add a guitar").clicked() {
-                self.forms.guitar = Form {
-                    adding: true,
-                    ..Form::default()
-                };
-            }
-            if link(ui, "Add from a file").clicked() {
-                self.ask_for_file(ui, Purpose::ImportGuitar, "");
-            }
-        });
-        let Some(guitar) = current.and_then(|i| guitars.get(i)) else {
+        let guitar = self.session.read(|s| s.active_guitar().cloned());
+        let Some(guitar) = guitar else {
             return;
         };
-
+        let guitar = &guitar;
         rule(ui);
         heading(ui, "Pickup for this part");
         let index = shot.performance.current_index();
@@ -96,8 +66,50 @@ impl Window {
             ui,
             "Set the selector on your guitar to the marked position. Matching corrects level and tone; it cannot make a single coil out of a humbucker.",
         );
-
+        self.guitar_test(ui, shot);
         self.guitar_details(ui, guitar);
+    }
+
+    /// The list of guitars, or the form for a new one, in which case it returns false.
+    pub(crate) fn choose_guitar(&mut self, ui: &mut Ui, host: &mut dyn Host) -> bool {
+        let (guitars, current) = self.session.read(|s| (s.guitars.clone(), s.guitar));
+        if guitars.is_empty() && !self.forms.guitar.adding {
+            if primary(ui, "Add a guitar").clicked() {
+                self.forms.guitar.adding = true;
+            }
+            ui.horizontal(|ui| {
+                if link(ui, "Add from a file").clicked() {
+                    self.ask_for_file(ui, Purpose::ImportGuitar, "");
+                }
+            });
+            return false;
+        }
+        if self.forms.guitar.adding {
+            self.new_guitar(ui);
+            return false;
+        }
+
+        for (i, guitar) in guitars.iter().enumerate() {
+            ui.push_id(i, |ui| {
+                if option(ui, &guitar.name, current == Some(i)).clicked() {
+                    self.session.choose_guitar(Some(i));
+                    host.edited();
+                }
+            });
+        }
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 20.0;
+            if link(ui, "Add a guitar").clicked() {
+                self.forms.guitar = Form {
+                    adding: true,
+                    ..Form::default()
+                };
+            }
+            if link(ui, "Add from a file").clicked() {
+                self.ask_for_file(ui, Purpose::ImportGuitar, "");
+            }
+        });
+        true
     }
 
     fn guitar_details(&mut self, ui: &mut Ui, guitar: &Guitar) {
@@ -187,11 +199,18 @@ impl Window {
         let form = &mut self.forms.guitar;
         field(ui, "Name", &mut form.name, "Red one");
         heading(ui, "Pickups");
-        for layout in Layout::ALL {
-            if option(ui, layout.label(), form.layout == Some(layout)).clicked() {
-                form.layout = Some(layout);
+        // Side by side where there is room, so that nobody has to scroll to the end.
+        let columns = if ui.available_width() > 500.0 { 2 } else { 1 };
+        let rows = Layout::ALL.len().div_ceil(columns);
+        ui.columns(columns, |columns| {
+            for (ui, layouts) in columns.iter_mut().zip(Layout::ALL.chunks(rows)) {
+                for layout in layouts {
+                    if option(ui, layout.label(), form.layout == Some(*layout)).clicked() {
+                        form.layout = Some(*layout);
+                    }
+                }
             }
-        }
+        });
         let name = form.name.trim().to_owned();
         let taken = self
             .session

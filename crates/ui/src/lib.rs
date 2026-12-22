@@ -7,10 +7,12 @@
 
 mod assets;
 mod gallery;
+mod guitar_test;
 mod manifest;
 mod objects;
 pub mod offscreen;
 mod sheets;
+mod start;
 mod theme;
 mod view;
 mod widgets;
@@ -23,6 +25,7 @@ use egui::{Context, Key, Rect, Ui, Vec2, pos2};
 
 pub use objects::Object;
 pub use sheets::Sheet;
+pub use start::Step as StartStep;
 pub use theme::STAGE;
 
 /// Devices as the settings show them. Only the app has them; a plugin gets its audio from the
@@ -105,6 +108,8 @@ pub struct Window {
     object: Object,
     close: bool,
     sheet: Option<Sheet>,
+    /// The pages of the first run, while they are open.
+    start: Option<start::Step>,
     forms: sheets::Forms,
     step_seen: usize,
     /// Number of frames drawn, to see that nothing is drawn when nothing moves.
@@ -115,12 +120,14 @@ impl Window {
     pub fn new(ctx: &Context, session: Session) -> Self {
         theme::install(ctx);
         ctx.options_mut(|o| o.zoom_with_keyboard = false);
-        let step_seen = session.read(|s| s.performance.step);
+        let (step_seen, first_run_done) =
+            session.read(|s| (s.performance.step, s.prefs.first_run_done));
         Self {
             assets: assets::Assets::new(ctx),
             object: Object::Amp,
             close: false,
             sheet: None,
+            start: (!first_run_done).then_some(start::Step::Interface),
             forms: sheets::Forms::new(&session),
             session,
             step_seen,
@@ -158,6 +165,11 @@ impl Window {
         self.close = false;
     }
 
+    /// Opens or closes the pages of the first run.
+    pub fn open_start(&mut self, step: Option<StartStep>) {
+        self.start = step;
+    }
+
     pub fn open_sheet(&mut self, sheet: Option<Sheet>) {
         self.sheet = sheet;
     }
@@ -174,10 +186,14 @@ impl Window {
             self.step_seen = shot.performance.step;
             host.step_changed(self.step_seen);
         }
-        self.keys(ui, &shot, host);
         let window = ui.max_rect();
         let stage =
             Rect::from_center_size(pos2(window.center().x, window.top() + STAGE.y / 2.0), STAGE);
+        if let Some(step) = self.start {
+            self.start_page(ui, stage, &shot, host, step);
+            return;
+        }
+        self.keys(ui, &shot, host);
         self.view(ui, stage, &shot, host);
         self.sheets(ui, stage, &shot, host);
     }
