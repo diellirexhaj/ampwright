@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Rainbow in the Dark"
+artist = "Dio"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Vivian Campbell"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Vivian Campbell played a wine-red Les Paul Deluxe into a Marshall JCM800 on the Holy Diver album. Hot, dry and direct."
+sources = ["https://www.guitarworld.com/artists/def-leppards-vivian-campbell-discusses-dio-days-composing-solos-and-last-in-lines-new-album-ii"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.5, level = 7.5 }
+amp = { model = "brit-800", gain = 7.2, bass = 5.0, middle = 6.0, treble = 6.6, presence = 6.0, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Vivian Campbell"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Campbell says this solo was a first take, played with the Les Paul Deluxe and the JCM800. Fast picking with a thick, midrange-rich tone."
+sources = ["https://www.guitarworld.com/artists/def-leppards-vivian-campbell-discusses-dio-days-composing-solos-and-last-in-lines-new-album-ii"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.5, middle = 7.0, treble = 6.0, presence = 5.5, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.5

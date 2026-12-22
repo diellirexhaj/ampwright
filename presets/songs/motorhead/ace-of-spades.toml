@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Ace of Spades"
+artist = "Motörhead"
+year = 1980
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Eddie Clarke"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "A tone template for the song lists a Stratocaster, a Boss Super Overdrive and a Marshall 2203, a half step down. The distorted bass fills the low end, so the guitar stays lean and rough."
+sources = ["https://line6.com/tone-templates-diagrams/eddie_-clarke--ace-of-spades.html"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.2, middle = 6.2, treble = 6.8, presence = 6.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Eddie Clarke"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Clarke thought that he played this solo on his Stratocaster, although a Les Paul was used a lot on the album."
+sources = [
+    "https://www.loudersound.com/features/the-100-greatest-guitar-solos-in-rock/8",
+    "https://line6.com/tone-templates-diagrams/eddie_-clarke--ace-of-spades.html",
+]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 5.0, tone = 5.8, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 4.0, middle = 7.0, treble = 6.4, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.12 }
+level_db = 1.5

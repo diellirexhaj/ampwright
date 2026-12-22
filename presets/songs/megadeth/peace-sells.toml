@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Peace Sells"
+artist = "Megadeth"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Dave Mustaine"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Mustaine used a small Rockman with his Jackson King V on the first two albums. That explains the compressed, slightly boxy character of the guitar behind the famous bass line."
+sources = ["https://www.guitarworld.com/artists/guitarists/the-budget-amp-that-defined-the-sound-of-early-megadeth"]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+comp = { sustain = 3.0, level_db = 1.0 }
+drive = { model = "hard-distortion", drive = 5.5, tone = 6.0, level = 7.0 }
+amp = { model = "direct", gain = 5.0, bass = 5.5, middle = 5.6, treble = 6.0, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 750.0, gain_db = 1.5, q = 0.8 },
+    { freq_hz = 6500.0, gain_db = -4.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solos"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Two very different solos in the fast ending. A bright, cutting lead sound with a small plate serves both."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.8, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.2, middle = 6.8, treble = 6.4, presence = 6.0, master = 6.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5

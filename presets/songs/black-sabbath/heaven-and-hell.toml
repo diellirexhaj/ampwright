@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "Heaven and Hell"
+artist = "Black Sabbath"
+year = 1980
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Tony Iommi"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "John Birch SG and a Marshall Super Lead with an additional preamp tube are reported for this album; the old treble booster was gone by then. Smoother and more compressed than the seventies records."
+sources = ["https://www.groundguitar.com/tony-iommis-guitars-and-gear/"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.8, middle = 6.2, treble = 6.0, presence = 5.6, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Tony Iommi"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "The John Birch SG and the modified Marshall again, with long echo for the dark, singing solo."
+sources = ["https://www.groundguitar.com/tony-iommis-guitars-and-gear/"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-800", gain = 8.5, bass = 5.0, middle = 7.0, treble = 5.5, presence = 5.2, master = 7.2 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.28, mix = 0.19 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.17 }
+level_db = 1.5
+
+[[part]]
+id = "clean"
+name = "Quiet verse arpeggio"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Bass and voice lead the verse; the guitar only adds soft, chorused notes."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.4, bass = 5.0, middle = 5.0, treble = 5.4, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.45, depth = 4.0, mix = 0.32 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.19 }
+level_db = -1.0

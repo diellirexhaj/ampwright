@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Blackened"
+artist = "Metallica"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Producer Flemming Rasmussen calls the album's guitars the most tweaked sound they made: ESP guitars, new Boogie amps with an extra studio equalizer in the loop, Marshall cabinets and close mics. Very dry, very scooped."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-metallica-one"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 15.0, release_ms = 15.0 }
+amp = { model = "us-lead", gain = 8.2, bass = 5.4, middle = 2.8, treble = 7.2, presence = 6.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 650.0, gain_db = -4.5, q = 0.8 },
+    { freq_hz = 3000.0, gain_db = 1.5, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Hammett's ESP into the same Boogie amps and Marshall cabinets. Rasmussen says that he worked from five or six takes for improvised parts."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-metallica-one"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.8, level = 8.0 }
+amp = { model = "us-lead", gain = 8.0, bass = 4.4, middle = 6.6, treble = 6.0, presence = 5.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 340.0, feedback = 0.2, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.12 }
+level_db = 1.5

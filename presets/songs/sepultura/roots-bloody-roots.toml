@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Roots Bloody Roots"
+artist = "Sepultura"
+year = 1996
+tuning = "B standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Max Cavalera"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Two chords, tuned very low, with a loose and dirty high-gain sound. The upper mids keep the pitch audible."
+tips = "Thick strings are a must in this tuning."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 20.0, release_ms = 22.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 5.8, middle = 5.2, treble = 5.8, presence = 5.6, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 80.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 350.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 1800.0, gain_db = 1.5, q = 0.9 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "noise"
+name = "Swirling effects guitar"
+player = "Andreas Kisser"
+role = "texture"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Feedback and squeals with flanger and echo around the riff."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "big-fuzz", drive = 6.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 4.5, middle = 6.0, treble = 5.8, presence = 5.6, master = 6.0 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 8.0 }
+mod = { kind = "flanger", rate_hz = 0.3, depth = 6.0, mix = 0.45 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.4, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.18 }
+level_db = -1.5
