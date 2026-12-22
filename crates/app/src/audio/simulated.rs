@@ -16,6 +16,8 @@ pub const BROKEN: &str = "Simulated interface that is unplugged";
 pub const REASON: &str = "The interface was unplugged.";
 const RATE: f64 = 48000.0;
 const BLOCK: usize = 480;
+/// The lowest string, as a MIDI note number.
+const LOW_E: f64 = 40.0;
 /// Peak volts of a full-scale sample.
 const FULL_SCALE: f32 = 4.0;
 
@@ -55,7 +57,7 @@ impl Backend for Simulated {
         failed: Failed,
     ) -> Result<Opened, String> {
         let broken = wish.input.as_deref() == Some(BROKEN);
-        let (notes, seconds) = Phrase::Riff.notes(synth::midi_hz(40.0));
+        let (notes, seconds) = Phrase::Riff.notes(LOW_E);
         let pickup = Pickup::new(PickupType::Humbucker, PickupPosition::Bridge);
         let guitar = synth::play(&notes, pickup, seconds, RATE);
         let (mut feed, mut drain, report) = bridge(2, wish.channel as usize, RATE, RATE);

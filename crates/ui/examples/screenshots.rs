@@ -4,8 +4,8 @@
 //! cargo run --release -p ampwright-ui --example screenshots -- <folder> [pixels per point]
 //! ```
 
-use ampwright_engine::model::Pickup;
-use ampwright_engine::synth::{self, Phrase};
+use ampwright_engine::model::{DriveModel, Pickup, PickupPosition, PickupType};
+use ampwright_engine::synth::{self, Note, Phrase};
 use ampwright_session::{
     Adjust, AudioPrefs, Control, Guitar, Interface, Knobs, Layout, Measured, Paths, Session, Stage,
 };
@@ -135,9 +135,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         };
     });
     session.use_interface(input);
-    let (notes, seconds) = Phrase::Riff.notes(synth::midi_hz(40.0));
+    // The first part of the song on the guitar it was made for: picked notes from the low E
+    // (a MIDI note number) on a guitar with single coils.
+    let (notes, seconds) = Phrase::Arpeggio.notes(40.0);
     let volts = Interface::default().volts_at_full_scale as f32;
-    let guitar = synth::play(&notes, Pickup::default(), seconds, RATE);
+    let pickup = Pickup::new(PickupType::SingleCoil, PickupPosition::NeckMiddle);
+    let guitar = synth::play(&notes, pickup, seconds, RATE);
     let screen = Offscreen::new(STAGE, scale);
     let mut c = Camera {
         folder,
@@ -212,6 +215,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         c.window.open(object);
         c.shoot(name)?;
     }
+    c.window.close();
     for sheet in Sheet::ALL {
         c.window.open_sheet(Some(sheet));
         c.shoot(&format!("sheet-{sheet:?}").to_lowercase())?;
@@ -224,7 +228,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     c.shoot("search")?;
 
     c.window.open_sheet(None);
-    c.window.close();
     // The heavy riff, which comes after the ballad and the solo, and then without its pedal.
     session.go_to(3);
     c.shoot("next-part")?;
@@ -233,5 +236,31 @@ fn main() -> Result<(), Box<dyn Error>> {
     c.shoot("pedal-off")?;
     c.song("songs/avenged-sevenfold/afterlife")?;
     c.shoot("another-song")?;
+    // Five pedals on one plinth, one of them the widest there is.
+    c.song("songs/the-white-stripes/seven-nation-army")?;
+    let index = session.read(|s| s.performance.current_index());
+    session.edit(index, |s| {
+        s.drive.on = true;
+        s.drive.model = DriveModel::BigFuzz;
+    });
+    c.shoot("five-pedals")?;
+    c.window.open(Object::Drive);
+    c.shoot("five-pedals-close")?;
+    session.edit(index, |s| s.drive.model = DriveModel::HardDistortion);
+    c.shoot("no-name-on-it")?;
+    c.window.close();
+
+    // A string that is a little flat, held long enough for the tuner to settle.
+    c.song("songs/queen/bohemian-rhapsody")?;
+    let flat = 110.0 * 2f64.powf(-8.0 / 1200.0);
+    let string = synth::play(&[Note::new(0.0, flat, 6.0)], pickup, 6.0, RATE);
+    c.guitar = string.iter().map(|x| x / volts).collect();
+    c.played = 0;
+    c.window.open_sheet(Some(Sheet::Tuner));
+    while c.played < 2 * RATE as usize {
+        c.send(Vec::new());
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    c.shoot("tuner")?;
     Ok(())
 }
