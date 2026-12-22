@@ -128,7 +128,9 @@ fn answer(inner: &Inner) -> bool {
                 Message::Step { step, turn } if turn == link.turn => steps = Some(step as usize),
                 Message::Step { .. } => {}
                 Message::Midi(trigger) => triggers.push(trigger),
-                Message::Retired(_) | Message::RetiredTones(_) => retired.push(message),
+                Message::Retired(_) | Message::RetiredTones(_) | Message::RetiredRecording(_) => {
+                    retired.push(message)
+                }
             }
         }
         if let Some(step) = steps

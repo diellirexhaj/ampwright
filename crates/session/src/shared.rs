@@ -20,7 +20,9 @@ impl Peak {
     }
 }
 
-#[derive(Default)]
+/// Value of [`Shared::played`] while no recording sounds.
+pub(crate) const NOT_PLAYING: u64 = u64::MAX;
+
 pub(crate) struct Shared {
     pub input: Peak,
     pub volts: Peak,
@@ -35,6 +37,25 @@ pub(crate) struct Shared {
     pub listening: AtomicBool,
     /// Samples that did not fit into the queue to the analysis.
     pub missed: AtomicU32,
+    /// Samples of the recording that have sounded.
+    pub played: AtomicU64,
+}
+
+impl Default for Shared {
+    fn default() -> Self {
+        Self {
+            input: Peak::default(),
+            volts: Peak::default(),
+            output: Peak::default(),
+            load: Peak::default(),
+            limiting: AtomicBool::default(),
+            latency: AtomicU32::default(),
+            samples: AtomicU64::default(),
+            listening: AtomicBool::default(),
+            missed: AtomicU32::default(),
+            played: AtomicU64::new(NOT_PLAYING),
+        }
+    }
 }
 
 /// Levels prepared for display.

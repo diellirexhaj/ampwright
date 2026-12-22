@@ -1,10 +1,11 @@
 //! The audio side of a session.
 
-use crate::adjust::Adjust;
+use crate::adjust::{Adjust, Control};
 use crate::irs::IrStore;
 use crate::midi::{Action, Binding, Trigger, action_for};
-use crate::shared::Shared;
+use crate::shared::{NOT_PLAYING, Shared};
 use ampwright_engine::chain::Chain;
+use ampwright_engine::dsp::db_to_gain;
 use ampwright_engine::listening::LOUD;
 use ampwright_engine::model::ChainSettings;
 use ampwright_engine::rig::Rig;
@@ -68,6 +69,48 @@ pub(crate) struct Setup {
 /// the choice from the window is still on its way there.
 pub(crate) type Turn = u32;
 
+/// A recording that sounds next to the amp, so that the player can compare the two.
+pub(crate) struct Recording {
+    /// Both at the rate of the stage and of the same length.
+    pub left: Vec<f32>,
+    pub right: Vec<f32>,
+    next: usize,
+    /// Rises at the start and falls at the end, so that neither clicks.
+    level: f32,
+    stopping: bool,
+}
+
+impl Recording {
+    pub fn new(left: Vec<f32>, right: Vec<f32>) -> Self {
+        Self {
+            left,
+            right,
+            next: 0,
+            level: 0.0,
+            stopping: false,
+        }
+    }
+
+    /// Adds the next piece. Returns false when nothing is left.
+    fn add(&mut self, left: &mut [f32], right: &mut [f32], gain: f32, rate: f64) -> bool {
+        let step = (1.0 / (0.01 * rate)) as f32;
+        let last = self.left.len().min(self.right.len());
+        let end = last.saturating_sub((0.01 * rate) as usize);
+        for (l, r) in left.iter_mut().zip(right) {
+            let falling = self.stopping || self.next >= end;
+            self.level = (self.level + if falling { -step } else { step }).clamp(0.0, 1.0);
+            if self.next >= last || falling && self.level == 0.0 {
+                return false;
+            }
+            let gain = gain * self.level;
+            *l = (*l + gain * self.left[self.next]).clamp(-1.0, 1.0);
+            *r = (*r + gain * self.right[self.next]).clamp(-1.0, 1.0);
+            self.next += 1;
+        }
+        true
+    }
+}
+
 pub(crate) enum Command {
     Load {
         tones: Box<Tones>,
@@ -89,6 +132,8 @@ pub(crate) enum Command {
         turn: Turn,
     },
     Setup(Setup),
+    /// Starts a recording, or lets the one that sounds fade out.
+    Play(Option<Box<Recording>>),
     Ready {
         part: u8,
         chain: Box<Chain>,
@@ -106,6 +151,7 @@ pub(crate) enum Message {
     /// Memory to be freed. Nobody looks into it, dropping it is the point.
     Retired(#[allow(dead_code)] Box<Chain>),
     RetiredTones(#[allow(dead_code)] Box<Tones>),
+    RetiredRecording(#[allow(dead_code)] Box<Recording>),
     /// The audio side has moved to another step. `turn` is that of the last command it knew.
     Step {
         step: u8,
@@ -129,6 +175,7 @@ pub struct Stage {
     /// the part that is playing, because the player may come back to it.
     ready: [Option<Box<Chain>>; MAX_PARTS],
     requested: [bool; MAX_PARTS],
+    recording: Option<Box<Recording>>,
     setup: Setup,
     adjust: Adjust,
     /// Something changed since the rig was last brought up to date.
@@ -187,6 +234,7 @@ impl Stage {
             playing: Some(part),
             ready: [const { None }; MAX_PARTS],
             requested: [false; MAX_PARTS],
+            recording: None,
             setup: p.setup,
             adjust: p.adjust,
             stale: true,
@@ -273,7 +321,31 @@ impl Stage {
         while let Some(chain) = self.rig.take_retired() {
             self.send(Message::Retired(chain));
         }
+        self.play_recording(left, right);
         self.publish(input.len(), started);
+    }
+
+    fn play_recording(&mut self, left: &mut [f32], right: &mut [f32]) {
+        if self.offline {
+            // It is for the ear and must not get into a file.
+            return self.retire_recording();
+        }
+        let Some(recording) = &mut self.recording else {
+            return;
+        };
+        let gain = db_to_gain(self.adjust.get(Control::Volume) as f64) as f32;
+        if recording.add(left, right, gain, self.rate) {
+            self.shared.played.store(recording.next as u64, Relaxed);
+        } else {
+            self.retire_recording();
+        }
+    }
+
+    fn retire_recording(&mut self) {
+        if let Some(old) = self.recording.take() {
+            self.send(Message::RetiredRecording(old));
+            self.shared.played.store(NOT_PLAYING, Relaxed);
+        }
     }
 
     fn receive(&mut self) {
@@ -320,6 +392,16 @@ impl Stage {
                     self.rig.set_mute(setup.mute);
                     self.rig.set_listening(listening(&setup, self.offline));
                     self.setup = setup;
+                }
+                Command::Play(Some(recording)) => {
+                    self.retire_recording();
+                    self.recording = Some(recording);
+                    self.shared.played.store(0, Relaxed);
+                }
+                Command::Play(None) => {
+                    if let Some(recording) = &mut self.recording {
+                        recording.stopping = true;
+                    }
                 }
                 Command::Ready { part, chain } => {
                     let part = part as usize;

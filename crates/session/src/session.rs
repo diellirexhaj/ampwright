@@ -7,14 +7,15 @@ use crate::guitar::{Guitar, Voice};
 use crate::irs::{IrError, IrStore};
 use crate::midi::{Action, Trigger, action_for};
 use crate::paths::Paths;
-use crate::shared::{MeterView, Shared};
+use crate::shared::{MeterView, NOT_PLAYING, Shared};
 use crate::stage::{
-    Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts,
-    Tones, Turn,
+    Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Recording, Sequence, Setup, Stage,
+    StageParts, Tones, Turn,
 };
 use ampwright_engine::dsp::db_to_gain;
+use ampwright_engine::dsp::resample::resample;
 use ampwright_engine::listening::LOUD;
-use ampwright_engine::loudness::makeup_db;
+use ampwright_engine::loudness::{TARGET_LUFS, integrated_lufs, makeup_db};
 use ampwright_engine::model::{ChainSettings, Pickup};
 use ampwright_engine::pickup::strum_volts;
 use ampwright_engine::tuner::Reading;
@@ -54,7 +55,7 @@ pub struct Performance {
 }
 
 impl Performance {
-    fn new(preset: Arc<Preset>) -> Self {
+    pub fn new(preset: Arc<Preset>) -> Self {
         let parts: Vec<PartState> = preset
             .parts
             .iter()
@@ -195,6 +196,17 @@ pub struct State {
 }
 
 impl State {
+    /// Replaces the song. The thread behind the scenes sends it to the audio side.
+    fn show(&mut self, performance: Performance) {
+        self.sustain_switched = 0;
+        self.performance = performance;
+        self.dirty = Dirty {
+            load: true,
+            setup: self.dirty.setup,
+            ..Dirty::default()
+        };
+    }
+
     /// Drops input that was recorded before anybody asked for it.
     fn forget_input(&mut self) {
         if let Some(link) = &mut self.link {
@@ -625,6 +637,7 @@ impl Session {
             shared: self.inner.shared.clone(),
             irs: self.inner.irs.clone(),
         };
+        self.inner.shared.played.store(NOT_PLAYING, Relaxed);
         state.dirty = Dirty::default();
         state.link = Some(Link {
             commands,
@@ -707,24 +720,60 @@ impl Session {
 
     pub fn open(&self, preset: &Arc<Preset>, part: Option<usize>) {
         self.change(|s| {
-            s.sustain_switched = 0;
-            s.performance = Performance::new(preset.clone());
+            s.show(Performance::new(preset.clone()));
             recall_song(s);
             if let Some(part) = part
                 && let Some(step) = s.performance.sequence.iter().position(|p| *p == part)
             {
                 s.performance.step = step;
             }
-            s.dirty = Dirty {
-                load: true,
-                setup: s.dirty.setup,
-                ..Dirty::default()
-            };
-            s.prefs.last = Some(preset.key.clone());
         });
         self.load_irs();
         let key = preset.key.clone();
         self.save_prefs(|p| p.last = Some(key.clone()));
+    }
+
+    /// Plays a tone that is not in the library, or goes back to an earlier
+    /// [`State::performance`] with everything the player had changed in it. The next start of
+    /// the program does not come back to it.
+    pub fn play_with(&self, performance: Performance) {
+        self.change(|s| s.show(performance));
+        self.load_irs();
+    }
+
+    // ----- comparing with a recording -----
+
+    /// Lets a recording sound next to the amp, as loud as the tones are. Whatever sounded
+    /// before stops. Without running audio nothing happens.
+    pub fn play_recording(&self, left: &[f32], right: &[f32], rate: f64) {
+        let Some(to) = self.read(|s| Some(s.link.as_ref()?.rate)) else {
+            return;
+        };
+        let loudness = integrated_lufs(left, right, rate).unwrap_or(TARGET_LUFS);
+        let gain = db_to_gain((TARGET_LUFS - loudness).clamp(-40.0, 40.0)) as f32;
+        let ready = |x: &[f32]| -> Vec<f32> {
+            let x = resample(x, rate, to);
+            x.into_iter().map(|x| x * gain).collect()
+        };
+        let recording = Box::new(Recording::new(ready(left), ready(right)));
+        self.change(|s| s.push(Command::Play(Some(recording))));
+    }
+
+    /// The samples behind [`Cab::user_ir`](ampwright_engine::model::Cab), for playing a tone
+    /// outside of the stage.
+    pub fn user_ir(&self, id: u32, rate: f64) -> Option<Arc<Vec<f32>>> {
+        self.inner.irs.prepared(id, rate)
+    }
+
+    pub fn stop_recording(&self) {
+        self.change(|s| s.push(Command::Play(None)));
+    }
+
+    /// Seconds of the recording that have sounded. `None` when none does.
+    pub fn recording_at(&self) -> Option<f64> {
+        let played = self.inner.shared.played.load(Relaxed);
+        let rate = self.read(|s| Some(s.link.as_ref()?.rate))?;
+        (played != NOT_PLAYING).then(|| played as f64 / rate)
     }
 
     /// Moves within the song. Steps beyond the ends are ignored.
