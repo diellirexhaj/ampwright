@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "My Iron Lung"
+artist = "Radiohead"
+year = 1994
+tuning = "E G D G B D"
+
+[[part]]
+id = "melody"
+name = "Octave-up melody"
+player = "Jonny Greenwood"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Telecaster Plus through a DigiTech Whammy an octave up into the clean channel of a Fender Eighty-Five, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-jonny-greenwoods-guitar-tone-on-radioheads-my-iron-lung"]
+tips = "Play the line in its normal position; the pitch block adds the octave."
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 1.0 }
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 5.5, bass = 4.0, middle = 5.0, treble = 7.0, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "loud"
+name = "Loud sections"
+player = "Jonny Greenwood"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Marshall Shred Master with gain on 9 into the driven channel of the same solid-state Fender, middle boost on, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-jonny-greenwoods-guitar-tone-on-radioheads-my-iron-lung"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 8.5, tone = 7.0, level = 6.0 }
+amp = { model = "solid-state-clean", gain = 8.0, bass = 7.0, middle = 8.0, treble = 7.0, presence = 5.0, master = 7.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 800.0, gain_db = 2.5, q = 0.8 }]
+level_db = 1.0

@@ -1,0 +1,22 @@
+schema = 1
+
+[tone]
+name = "Clean sparkle"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A bright American clean tone with spring reverb."
+
+[[part]]
+id = "main"
+name = "Clean chords"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+tips = "Two single coils together give the hollow, glassy version of this tone."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.0, bass = 4.5, middle = 4.5, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0

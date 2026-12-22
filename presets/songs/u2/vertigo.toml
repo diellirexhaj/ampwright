@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Vertigo"
+artist = "U2"
+year = 2004
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Distorted main riff"
+player = "The Edge"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "1966 Telecaster, bridge pickup, a Line 6 DM4 on its tube drive model and a 1957 tweed Fender Deluxe turned all the way up, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-the-edges-guitar-tone-on-u2s-vertigo"]
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 7.5, tone = 5.0, level = 6.5 }
+amp = { model = "us-tweed", gain = 9.0, bass = 4.0, middle = 6.0, treble = 7.5, presence = 6.0, master = 8.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.4, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "break-delay"
+name = "Clean break with echo"
+player = "The Edge"
+role = "clean"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Same Telecaster and Deluxe turned down to about 4.5, with a Korg SDD-3000 delay at 440 ms and light modulation, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-the-edges-guitar-tone-on-u2s-vertigo"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.5, bass = 3.5, middle = 5.5, treble = 7.5, presence = 6.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 2.0, mix = 0.25 }
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.35, mix = 0.38 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 0.0

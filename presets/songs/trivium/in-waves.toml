@@ -1,0 +1,64 @@
+schema = 1
+
+[song]
+title = "In Waves"
+artist = "Trivium"
+year = 2011
+tuning = "Drop C#"
+
+[[part]]
+id = "rhythm-sides"
+name = "Rhythm guitars, left and right"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Matt Heafy explains that the outer guitars went through early Peavey 5150 heads into a Mesa/Boogie 4x12, with two guitars on each side. The knob values are ours."
+sources = ["https://sonicstate.com/amped/2013/05/30/interview-trivium-frontman-matt-heafy-talks-gear-and-nw-album-plans/"]
+tips = "Four takes in total: two left, two right."
+
+[part.chain]
+gate = { threshold_db = -46.0 }
+amp = { model = "us-high-gain", gain = 6.7, bass = 4.7, middle = 4.5, treble = 6.4, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm-centre"
+name = "Rhythm guitar in the centre"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "The middle guitar used a Peavey 3120, says Matt Heafy. We give it more midrange so that it fills the space between the sides."
+sources = ["https://sonicstate.com/amped/2013/05/30/interview-trivium-frontman-matt-heafy-talks-gear-and-nw-album-plans/"]
+tips = "Mix it lower than the outer guitars."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+amp = { model = "us-high-gain", gain = 6.2, bass = 4.8, middle = 6.0, treble = 6.0, presence = 5.4, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 400.0, gain_db = -1.5, q = 0.8 }]
+level_db = -2.0
+
+[[part]]
+id = "solo"
+name = "First solo"
+player = "Corey Beaulieu"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Corey Beaulieu says he plays the first solo here. He names a Jackson King V, a Peavey 6534+ and a Maxon overdrive for the album; echo and reverb are our settings."
+sources = ["https://www.musicradar.com/news/guitars/interview-triviums-corey-beaulieu-on-new-2011-album-in-waves-489403"]
+
+[part.chain]
+gate = { threshold_db = -51.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-high-gain", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 370.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.11 }
+level_db = 1.5

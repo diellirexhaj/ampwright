@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "B.Y.O.B."
+artist = "System of a Down"
+year = 2005
+tuning = "Drop C#"
+
+[[part]]
+id = "riff"
+name = "Fast and heavy riffs"
+player = "Daron Malakian"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gear articles link a modified 1970s Marshall JMP head and a 1962 Gibson SG to this period. They do not say which take used which guitar."
+sources = ["https://www.thomannmusic.com/blog/gear/system-of-a-down-guitars-amps-the-soad-sound/"]
+tips = "Loose wrist, strict stops."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 5.5, middle = 5.3, treble = 6.4, presence = 5.8, master = 6.3 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "chorus-clean"
+name = "Cleaner chorus guitar"
+player = "Daron Malakian"
+role = "clean"
+target_pickup = "single-coil-hot-neck-middle"
+confidence = "reported"
+gear = "A gear database, citing a magazine, says that many layered guitar sounds of this album came from a Fender Jazzmaster and a Divided by 13 amp. Whether this chorus is one of them is not known."
+sources = ["https://equipboard.com/albums/system-of-a-down-mezmerize"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 4.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0

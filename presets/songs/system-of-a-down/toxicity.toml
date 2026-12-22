@@ -1,0 +1,71 @@
+schema = 1
+
+[song]
+title = "Toxicity"
+artist = "System of a Down"
+year = 2001
+tuning = "Drop C"
+
+[[part]]
+id = "clean"
+name = "Clean picked verses"
+player = "Daron Malakian"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "The engineer does not describe the clean sound. A clean amp with a little compression and reverb and no pedal effects is our guess, because he says that Malakian avoids effects pedals."
+sources = ["https://www.mixonline.com/recording/system-down-372602"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "heavy-mesa"
+name = "Heavy riffs, Mesa/Boogie layer"
+player = "Daron Malakian"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Engineer David Schiffman blended Mesa/Boogie and Marshall heads and cabinets. In his words the Mesa gave the teeth. No pedals were used; guitars listed for the album include an SG and a Les Paul."
+sources = [
+    "https://www.mixonline.com/recording/system-down-372602",
+    "https://www.thomannmusic.com/blog/gear/system-of-a-down-guitars-amps-the-soad-sound/",
+]
+tips = "Record several takes and add the Marshall layer."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 5.8, middle = 4.3, treble = 6.4, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "heavy-marshall"
+name = "Heavy riffs, Marshall layer"
+player = "Daron Malakian"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Engineer David Schiffman blended Mesa/Boogie and Marshall heads and cabinets; the Marshall gave the body, he says. Each cabinet had two microphones. The exact Marshall model is not given in the interview."
+sources = [
+    "https://www.mixonline.com/recording/system-down-372602",
+    "https://equipboard.com/albums/system-of-a-down-toxicity",
+]
+tips = "Mix it as loud as the Mesa layer."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "clean-boost", drive = 4.0, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 5.5, middle = 6.5, treble = 5.8, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 110.0, gain_db = 1.5, q = 0.9 }]
+level_db = -1.0

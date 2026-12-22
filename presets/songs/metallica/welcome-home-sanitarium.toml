@@ -1,0 +1,113 @@
+schema = 1
+
+[song]
+title = "Welcome Home (Sanitarium)"
+artist = "Metallica"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Clean picked verses"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "A song-by-song interview confirms the clean picked verses but not the amp behind them. A clean solid-state type with light chorus is our choice."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 4.0, mix = 0.35 }
+reverb = { kind = "hall", decay_s = 2.5, mix = 0.19 }
+level_db = 0.0
+
+[[part]]
+id = "first-solo"
+name = "First solo over the clean guitar"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Hammett says the first solo mirrors the arpeggio below it. Album gear was Mesa/Boogie heads with Marshalls and a Flying V, a Jackson or a Fernandes; the pickup and echo are our choice."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 6.5 }
+amp = { model = "us-lead", gain = 6.0, bass = 4.5, middle = 6.3, treble = 5.5, presence = 5.0, master = 5.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.17 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Heavy rhythm guitars"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The album's rhythm sound as the producer explains it: Gibson Explorer, Mesa/Boogie Mark IIC+ as a preamp, Marshall power section, equaliser in the loop."
+sources = [
+    "https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets",
+    "https://www.mixonline.com/recording/classic-tracks/classic-track-master-of-puppets-metallica",
+]
+tips = "Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 3.5, middle = 3.0, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 3.0, q = 1.0 },
+    { freq_hz = 750.0, gain_db = -5.0, q = 0.9 },
+    { freq_hz = 3500.0, gain_db = 2.5, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "harmony-lead"
+name = "Harmonised second solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The second solo is harmonised, says Hammett, and the last one grows out of harmonised guitars too. Boosted Boogie and Marshall heads with a humbucker guitar."
+sources = [
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+    "https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets",
+]
+tips = "Record each harmony line on its own track."
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 7.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.11 }
+level_db = 1.0
+
+[[part]]
+id = "wah-solo"
+name = "Solo with wah"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Hammett used a wah pedal for the third solo of the song, into boosted Boogie and Marshall heads. The automatic wah is only a stand-in for the foot pedal."
+sources = [
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+    "https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets",
+]
+tips = "With your own wah pedal in front, switch the wah block off."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "auto", freq_hz = 1400.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-lead", gain = 7.5, bass = 4.0, middle = 6.5, treble = 6.5, presence = 6.3, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.1 }
+level_db = 1.5

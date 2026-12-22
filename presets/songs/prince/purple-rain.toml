@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "Purple Rain"
+artist = "Prince and the Revolution"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "chords"
+name = "Opening chords"
+player = "Wendy Melvoin"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Wendy Melvoin names a sealed-up Rickenbacker with G&L pickups, a Boss CE-1 chorus and a Mesa/Boogie Mark I."
+sources = [
+    "https://mixdownmag.com.au/features/rig-rundown-princes-purple-rain/",
+    "https://guitarworld.com/news/wendy-melvoin-greatest-riffs-vertex",
+]
+tips = "Let every chord ring; light touch."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 5.5, mix = 0.45 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.24 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Closing solo"
+player = "Prince"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Hohner Telecaster copy, Boss pedals and a Mesa/Boogie Mark series head, listed for the album rather than for this take; the same list also has his custom Cloud guitar."
+sources = ["https://mixdownmag.com.au/features/rig-rundown-princes-purple-rain/"]
+tips = "Bridge pickup with long, sung notes."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+comp = { sustain = 4.0, level_db = 1.0 }
+drive = { model = "hard-distortion", drive = 5.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-lead", gain = 6.0, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.24 }
+level_db = 1.5

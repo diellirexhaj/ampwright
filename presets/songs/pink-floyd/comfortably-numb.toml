@@ -1,0 +1,119 @@
+schema = 1
+
+[song]
+title = "Comfortably Numb"
+artist = "Pink Floyd"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "verse-steel"
+name = "Intro and verse pedal steel swells"
+player = "David Gilmour"
+role = "texture"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "ZB pedal steel with a long repeating echo and reverb, according to Guitar World. On a normal guitar, use a slide and the volume knob to imitate the swells."
+sources = ["https://guitarworld.com/features/the-secrets-behind-david-gilmours-tone-on-pink-floyds-comfortably-numb"]
+tips = "Pick with the guitar volume at zero and fade the note in."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "brit-loud-clean", gain = 3.5, bass = 5.0, middle = 5.0, treble = 5.0, presence = 4.0, master = 5.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 20.0 }
+delay = { kind = "digital", time_ms = 470.0, feedback = 0.45, mix = 0.35 }
+reverb = { kind = "hall", decay_s = 3.5, mix = 0.28 }
+level_db = 0.0
+
+[[part]]
+id = "chorus-acoustic"
+name = "Chorus strummed acoustic (high strung)"
+player = "David Gilmour"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+tuning = "Nashville tuning"
+confidence = "reported"
+gear = "Ovation acoustic in a high-strung (Nashville-like) tuning, doubled by a normally strung Ovation, per Guitar World and the Gilmourish gear pages."
+sources = [
+    "https://guitarworld.com/features/the-secrets-behind-david-gilmours-tone-on-pink-floyds-comfortably-numb",
+    "https://www.gilmourish.com/?page_id=50",
+]
+tips = "With normal strings, strum lightly near the bridge to get closer to the thin, shimmering high-strung sound."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 1.5, bass = 3.0, middle = 4.5, treble = 6.5, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 160.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 9000.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-drive"
+name = "Chorus and solo power chords"
+player = "David Gilmour"
+role = "rhythm"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Black Stratocaster, bridge pickup, with an Electro-Harmonix Big Muff, listed for the rhythm part by Gilmourish. The amp for this layer is not stated."
+sources = ["https://www.gilmourish.com/?page_id=50"]
+
+[part.chain]
+drive = { model = "big-fuzz", drive = 5.0, tone = 5.0, level = 5.0 }
+amp = { model = "brit-loud-clean", gain = 4.5, bass = 6.0, middle = 4.5, treble = 5.0, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo-1"
+name = "First solo"
+player = "David Gilmour"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Black Strat with a DiMarzio FS-1 bridge pickup plus the neck pickup, compressor, Big Muff, Hiwatt with a WEM 4x12 and a Yamaha rotating speaker mixed low, per Guitar World. Echo was added at the mix."
+sources = [
+    "https://guitarworld.com/features/the-secrets-behind-david-gilmours-tone-on-pink-floyds-comfortably-numb",
+    "https://www.gilmourish.com/?page_id=50",
+]
+tips = "Bridge and neck pickup together if your guitar can do it, otherwise the bridge pickup with the tone at 8."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+drive = { model = "big-fuzz", drive = 5.0, tone = 5.5, level = 4.5 }
+amp = { model = "brit-loud-clean", gain = 5.0, bass = 5.5, middle = 4.5, treble = 5.0, presence = 5.5, master = 5.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "rotary", rate_hz = 0.8, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.35, mix = 0.18 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.14 }
+level_db = 1.0
+
+[[part]]
+id = "solo-2"
+name = "Second solo and outro"
+player = "David Gilmour"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Same chain as the first solo but bridge pickup only: Dyna Comp, Big Muff, Hiwatt DR103, WEM 4x12 and a quiet Yamaha RA-200 rotating speaker, per Guitar World and Reverb. Reported echo times differ, about 440 to 480 ms."
+sources = [
+    "https://guitarworld.com/features/the-secrets-behind-david-gilmours-tone-on-pink-floyds-comfortably-numb",
+    "https://www.gilmourish.com/?page_id=50",
+    "https://reverb.com/news/how-to-nail-gilmours-comfortably-numb-solo",
+]
+tips = "Guitar volume and tone full, slow wide vibrato with the arm."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.5 }
+drive = { model = "big-fuzz", drive = 6.5, tone = 6.0, level = 5.0 }
+amp = { model = "brit-loud-clean", gain = 5.5, bass = 5.5, middle = 4.5, treble = 5.0, presence = 5.5, master = 5.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 800.0, gain_db = 2.0, q = 0.8 }]
+mod = { kind = "rotary", rate_hz = 0.8, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 480.0, feedback = 0.38, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 2.4, mix = 0.15 }
+level_db = 1.5

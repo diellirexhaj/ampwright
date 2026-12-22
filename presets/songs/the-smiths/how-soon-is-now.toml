@@ -1,0 +1,69 @@
+schema = 1
+
+[song]
+title = "How Soon Is Now?"
+artist = "The Smiths"
+year = 1984
+tuning = "F# standard"
+
+[[part]]
+id = "tremolo-rhythm"
+name = "Pulsing rhythm"
+player = "Johnny Marr"
+role = "riff"
+target_pickup = "p90-both"
+confidence = "documented"
+gear = "1963 Epiphone Casino tuned up a whole step into several Fender Twins with their tremolo set by hand. Guitarist and producer disagree on the number of amps and on whether the pulse was recorded or added later."
+sources = [
+    "https://www.guitarworld.com/features/the-secrets-behind-johnny-marrs-tone-on-the-smiths-how-soon-is-now",
+    "https://guitarworld.com/features/the-smiths-how-soon-is-now-guitar-secrets-producer-john-porter-reveals-the-exhaustive-tonal-sculpting-behind-the-alt-rock-anthem",
+]
+tips = "Set the tremolo speed so that it pulses with the drums. A capo at fret 2 replaces the high tuning."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.0, bass = 4.0, middle = 7.0, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+mod = { kind = "tremolo", rate_hz = 6.4, depth = 8.5, mix = 0.85 }
+reverb = { kind = "spring", decay_s = 2.0, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "slide"
+name = "Wailing slide"
+player = "Johnny Marr"
+role = "lead"
+target_pickup = "p90-both"
+confidence = "reported"
+gear = "Guitar World lists the Casino with a harmoniser; producer John Porter remembers a 1954 Telecaster in open A through a compressor and a tweed Deluxe instead. The harmoniser layers are missing here; light vibrato and echo are a stand-in."
+sources = [
+    "https://www.guitarworld.com/features/the-secrets-behind-johnny-marrs-tone-on-the-smiths-how-soon-is-now",
+    "https://guitarworld.com/features/the-smiths-how-soon-is-now-guitar-secrets-producer-john-porter-reveals-the-exhaustive-tonal-sculpting-behind-the-alt-rock-anthem",
+]
+tips = "Record the line several times in harmony."
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "us-tweed", gain = 6.0, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+mod = { kind = "vibrato", rate_hz = 4.5, depth = 2.0, mix = 0.35 }
+delay = { kind = "digital", time_ms = 320.0, feedback = 0.35, mix = 0.25 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.28 }
+level_db = 0.0
+
+[[part]]
+id = "melody"
+name = "Chorus melody"
+player = "Johnny Marr"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Casino on the bridge pickup into a Twin with a lot of reverb and a light Boss OD-1 overdrive, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-johnny-marrs-tone-on-the-smiths-how-soon-is-now"]
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.5, level = 6.5 }
+amp = { model = "us-clean", gain = 5.0, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "spring", decay_s = 2.4, mix = 0.28 }
+level_db = 0.0

@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Last Nite"
+artist = "The Strokes"
+year = 2001
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-hammond"
+name = "Choppy rhythm and solo"
+player = "Albert Hammond Jr."
+role = "rhythm"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Olympic white 1985 Stratocaster reissue into a Fender Hot Rod DeVille with a Jekyll & Hyde overdrive, one mic, no EQ afterwards. He also takes the short solo."
+sources = [
+    "https://happymag.tv/engineering-the-sound-the-strokes-is-this-it/",
+    "https://mixdownmag.com.au/features/gear-rundown-the-strokes/",
+    "https://www.gearnews.com/the-strokes-guitar-tone-guitar/",
+]
+tips = "Short, even down-strokes."
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.5, level = 6.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+level_db = 0.0
+
+[[part]]
+id = "lead-valensi"
+name = "Riff and second guitar"
+player = "Nick Valensi"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Epiphone Riviera with P-94 pickups into the same type of amp at the other end of the room, with the same overdrive pedal model."
+sources = [
+    "https://happymag.tv/engineering-the-sound-the-strokes-is-this-it/",
+    "https://mixdownmag.com.au/features/gear-rundown-the-strokes/",
+    "https://www.gearnews.com/the-strokes-guitar-tone-guitar/",
+]
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 4.5, tone = 5.5, level = 6.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+level_db = 0.0

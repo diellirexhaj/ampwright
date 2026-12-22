@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Rock and Roll"
+artist = "Led Zeppelin"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main rhythm guitar"
+player = "Jimmy Page"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "1959 Les Paul into a Hiwatt Custom 100 turned up full, per the MusicRadar article on the session."
+sources = ["https://musicradar.com/news/led-zeppelin-rock-and-roll-jimmy-page-andy-johns-interview"]
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 9.0, bass = 5.0, middle = 7.0, treble = 6.5, presence = 6.0, master = 9.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Stabs, solo and outro"
+player = "Jimmy Page"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Page's 1959 Telecaster for the overdubbed stabs, solo and ending, per MusicRadar, which adds that some overdubs went through a Leslie."
+sources = ["https://musicradar.com/news/led-zeppelin-rock-and-roll-jimmy-page-andy-johns-interview"]
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 9.0, bass = 4.0, middle = 7.0, treble = 6.5, presence = 6.0, master = 9.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 10.0 }
+mod = { kind = "rotary", rate_hz = 5.8, depth = 2.0, mix = 0.15 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.16 }
+level_db = 1.0

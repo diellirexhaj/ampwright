@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Mr. Brightside"
+artist = "The Killers"
+year = 2003
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Picked main riff"
+player = "Dave Keuning"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Dave Keuning says he played an Ibanez Destroyer into a Fender Hot Rod DeVille. The delay is not described and is our choice."
+sources = [
+    "https://www.guitarplayer.com/players/dave-keunings-top-five-career-defining-tracks",
+    "https://musicradar.com/tuition/guitars/weekend-riff-the-killers-mr-brightside-603380",
+]
+tips = "Let the open high string ring through every chord."
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 3.0, tone = 5.5, level = 6.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "digital", time_ms = 203.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Chorus chords"
+player = "Dave Keuning"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Keuning only describes one rig for the song; the more driven chorus version of it is a guess."
+sources = ["https://www.guitarplayer.com/players/dave-keunings-top-five-career-defining-tracks"]
+
+[part.chain]
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.5, level = 6.0 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0

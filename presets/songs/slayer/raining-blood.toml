@@ -1,0 +1,53 @@
+schema = 1
+
+[song]
+title = "Raining Blood"
+artist = "Slayer"
+year = 1986
+tuning = "Eb standard"
+
+[[part]]
+id = "king"
+name = "Kerry King's guitar"
+player = "Kerry King"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "B.C. Rich Mockingbird with DiMarzio Super Distortion pickups, ten-band EQ pedal and a JCM800 2203 with a Marshall cabinet. The album has no reverb on the guitars."
+sources = [
+    "https://mixdownmag.com.au/features/gear-rundown-slayers-reign-in-blood/",
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+]
+tips = "Leave the reverb off."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 9.0, bass = 4.5, middle = 6.0, treble = 7.5, presence = 6.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 700.0, gain_db = 3.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "hanneman"
+name = "Jeff Hanneman's guitar"
+player = "Jeff Hanneman"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "B.C. Rich Bich with DiMarzio pickups into the same amp and cabinet model. An overdrive pedal is suspected by Mixdown magazine but was never confirmed."
+sources = [
+    "https://mixdownmag.com.au/features/gear-rundown-slayers-reign-in-blood/",
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 6.0, level = 7.0 }
+amp = { model = "brit-800", gain = 8.5, bass = 5.0, middle = 5.5, treble = 7.0, presence = 6.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 3000.0, gain_db = 2.0, q = 0.8 }]
+level_db = 0.0

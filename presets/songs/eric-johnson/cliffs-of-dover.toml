@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "Cliffs of Dover"
+artist = "Eric Johnson"
+year = 1990
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Free-time intro"
+player = "Eric Johnson"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "1954 Stratocaster with a DiMarzio HS-2 in the bridge, Echoplex, Tube Driver and a 100-watt Marshall, per Guitar World, which lists the intro and the first seconds of the solo as Strat."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-eric-johnsons-guitar-tone-on-cliffs-of-dover"]
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 4.5, level = 5.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.5, middle = 4.5, treble = 4.0, presence = 3.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.3, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 1.0
+
+[[part]]
+id = "melody"
+name = "Main melody and most of the solo"
+player = "Eric Johnson"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "1963 Gibson ES-335, bridge pickup, through the same Echoplex, Tube Driver and Marshall Super Lead with the treble and presence off, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-eric-johnsons-guitar-tone-on-cliffs-of-dover"]
+tips = "Guitar tone around 8 for the violin-like sound."
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 4.0, level = 5.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.5, middle = 4.0, treble = 3.5, presence = 2.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.3, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm-clean"
+name = "Clean backing chords"
+player = "Eric Johnson"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+gear = "The article only covers the lead rig. Clean Strat sound with chorus and echo is a guess from his general style."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-eric-johnsons-guitar-tone-on-cliffs-of-dover"]
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.0, treble = 6.0, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.5, mix = 0.3 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.15 }
+level_db = 0.0

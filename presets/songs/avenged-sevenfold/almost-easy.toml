@@ -1,0 +1,91 @@
+schema = 1
+
+[song]
+title = "Almost Easy"
+artist = "Avenged Sevenfold"
+year = 2007
+tuning = "Drop C#"
+
+[[part]]
+id = "rhythm"
+name = "Main riffs"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A gear database lists the Bogner Uberschall for this album from its making-of film. The low tuning needs a tight low end, so we cut some low mids."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold"]
+tips = "Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 5.0, middle = 4.5, treble = 6.2, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "harmony-lead"
+name = "Dual harmony leads"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A published lesson confirms the dual harmonies, but not the gear. The album amp with a boost is our guess."
+sources = [
+    "https://www.licklibrary.com/learn/lessons/avenged-sevenfold/almost-easy",
+    "https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold",
+]
+tips = "Record each harmony line on its own track."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.1 }
+level_db = 1.0
+
+[[part]]
+id = "solo"
+name = "Main solo"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "No source describes the gear of the solo. A hot humbucker, a boost and the album's Bogner amp are our guess."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-high-gain", gain = 7.3, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.22, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.11 }
+level_db = 1.5
+
+[[part]]
+id = "lo-fi"
+name = "Narrow, filtered guitar"
+player = "Zacky Vengeance"
+role = "texture"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "On a later tour Zacky Vengeance used an Ibanez LF7 lo-fi filter for this song only, as a rig rundown shows. We copy the thin sound with equaliser bands; whether the pedal is on the record is not known."
+sources = ["https://www.premierguitar.com/articles/19927-rig-rundown-avenged-sevenfolds-synyster-gates-zacky-vengeance-and-johnny-christ"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "us-high-gain", gain = 5.5, bass = 2.0, middle = 7.0, treble = 5.0, presence = 4.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -14.0, q = 0.5 },
+    { freq_hz = 1200.0, gain_db = 6.0, q = 0.9 },
+    { freq_hz = 5000.0, gain_db = -12.0, q = 0.5 },
+]
+level_db = -1.0

@@ -1,0 +1,80 @@
+schema = 1
+
+[song]
+title = "Crazy Train"
+artist = "Ozzy Osbourne"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff, centre guitar"
+player = "Randy Rhoads"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "1974 Les Paul Custom, MXR Distortion+ with little drive and full output, a ten-band EQ pushed around 500 Hz, and a 100-watt Marshall with 4x12 cabinets, per Guitar World."
+sources = [
+    "https://www.guitarworld.com/features/randy-rhoads-crazy-train-tone-secrets",
+    "https://guitarworld.com/features/max-norman-randy-rhoads",
+]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.5, level = 8.5 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 3.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 500.0, gain_db = 4.0, q = 0.8 },
+    { freq_hz = 4500.0, gain_db = 1.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-sides"
+name = "Doubled rhythm at the sides"
+player = "Randy Rhoads"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same rig, doubled left and right. Guitar World reports a pitch-shift and short-delay thickening from a digital delay at the mix; the chorus block stands in for it."
+sources = [
+    "https://www.guitarworld.com/features/randy-rhoads-crazy-train-tone-secrets",
+    "https://guitarworld.com/features/max-norman-randy-rhoads",
+]
+tips = "Record it twice and pan the takes apart."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.5, level = 8.5 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 3.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 500.0, gain_db = 3.0, q = 0.8 }]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.3 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = -1.0
+
+[[part]]
+id = "solo"
+name = "Solo, triple-tracked"
+player = "Randy Rhoads"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Engineer Max Norman explains that the solos were played three times, one in the centre and two quieter at the sides. The guitar and amp details are Guitar World's."
+sources = [
+    "https://guitarworld.com/features/max-norman-randy-rhoads",
+    "https://www.guitarworld.com/features/randy-rhoads-crazy-train-tone-secrets",
+]
+tips = "Record three takes; keep the side takes lower."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.5, level = 8.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 3.0, middle = 6.5, treble = 7.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 600.0, gain_db = 4.0, q = 0.8 }]
+delay = { kind = "analog", time_ms = 330.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.14 }
+level_db = 1.5

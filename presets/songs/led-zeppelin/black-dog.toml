@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Black Dog"
+artist = "Led Zeppelin"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff, three layered takes"
+player = "Jimmy Page"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Les Paul straight into the desk with no amp: an overdriven mic preamp and two 1176 limiters in series, recorded three times, as engineer Andy Johns told it. Page also confirms the desk distortion."
+sources = [
+    "https://www.musicradar.com/news/the-making-of-led-zep-iv-jimmy-page-andy-johns",
+    "https://www.guitarplayer.com/music/jimmy-page-on-led-zeppelins-black-dog",
+]
+tips = "Record it three times: left, right and centre."
+
+[part.chain]
+comp = { sustain = 8.0, level_db = 3.0 }
+drive = { model = "transparent-overdrive", drive = 7.0, tone = 5.0, level = 7.0 }
+amp = { model = "direct", gain = 8.5, bass = 6.0, middle = 6.5, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 120.0, gain_db = 2.0, q = 0.8 },
+    { freq_hz = 900.0, gain_db = 2.0, q = 0.8 },
+    { freq_hz = 5000.0, gain_db = -6.0, q = 0.7 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Jimmy Page"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Our sources describe the riff, not the solo, so this whole chain is a guess: a Les Paul, a loud British amp and a slight rotary swirl."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "rotary", rate_hz = 5.5, depth = 2.5, mix = 0.2 }
+reverb = { kind = "room", decay_s = 1.1, mix = 0.14 }
+level_db = 1.0

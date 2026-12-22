@@ -1,0 +1,31 @@
+schema = 1
+
+[song]
+title = "Rumble"
+artist = "Link Wray"
+year = 1958
+tuning = "E standard"
+
+[[part]]
+id = "guitar"
+name = "Main guitar"
+player = "Link Wray"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "1953 Les Paul into a small Premier amp with tremolo whose speakers were pierced on purpose. Accounts differ on which speakers were damaged, and the exact amp model is an identification by others."
+sources = [
+    "https://guitarworld.com/features/link-wray-rumble-legacy",
+    "https://www.guitarplayer.com/guitarists/behind-rumble-link-wray-s-rock-and-roll-revolution-distortion-and-jimmy-page",
+    "https://www.sfomuseum.org/exhibitions/surfs-up-instrumental-rock/gallery",
+    "https://en.wikipedia.org/wiki/Rumble_(instrumental)",
+]
+tips = "Let the chords ring; bring up the tremolo towards the end."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 2.5, tone = 4.5, level = 5.0 }
+amp = { model = "us-tweed", gain = 7.0, bass = 5.0, middle = 6.0, treble = 5.5, presence = 5.0, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 12.0 }
+mod = { kind = "tremolo", rate_hz = 4.8, depth = 5.0, mix = 0.55 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.14 }
+level_db = 0.0

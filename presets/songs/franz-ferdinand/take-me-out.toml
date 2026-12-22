@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Take Me Out"
+artist = "Franz Ferdinand"
+year = 2004
+tuning = "E standard"
+
+[[part]]
+id = "guitar-1"
+name = "Guitar 1 (main riffs)"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Producer Tore Johansson says nearly all guitars of the album went through Alex Kapranos's old Selmer amp, with echoes added at the mix of this song. Which guitar was used is disputed."
+sources = ["https://www.soundonsound.com/people/recording-franz-ferdinand"]
+tips = "Tight down-strokes."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 6.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 140.0, feedback = 0.15, mix = 0.12 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "guitar-2"
+name = "Guitar 2 (chops and answers)"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Alex Kapranos and Nick McCarthy shared the same Selmer amp and swapped rhythm and lead roles. The pickup type is our choice for contrast."
+sources = ["https://www.soundonsound.com/people/recording-franz-ferdinand"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 5.5, bass = 4.0, middle = 6.0, treble = 7.0, presence = 6.0, master = 6.5 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 140.0, feedback = 0.15, mix = 0.12 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

@@ -1,0 +1,67 @@
+schema = 1
+
+[song]
+title = "Everlong"
+artist = "Foo Fighters"
+year = 1997
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Opening and verse riff"
+player = "Dave Grohl"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Dave Grohl's Gibson Trini Lopez and a Fender Tone Master head, which carried most of his guitars on the album according to his guitar technician's notes. We use a lead-type amp at low gain."
+sources = [
+    "https://guitar.com/features/artist-rigs/the-guitar-gear-used-on-the-foo-fighters-the-colour-and-the-shape",
+    "https://www.guitarchalk.com/amp-settings-everlong-foo-fighters/",
+]
+tips = "Turn the guitar's volume down for the riff and up again for the chorus."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "us-lead", gain = 4.5, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Loud chorus guitars"
+player = "Dave Grohl"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gibson Trini Lopez and Fender Tone Master head as on the rest of the album, with more gain. An amp-settings guide names a Mesa/Boogie 4x12 as the cabinet."
+sources = [
+    "https://guitar.com/features/artist-rigs/the-guitar-gear-used-on-the-foo-fighters-the-colour-and-the-shape",
+    "https://www.guitarchalk.com/amp-settings-everlong-foo-fighters/",
+]
+tips = "Constant sixteenth-note strumming. Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.0, middle = 5.5, treble = 6.2, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 400.0, gain_db = -1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.04 }
+level_db = 0.0
+
+[[part]]
+id = "overdub"
+name = "High overdubbed line"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "No source describes the quieter overdubs behind the verse. A softer tone with some echo is our guess."
+sources = ["https://guitar.com/features/artist-rigs/the-guitar-gear-used-on-the-foo-fighters-the-colour-and-the-shape"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 4.0, middle = 5.5, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "analog", time_ms = 330.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = -1.0

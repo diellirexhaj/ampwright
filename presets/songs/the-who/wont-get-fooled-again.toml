@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Won't Get Fooled Again"
+artist = "The Who"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Electric power chords"
+player = "Pete Townshend"
+role = "rhythm"
+target_pickup = "filtertron-bridge"
+confidence = "reported"
+gear = "1959 Gretsch 6120, bridge pickup, through an Edwards volume pedal into a 1959 tweed Fender Bandmaster with three 10-inch speakers, turned up, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-pete-townshends-tone-on-the-whos-wont-get-fooled-again"]
+tips = "Big open chords; let the amp do the sustaining."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.5, bass = 4.0, middle = 6.0, treble = 6.0, presence = 4.5, master = 7.0 }
+cab = { model = "4x10-tweed", mic = "condenser", distance_cm = 20.0 }
+eq = [{ freq_hz = 6000.0, gain_db = -1.5, q = 0.7 }]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "fills"
+name = "Lead fills and breaks"
+player = "Pete Townshend"
+role = "lead"
+target_pickup = "filtertron-bridge"
+confidence = "reported"
+gear = "The same Gretsch and Bandmaster pairing with the guitar wide open; Guitar World covers one rig for the whole song."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-pete-townshends-tone-on-the-whos-wont-get-fooled-again"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.5, bass = 3.5, middle = 6.5, treble = 6.5, presence = 5.0, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.14 }
+level_db = 1.0

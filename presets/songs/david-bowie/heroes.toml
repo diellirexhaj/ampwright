@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "“Heroes”"
+artist = "David Bowie"
+year = 1977
+tuning = "E standard"
+
+[[part]]
+id = "feedback"
+name = "Sustained feedback lead"
+player = "Robert Fripp"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Robert Fripp found the notes by standing at measured distances from the amp, while Brian Eno treated the signal with an EMS synth; three takes run together, per producer Tony Visconti. No amp is named."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-david-bowie-heroes"]
+tips = "Real feedback needs volume; a compressor and long notes come closest at home."
+
+[part.chain]
+comp = { sustain = 8.0, level_db = 2.0 }
+drive = { model = "big-fuzz", drive = 7.5, tone = 4.0, level = 6.0 }
+amp = { model = "brit-loud-clean", gain = 6.0, bass = 5.0, middle = 6.5, treble = 5.0, presence = 4.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 1000.0, gain_db = 2.5, q = 0.8 },
+    { freq_hz = 5000.0, gain_db = -4.0, q = 0.7 },
+]
+mod = { kind = "flanger", rate_hz = 0.15, depth = 3.0, mix = 0.2 }
+delay = { kind = "tape", time_ms = 480.0, feedback = 0.45, mix = 0.25 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.25 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Funk-influenced riff and rhythm"
+player = "Carlos Alomar"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Carlos Alomar played the riff and rhythm part, according to Visconti; the gear is not described and is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-david-bowie-heroes"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.5, bass = 4.0, middle = 5.5, treble = 6.5, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "phaser", rate_hz = 0.4, depth = 3.0, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.12 }
+level_db = 0.0

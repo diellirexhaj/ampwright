@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Alive"
+artist = "Pearl Jam"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and rhythm"
+player = "Stone Gossard"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Stone Gossard played Les Pauls in the band's early days, according to gear listings for the album. The amp is not confirmed, so a British master-volume head is our choice."
+sources = ["https://equipboard.com/albums/pearl-jam-ten"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 6.0, bass = 5.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Closing solo"
+player = "Mike McCready"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Reissue Stratocaster, Tube Screamer and JCM800 according to a Premier Guitar episode with Mike McCready; a fan guide names an original 1960 Strat instead."
+sources = ["https://www.premierguitar.com/podcast/shred-with-shifty/pearl-jams-mike-mccready-comes-alive"]
+tips = "Switch between neck and bridge pickup during the solo."
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 6.0, tone = 6.0, level = 6.5 }
+amp = { model = "brit-800", gain = 6.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.18 }
+level_db = 1.5

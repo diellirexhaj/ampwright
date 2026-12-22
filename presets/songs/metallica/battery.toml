@@ -1,0 +1,76 @@
+schema = 1
+
+[song]
+title = "Battery"
+artist = "Metallica"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "acoustic-intro"
+name = "Layered acoustic intro"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Producer Flemming Rasmussen remembers a great number of guitars stacked for this acoustic introduction. The instruments are not named, so body and room settings are ours."
+sources = [
+    "https://musicradar.com/news/guitars/the-making-of-metallicas-master-of-puppets-635250",
+    "https://en.wikipedia.org/wiki/Battery_(song)",
+]
+tips = "Record every line of the harmony on its own track, and double each one."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Fast main riff"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The album's rhythm sound: Hetfield's Gibson Explorer into a Mesa/Boogie Mark IIC+ used as a preamp, a Marshall power section and an equaliser in the amp's loop, as the producer explains."
+sources = [
+    "https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets",
+    "https://www.mixonline.com/recording/classic-tracks/classic-track-master-of-puppets-metallica",
+]
+tips = "Double it left and right. The middle control stays low."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 3.5, middle = 3.0, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 3.0, q = 1.0 },
+    { freq_hz = 750.0, gain_db = -5.0, q = 0.9 },
+    { freq_hz = 3500.0, gain_db = 2.5, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Tube Screamer and wah into combined Boogie and Marshall heads, recorded in short sections, is how the producer describes Hammett's fast solos on this album. The automatic wah stands in for the pedal."
+sources = ["https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets"]
+tips = "With your own wah pedal in front, switch the wah block off."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "auto", freq_hz = 1500.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-lead", gain = 7.5, bass = 4.0, middle = 6.5, treble = 6.5, presence = 6.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.08 }
+level_db = 1.5

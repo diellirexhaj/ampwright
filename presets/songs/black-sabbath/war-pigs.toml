@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "War Pigs"
+artist = "Black Sabbath"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Opening chords and main riffs"
+player = "Tony Iommi"
+role = "riff"
+target_pickup = "p90-neck"
+confidence = "documented"
+gear = "Tony Iommi is quoted that he basically used a Gibson SG and a Laney amp on this album. The article gives him the upper pickup for riffs and a treble booster in front of the amp."
+sources = ["https://www.thomannmusic.com/blog/gear/hit-the-tone-black-sabbaths-paranoid/"]
+tips = "Let the chords ring; the gaps belong to the drums and the voice."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "treble-boost", drive = 6.3, tone = 4.5, level = 6.8 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 2.0, middle = 8.0, treble = 6.5, presence = 6.2, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solos"
+player = "Tony Iommi"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Gibson SG, treble booster and Laney amp, as Tony Iommi and an article about the album describe. According to the article he switched to the treble pickup for solos."
+sources = ["https://www.thomannmusic.com/blog/gear/hit-the-tone-black-sabbaths-paranoid/"]
+tips = "Play it twice for a thicker sound."
+
+[part.chain]
+gate = { threshold_db = -59.0 }
+drive = { model = "treble-boost", drive = 7.3, tone = 5.0, level = 7.3 }
+amp = { model = "brit-plexi", gain = 8.8, bass = 2.5, middle = 8.0, treble = 6.5, presence = 6.2, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.0

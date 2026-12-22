@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "Revolution"
+artist = "The Beatles"
+year = 1968
+tuning = "E standard"
+
+[[part]]
+id = "fuzz-1"
+name = "Distorted guitar 1"
+player = "John Lennon"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Plugged straight into the mixing desk, overloading two preamps in a row, as engineer Geoff Emerick described. Lennon's Epiphone Casino is the usual account."
+sources = [
+    "https://www.guitarworld.com/artists/hear-beatles-isolated-revolution-guitar-track",
+    "https://www.sweetwater.com/insync/say-revolution/",
+    "https://beatlesbible.com/1968/07/10/recording-revolution",
+]
+tips = "Guitar volume full; the harsh edge is the point."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 8.5, tone = 7.5, level = 7.0 }
+amp = { model = "direct", gain = 9.5, bass = 4.0, middle = 6.5, treble = 8.0, presence = 6.0, master = 6.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 150.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = 3.0, q = 0.8 },
+    { freq_hz = 9000.0, gain_db = -5.0, q = 0.7 },
+]
+level_db = 0.0
+
+[[part]]
+id = "fuzz-2"
+name = "Distorted guitar 2"
+player = "George Harrison"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Harrison's guitar went through the same overloaded desk path. Sources disagree on whether it was an SG or a Les Paul."
+sources = [
+    "https://www.guitarworld.com/artists/hear-beatles-isolated-revolution-guitar-track",
+    "https://www.sweetwater.com/insync/say-revolution/",
+    "https://beatlesbible.com/1968/07/10/recording-revolution",
+]
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 8.0, tone = 6.5, level = 7.0 }
+amp = { model = "direct", gain = 9.5, bass = 4.5, middle = 6.5, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 150.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 1800.0, gain_db = 2.0, q = 0.8 },
+    { freq_hz = 8500.0, gain_db = -5.0, q = 0.7 },
+]
+level_db = 0.0

@@ -1,0 +1,204 @@
+schema = 1
+
+[song]
+title = "Hotel California"
+artist = "Eagles"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "intro-12-string-mic"
+name = "Intro 12-string, miked acoustic (centre)"
+player = "Don Felder"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+capo = 7
+confidence = "documented"
+gear = "Takamine 12-string acoustic, miked and placed in the centre, according to Felder. The producer says he normally used Neumann KM84 small condensers on acoustics."
+sources = [
+    "https://www.guitarworld.com/artists/dear-guitar-hero-don-felder-answers-readers-questions-about-gear-eagles-and-more",
+    "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
+    "https://www.soundonsound.com/techniques/classic-tracks-eagles-hotel-california",
+]
+tips = "Capo on fret 7, 12-string if you have one. This is half of the intro; layer it with the swirling amp part."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "direct", gain = 1.5, bass = 4.0, middle = 4.5, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 180.0, gain_db = -2.0, q = 1.0 },
+    { freq_hz = 7500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "intro-12-string-swirl"
+name = "Intro 12-string, swirling amps (left and right)"
+player = "Don Felder"
+role = "acoustic"
+target_pickup = "single-coil-neck"
+capo = 7
+confidence = "documented"
+gear = "DeArmond soundhole pickup on the same 12-string, sent through an Echoplex and a Leslie and miked in stereo, says Felder. Producer Bill Szymczyk instead remembers a pair of small Orange amps miked in stereo."
+sources = [
+    "https://www.guitarworld.com/artists/dear-guitar-hero-don-felder-answers-readers-questions-about-gear-eagles-and-more",
+    "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
+    "https://www.musicradar.com/artists/don-felder-eagles-why-he-needed-to-mod-his-doubleneck-for-hotel",
+]
+tips = "Capo on fret 7. Blend it under the miked acoustic part, not on its own."
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.0, treble = 6.0, presence = 4.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 15.0 }
+eq = [{ freq_hz = 250.0, gain_db = -2.0, q = 0.9 }]
+mod = { kind = "rotary", rate_hz = 0.9, depth = 5.0, mix = 0.55 }
+delay = { kind = "tape", time_ms = 405.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = -1.0
+
+[[part]]
+id = "reggae-rhythm"
+name = "Verse reggae chop"
+player = "Glenn Frey"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+gear = "Producer Bill Szymczyk remembers Frey playing the reggae style rhythm on the basic track. His guitar and amp are not documented, so this short, clean single-coil sound is our guess."
+sources = ["https://www.mixonline.com/recording/classic-tracks/classic-tracks-the-eagles-hotel-california"]
+tips = "Short muted chops on the upbeats."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 3.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "chorus-chords"
+name = "Chorus sustained chords"
+role = "rhythm"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+gear = "Felder says he and Walsh added the chorus guitars after the basic track and that his main sound was a Les Paul into a tweed Deluxe. Which guitar plays these chords is not documented; the setting is our guess."
+sources = ["https://www.musicradar.com/artists/don-felder-eagles-why-he-needed-to-mod-his-doubleneck-for-hotel"]
+tips = "Let the chords ring and keep the guitar volume around 7."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 5.0, bass = 3.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "verse-fills"
+name = "Verse and chorus answer fills"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Short lead phrases between the vocal lines. Felder recalls 13 or 14 guitar parts on the track, but not the gear of each fill; this is a cleaner version of his documented Les Paul and tweed Deluxe sound, as a guess."
+sources = ["https://www.musicradar.com/artists/don-felder-eagles-why-he-needed-to-mod-his-doubleneck-for-hotel"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 5.5, bass = 3.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 405.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "lead-1"
+name = "Lead 1, opens the solo (Les Paul)"
+player = "Don Felder"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "1959 Les Paul straight into a loud narrow-panel 1950s Fender tweed Deluxe. Felder says no other effects in one interview and mentions an Echoplex in others, so the echo is kept low."
+sources = [
+    "https://www.guitarworld.com/artists/dear-guitar-hero-don-felder-answers-readers-questions-about-gear-eagles-and-more",
+    "https://www.musicradar.com/news/guitars/interview-don-felder-on-the-eagles-classic-song-hotel-california-557397",
+    "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
+]
+tips = "Sing the bends slowly; roll the guitar tone back a little if your humbucker is bright."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.0, bass = 3.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 800.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 4500.0, gain_db = -1.5, q = 0.8 },
+]
+delay = { kind = "tape", time_ms = 405.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "lead-2"
+name = "Lead 2, the answering phrases (Telecaster)"
+player = "Joe Walsh"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Walsh and Felder both say Walsh used a Telecaster so it would contrast with the Les Paul. Walsh thinks the amp was a Roland Cube, but Felder does not remember it, so treat the amp side as uncertain."
+sources = [
+    "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
+    "https://www.guitarworld.com/artists/dear-guitar-hero-don-felder-answers-readers-questions-about-gear-eagles-and-more",
+]
+tips = "Dig in with the pick close to the bridge for the snappier answer to lead 1."
+
+[part.chain]
+drive = { model = "clean-boost", drive = 4.0, tone = 5.0, level = 5.5 }
+amp = { model = "us-clean", gain = 7.0, bass = 3.5, middle = 6.5, treble = 5.5, presence = 5.0, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 1200.0, gain_db = 2.0, q = 0.9 }]
+delay = { kind = "tape", time_ms = 405.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "harmony-1"
+name = "Closing harmony section, Les Paul side"
+player = "Don Felder"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The ending arpeggios were worked out as two-guitar harmonies by Felder and Walsh during the overdubs. This keeps Felder's Les Paul and tweed Deluxe sound, slightly cleaner; who takes which line is not stated."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-eagles-hotel-california",
+    "https://www.guitarworld.com/artists/dear-guitar-hero-don-felder-answers-readers-questions-about-gear-eagles-and-more",
+]
+tips = "Keep picking even so the two parts lock together."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 0.5 }
+amp = { model = "us-tweed", gain = 7.0, bass = 3.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 405.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "harmony-2"
+name = "Closing harmony section, Telecaster side"
+player = "Joe Walsh"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Second voice of the ending, with Walsh's Telecaster sound. The guitar choice is confirmed by both players; the amp is uncertain (see lead 2)."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-eagles-hotel-california",
+    "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
+]
+tips = "Set it a little quieter than harmony 1."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 0.5 }
+drive = { model = "clean-boost", drive = 3.5, tone = 5.0, level = 5.5 }
+amp = { model = "us-clean", gain = 6.5, bass = 3.5, middle = 6.5, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [{ freq_hz = 1200.0, gain_db = 1.5, q = 0.9 }]
+delay = { kind = "tape", time_ms = 405.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.14 }
+level_db = 0.0

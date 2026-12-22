@@ -1,0 +1,55 @@
+schema = 1
+
+[song]
+title = "Money for Nothing"
+artist = "Dire Straits"
+year = 1985
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main fingerpicked riff"
+player = "Mark Knopfler"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Les Paul Junior into a Laney amp, played with the fingers. Producer Neil Dorfsman says the odd tone was an accident of mic placement, one mic pointing at the floor; a half-open wah is also part of the story."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-dire-straits-money-nothing",
+    "https://www.guitarplayer.com/news/classic-tones-money-for-nothing-dire-straits",
+]
+tips = "No pick; pluck the strings with thumb and fingers."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+wah = { mode = "cocked", freq_hz = 950.0 }
+amp = { model = "brit-800", gain = 6.5, bass = 4.0, middle = 7.0, treble = 5.0, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 350.0, gain_db = -3.0, q = 0.9 },
+    { freq_hz = 1100.0, gain_db = 3.0, q = 1.0 },
+    { freq_hz = 5500.0, gain_db = -3.0, q = 0.7 },
+]
+level_db = 0.0
+
+[[part]]
+id = "riff-double"
+name = "Riff double and answers"
+player = "Mark Knopfler"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Dorfsman compiled the riff from five or six passes and added a double in places, same guitar and amp. A second mic distance is used here to separate the layer."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-dire-straits-money-nothing"]
+tips = "Pan it away from the main riff."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+wah = { mode = "cocked", freq_hz = 800.0 }
+amp = { model = "brit-800", gain = 6.0, bass = 4.0, middle = 6.5, treble = 5.0, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 1000.0, gain_db = 2.5, q = 1.0 },
+]
+level_db = -2.0

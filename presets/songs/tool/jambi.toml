@@ -1,0 +1,65 @@
+schema = 1
+
+[song]
+title = "Jambi"
+artist = "Tool"
+year = 2006
+tuning = "Drop D"
+
+[[part]]
+id = "rhythm-diezel"
+name = "Rhythm, high-gain head"
+player = "Adam Jones"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "1978 Les Paul Custom with a Duncan JB, bridge pickup only, into a Diezel VH4 with the middle on 10 and moderate gain, one of three amps in the blend, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-adam-jones-guitar-tone-on-tools-jambi"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "us-high-gain", gain = 5.0, bass = 7.0, middle = 9.0, treble = 7.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-marshall"
+name = "Rhythm, British bass head"
+player = "Adam Jones"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The same guitar into a 1976 Marshall Super Bass with the bass off and the middle on 10. Blend it under the high-gain layer."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-adam-jones-guitar-tone-on-tools-jambi"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 1.5, middle = 10.0, treble = 3.5, presence = 4.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = -2.0
+
+[[part]]
+id = "talk-box"
+name = "Talk-box solo"
+player = "Adam Jones"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A Heil talk box plays the instrumental section. We have no talk-box block; a slowly moving wah and a mid peak stand in for it."
+sources = [
+    "https://www.guitarworld.com/artists/the-secrets-behind-adam-jones-guitar-tone-on-tools-jambi",
+    "https://musicradar.com/news/adam-jones-tool-jambi-talk-box",
+]
+tips = "Put a real talk box or a wah pedal in front if you have one."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "auto", freq_hz = 900.0 }
+amp = { model = "us-high-gain", gain = 5.5, bass = 4.5, middle = 9.0, treble = 6.0, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 900.0, gain_db = 4.0, q = 1.2 },
+    { freq_hz = 4500.0, gain_db = -4.0, q = 0.8 },
+]
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.2, mix = 0.1 }
+level_db = 1.0

@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "You Really Got Me"
+artist = "The Kinks"
+year = 1964
+tuning = "E standard"
+reference_hz = 461.0
+
+[[part]]
+id = "riff"
+name = "Distorted riff"
+player = "Dave Davies"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Harmony Meteor hollowbody into a tiny Elpico amp with a slashed speaker cone, feeding a Vox AC30, as Dave Davies tells it; producer Shel Talmy adds a limiter."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-kinks-you-really-got-me",
+    "https://www.guitarworld.com/artists/guitarists/dave-davies-on-how-to-slash-an-amp",
+]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+drive = { model = "round-fuzz", drive = 6.0, tone = 5.5, level = 6.0 }
+amp = { model = "brit-chime", gain = 7.0, bass = 4.5, middle = 7.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 12.0 }
+eq = [
+    { freq_hz = 800.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 6000.0, gain_db = -4.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Dave Davies"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Dave Davies played the solo with the same guitar and slashed-speaker amp; a long-lived rumour that a session player did it has been denied by that player."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-kinks-you-really-got-me",
+    "https://www.guitarworld.com/artists/guitarists/dave-davies-on-how-to-slash-an-amp",
+]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+drive = { model = "round-fuzz", drive = 7.0, tone = 6.0, level = 6.5 }
+amp = { model = "brit-chime", gain = 7.5, bass = 4.0, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 12.0 }
+eq = [
+    { freq_hz = 1000.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 6000.0, gain_db = -3.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 1.0

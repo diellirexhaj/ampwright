@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Supersonic"
+artist = "Oasis"
+year = 1994
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Lead riff and solo"
+player = "Noel Gallagher"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Epiphone Les Paul, everything on 10, into a small WEM Dominator combo turned full up, per Guitar World. A second unison take was slightly detuned with the tape speed."
+sources = ["https://guitarworld.com/features/noel-gallagher-oasis-supersonic"]
+tips = "Double the riff; the second take is a touch out of tune on purpose."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 9.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 9.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.3, depth = 2.5, mix = 0.25 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.2 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Barre-chord rhythm"
+player = "Paul “Bonehead” Arthurs"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Paul Arthurs with a Gibson SG into a Marshall JCM900 half stack, per Guitar World."
+sources = ["https://guitarworld.com/features/noel-gallagher-oasis-supersonic"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 7.0, bass = 5.5, middle = 6.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 0.0

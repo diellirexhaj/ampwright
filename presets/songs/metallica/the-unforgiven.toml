@@ -1,0 +1,99 @@
+schema = 1
+
+[song]
+title = "The Unforgiven"
+artist = "Metallica"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "classical"
+name = "Nylon-string guitar"
+player = "James Hetfield"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "Hetfield plays a classical guitar on this song. Its maker is not named in our source, so a warm body sound with the top end rolled off is our setting."
+sources = ["https://en.wikipedia.org/wiki/The_Unforgiven_(song)"]
+tips = "Use your fingers and a nylon-string guitar if you have one."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 5.0, middle = 5.0, treble = 4.5, presence = 4.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "ribbon", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -1.5, q = 0.9 },
+    { freq_hz = 5000.0, gain_db = -2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.17 }
+level_db = 0.0
+
+[[part]]
+id = "verse-rhythm"
+name = "Distorted verse guitar"
+player = "James Hetfield"
+role = "rhythm"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "The song turns the usual pattern around, with heavy verses and gentle choruses. Hetfield's album rig was an ESP Explorer type with EMG pickups into a Mesa/Boogie Mark II."
+sources = [
+    "https://en.wikipedia.org/wiki/The_Unforgiven_(song)",
+    "https://www.guitarworld.com/features/metallica-the-black-album",
+]
+tips = "Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.0, level = 7.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.5, middle = 4.0, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.5, q = 1.0 },
+    { freq_hz = 500.0, gain_db = -2.5, q = 0.9 },
+    { freq_hz = 5000.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "chorus-clean"
+name = "Clean chorus guitar"
+player = "Kirk Hammett"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Kirk Hammett's clean sound here was a white 1963 Stratocaster with an Echoplex tape delay, according to an article about the album. The clean Fender type matches the amp he names for clean parts."
+sources = [
+    "https://www.guitarworld.com/features/metallica-the-black-album",
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+]
+tips = "Let the strings ring into each other."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.8, bass = 4.0, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 420.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Hammett improvised this solo in the studio. For the album he used a preamp and power amp rig together with two Marshalls, and an ESP or a 1989 Les Paul Custom for leads."
+sources = [
+    "https://en.wikipedia.org/wiki/The_Unforgiven_(song)",
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 7.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.3, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.13 }
+level_db = 1.5

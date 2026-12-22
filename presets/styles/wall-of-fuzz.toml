@@ -1,0 +1,23 @@
+schema = 1
+
+[tone]
+name = "Wall of fuzz"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A sustaining fuzz into a loud clean amp."
+
+[[part]]
+id = "main"
+name = "Fuzz rhythm and lead"
+role = "riff"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "More middle on the amp helps it to be heard in a band."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "big-fuzz", drive = 6.5, tone = 4.5, level = 5.5 }
+amp = { model = "brit-loud-clean", gain = 4.0, bass = 5.0, middle = 6.5, treble = 5.0, presence = 4.5, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

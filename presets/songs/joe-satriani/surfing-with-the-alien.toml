@@ -1,0 +1,55 @@
+schema = 1
+
+[song]
+title = "Surfing with the Alien"
+artist = "Joe Satriani"
+year = 1987
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+player = "Joe Satriani"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Strat-style parts guitar for the rhythm track, per Guitar World. Accounts of the album also mention a Boss DS-1 and a Roland JC-120, but not clearly for this part."
+sources = [
+    "https://guitarworld.com/artists/the-secrets-behind-joe-satrianis-tone-on-surfing-with-the-alien",
+    "https://www.vintageguitar.com/40628/pop-n-hiss-joe-satrianis-surfing-with-the-alien",
+    "https://www.guitarplayer.com/players/joe-satriani-reflects-on-20-years-of-surfing-with-the-alien",
+]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.5, level = 6.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = -1.0
+
+[[part]]
+id = "lead"
+name = "Lead melody and solos"
+player = "Joe Satriani"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Kramer Pacer with a Duncan JB, a wah, a Chandler Tube Driver and an early-seventies Marshall Super Lead, as Satriani has described; an Eventide harmoniser adds a slightly detuned copy, for which the chorus is a stand-in."
+sources = [
+    "https://guitarworld.com/artists/the-secrets-behind-joe-satrianis-tone-on-surfing-with-the-alien",
+    "https://www.vintageguitar.com/40628/pop-n-hiss-joe-satrianis-surfing-with-the-alien",
+    "https://www.guitarplayer.com/players/joe-satriani-reflects-on-20-years-of-surfing-with-the-alien",
+]
+tips = "Rock a real wah through the melody if you have one."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "auto", freq_hz = 1400.0 }
+drive = { model = "green-overdrive", drive = 6.0, tone = 6.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 3.5, middle = 8.0, treble = 6.0, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.3, depth = 3.0, mix = 0.3 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.0

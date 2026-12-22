@@ -1,0 +1,162 @@
+schema = 1
+
+[song]
+title = "Bohemian Rhapsody"
+artist = "Queen"
+year = 1975
+tuning = "E standard"
+
+[[part]]
+id = "ballad-clean"
+name = "Ballad clean guitar under the piano"
+player = "Brian May"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "Home-made Red Special with the neck and middle pickups in phase, according to Guitar World's pickup guide. The amp for this part is not named; his Vox AC30 with the guitar volume turned down is assumed."
+sources = [
+    "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul",
+    "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour",
+]
+tips = "Use the neck and middle pickups together and turn the guitar volume down to about 4."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 3.5, bass = 4.0, middle = 5.0, treble = 5.5, presence = 4.0, master = 5.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 20.0 }
+mod = { kind = "phaser", rate_hz = 0.25, depth = 3.0, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "ballad-drive"
+name = "Second verse, driven chords and swells"
+player = "Brian May"
+role = "rhythm"
+target_pickup = "single-coil-hot-middle-bridge"
+confidence = "reported"
+gear = "Red Special, treble booster and Vox AC30: May calls these three the core of his tone and says almost every pickup setting was used somewhere on this song. The bridge and middle choice here is ours."
+sources = [
+    "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour",
+    "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul",
+]
+tips = "Let the chords bloom; guitar volume around 7."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.5, tone = 5.5, level = 5.5 }
+amp = { model = "brit-chime", gain = 7.0, bass = 4.5, middle = 5.5, treble = 5.5, presence = 4.0, master = 6.5 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Guitar solo before the opera section"
+player = "Brian May"
+role = "lead"
+target_pickup = "single-coil-neck-middle"
+pickup_phase = "out"
+confidence = "documented"
+gear = "May explains that the neck and middle pickups are set against each other (out of phase), so mostly upper harmonics remain, into a treble booster and a Vox AC30. Guitar World's pickup guide says the same."
+sources = [
+    "https://www.guitarworld.com/features/brian-may-bohemian-rhapsody-tv-presenter",
+    "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour",
+    "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul",
+]
+tips = "Neck and middle pickups together. He picks with a coin or his fingers."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.0, tone = 6.0, level = 6.5 }
+amp = { model = "brit-chime", gain = 9.0, bass = 4.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 60.0, feedback = 0.0, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "heavy-riff"
+name = "Hard rock section, main riff"
+player = "Brian May"
+role = "riff"
+target_pickup = "single-coil-hot-middle-bridge"
+confidence = "documented"
+gear = "Red Special, treble booster and loud Vox AC30s, played live in the studio; May says the riff itself came from Freddie Mercury. The bridge plus middle pickup choice is our guess from his usual riff setting."
+sources = [
+    "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour",
+    "https://brianmay.com/brian-news/2021/01/brian-may-total-guitar-feature/",
+    "https://www.soundonsound.com/people/roy-thomas-baker-gary-langan-making-queens-bohemian-rhapsody",
+]
+tips = "Guitar volume full. Double-track it: the record stacks and orchestrates the guitars."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-chime", gain = 9.5, bass = 4.5, middle = 6.0, treble = 5.5, presence = 5.0, master = 8.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 12.0 }
+eq = [{ freq_hz = 900.0, gain_db = 1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "run-overdubs"
+name = "Fast panned runs after the riff"
+player = "Brian May"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "estimated"
+gear = "Several guitar lines jump between the speakers, each with a different colour. May says he used nearly all his settings but does not list them, so this brighter bridge pickup version of his AC30 sound is a guess."
+sources = [
+    "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour",
+    "https://rosetta.to/u/rickbeato/what-makes-this-song-great-bohemian-rhapsody-queen-feat-brian-may",
+]
+tips = "Change the pickup setting for each pass and pan them apart."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.5, tone = 6.5, level = 7.0 }
+amp = { model = "brit-chime", gain = 9.0, bass = 3.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [{ freq_hz = 1500.0, gain_db = 2.5, q = 1.0 }]
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "outro-choir"
+name = "Outro harmony guitars"
+player = "Brian May"
+role = "texture"
+target_pickup = "single-coil-hot-neck"
+confidence = "estimated"
+gear = "Layered, almost string-like guitars. Producer Roy Thomas Baker recalls trying a tiny 3-watt amp built by John Deacon with a treble booster in these sessions, but sources disagree on where it was used, so this small-amp sound is a guess."
+sources = [
+    "https://www.soundonsound.com/people/roy-thomas-baker-gary-langan-making-queens-bohemian-rhapsody",
+    "https://rosetta.to/u/rickbeato/what-makes-this-song-great-bohemian-rhapsody-queen-feat-brian-may",
+]
+tips = "Record two or three harmony lines, each as its own track."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.0, tone = 4.5, level = 6.0 }
+amp = { model = "solid-state-clean", gain = 7.5, bass = 3.5, middle = 7.0, treble = 4.0, presence = 3.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 150.0, gain_db = -5.0, q = 0.7 },
+    { freq_hz = 900.0, gain_db = 3.0, q = 0.8 },
+    { freq_hz = 4000.0, gain_db = -5.0, q = 0.7 },
+]
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "outro-clean"
+name = "Outro soft closing phrases"
+player = "Brian May"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+gear = "Quiet guitar with the piano at the end. The setting is not documented; May says the ending uses another sound than the riff, so this is a guess: Red Special with the volume down into a clean Vox AC30."
+sources = ["https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour"]
+tips = "Guitar volume about 3 to 4, fingers instead of a pick."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 4.0, bass = 4.0, middle = 5.0, treble = 5.0, presence = 4.0, master = 5.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 20.0 }
+mod = { kind = "phaser", rate_hz = 0.2, depth = 3.0, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 2.4, mix = 0.22 }
+level_db = 0.0

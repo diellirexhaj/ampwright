@@ -1,0 +1,23 @@
+schema = 1
+
+[tone]
+name = "Blues lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A tweed combo pushed by a mild overdrive."
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Roll the tone knob back a little for a rounder attack."
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 3.5, tone = 5.0, level = 6.0 }
+amp = { model = "us-tweed", gain = 5.5, bass = 4.0, middle = 6.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 320.0, feedback = 0.18, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0

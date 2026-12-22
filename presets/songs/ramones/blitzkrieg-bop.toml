@@ -1,0 +1,28 @@
+schema = 1
+
+[song]
+title = "Blitzkrieg Bop"
+artist = "Ramones"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "guitar"
+name = "Down-stroke guitar"
+player = "Johnny Ramone"
+role = "rhythm"
+target_pickup = "single-coil-hot-bridge"
+confidence = "documented"
+gear = "Mosrite into Marshall stacks spread over several rooms, blended and layered into one guitar sound, as producer Craig Leon explains. Guitar model and amp are for the album as a whole."
+sources = [
+    "https://vintageking.com/blog/the-making-of-the-ramones-ramones/",
+    "https://en.wikipedia.org/wiki/Ramones_(album)",
+]
+tips = "Down-strokes only, full barre chords. On the stereo mix the guitar sits on the right."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 7.0, treble = 7.0, presence = 6.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 12.0 }
+eq = [{ freq_hz = 1200.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.16 }
+level_db = 0.0

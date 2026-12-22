@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "Everybody Wants Some!!"
+artist = "Van Halen"
+year = 1980
+tuning = "Eb standard"
+
+[[part]]
+id = "intro"
+name = "Intro rhythm with phaser"
+player = "Eddie Van Halen"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Home-built guitar with a PAF-type humbucker at the bridge into a 1968 Marshall Super Lead with everything up, run from a Variac at about 90 volts, plus an MXR Phase 90 at a slow setting, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-eddie-van-halens-guitar-tone-on-everybody-wants-some"]
+tips = "Guitar volume 10, bridge pickup."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 9.0, bass = 6.0, middle = 7.0, treble = 7.0, presence = 6.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "phaser", rate_hz = 0.35, depth = 5.0, mix = 0.45 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Verse and chorus rhythm"
+player = "Eddie Van Halen"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same guitar, Variac-fed Super Lead and greenback 4x12, with one close dynamic mic and one room mic at Sunset Sound. The phaser is only on for some choruses."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-eddie-van-halens-guitar-tone-on-everybody-wants-some"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 9.0, bass = 6.0, middle = 7.0, treble = 7.0, presence = 6.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Eddie Van Halen"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same rig as the rhythm part with the Phase 90 switched on again, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-eddie-van-halens-guitar-tone-on-everybody-wants-some"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 9.5, bass = 6.0, middle = 7.5, treble = 7.0, presence = 6.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "phaser", rate_hz = 0.35, depth = 5.0, mix = 0.45 }
+reverb = { kind = "room", decay_s = 1.1, mix = 0.16 }
+level_db = 1.0

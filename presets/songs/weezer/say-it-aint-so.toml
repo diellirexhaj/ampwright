@@ -1,0 +1,64 @@
+schema = 1
+
+[song]
+title = "Say It Ain't So"
+artist = "Weezer"
+year = 1994
+tuning = "Eb standard"
+
+[[part]]
+id = "verse"
+name = "Clean verse"
+role = "clean"
+target_pickup = "p90-neck"
+confidence = "estimated"
+gear = "The clean guitar is not covered by our sources. A Gibson with P-90 pickups from the album's guitar pool and a dry American amp are our guess."
+sources = [
+    "https://www.musicradar.com/news/i-never-would-have-seen-that-and-im-really-grateful-to-him-for-that-rivers-cuomo-reveals-how-the-cars-ric-ocasek-dramatically-changed-his-guitar-tone-for-weezers-blue-album",
+    "https://en.wikipedia.org/wiki/Weezer_(Blue_Album)",
+]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 5.5, presence = 4.5, master = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Heavy chorus"
+player = "Rivers Cuomo"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Cuomo says producer Ric Ocasek lent him fifties Les Paul Junior and Special guitars and moved him to the bridge pickup for the album. The Mesa/Boogie comes from a gear listing."
+sources = [
+    "https://www.musicradar.com/news/i-never-would-have-seen-that-and-im-really-grateful-to-him-for-that-rivers-cuomo-reveals-how-the-cars-ric-ocasek-dramatically-changed-his-guitar-tone-for-weezers-blue-album",
+    "https://equipboard.com/albums/weezer-weezer",
+]
+tips = "All downstrokes, no reverb; that was a house rule of the album."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.5, middle = 5.5, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Rivers Cuomo"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Same guitars and amp family as the chorus; the session accounts do not single out the solo."
+sources = [
+    "https://www.musicradar.com/news/i-never-would-have-seen-that-and-im-really-grateful-to-him-for-that-rivers-cuomo-reveals-how-the-cars-ric-ocasek-dramatically-changed-his-guitar-tone-for-weezers-blue-album",
+    "https://equipboard.com/albums/weezer-weezer",
+]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = 1.5

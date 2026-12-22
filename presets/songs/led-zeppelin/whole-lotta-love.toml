@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Whole Lotta Love"
+artist = "Led Zeppelin"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Jimmy Page"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Page says he used solid-state Vox Super Beatle amps with Rickenbacker Transonic cabinets. The Les Paul is the usual account, and Guitar World thinks a fuzz pedal is likely."
+sources = [
+    "https://www.guitarworld.com/news/jimmy-page-reveals-the-amp-he-really-used-to-record-whole-lotta-love",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 4.0, tone = 5.0, level = 6.0 }
+amp = { model = "solid-state-clean", gain = 7.0, bass = 6.0, middle = 7.0, treble = 5.5, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 25.0 }
+eq = [{ freq_hz = 400.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo breaks"
+player = "Jimmy Page"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The article on the riff does not say what the solo breaks used. A Les Paul, more gain and a half-open wah position is our guess."
+
+[part.chain]
+wah = { mode = "cocked", freq_hz = 1100.0 }
+drive = { model = "round-fuzz", drive = 5.5, tone = 5.5, level = 6.5 }
+amp = { model = "solid-state-clean", gain = 7.5, bass = 5.0, middle = 7.5, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.14 }
+level_db = 1.5

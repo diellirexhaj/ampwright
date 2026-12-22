@@ -1,0 +1,33 @@
+schema = 1
+
+[song]
+title = "Down with the Sickness"
+artist = "Disturbed"
+year = 2000
+tuning = "Drop C#"
+
+[[part]]
+id = "riff"
+name = "Main riff and choruses"
+player = "Dan Donegan"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Dan Donegan played Gibson Les Paul Standards and SGs on the album, and a gear database gives his 2000 rig a Mesa/Boogie Triple Rectifier. The settings are ours."
+sources = [
+    "https://en.wikipedia.org/wiki/Dan_Donegan",
+    "https://equipboard.com/dan-donegan",
+]
+tips = "Short, dry chugs. The silence between them is part of the riff."
+
+[part.chain]
+# Estimated: short times, because this riff lives from dead stops.
+gate = { threshold_db = -44.0, hold_ms = 12.0, release_ms = 10.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 6.0, middle = 4.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0

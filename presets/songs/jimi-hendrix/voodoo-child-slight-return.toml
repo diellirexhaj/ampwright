@@ -1,0 +1,73 @@
+schema = 1
+
+[song]
+title = "Voodoo Child (Slight Return)"
+artist = "The Jimi Hendrix Experience"
+year = 1968
+tuning = "Eb standard"
+reference_hz = 437.0
+
+[[part]]
+id = "wah-intro"
+name = "Wah intro"
+player = "Jimi Hendrix"
+role = "riff"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Stratocaster, wah pedal and Marshall, as articles about the song describe. The scratched, muted strings need a wah that follows the foot, so the automatic wah is only a stand-in."
+sources = [
+    "https://www.loudersound.com/music/tracks-singles/jimi-hendrix-voodoo-chile-slight-return",
+    "https://www.guitarchalk.com/amp-settings-voodoo-child-slight-return-jimi-hendrix/",
+]
+tips = "With your own wah pedal in front, switch the wah block off."
+
+[part.chain]
+wah = { mode = "auto", freq_hz = 1100.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 4.5, middle = 6.0, treble = 6.5, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff and verses"
+player = "Jimi Hendrix"
+role = "riff"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Stratocaster with a Fuzz Face into a loud Marshall, from an amp-settings guide and a history of the song. Pickup position and knob values are our choice."
+sources = [
+    "https://www.guitarchalk.com/amp-settings-voodoo-child-slight-return-jimi-hendrix/",
+    "https://www.loudersound.com/music/tracks-singles/jimi-hendrix-voodoo-chile-slight-return",
+]
+tips = "Roll the guitar's volume back a little to clean up the fuzz."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 6.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.5, middle = 6.0, treble = 6.3, presence = 6.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solos"
+player = "Jimi Hendrix"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Stratocaster, Fuzz Face, wah pedal and Marshall, as an amp-settings guide and a history of the song list them. The settings are our own."
+sources = [
+    "https://www.guitarchalk.com/amp-settings-voodoo-child-slight-return-jimi-hendrix/",
+    "https://www.loudersound.com/music/tracks-singles/jimi-hendrix-voodoo-chile-slight-return",
+]
+tips = "With your own wah pedal in front, switch the wah block off."
+
+[part.chain]
+wah = { mode = "auto", freq_hz = 1200.0 }
+drive = { model = "round-fuzz", drive = 7.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 6.3, treble = 6.5, presence = 6.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 140.0, feedback = 0.1, mix = 0.08 }
+reverb = { kind = "room", decay_s = 1.1, mix = 0.15 }
+level_db = 1.0

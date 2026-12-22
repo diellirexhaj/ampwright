@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Only Shallow"
+artist = "My Bloody Valentine"
+year = 1991
+tuning = "E B E F# B E"
+
+[[part]]
+id = "riff"
+name = "Bending main riff, layered"
+player = "Kevin Shields"
+role = "riff"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Offset Fender with a loose tremolo arm held while strumming; two amps with tremolo faced each other with one mic between, and the riff was layered four times, as Kevin Shields explains."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-my-bloody-valentine-only-shallow"]
+tips = "Hold the tremolo arm while you strum. The string notes come from a community tuning list, not from the band."
+
+[part.chain]
+drive = { model = "big-fuzz", drive = 6.5, tone = 5.5, level = 6.0 }
+amp = { model = "us-clean", gain = 8.0, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 8.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 30.0 }
+mod = { kind = "tremolo", rate_hz = 5.5, depth = 3.5, mix = 0.4 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "overdub"
+name = "Reverse-reverb overdub"
+player = "Kevin Shields"
+role = "texture"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Tremolo overdubs were sampled, reversed and raised an octave, and a rack reverse reverb was used without any dry signal. We have no reverse effect, so this is a long, dark wash instead."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-my-bloody-valentine-only-shallow"]
+tips = "Fade each chord in with the volume knob."
+
+[part.chain]
+drive = { model = "big-fuzz", drive = 5.0, tone = 4.0, level = 6.0 }
+amp = { model = "brit-chime", gain = 6.0, bass = 5.0, middle = 5.5, treble = 5.5, presence = 4.5, master = 6.5 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 20.0 }
+mod = { kind = "vibrato", rate_hz = 0.8, depth = 4.5, mix = 0.6 }
+reverb = { kind = "hall", decay_s = 3.5, mix = 0.6 }
+level_db = -2.0

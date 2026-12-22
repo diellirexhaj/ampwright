@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Start Me Up"
+artist = "The Rolling Stones"
+year = 1981
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Keith Richards"
+role = "riff"
+target_pickup = "single-coil-bridge"
+tuning = "Open G"
+confidence = "documented"
+gear = "Engineer Chris Kimsey lists Les Paul Juniors and Telecasters for Richards, Mesa/Boogie combos in booths and valve condensers compressed at the desk. He does not say which guitar played the riff; the Telecaster is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-rolling-stones-start-me"]
+tips = "Open G with the lowest string removed."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-lead", gain = 3.5, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "second-guitar"
+name = "Second guitar"
+player = "Ron Wood"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Ron Wood, also through a Mesa/Boogie in its own booth, with a Stratocaster, a Zemaitis or a B-Bender Telecaster according to Kimsey."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-rolling-stones-start-me"]
+tips = "The source does not give his tuning; we assume standard."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-lead", gain = 3.5, bass = 4.5, middle = 5.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = -1.0

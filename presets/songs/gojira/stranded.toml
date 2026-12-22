@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Stranded"
+artist = "Gojira"
+year = 2016
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Joe Duplantier"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Joe Duplantier recorded this album with his signature Charvel, an EVH 5150 III and a single SM57, and a DigiTech Whammy supplies the pitch jumps. Our pitch block cannot jump in time, so this tone leaves them out."
+sources = ["https://musicradar.com/news/guitars/gojiras-joe-duplantier-talks-magma-guitar-gear-and-building-his-new-york-studio-641577"]
+tips = "Use your own Whammy pedal in front for the jumps."
+
+[part.chain]
+gate = { threshold_db = -46.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 5.0, middle = 5.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "chorus-telecaster"
+name = "Telecaster layer in the chorus"
+player = "Joe Duplantier"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "He layered a Telecaster under the choruses and kept the whole album to two guitars at most, he explains. Lower gain for this layer is our setting."
+sources = ["https://musicradar.com/news/guitars/gojiras-joe-duplantier-talks-magma-guitar-gear-and-building-his-new-york-studio-641577"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "us-high-gain", gain = 5.0, bass = 4.5, middle = 5.8, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 300.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = -1.5

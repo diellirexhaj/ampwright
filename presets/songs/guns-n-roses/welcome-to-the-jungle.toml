@@ -1,0 +1,77 @@
+schema = 1
+
+[song]
+title = "Welcome to the Jungle"
+artist = "Guns N' Roses"
+year = 1987
+tuning = "Eb standard"
+
+[[part]]
+id = "intro"
+name = "Echo intro"
+player = "Slash"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Les Paul copy built by Kris Derrig with Alnico II pickups, a modified 1977 Super Lead and a rack delay at 318 ms with about 30 percent feedback, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction"]
+tips = "Play the short phrases in time with the repeats."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 5.0, middle = 7.5, treble = 6.5, presence = 6.5, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 318.0, feedback = 0.3, mix = 0.4 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "main-riff"
+name = "Main riff and verse"
+player = "Slash"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same Les Paul copy and modified Super Lead into Vintage 30 speakers, with the delay off. For the quiet middle section he turned the guitar down instead of changing the amp, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 5.0, middle = 7.5, treble = 6.5, presence = 6.5, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "second-guitar"
+name = "Second guitar"
+player = "Izzy Stradlin"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Izzy Stradlin's track is thinner and less driven. Gear pages list a hollowbody and several amps for the album, but nothing for this song, so the setting is a guess."
+sources = ["https://equipboard.com/pros/izzy-stradlin"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 5.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = -1.0
+
+[[part]]
+id = "solo"
+name = "Solo and slide accents"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same guitar and amp with a 425 ms delay and a second rack unit set to a plate reverb, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+amp = { model = "brit-plexi", gain = 9.0, bass = 5.0, middle = 8.0, treble = 6.5, presence = 6.5, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 425.0, feedback = 0.25, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.16 }
+level_db = 1.5

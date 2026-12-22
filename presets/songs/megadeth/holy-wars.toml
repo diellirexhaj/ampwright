@@ -1,0 +1,55 @@
+schema = 1
+
+[song]
+title = "Holy Wars... The Punishment Due"
+artist = "Megadeth"
+year = 1990
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Main riffs"
+player = "Dave Mustaine"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Jackson King V with a Duncan Jeff Beck-type humbucker into a three-channel tube preamp designed by Reinhold Bogner, per gear listings for the album."
+sources = [
+    "https://www.musicradar.com/totalguitar/megadeth-interview-monster-riffs-week-280473",
+    "https://equipboard.com/albums/megadeth-rust-in-peace",
+    "https://en.wikipedia.org/wiki/Rust_in_Peace",
+]
+tips = "Strict alternate picking and a hard palm mute."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+amp = { model = "brit-800", gain = 8.5, bass = 5.0, middle = 5.0, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 500.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead-friedman"
+name = "Marty Friedman's lead sound"
+player = "Marty Friedman"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Gear listings give him the same type of Bogner-designed preamp for this album as Mustaine; his guitar and power amp are not covered, and which of the solos are his is left open here."
+sources = [
+    "https://www.musicradar.com/totalguitar/megadeth-interview-monster-riffs-week-280473",
+    "https://equipboard.com/albums/megadeth-rust-in-peace",
+    "https://en.wikipedia.org/wiki/Rust_in_Peace",
+]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "us-lead", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5

@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Gimme Shelter"
+artist = "The Rolling Stones"
+year = 1969
+tuning = "Open E"
+
+[[part]]
+id = "intro"
+name = "Intro and chord guitar"
+player = "Keith Richards"
+role = "riff"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "A borrowed Maton hollowbody that fell apart at the end of the take. The amp and its tremolo are not confirmed in our sources, so both are our reading of the part."
+sources = [
+    "https://maton.com.au/?p=633",
+    "https://www.guitarworld.com/features/keith-richards-a-life-in-guitars",
+    "https://guitarworld.com/artists/keith-richards-isolated-guitar-gimme-shelter-rolling-stones",
+]
+tips = "Open E tuning; pick lightly and let the tremolo do the work."
+
+[part.chain]
+amp = { model = "us-clean", gain = 5.5, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+mod = { kind = "tremolo", rate_hz = 5.2, depth = 5.5, mix = 0.6 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead lines"
+player = "Keith Richards"
+role = "lead"
+target_pickup = "single-coil-bridge"
+tuning = "E standard"
+confidence = "estimated"
+gear = "Richards played the leads too, but gear and take are not described. More drive and no tremolo is our guess."
+
+[part.chain]
+amp = { model = "us-clean", gain = 8.0, bass = 4.0, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 1.3, mix = 0.16 }
+level_db = 1.0

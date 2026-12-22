@@ -1,0 +1,132 @@
+schema = 1
+
+[song]
+title = "Fade to Black"
+artist = "Metallica"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "acoustic"
+name = "Acoustic intro and verse guitar"
+player = "James Hetfield"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Hetfield plays the acoustic guitar on this song, as he explains in a song-by-song interview. The model is not given; body, microphone and room are our settings."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+tips = "A real acoustic guitar with a microphone will always be closer."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "intro-solo"
+name = "First solo over the acoustic intro"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Hammett used the neck pickup of his Flying V with the wah pedal parked fully in its up position, and doubled this solo. We read that as the dark end of the pedal. He recorded the album with Marshalls."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+tips = "Play it twice for the doubled sound."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "cocked", freq_hz = 750.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 6.5, bass = 4.5, middle = 6.5, treble = 5.8, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "analog", time_ms = 380.0, feedback = 0.22, mix = 0.13 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.17 }
+level_db = 1.0
+
+[[part]]
+id = "clean"
+name = "Clean arpeggios behind the verses"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Both guitarists played clean arpeggios behind the verses, according to the interview. The clean amp is not named, so a clean solid-state type with light chorus is our choice."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+tips = "Two takes, one per side."
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 3.5, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.17 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Heavy rhythm guitars"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Producer Flemming Rasmussen describes two cabinets with close and room microphones for this album. A JCM800 with a Tube Screamer in front is how a magazine article explains the sound."
+sources = [
+    "https://tapeop.com/interviews/172/flemming-rasmussen-riding-the-sweet-silence",
+    "https://musicradar.com/news/metallica-fan-recreates-james-hetfields-ride-the-lightning-guitar-tone-with-a-marshall-jcm-800-and-tube-screamer",
+]
+tips = "Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -51.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 5.0, treble = 6.8, presence = 6.0, master = 6.3 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 2.5, q = 1.0 },
+    { freq_hz = 600.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "harmony-lead"
+name = "Harmonised middle solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Hammett says that the middle solo is harmonised. Flying V and Marshall type as on the rest of the album; gain and echo are our settings."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+tips = "Record each harmony line on its own track."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.2, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "analog", time_ms = 360.0, feedback = 0.2, mix = 0.11 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "outro-solo"
+name = "Long closing solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "This solo is not doubled, unlike the first one, according to Hammett. Flying V and boosted Marshall type; the bridge pickup and the echo are our choice."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 6.0, level = 7.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "analog", time_ms = 400.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.13 }
+level_db = 1.5

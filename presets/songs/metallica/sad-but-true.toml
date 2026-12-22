@@ -1,0 +1,65 @@
+schema = 1
+
+[song]
+title = "Sad But True"
+artist = "Metallica"
+year = 1991
+tuning = "D standard"
+
+[[part]]
+id = "rhythm"
+name = "Main riff"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "ESP Explorer-style guitar with an EMG 81, a Mesa/Boogie Mark II with the 750 Hz slider down, blended with a modified JCM800 and other heads into Vintage 30 cabinets, with rack EQ, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/secrets-behind-metallica-sad-but-true"]
+tips = "Tuned down a whole step."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.0, middle = 3.0, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 850.0, gain_db = -3.5, q = 0.9 },
+    { freq_hz = 4500.0, gain_db = 2.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "baritone"
+name = "Baritone layer under the riff"
+role = "riff"
+target_pickup = "lipstick-bridge"
+confidence = "reported"
+gear = "Copy of a Danelectro Longhorn baritone, bridge pickup, tuned an octave below the main guitar. Its amp is not listed, so the amp side is ours."
+sources = ["https://www.guitarworld.com/gear/secrets-behind-metallica-sad-but-true"]
+tips = "On a normal guitar, play it low on the neck and mix it quietly."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-800", gain = 5.0, bass = 5.5, middle = 5.5, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 6.0 }
+level_db = -3.0
+
+[[part]]
+id = "solo"
+name = "Solo with wah"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "Hammett's album setup: EMG guitar, Bradshaw preamp with Marshalls for the top end, Vox wah. Not confirmed for this single solo."
+sources = ["https://www.guitarworld.com/gw-archive/metallicas-james-hetfield-and-kirk-hammett-talk-guitar-solos-and-gear-1991-guitar-world-interview"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "auto", freq_hz = 1200.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 6.0, level = 6.5 }
+amp = { model = "us-lead", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 1.5

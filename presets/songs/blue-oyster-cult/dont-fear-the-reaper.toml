@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "(Don't Fear) The Reaper"
+artist = "Blue Öyster Cult"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Picked main riff"
+player = "Buck Dharma"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gibson ES-175, bridge pickup, into a Music Man 410-65 combo at a clean-ish setting, miked from a distance, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-the-guitar-tone-on-blue-oyster-cults-dont-fear-the-reaper"]
+
+[part.chain]
+amp = { model = "us-clean", gain = 4.5, bass = 3.0, middle = 7.5, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "4x10-tweed", mic = "condenser", distance_cm = 40.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Middle section solo"
+player = "Buck Dharma"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gibson SG Standard with hot magnets into the same Music Man with volume and master up, plate reverb and a subtle echo made with a four-track machine, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-the-guitar-tone-on-blue-oyster-cults-dont-fear-the-reaper"]
+tips = "Move closer to the speaker for feedback."
+
+[part.chain]
+drive = { model = "clean-boost", drive = 4.0, tone = 6.0, level = 6.0 }
+amp = { model = "us-clean", gain = 7.5, bass = 4.0, middle = 7.5, treble = 7.0, presence = 5.5, master = 8.0 }
+cab = { model = "4x10-tweed", mic = "condenser", distance_cm = 25.0 }
+delay = { kind = "tape", time_ms = 180.0, feedback = 0.3, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.18 }
+level_db = 1.0

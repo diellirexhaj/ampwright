@@ -1,0 +1,17 @@
+[package]
+name = "ampwright-presets"
+description = "Preset files of the Ampwright guitar amp: format, validation, search and the built-in library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ampwright-engine = { path = "../engine" }
+toml = "1.2.3"
+zip = { version = "9.10.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

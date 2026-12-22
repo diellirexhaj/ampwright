@@ -1,0 +1,70 @@
+schema = 1
+
+[song]
+title = "Anarchy in the U.K."
+artist = "Sex Pistols"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-1"
+name = "Rhythm track 1"
+player = "Steve Jones"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Engineer Bill Price recalls a Fender Twin with a condenser and a dynamic mic close up and many overdubs. Guitar World adds a 1974 Les Paul Custom, the amp nearly flat out and a Phase 90 on the rhythm tracks."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-sex-pistols-anarchy-uk",
+    "https://www.guitarworld.com/features/the-secrets-behind-steve-jones-tone-on-the-sex-pistols-anarchy-in-the-uk",
+]
+tips = "All downstrokes, bridge pickup, volume full."
+
+[part.chain]
+amp = { model = "us-clean", gain = 10.0, bass = 7.5, middle = 9.5, treble = 8.5, presence = 6.0, master = 9.5 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 15.0 }
+eq = [{ freq_hz = 700.0, gain_db = 2.0, q = 0.8 }]
+mod = { kind = "phaser", rate_hz = 0.35, depth = 3.5, mix = 0.3 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-2"
+name = "Rhythm track 2"
+player = "Steve Jones"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "A second pass of almost the same part, slightly loose against the first. Same guitar and Fender Twin; the condenser view of the same speaker is used for contrast."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-sex-pistols-anarchy-uk",
+    "https://www.guitarworld.com/features/the-secrets-behind-steve-jones-tone-on-the-sex-pistols-anarchy-in-the-uk",
+]
+tips = "Pan against track 1."
+
+[part.chain]
+amp = { model = "us-clean", gain = 10.0, bass = 7.5, middle = 9.5, treble = 8.0, presence = 6.0, master = 9.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+eq = [{ freq_hz = 800.0, gain_db = 2.0, q = 0.8 }]
+mod = { kind = "phaser", rate_hz = 0.3, depth = 3.5, mix = 0.3 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Solo and feedback fills"
+player = "Steve Jones"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Overdubbed accents, solo and feedback with the same Les Paul Custom and loud Twin, per Guitar World."
+sources = [
+    "https://www.guitarworld.com/features/the-secrets-behind-steve-jones-tone-on-the-sex-pistols-anarchy-in-the-uk",
+    "https://www.soundonsound.com/techniques/classic-tracks-sex-pistols-anarchy-uk",
+]
+tips = "Stand close to the speaker for the feedback notes."
+
+[part.chain]
+drive = { model = "clean-boost", drive = 5.0, tone = 5.5, level = 7.0 }
+amp = { model = "us-clean", gain = 10.0, bass = 6.5, middle = 9.5, treble = 8.5, presence = 6.0, master = 9.5 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 1.0

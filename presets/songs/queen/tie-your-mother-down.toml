@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Tie Your Mother Down"
+artist = "Queen"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and rhythm"
+player = "Brian May"
+role = "riff"
+target_pickup = "single-coil-hot-middle-bridge"
+confidence = "reported"
+gear = "Home-made Red Special, bridge and middle pickups in phase, treble booster flat out into the normal channel of a Vox AC30 on 10, guitar volume about half for the rhythm, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-brian-mays-guitar-sound-on-queens-tie-your-mother-down"]
+tips = "Turn the guitar down to about 5 and hit the strings hard."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 7.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-chime", gain = 8.0, bass = 5.0, middle = 6.5, treble = 6.0, presence = 6.5, master = 9.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo and slide lines"
+player = "Brian May"
+role = "lead"
+target_pickup = "single-coil-hot-middle-bridge"
+confidence = "reported"
+gear = "Same guitar, booster and AC30 with the guitar volume at 8 to 10; part of the lead is played with a slide."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-brian-mays-guitar-sound-on-queens-tie-your-mother-down"]
+tips = "Guitar volume 8 to 10."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 9.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-chime", gain = 9.0, bass = 5.0, middle = 7.0, treble = 6.0, presence = 6.0, master = 9.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 420.0, feedback = 0.2, mix = 0.08 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.12 }
+level_db = 1.0

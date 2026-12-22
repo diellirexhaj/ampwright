@@ -1,0 +1,29 @@
+schema = 1
+
+[song]
+title = "Do I Wanna Know?"
+artist = "Arctic Monkeys"
+year = 2013
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Alex Turner"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "The riff was written on a Vox Starstream 12-string. A gear database adds a valve distortion pedal and a Gretsch reverb and tremolo unit from his rig. No source we read names the amp on the record, so that is our choice."
+sources = [
+    "https://www.musicradar.com/artists/how-arctic-monkeys-created-their-biggest-ever-single-inspired-by-r-and-b-and-hip-hop-grooves-i-feel-like-that-song-was-a-ghost-within-the-walls-of-this-old-guitar-that-i-bought",
+    "https://equipboard.com/albums/arctic-monkeys-do-i-wanna-know",
+]
+tips = "An electric 12-string helps; on six strings add a quiet octave double."
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 6.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-tweed", gain = 6.5, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "vibrato", rate_hz = 4.2, depth = 1.5, mix = 0.3 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0

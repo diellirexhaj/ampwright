@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Where the Streets Have No Name"
+artist = "U2"
+year = 1987
+tuning = "E standard"
+
+[[part]]
+id = "arpeggio"
+name = "Echo arpeggio"
+player = "The Edge"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "1973 Stratocaster with a DiMarzio FS-1 at the bridge into Vox AC30s, with a dotted-eighth delay of about 350 ms. Sources name three different delay units."
+sources = [
+    "https://www.pressreader.com/australia/total-guitar/20181019/282093457714242",
+    "https://articles.boss.info/patch-work-where-the-streets-have-no-name-by-u2/",
+    "https://www.gearnews.com/tc-electronic-2290-the-u2-delay-studio/",
+    "https://www.premierguitar.com/electric-etudes-u2s-the-edge",
+]
+tips = "Play straight sixteenths; the repeats fill the gaps."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 4.5, bass = 4.0, middle = 5.0, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 2.0, mix = 0.15 }
+delay = { kind = "digital", time_ms = 357.0, feedback = 0.42, mix = 0.42 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "verse-rhythm"
+name = "Verse and chorus drive"
+player = "The Edge"
+role = "rhythm"
+target_pickup = "single-coil-hot-bridge"
+confidence = "estimated"
+gear = "The strummed parts are not covered separately by our sources. The same guitar and amp with a harder pick attack is a guess."
+sources = ["https://www.pressreader.com/australia/total-guitar/20181019/282093457714242"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 6.0, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "digital", time_ms = 357.0, feedback = 0.3, mix = 0.22 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.12 }
+level_db = 0.0

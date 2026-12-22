@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Otherside"
+artist = "Red Hot Chili Peppers"
+year = 1999
+tuning = "E standard"
+
+[[part]]
+id = "main"
+name = "Verse and chorus guitar"
+player = "John Frusciante"
+role = "clean"
+target_pickup = "filtertron-neck"
+confidence = "documented"
+gear = "Gretsch White Falcon into a Fender Showman and a Marshall 4x12, by Frusciante's account; sources differ on the year of the guitar."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciante-californication-rig/"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.5, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "bridge-solo"
+name = "Breakdown and solo"
+player = "John Frusciante"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "1961 SG-shaped Les Paul Custom into a cranked JCM800, per a 1999 interview quoted by Ground Guitar."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciante-californication-rig/"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 7.0, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.0

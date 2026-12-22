@@ -1,0 +1,23 @@
+schema = 1
+
+[tone]
+name = "Wide high gain"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A thick, scooped rectifier-style tone for low tunings."
+
+[[part]]
+id = "main"
+name = "Heavy rhythm"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Less gain than you expect stays clearer on low strings."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 0.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 5.5, middle = 4.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [{ freq_hz = 110.0, gain_db = 1.5, q = 0.9 }, { freq_hz = 6500.0, gain_db = -3.0, q = 0.8 }]
+level_db = 0.0

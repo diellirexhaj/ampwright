@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Every Breath You Take"
+artist = "The Police"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "arpeggio"
+name = "Muted arpeggio"
+player = "Andy Summers"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Telecaster, Strat and Gibson 335 were all used, into a Roland JC-120 with the chorus always on; one speaker is dry and the other chorused, each miked and panned, according to the Sound on Sound piece with producer Hugh Padgham."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-police-every-breath-you-take"]
+tips = "Palm-mute lightly and keep every note even."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 5.5, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 4.5, mix = 0.5 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "synth-layer"
+name = "Guitar synth swells"
+player = "Andy Summers"
+role = "texture"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Roland guitar synths split to two 100-watt Marshalls with 4x12 cabinets, according to Sound on Sound. This app has no synth, so the preset only gives the driven, swelling guitar layer."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-police-every-breath-you-take"]
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 0.0 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 5.0, middle = 5.5, treble = 5.0, presence = 4.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 5.0, mix = 0.5 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.3 }
+level_db = -3.0

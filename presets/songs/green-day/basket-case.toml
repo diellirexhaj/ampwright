@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Basket Case"
+artist = "Green Day"
+year = 1994
+tuning = "Eb standard"
+
+[[part]]
+id = "rhythm-left"
+name = "Rhythm left (and intro)"
+player = "Billie Joe Armstrong"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Strat-style Fernandes with a Duncan JB into a modified 1971 Super Lead, per producer Rob Cavallo; two close mics plus a distant condenser, per engineer Neill King."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-green-day-basket-case",
+    "https://www.guitarworld.com/gear/guitar-amp-heads/the-real-story-behind-green-days-iconic-dookie-tone",
+]
+tips = "Palm-mute the intro and tune down a half step."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-right"
+name = "Rhythm right"
+player = "Billie Joe Armstrong"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "A second take of the same part on the other side, sometimes with a third, pushed one in the choruses. Same guitar and modified Super Lead; a wider mic position separates the takes."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-green-day-basket-case",
+    "https://www.guitarworld.com/gear/guitar-amp-heads/the-real-story-behind-green-days-iconic-dookie-tone",
+]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0

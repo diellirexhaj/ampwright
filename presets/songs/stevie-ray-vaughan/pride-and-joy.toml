@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Pride and Joy"
+artist = "Stevie Ray Vaughan"
+year = 1983
+tuning = "Eb standard"
+
+[[part]]
+id = "rhythm"
+name = "Shuffle rhythm, verses and first solo"
+player = "Stevie Ray Vaughan"
+role = "rhythm"
+target_pickup = "single-coil-middle"
+confidence = "reported"
+gear = "Old Stratocaster with heavy strings on the middle pickup, a Fender Vibroverb at 6 and a borrowed Dumble with a 4x12, per Guitar World; the engineer confirms the Dumble. Tuned down a half step."
+sources = [
+    "https://www.guitarworld.com/artists/tonal-recall-part-1",
+    "https://www.guitarworld.com/features/stevie-ray-vaughan-producer-richard-mullen",
+]
+tips = "Middle pickup, hard picking, muted strings raked on every beat."
+
+[part.chain]
+amp = { model = "us-clean", gain = 6.5, bass = 4.5, middle = 4.5, treble = 5.5, presence = 4.5, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo-2"
+name = "Second solo and outro"
+player = "Stevie Ray Vaughan"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Neck pickup with an Ibanez Tube Screamer as a boost, drive low and level almost full, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/tonal-recall-part-1"]
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 2.5, tone = 4.0, level = 8.5 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.5, middle = 4.5, treble = 5.5, presence = 4.5, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 1.0

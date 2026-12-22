@@ -1,0 +1,105 @@
+schema = 1
+
+[song]
+title = "Cemetery Gates"
+artist = "Pantera"
+year = 1990
+tuning = "E standard"
+reference_hz = 434.0
+
+[[part]]
+id = "acoustic"
+name = "Acoustic intro"
+player = "Rex Brown"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "An encyclopedia article credits the bass player, Rex Brown, with the acoustic guitar and the piano on this song. Body, microphone and room are our settings."
+sources = ["https://en.wikipedia.org/wiki/Cemetery_Gates_(Pantera_song)"]
+tips = "A real acoustic guitar with a microphone will always be closer."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.17 }
+level_db = 0.0
+
+[[part]]
+id = "clean-lead"
+name = "Quiet lead over the acoustic guitar"
+player = "Dimebag Darrell"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "No source describes the soft lead sound in the first part. The neck pickup with less distortion and a long echo is our guess."
+sources = ["https://en.wikipedia.org/wiki/Cemetery_Gates_(Pantera_song)"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.0, level = 6.0 }
+amp = { model = "solid-state-clean", gain = 4.5, bass = 5.0, middle = 6.0, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.25 }
+delay = { kind = "digital", time_ms = 430.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.18 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Heavy rhythm guitars"
+player = "Dimebag Darrell"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Dean ML with a Bill Lawrence pickup into a solid-state Randall with outboard equalisers, from gear articles about this era. A distortion pedal into the clean solid-state amp replaces the Randall."
+sources = [
+    "https://guitarworld.com/features/dimebag-darrells-guitar-gear-everything-you-need-to-nail-the-game-changing-pantera-guitarists-sound",
+    "https://line6.com/tone-templates-diagrams/dimebag-darrell--cowboys-from-hell-tour-rig.html",
+]
+tips = "Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+drive = { model = "hard-distortion", drive = 6.5, tone = 6.5, level = 6.5 }
+amp = { model = "solid-state-clean", gain = 5.0, bass = 6.0, middle = 3.5, treble = 7.0, presence = 6.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -4.5, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 4.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo and closing screams"
+player = "Dimebag Darrell"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Terry Date says that solos were put together from three takes. The gear articles list the Dean, the Randall and an MXR flanger/doubler. At the end the guitar trades high notes with the singer."
+sources = [
+    "https://www.guitarworld.com/music-industry/producers-engineers/terry-date-on-dimebag-darrell-unconventional-approach-to-tone",
+    "https://guitarworld.com/features/dimebag-darrells-guitar-gear-everything-you-need-to-nail-the-game-changing-pantera-guitarists-sound",
+    "https://en.wikipedia.org/wiki/Cemetery_Gates_(Pantera_song)",
+]
+tips = "The closing squeals are harmonics raised with a locking tremolo arm."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 7.5, tone = 6.5, level = 7.0 }
+amp = { model = "solid-state-clean", gain = 5.5, bass = 5.5, middle = 4.8, treble = 7.0, presence = 6.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 500.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = 3.0, q = 0.8 },
+]
+mod = { kind = "flanger", rate_hz = 0.2, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.11 }
+level_db = 1.5

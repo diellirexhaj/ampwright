@@ -1,0 +1,57 @@
+schema = 1
+
+[song]
+title = "Creeping Death"
+artist = "Metallica"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Main riffs"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Hetfield names a Gibson Explorer for this song. Two cabinets with close and room microphones were used on the album; the boosted JCM800 type follows a magazine article about its rhythm sound."
+sources = [
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+    "https://tapeop.com/interviews/172/flemming-rasmussen-riding-the-sweet-silence",
+    "https://musicradar.com/news/metallica-fan-recreates-james-hetfields-ride-the-lightning-guitar-tone-with-a-marshall-jcm-800-and-tube-screamer",
+]
+tips = "Downstrokes throughout. Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -51.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 5.0, treble = 6.8, presence = 6.0, master = 6.3 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 2.5, q = 1.0 },
+    { freq_hz = 600.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Flying V, a Boss distortion pedal, Marshalls and a TC Electronic equaliser, and the solo was double-tracked, says Kirk Hammett. The equaliser settings are ours."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+tips = "Play it twice for the doubled sound."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 6.0, level = 7.0 }
+amp = { model = "brit-800", gain = 7.3, bass = 4.5, middle = 6.3, treble = 6.5, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 800.0, gain_db = 2.0, q = 0.8 },
+    { freq_hz = 3000.0, gain_db = 1.5, q = 0.8 },
+]
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.1 }
+level_db = 1.5

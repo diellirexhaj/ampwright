@@ -1,0 +1,69 @@
+schema = 1
+
+[song]
+title = "Creep"
+artist = "Radiohead"
+year = 1992
+tuning = "E standard"
+
+[[part]]
+id = "arpeggio"
+name = "Clean arpeggios"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "The gear for the clean picking is not documented in our sources. A chiming class A amp with single-coils is a guess."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 3.5, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 2.0, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "crunch"
+name = "Muted stabs and loud chorus"
+player = "Jonny Greenwood"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Telecaster Plus with hot Lace Sensors, Marshall Shred Master and a solid-state Fender Eighty-Five. The stabs are said to have started as an attempt to spoil a quiet song."
+sources = [
+    "https://blog.zzounds.com/2017/11/29/legends-tone-radiohead/",
+    "https://guitar.com/reviews/album/the-genius-of-pablo-honey-by-radiohead/",
+    "https://www.guitarchalk.com/amp-settings-creep-radiohead/",
+]
+tips = "Hit the muted strings hard just before the chorus."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 7.5, tone = 6.5, level = 7.0 }
+amp = { model = "solid-state-clean", gain = 6.0, bass = 5.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.08 }
+level_db = 1.0
+
+[[part]]
+id = "solo"
+name = "High tremolo-picked solo"
+player = "Jonny Greenwood"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "Same Telecaster Plus, distortion pedal and Fender combo, per the gear articles."
+sources = [
+    "https://blog.zzounds.com/2017/11/29/legends-tone-radiohead/",
+    "https://guitar.com/reviews/album/the-genius-of-pablo-honey-by-radiohead/",
+    "https://www.guitarchalk.com/amp-settings-creep-radiohead/",
+]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 7.5, tone = 6.5, level = 7.0 }
+amp = { model = "solid-state-clean", gain = 6.0, bass = 4.5, middle = 7.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 1.5

@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Iron Man"
+artist = "Black Sabbath"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Tony Iommi"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "1965 Gibson SG Special with P-90s, a modified Rangemaster treble booster and a 100-watt Laney Supergroup with treble, middle, presence and gain full and bass off, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/tonal-recall-part-1"]
+tips = "Standard tuning on this album."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "treble-boost", drive = 6.5, tone = 4.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 9.0, bass = 1.5, middle = 8.5, treble = 6.5, presence = 6.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Tony Iommi"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Same SG, booster and Laney rig according to Guitar World's description of the song."
+sources = ["https://www.guitarworld.com/artists/tonal-recall-part-1"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "treble-boost", drive = 7.5, tone = 5.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 9.0, bass = 2.0, middle = 8.5, treble = 6.5, presence = 6.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.0

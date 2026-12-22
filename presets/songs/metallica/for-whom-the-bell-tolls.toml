@@ -1,0 +1,72 @@
+schema = 1
+
+[song]
+title = "For Whom the Bell Tolls"
+artist = "Metallica"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "intro-bass-line"
+name = "Distorted intro line (a bass on the record)"
+player = "Cliff Burton"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "The descending distorted line at the start is Cliff Burton's bass, not a guitar. This fuzzy, dark tone for playing it on a guitar is our guess."
+sources = ["https://en.wikipedia.org/wiki/For_Whom_the_Bell_Tolls_(Metallica_song)"]
+tips = "Play one string at a time and let the fuzz sustain."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "cocked", freq_hz = 900.0 }
+drive = { model = "big-fuzz", drive = 6.0, tone = 5.0, level = 6.0 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 6.0, middle = 6.0, treble = 5.0, presence = 4.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Main riffs and verse chords"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Producer Flemming Rasmussen describes two cabinets with close and room microphones for this album. A magazine article explains the sound with a Marshall JCM800 and a Tube Screamer."
+sources = [
+    "https://tapeop.com/interviews/172/flemming-rasmussen-riding-the-sweet-silence",
+    "https://musicradar.com/news/metallica-fan-recreates-james-hetfields-ride-the-lightning-guitar-tone-with-a-marshall-jcm-800-and-tube-screamer",
+]
+tips = "Slow downstrokes; let the chords ring for their full length."
+
+[part.chain]
+gate = { threshold_db = -51.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 5.0, treble = 6.8, presence = 6.0, master = 6.3 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 2.5, q = 1.0 },
+    { freq_hz = 600.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead lines"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Hammett describes a Flying V, a distortion pedal and Marshalls for another song on this album. That he used them here as well is our guess."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.3, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "analog", time_ms = 350.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 1.0

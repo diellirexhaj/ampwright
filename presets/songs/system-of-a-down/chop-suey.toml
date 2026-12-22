@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Chop Suey!"
+artist = "System of a Down"
+year = 2001
+tuning = "Drop C"
+
+[[part]]
+id = "clean"
+name = "Quiet picking"
+player = "Daron Malakian"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Gear articles mention a delay and a phaser for his clean sounds in general, not for this song. The intro is often played on an acoustic; this clean electric version is a guess."
+sources = ["https://www.gearnews.com/the-guitar-sound-of-chop-suey-guitar/"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.5, middle = 4.5, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+delay = { kind = "digital", time_ms = 240.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "heavy"
+name = "Heavy riffs"
+player = "Daron Malakian"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Ibanez Iceman or a Gibson SG into a 100-watt Marshall Super Lead, with a Mesa/Boogie Rectifier added for the scooped part of the sound. Accounts differ on the exact Marshall."
+sources = [
+    "https://www.gearnews.com/the-guitar-sound-of-chop-suey-guitar/",
+    "https://equipboard.com/albums/system-of-a-down-toxicity",
+]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 6.0, middle = 4.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0

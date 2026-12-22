@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "In the End"
+artist = "Linkin Park"
+year = 2000
+tuning = "Drop C#"
+
+[[part]]
+id = "verse"
+name = "Verse harmonics and picking"
+player = "Brad Delson"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "No source describes the quiet verse guitar. A compressed clean sound with a little delay is a guess."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.0, middle = 4.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+delay = { kind = "digital", time_ms = 285.0, feedback = 0.3, mix = 0.22 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Chorus wall"
+player = "Brad Delson"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "PRS CE24 with DiMarzio humbuckers into a Mesa/Boogie Dual Rectifier, as gear articles report without a studio source."
+sources = ["https://www.gearnews.com/the-sound-of-linkin-park-guitar/"]
+tips = "Play it twice, left and right, with short, even power chords."
+
+[part.chain]
+gate = { threshold_db = -46.0 }
+amp = { model = "us-high-gain", gain = 7.0, bass = 6.0, middle = 4.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0

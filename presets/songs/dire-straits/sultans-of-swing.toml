@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Sultans of Swing"
+artist = "Dire Straits"
+year = 1978
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Lead fills and solos"
+player = "Mark Knopfler"
+role = "lead"
+target_pickup = "single-coil-middle-bridge"
+confidence = "reported"
+gear = "1961 Stratocaster with the switch between bridge and middle, played with the fingers, probably into a brown Fender Vibrolux. Researchers disagree whether that amp is on the album version or only on the single."
+sources = [
+    "https://musicradar.com/news/sultans-of-swing-dire-straits-mark-knopfler",
+    "https://www.groundguitar.com/mark-knopfler-gear/mark-knopflers-fender-vibrolux/",
+    "https://www.guitarchalk.com/amp-settings-sultans-of-swing-dire-straits/",
+]
+tips = "Bridge and middle pickups together, no pick."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.5, bass = 3.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+player = "David Knopfler"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+gear = "The strummed rhythm part under the lead was his brother's job in the band. We found no source for the gear, so a plain clean single-coil sound is our guess."
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.0, treble = 5.5, presence = 4.5, master = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = -1.0

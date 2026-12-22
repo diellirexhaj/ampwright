@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Killing in the Name"
+artist = "Rage Against the Machine"
+year = 1992
+tuning = "Drop D"
+
+[[part]]
+id = "main"
+name = "Main riffs"
+player = "Tom Morello"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Telecaster into a 50-watt JCM800 with a Peavey 4x12. The gear article lists amp settings, bass and middle on 10 among them, and our knobs are close to those; it names both a Telecaster and a Les Paul for this song."
+sources = [
+    "https://killerguitarrigs.com/rage-against-the-machine-debut-guitar-gear/",
+    "https://guitarworld.com/news/turns-out-tom-morello-used-a-les-paul-on-rage-against-the-machines-debut-album",
+]
+tips = "Use the clean gaps: mute with both hands."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 8.5, middle = 9.5, treble = 7.0, presence = 1.5, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "backing"
+name = "Les Paul backing track"
+player = "Tom Morello"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Morello says a Les Paul was overdubbed behind his Telecaster on this song to make it heavier. The amp is assumed to be the same JCM800."
+sources = ["https://guitarworld.com/news/turns-out-tom-morello-used-a-les-paul-on-rage-against-the-machines-debut-album"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 8.0, middle = 8.5, treble = 6.5, presence = 2.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 6.0 }
+level_db = -1.0
+
+[[part]]
+id = "solo"
+name = "Solo with pitch pedal"
+player = "Tom Morello"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "DigiTech Whammy set two octaves up for this song into the same JCM800, per the gear article. The pitch block holds that interval; it cannot follow a foot pedal."
+sources = ["https://killerguitarrigs.com/rage-against-the-machine-debut-guitar-gear/"]
+tips = "To sweep the pitch, put your own pitch pedal in front and switch the pitch block off."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+pitch = { semitones = 24.0, mix = 1.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 6.0, middle = 9.0, treble = 7.5, presence = 2.5, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 1.0

@@ -1,0 +1,22 @@
+schema = 1
+
+[tone]
+name = "Classic crunch"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A loud non-master British amp for open chords and riffs."
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Turn the guitar down to about 6 for the verse."
+
+[part.chain]
+gate = { threshold_db = -64.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0

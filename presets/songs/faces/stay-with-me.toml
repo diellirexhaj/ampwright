@@ -1,0 +1,24 @@
+schema = 1
+
+[song]
+title = "Stay with Me"
+artist = "Faces"
+year = 1971
+tuning = "Open E"
+
+[[part]]
+id = "rhythm-slide"
+name = "Rhythm and slide riff"
+player = "Ronnie Wood"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Zemaitis disc-front guitar with PAF-type humbuckers and a built-in booster into a 1969 Hiwatt DR103 and matching 4x12, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-ron-woods-crunchy-tone-on-the-faces-stay-with-me"]
+
+[part.chain]
+drive = { model = "clean-boost", drive = 6.0, tone = 5.5, level = 6.5 }
+amp = { model = "brit-loud-clean", gain = 7.5, bass = 5.0, middle = 7.0, treble = 5.5, presence = 4.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 0.0

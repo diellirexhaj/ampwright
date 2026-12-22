@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "Come As You Are"
+artist = "Nirvana"
+year = 1991
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Watery main riff"
+player = "Kurt Cobain"
+role = "clean"
+target_pickup = "humbucker-hot-neck"
+confidence = "documented"
+gear = "Electro-Harmonix Small Clone chorus and doubled takes, per producer Butch Vig, who lists a Mesa/Boogie, a Bassman and an AC30 for the album. Which amp played this riff is our choice."
+sources = ["https://www.soundonsound.com/people/butcvig-nevermind-garbage"]
+tips = "Tuned down a whole step; record it twice."
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.5, bass = 5.0, middle = 5.0, treble = 5.5, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 1.1, depth = 7.5, mix = 0.5 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Loud chorus guitars"
+player = "Kurt Cobain"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Distorted, doubled guitars from the album's set of amps. Vig mentions a Rat pedal for only a couple of songs, not necessarily this one."
+sources = ["https://www.soundonsound.com/people/butcvig-nevermind-garbage"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 5.5, tone = 5.0, level = 6.0 }
+amp = { model = "us-lead", gain = 5.5, bass = 5.5, middle = 5.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kurt Cobain"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "Vig says clean and distorted takes were layered in most of the short solos, without details for this one. The chorus pedal plus moderate drive is our guess."
+sources = ["https://www.soundonsound.com/people/butcvig-nevermind-garbage"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 5.0, middle = 5.5, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 1.1, depth = 7.0, mix = 0.45 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 1.0

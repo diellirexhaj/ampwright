@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Breaking the Law"
+artist = "Judas Priest"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Opening riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Glenn Tipton remembers a Gibson SG on much of this album and Marshall stacks for another song on it; nothing is said about this riff in particular. A lesson course adds that two guitars double it. The treble boost is ours."
+sources = [
+    "https://www.musicradar.com/news/guitars/judas-priests-glenn-tipton-and-kk-downing-talk-british-steel-248758",
+    "https://licklibrary.com/learn/courses/classic-albums-british-steel",
+]
+tips = "Let the notes of the riff ring into each other a little."
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "treble-boost", drive = 3.5, tone = 5.5, level = 6.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.8, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Palm-muted verse guitar"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "A lesson course says that one of the two guitars is palm-muted. The Gibson SG and the Marshall type follow what the players say about the album in general; the treble boost is ours."
+sources = [
+    "https://www.musicradar.com/news/guitars/judas-priests-glenn-tipton-and-kk-downing-talk-british-steel-248758",
+    "https://licklibrary.com/learn/courses/classic-albums-british-steel",
+]
+tips = "Even downstrokes with a light palm mute."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "treble-boost", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-plexi", gain = 7.2, bass = 5.5, middle = 6.0, treble = 6.2, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0

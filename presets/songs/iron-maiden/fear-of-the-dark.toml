@@ -1,0 +1,101 @@
+schema = 1
+
+[song]
+title = "Fear of the Dark"
+artist = "Iron Maiden"
+year = 1992
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Clean intro and verse"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "No source describes the clean sound on the studio version. A clean amp with a slow chorus and a long reverb is our guess."
+sources = ["https://en.wikipedia.org/wiki/Fear_of_the_Dark_(song)"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.5, middle = 5.0, treble = 5.5, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.5, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "melody"
+name = "Intro melody and harmonies"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Dave Murray and Janick Gers were the guitarists on this album. Their studio gear for it is not documented in our sources, so a boosted Marshall type is our guess."
+sources = ["https://en.wikipedia.org/wiki/Fear_of_the_Dark_(song)"]
+tips = "Record each harmony line on its own track."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Fast rhythm guitars"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A Marshall-type amp with moderate gain is our guess, based on what the band's guitarists used in the years before."
+sources = ["https://www.guitarworld.com/artists/interview-iron-maidens-adrian-smith-and-dave-murray-their-first-guitar-world-feature-1983"]
+tips = "Light gain and a steady picking hand."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 6.8, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = 0.0
+
+[[part]]
+id = "solo-gers"
+name = "Janick Gers's solo"
+player = "Janick Gers"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "estimated"
+gear = "The listing of a lesson course says that Janick Gers and Dave Murray both solo in this song, and a tab page puts Gers first. His gear is not documented there; a hot single coil into a Marshall type is our guess."
+sources = ["https://www.udemy.com/course/learn-to-play-classic-iron-maiden-guitar-lessons-part-1/"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "brit-800", gain = 7.2, bass = 5.0, middle = 6.0, treble = 6.3, presence = 5.8, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.13 }
+level_db = 1.5
+
+[[part]]
+id = "solo-murray"
+name = "Dave Murray's solo"
+player = "Dave Murray"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "The listing of a lesson course says that Janick Gers and Dave Murray both solo in this song. A humbucker-equipped Stratocaster into a boosted Marshall type is our guess from Murray's older rig."
+sources = [
+    "https://www.udemy.com/course/learn-to-play-classic-iron-maiden-guitar-lessons-part-1/",
+    "https://www.guitarworld.com/artists/interview-iron-maidens-adrian-smith-and-dave-murray-their-first-guitar-world-feature-1983",
+]
+tips = "Smooth legato; let the left hand do most of the work."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 8.3, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.13 }
+level_db = 1.5

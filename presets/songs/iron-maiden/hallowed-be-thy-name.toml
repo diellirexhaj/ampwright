@@ -1,0 +1,80 @@
+schema = 1
+
+[song]
+title = "Hallowed Be Thy Name"
+artist = "Iron Maiden"
+year = 1982
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Quiet opening section"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "We found no source for the clean sound of the opening. A Marshall-type amp on a clean channel with some reverb is our guess."
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 3.5, bass = 4.5, middle = 5.5, treble = 5.5, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 2.5, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Main riffs"
+player = "Adrian Smith"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gear as listed for Adrian Smith on this album and in an interview a year later: Ibanez Destroyer or Gibson SG with a Tube Screamer. The Marshall-type amp is assumed."
+sources = [
+    "https://pmtonline.co.uk/blog/2020/08/04/iron-maiden-gear-guide",
+    "https://www.guitarworld.com/artists/interview-iron-maidens-adrian-smith-and-dave-murray-their-first-guitar-world-feature-1983",
+]
+tips = "Keep the gain moderate so that the gallop stays clear."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 6.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = 0.0
+
+[[part]]
+id = "harmony-lead"
+name = "Twin guitar melodies"
+player = "Dave Murray"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The band's two guitars play the melodies in harmony. The rig is the one Dave Murray describes a year later: Stratocaster with a DiMarzio humbucker, an equaliser that stays on and 50-watt Marshalls."
+sources = ["https://www.guitarworld.com/artists/interview-iron-maidens-adrian-smith-and-dave-murray-their-first-guitar-world-feature-1983"]
+tips = "Record each harmony line on its own track."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.8, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.12 }
+level_db = 0.5
+
+[[part]]
+id = "solos"
+name = "Solos"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Both guitarists solo in this song. We found no reliable source for who plays which one or for their exact sound, so this shared Marshall-type lead tone is our guess."
+sources = ["https://www.guitarworld.com/artists/interview-iron-maidens-adrian-smith-and-dave-murray-their-first-guitar-world-feature-1983"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 8.4, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 350.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 1.5

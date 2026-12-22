@@ -1,0 +1,83 @@
+schema = 1
+
+[song]
+title = "Ghost of Perdition"
+artist = "Opeth"
+year = 2005
+tuning = "D A D F A E"
+
+[[part]]
+id = "quiet-intro"
+name = "Quiet opening chords"
+role = "clean"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "The recording of the soft opening is not documented. A clean amp with a dark reverb is our guess."
+sources = ["https://equipboard.com/pros/mikael-akerfeldt"]
+tips = "Barely touch the strings; the next bar is very loud."
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.0, bass = 4.5, middle = 5.5, treble = 5.0, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Heavy riffs"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A gear database says that Laney heads were possibly used on this album. A Marshall-family amp with a tight boost is our guess from that."
+sources = ["https://equipboard.com/pros/mikael-akerfeldt"]
+tips = "The open strings of this tuning ring inside the chords; keep them clear."
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.8, bass = 5.5, middle = 5.2, treble = 6.2, presence = 5.5, master = 6.3 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "acoustic"
+name = "Acoustic sections"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "The acoustic guitar of this album is not described in our sources, so the body, microphone and room settings are a guess."
+tips = "A real acoustic guitar with a microphone will always be closer."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 1.9, mix = 0.15 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Lead lines and solo"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "No source describes the lead sound on this song. A smooth neck-pickup tone with a long echo is our guess."
+sources = ["https://equipboard.com/pros/mikael-akerfeldt"]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 7.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 5.0, middle = 6.8, treble = 5.6, presence = 5.0, master = 6.3 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 430.0, feedback = 0.28, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

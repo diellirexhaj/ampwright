@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Reelin' in the Years"
+artist = "Steely Dan"
+year = 1972
+tuning = "E standard"
+
+[[part]]
+id = "solo"
+name = "Intro and main solo"
+player = "Elliott Randall"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "1963 Stratocaster with a PAF humbucker at the neck straight into an Ampeg SVT bass amp, with one large condenser mic, by Elliott Randall's own account. It was a single take."
+sources = [
+    "https://www.guitarplayer.com/players/elliott-randall-nailed-steely-dans-reelin-in-the-years-in-one-continuous-take",
+    "https://www.guitarplayer.com/guitarists/how-elliott-randall-nailed-steely-dans-reelin-in-the-years-solo-without-writing-a-note-i-never-plan-a-solo-in-advance",
+]
+tips = "Neck humbucker, no pedals."
+
+[part.chain]
+amp = { model = "us-clean", gain = 8.5, bass = 4.0, middle = 7.5, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x10-tweed", mic = "condenser", distance_cm = 12.0 }
+eq = [{ freq_hz = 900.0, gain_db = 2.5, q = 0.8 }]
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Our sources only cover the solo. This rhythm sound is a guess at a dry early-seventies studio combo."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+level_db = -1.0

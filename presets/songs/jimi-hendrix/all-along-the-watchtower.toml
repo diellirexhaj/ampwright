@@ -1,0 +1,101 @@
+schema = 1
+
+[song]
+title = "All Along the Watchtower"
+artist = "The Jimi Hendrix Experience"
+year = 1968
+tuning = "Eb standard"
+
+[[part]]
+id = "acoustic-12"
+name = "12-string acoustic rhythm"
+player = "Dave Mason"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Dave Mason played a 12-string acoustic on the basic track; engineer Eddie Kramer and Mason both describe it."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-jimi-hendrix-experience-all-along-watchtower",
+    "https://www.guitarworld.com/artists/guitarists/dave-mason-jimi-hendrix-all-along-the-watchtower",
+]
+tips = "On an electric, use the neck pickup and a light pick."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 4.5, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 7000.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "acoustic-6"
+name = "Six-string acoustic rhythm"
+player = "Jimi Hendrix"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Hendrix played a six-string acoustic next to Mason on the basic track."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-jimi-hendrix-experience-all-along-watchtower"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 5.0, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = -1.0
+
+[[part]]
+id = "lead"
+name = "Intro lead, fills and first solo"
+player = "Jimi Hendrix"
+role = "lead"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "Overdubbed electric leads through a screened-off amp, captured with a U67 and a ribbon mic according to Kramer. The Strat and Marshall are the usual account, not a detail from the interview."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-jimi-hendrix-experience-all-along-watchtower"]
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 4.5, tone = 5.0, level = 6.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 265.0, feedback = 0.15, mix = 0.08 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.2 }
+level_db = 1.0
+
+[[part]]
+id = "solo-slide"
+name = "Slide section of the solo"
+player = "Jimi Hendrix"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "Kramer describes separate solo sections, but our sources do not cover the slide gear. A clean-ish Strat with tape echo is a guess."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 530.0, feedback = 0.35, mix = 0.3 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.22 }
+level_db = 1.0
+
+[[part]]
+id = "solo-wah"
+name = "Wah section of the solo"
+player = "Jimi Hendrix"
+role = "lead"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+gear = "A wah is clearly the idea of this section, but its model and settings are not in our sources, so the whole chain is a guess from Hendrix's usual rig."
+tips = "A real wah pedal in front works better than the automatic one."
+
+[part.chain]
+wah = { mode = "auto", freq_hz = 1200.0 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.2 }
+level_db = 1.0

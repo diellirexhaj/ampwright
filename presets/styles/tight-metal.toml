@@ -1,0 +1,22 @@
+schema = 1
+
+[tone]
+name = "Tight metal rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A master-volume British amp, tightened by an overdrive with its gain almost off."
+
+[[part]]
+id = "main"
+name = "Palm-muted rhythm"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Record it twice, once left and once right."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 1.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 5.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+level_db = 0.0

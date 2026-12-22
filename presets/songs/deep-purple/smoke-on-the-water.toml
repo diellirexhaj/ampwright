@@ -1,0 +1,53 @@
+schema = 1
+
+[song]
+title = "Smoke on the Water"
+artist = "Deep Purple"
+year = 1972
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Ritchie Blackmore"
+role = "riff"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Black 1968 Stratocaster, treble booster and a modified 200-watt Marshall Major. The riff is plucked in fourths with the fingers. Which pickup was used is our choice, and the organ through a Marshall doubles it on the record."
+sources = [
+    "https://www.guitarplayer.com/players/classic-tones-smoke-on-the-water-deep-purple",
+    "https://www.vintageguitar.com/32424",
+    "https://www.fender.com/articles/fender-performances/one-track-mind-theres-no-smoke-on-the-water-without-fire",
+    "https://www.premierguitar.com/secrets-of-the-masters-smoke-on-the-water-by-deep-purple",
+]
+tips = "Pluck both strings at once with thumb and finger, no pick."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.5, tone = 5.0, level = 6.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.5, middle = 7.0, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Ritchie Blackmore"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Same Strat, booster and Marshall Major. Sources disagree on a tape recorder used as preamp and echo: one gives a model that was sold only later, another names a Revox for the solo echo."
+sources = [
+    "https://www.guitarplayer.com/players/classic-tones-smoke-on-the-water-deep-purple",
+    "https://www.vintageguitar.com/32424",
+    "https://www.fender.com/articles/fender-performances/one-track-mind-theres-no-smoke-on-the-water-without-fire",
+    "https://www.premierguitar.com/secrets-of-the-masters-smoke-on-the-water-by-deep-purple",
+]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.5, tone = 5.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 310.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "room", decay_s = 1.3, mix = 0.15 }
+level_db = 1.0

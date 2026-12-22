@@ -1,0 +1,22 @@
+schema = 1
+
+[tone]
+name = "Stage acoustic"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "For acoustic guitars with a pickup under the saddle."
+
+[[part]]
+id = "main"
+name = "Strumming"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+tips = "With an electric guitar, use the neck pickup and pick near the bridge."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 0.0 }
+amp = { model = "direct", gain = 2.0, bass = 4.5, middle = 4.0, treble = 5.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 30.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.14 }
+level_db = 0.0

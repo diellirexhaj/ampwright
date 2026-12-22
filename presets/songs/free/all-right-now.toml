@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "All Right Now"
+artist = "Free"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Paul Kossoff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "1959 Les Paul with a stripped top, which is a strong belief and not proof, into a Marshall; some argue for a 50-watt Selmer instead."
+sources = [
+    "https://guitarworld.com/features/the-story-of-paul-kossoffs-stripped-top-1959-gibson-les-paul-standard",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.5, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Paul Kossoff"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "Same Les Paul and disputed Marshall or Selmer amp, turned up; the pickup choice is ours."
+sources = [
+    "https://guitarworld.com/features/the-story-of-paul-kossoffs-stripped-top-1959-gibson-les-paul-standard",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+tips = "Fast, narrow finger vibrato is most of this tone."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.14 }
+level_db = 1.0

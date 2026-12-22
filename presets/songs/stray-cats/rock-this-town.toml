@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Rock This Town"
+artist = "Stray Cats"
+year = 1981
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Rhythm, fills and solos (one guitar)"
+player = "Brian Setzer"
+role = "lead"
+target_pickup = "filtertron-both"
+confidence = "reported"
+gear = "1959 Gretsch 6120 straight into the mixing desk with a tape echo on the record, per Guitar World; the well-known Bassman amp came on stage. The trio has a single guitar."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-brian-setzers-guitar-sound-on-stray-cats-rock-this-town"]
+tips = "Slapback of one repeat; roll the volume back for the chords."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "direct", gain = 4.5, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "none", mic = "condenser", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = -1.5, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = -2.5, q = 0.7 },
+]
+delay = { kind = "tape", time_ms = 115.0, feedback = 0.08, mix = 0.28 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "live-rig"
+name = "Stage version through a brown-face amp"
+player = "Brian Setzer"
+role = "lead"
+target_pickup = "filtertron-both"
+confidence = "reported"
+gear = "His live rig from 1981: the same Gretsch, a Boss DM-2 or Space Echo and a 1963 Fender Bassman head with a 2x12, set at the edge of break-up, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-brian-setzers-guitar-sound-on-stray-cats-rock-this-town"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 5.0, bass = 4.5, middle = 5.5, treble = 7.0, presence = 7.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "analog", time_ms = 110.0, feedback = 0.1, mix = 0.25 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0

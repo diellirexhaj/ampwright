@@ -1,0 +1,71 @@
+schema = 1
+
+[song]
+title = "Psychosocial"
+artist = "Slipknot"
+year = 2008
+tuning = "Drop A"
+
+[[part]]
+id = "rhythm-root"
+name = "Jim Root's rhythm guitar"
+player = "Jim Root"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Jim Root says he blended an Orange Rockerverb 100 with a Diezel Herbert on this album and played prototypes of his Telecaster with an EMG 81 at the bridge. One high-gain amp stands in for the blend."
+sources = ["https://guitarworld.com/features/slipknot-futility-hope"]
+tips = "The gaps between the hits must be silent. Pan it opposite Mick Thomson's guitar."
+
+[part.chain]
+# Estimated: short times, because this riff lives from dead stops.
+gate = { threshold_db = -45.0, hold_ms = 12.0, release_ms = 10.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 5.2, middle = 5.2, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm-thomson"
+name = "Mick Thomson's rhythm guitar"
+player = "Mick Thomson"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Mick Thomson used his Ibanez signature guitar with Seymour Duncan Blackout pickups, a Rivera KR7 head and speakers with a high power rating that he chose in a blind test."
+sources = ["https://guitarworld.com/features/slipknot-futility-hope"]
+tips = "Pan it opposite Jim Root's guitar."
+
+[part.chain]
+# Estimated: short times, because this riff lives from dead stops.
+gate = { threshold_db = -45.0, hold_ms = 12.0, release_ms = 10.0 }
+amp = { model = "us-high-gain", gain = 7.0, bass = 4.7, middle = 4.3, treble = 6.6, presence = 6.1, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Jim Root put a Maxon overdrive in front of his amps for all of his solos on this album. The two guitarists planned to share solos, usually with Mick Thomson first; one tone covers both halves here."
+sources = ["https://guitarworld.com/features/slipknot-futility-hope"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 6.0, level = 7.3 }
+amp = { model = "us-high-gain", gain = 7.2, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.2, mix = 0.11 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.1 }
+level_db = 1.5

@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Bridge of Sighs"
+artist = "Robin Trower"
+year = 1974
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and lead"
+player = "Robin Trower"
+role = "riff"
+target_pickup = "single-coil-middle"
+confidence = "reported"
+gear = "1973 Stratocaster on the middle pickup, a custom booster into a Uni-Vibe on chorus mode, and a 100-watt Marshall Super Lead with a dark setting (treble and bass low, middle high), per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-robin-trowers-guitar-tone-on-bridge-of-sighs"]
+tips = "Middle pickup, volume and tone at 10. Let the slow vibe swirl between the notes."
+
+[part.chain]
+drive = { model = "clean-boost", drive = 5.0, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 2.5, middle = 8.0, treble = 3.0, presence = 1.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "vibe", rate_hz = 0.9, depth = 7.0, mix = 0.6 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "echo-riff"
+name = "Overdubbed echo riff near the end"
+player = "Robin Trower"
+role = "texture"
+target_pickup = "single-coil-middle"
+confidence = "reported"
+gear = "Same guitar and amp with a tape echo; Guitar World calls the Echoplex EP-3 likely, not certain."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-robin-trowers-guitar-tone-on-bridge-of-sighs"]
+
+[part.chain]
+drive = { model = "clean-boost", drive = 5.0, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 2.5, middle = 8.0, treble = 3.0, presence = 1.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "vibe", rate_hz = 0.9, depth = 6.0, mix = 0.5 }
+delay = { kind = "tape", time_ms = 420.0, feedback = 0.45, mix = 0.35 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.18 }
+level_db = -1.0

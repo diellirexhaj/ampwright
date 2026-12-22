@@ -1,0 +1,130 @@
+schema = 1
+
+[song]
+title = "Stairway to Heaven"
+artist = "Led Zeppelin"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "intro-acoustic"
+name = "Intro fingerpicked acoustic"
+player = "Jimmy Page"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Harmony Sovereign H1260 steel-string acoustic; Page says it is the guitar he played on this song and the Met Museum, which exhibited it, says the same."
+sources = [
+    "https://www.metmuseum.org/art/collection/search/774655",
+    "https://www.groundguitar.com/blog/jimmy-page-on-how-stairway-to-heaven-came-to-be-and-guitars-used/",
+]
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "direct", gain = 1.5, bass = 4.5, middle = 5.0, treble = 5.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -1.5, q = 1.0 },
+    { freq_hz = 6000.0, gain_db = 1.5, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "twelve-string"
+name = "Electric 12-string chords (left and right)"
+player = "Jimmy Page"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Page says he used both his Fender Electric XII and his Vox Phantom XII. One gear history says the Fender was plugged straight into the desk."
+sources = [
+    "https://www.groundguitar.com/blog/jimmy-page-on-how-stairway-to-heaven-came-to-be-and-guitars-used/",
+    "https://www.groundguitar.com/jimmy-page-gear/jimmy-pages-1965-fender-electric-xii/",
+]
+tips = "On a 6-string, add light chorus or double the part to suggest the octave strings."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 3.5, middle = 5.0, treble = 6.5, presence = 5.0, master = 5.0 }
+cab = { model = "none", mic = "condenser", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 5000.0, gain_db = 2.0, q = 0.7 },
+]
+mod = { kind = "chorus", rate_hz = 0.5, depth = 2.0, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.15 }
+level_db = 0.0
+
+[[part]]
+id = "verse-electric"
+name = "Clean electric doubling the picking"
+player = "Jimmy Page"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Louder's breakdown hears a clean electric doubling the acoustic from about 2:39 and suggests his Les Paul only as a possibility. The amp is unknown, so this setting is a guess."
+sources = ["https://www.loudersound.com/features/led-zeppelin-jimmy-page-stairway-to-heaven-breakdown"]
+tips = "Roll the guitar volume down to about 5 and pick softly."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 3.0, bass = 4.0, middle = 5.0, treble = 5.5, presence = 4.0, master = 5.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Main solo"
+player = "Jimmy Page"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Page says he took out his 1959 Telecaster and plugged it into his small Supro amp. The Met Museum lists the amp as a modified Supro Coronado 1690T with one 12-inch speaker used on this solo; no pedal is mentioned."
+sources = [
+    "https://www.metmuseum.org/art/collection/search/812578",
+    "https://www.groundguitar.com/jimmy-page-gear/jimmy-pages-supro-coronado-1690t-amplifier/",
+    "https://www.loudersound.com/features/led-zeppelin-jimmy-page-stairway-to-heaven-breakdown",
+]
+tips = "Bridge pickup, tone rolled back slightly so the top stays round."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.5, bass = 3.5, middle = 7.0, treble = 6.5, presence = 5.0, master = 7.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 25.0 }
+eq = [{ freq_hz = 1000.0, gain_db = 2.0, q = 0.8 }]
+delay = { kind = "tape", time_ms = 120.0, feedback = 0.1, mix = 0.08 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.16 }
+level_db = 1.0
+
+[[part]]
+id = "solo-slide-answers"
+name = "Slide answers behind the solo"
+player = "Jimmy Page"
+role = "texture"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "Louder points out slide phrases from about 6:25 but nobody documents the gear. We reuse the documented Telecaster and Supro pairing with more room sound, as a guess."
+sources = ["https://www.loudersound.com/features/led-zeppelin-jimmy-page-stairway-to-heaven-breakdown"]
+tips = "Use a slide and keep it well behind the solo."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.5, bass = 3.5, middle = 6.5, treble = 6.0, presence = 4.5, master = 7.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 40.0 }
+delay = { kind = "tape", time_ms = 350.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.25 }
+level_db = -2.0
+
+[[part]]
+id = "outro-riff"
+name = "Heavy closing section"
+player = "Jimmy Page"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The distorted chords under the last verse are not documented. A Les Paul into a loud British amp was his main rig at the time, so this is a guess from the era."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 25.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.15 }
+level_db = 0.0

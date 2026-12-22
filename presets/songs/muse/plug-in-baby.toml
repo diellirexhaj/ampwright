@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "Plug In Baby"
+artist = "Muse"
+year = 2001
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Matt Bellamy"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Z.Vex Fuzz Factory and one of Matt Bellamy's Manson guitars, according to a magazine and a shop article. The amp is not documented, so the loud, fairly clean British type under the fuzz is our choice."
+sources = [
+    "https://www.guitarworld.com/features/matt-bellamys-10-greatest-muse-guitar-moments",
+    "https://guitarguitar.co.uk/news/142426",
+]
+tips = "Play it around the seventh fret, not in the open position. Mute everything you do not play."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "round-fuzz", drive = 8.5, tone = 6.5, level = 6.0 }
+amp = { model = "brit-loud-clean", gain = 6.0, bass = 5.0, middle = 6.0, treble = 6.3, presence = 5.8, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 900.0, gain_db = 2.0, q = 0.8 },
+    { freq_hz = 5000.0, gain_db = -2.0, q = 0.7 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Verse and chorus chords"
+player = "Matt Bellamy"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Our sources only cover the riff. A driven British amp with less fuzz for the chords is our guess."
+sources = ["https://www.guitarworld.com/features/matt-bellamys-10-greatest-muse-guitar-moments"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "round-fuzz", drive = 5.0, tone = 5.5, level = 6.0 }
+amp = { model = "brit-800", gain = 6.5, bass = 5.2, middle = 5.8, treble = 6.2, presence = 5.5, master = 6.3 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.05 }
+level_db = 0.0

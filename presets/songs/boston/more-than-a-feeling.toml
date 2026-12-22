@@ -1,0 +1,79 @@
+schema = 1
+
+[song]
+title = "More Than a Feeling"
+artist = "Boston"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "acoustic-12"
+name = "12-string intro"
+player = "Tom Scholz"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "Acoustic 12-string, a cheap Yamaha in one article and a Guild in another; Tom Scholz played all the guitars himself."
+sources = [
+    "https://www.musicradar.com/news/boston-more-than-a-feeling-guitar-story",
+    "https://www.premierguitar.com/artists/guitarists/bostons-tom-scholz",
+]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 4.5, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 18.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 2.0, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 1.8, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "lead-melody"
+name = "Harmonised lead melody and solo"
+player = "Tom Scholz"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "1968 Les Paul Goldtop with P-90 pickups into an old 100-watt Marshall held down with a home-made power attenuator, per MusicRadar. Premier Guitar says his two 1968 Les Pauls were rerouted for humbuckers, without a date."
+sources = [
+    "https://www.musicradar.com/news/boston-more-than-a-feeling-guitar-story",
+    "https://www.premierguitar.com/artists/guitarists/bostons-tom-scholz",
+]
+tips = "Stack the melody and its harmony, each played twice."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+comp = { sustain = 4.0, level_db = 0.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.0, middle = 8.0, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 800.0, gain_db = 3.5, q = 0.8 },
+    { freq_hz = 5500.0, gain_db = -2.0, q = 0.7 },
+]
+mod = { kind = "chorus", rate_hz = 0.5, depth = 2.5, mix = 0.22 }
+delay = { kind = "tape", time_ms = 140.0, feedback = 0.1, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 1.0
+
+[[part]]
+id = "chorus-rhythm"
+name = "Chorus power chords, layered"
+player = "Tom Scholz"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Same Goldtop, Marshall and attenuator, played in many layers by Tom Scholz alone. No source we read gives the number of tracks; the light detune is our stand-in for the layering."
+sources = [
+    "https://www.musicradar.com/news/boston-more-than-a-feeling-guitar-story",
+    "https://www.premierguitar.com/artists/guitarists/bostons-tom-scholz",
+]
+tips = "Record at least two takes and pan them hard."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 700.0, gain_db = 2.5, q = 0.8 }]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 0.0

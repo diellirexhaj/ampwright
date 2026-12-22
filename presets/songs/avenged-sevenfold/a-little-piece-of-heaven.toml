@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "A Little Piece of Heaven"
+artist = "Avenged Sevenfold"
+year = 2007
+tuning = "Drop D"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitars under the orchestra"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A string section and other arranged instruments carry much of this song. The guitar gear is not described; the album's Bogner amp at moderate gain is our guess."
+sources = [
+    "https://en.wikipedia.org/wiki/Avenged_Sevenfold_(album)",
+    "https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold",
+]
+tips = "Play short, dry chords and leave room for the orchestra parts."
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+drive = { model = "green-overdrive", drive = 1.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-high-gain", gain = 5.8, bass = 5.0, middle = 5.2, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 400.0, gain_db = -2.0, q = 0.8 }]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Lead lines and solo"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Nothing is published about the lead sound on this song. A boosted, mid-heavy tone with some room is our guess."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold"]
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.9, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 390.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "hall", decay_s = 1.9, mix = 0.14 }
+level_db = 1.5

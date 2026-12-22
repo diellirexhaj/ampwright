@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "Beat It"
+artist = "Michael Jackson"
+year = 1982
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Steve Lukather"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Steve Lukather first used loud Marshalls; Quincy Jones asked for something smaller, so he plugged into a Fender Deluxe with less distortion, as he tells it. His guitar is not named."
+sources = [
+    "https://guitarworld.com/features/the-story-of-michael-jackson-beat-it-eddie-van-halen-steve-lukather",
+    "https://www.musicradar.com/news/there-was-another-take-of-beat-it-steve-lukather-on-re-tracking-his-parts-with-jeff-porcaro-under-eddie-van-halens-solo",
+    "https://ultimateclassicrock.com/quincy-jones-steve-lukather-beat-it/",
+]
+tips = "Double it; the riff is tight and short."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+comp = { sustain = 3.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 8.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Eddie Van Halen"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Eddie Van Halen is the guest soloist, that much is sure. The articles do not confirm his amp or guitar for the session, so the whole chain is a guess from his usual high-gain British sound."
+sources = [
+    "https://guitarworld.com/features/the-story-of-michael-jackson-beat-it-eddie-van-halen-steve-lukather",
+    "https://www.musicradar.com/news/eddie-van-halen-beat-it-solo-story",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 9.5, bass = 5.5, middle = 7.0, treble = 7.0, presence = 6.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.16 }
+level_db = 1.5

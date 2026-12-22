@@ -1,0 +1,24 @@
+schema = 1
+
+[song]
+title = "Los Angeles"
+artist = "X"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "guitar"
+name = "Main guitar"
+player = "Billy Zoom"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "reported"
+gear = "1955 Gretsch Silver Jet with DeArmond single-coils, bridge pickup, straight into a Traynor Bass Master with every knob on 10 and a 4x10 cabinet, per Guitar World."
+sources = ["https://www.guitarworld.com/features/x-billy-zoom-los-angeles-secrets"]
+tips = "No pedals; everything on the guitar at 10."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.5, bass = 7.5, middle = 6.0, treble = 8.0, presence = 6.0, master = 8.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0

@@ -1,0 +1,26 @@
+schema = 1
+
+[song]
+title = "Freeway Jam"
+artist = "Jeff Beck"
+year = 1975
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Lead melody and solos"
+player = "Jeff Beck"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Stratocaster on the bridge pickup, a Colorsound Overdriver and an Ampeg VT-40 with its four 10-inch speakers, middle pushed at 1 kHz, per Guitar World."
+sources = ["https://www.guitarworld.com/features/jeff-beck-freeway-jam-guitar-tone"]
+tips = "Use the volume knob and the vibrato arm as much as the pick."
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 6.0, tone = 4.5, level = 6.5 }
+amp = { model = "us-clean", gain = 7.0, bass = 2.5, middle = 7.5, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 1000.0, gain_db = 2.5, q = 1.0 }]
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 1.0

@@ -1,0 +1,30 @@
+schema = 1
+
+[song]
+title = "Lonely Boy"
+artist = "The Black Keys"
+year = 2011
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Dan Auerbach"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Dan Auerbach says he played a 1954 Stratocaster with a pitch-bending pedal, probably a Boss PS-5, and that a blown speaker rattles at the start. The amp and fuzz are suggestions from a lesson page."
+sources = [
+    "https://www.guitarworld.com/features/dan-auerbach-5-black-keys-tracks",
+    "https://reverb.com/news/learn-to-play-the-black-keys-lonely-boy",
+    "https://www.guitarworld.com/gw-archive/interview-guitarist-dan-auerbach-discusses-gear-influences-and-latest-black-keys-album-el-camino",
+]
+tips = "The pedal moves the pitch while a note rings, which a fixed interval cannot do; bend into the notes or use your own pedal."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "big-fuzz", drive = 6.5, tone = 5.5, level = 6.5 }
+amp = { model = "us-clean", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0

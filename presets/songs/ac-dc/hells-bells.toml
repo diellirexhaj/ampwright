@@ -1,0 +1,60 @@
+schema = 1
+
+[song]
+title = "Hells Bells"
+artist = "AC/DC"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-angus"
+name = "Angus Young rhythm and intro arpeggio"
+player = "Angus Young"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "1970 Gibson SG Standard, bridge pickup, into a late-70s 100-watt master volume Marshall (2203) and a greenback 4x12, panned right, per Guitar World."
+sources = [
+    "https://www.guitarworld.com/gear/the-secrets-behind-angus-youngs-guitar-tone-on-acdcs-hells-bells",
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+]
+
+[part.chain]
+amp = { model = "brit-800", gain = 5.0, bass = 5.0, middle = 6.0, treble = 5.0, presence = 3.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-malcolm"
+name = "Malcolm Young rhythm"
+player = "Malcolm Young"
+role = "rhythm"
+target_pickup = "filtertron-bridge"
+confidence = "estimated"
+gear = "Guitar World only says his amp sits on the left. His usual Gretsch and a fairly clean Marshall are assumed here, so this is an educated guess."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-angus-youngs-guitar-tone-on-acdcs-hells-bells"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.0, middle = 6.0, treble = 6.0, presence = 4.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo and centre overdub"
+player = "Angus Young"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same SG and Marshall, but through the Schaffer-Vega wireless unit, which adds some push and compression, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-angus-youngs-guitar-tone-on-acdcs-hells-bells"]
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 5.5, level = 6.0 }
+amp = { model = "brit-800", gain = 5.5, bass = 4.5, middle = 6.5, treble = 5.5, presence = 3.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.18 }
+level_db = 1.0

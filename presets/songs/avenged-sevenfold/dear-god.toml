@@ -1,0 +1,85 @@
+schema = 1
+
+[song]
+title = "Dear God"
+artist = "Avenged Sevenfold"
+year = 2007
+tuning = "Drop D"
+
+[[part]]
+id = "acoustic"
+name = "Strummed acoustic guitar"
+player = "Zacky Vengeance"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "The album credits list Zacky Vengeance on acoustic guitar for this song. The guitar model is not given, so the body and room settings are ours."
+sources = ["https://en.wikipedia.org/wiki/Avenged_Sevenfold_(album)"]
+tips = "A real acoustic guitar with a microphone will always be closer."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 1.1, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "steel"
+name = "Slide lines (stand-in for steel guitar)"
+player = "Greg Leisz"
+role = "texture"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "The credits give lap steel, pedal steel and banjo to the session player Greg Leisz. This is a clean electric stand-in for the steel guitar, to be played with a slide."
+sources = ["https://en.wikipedia.org/wiki/Avenged_Sevenfold_(album)"]
+tips = "Use a slide and swell the notes in with the volume knob."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 2.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.5, treble = 5.5, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "spring", decay_s = 2.2, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "country-fills"
+name = "Country-style electric fills"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "Synyster Gates told an interviewer that he played in a country style on this song. The gear is not mentioned, so a clean single-coil sound is our guess."
+sources = ["https://www.guitarworld.com/features/synyster-gates-talks-chops-and-a7xs-new-nightmare"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.5, bass = 4.0, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 120.0, feedback = 0.1, mix = 0.15 }
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.15 }
+level_db = 0.5
+
+[[part]]
+id = "solo"
+name = "Electric solo near the end"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "The gear for the solo is not published. A smooth lead tone with long echoes from the album's Bogner amp is our guess."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.3, bass = 4.5, middle = 6.5, treble = 5.4, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 450.0, feedback = 0.28, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.16 }
+level_db = 1.5

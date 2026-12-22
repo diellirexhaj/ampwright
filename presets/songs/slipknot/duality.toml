@@ -1,0 +1,51 @@
+schema = 1
+
+[song]
+title = "Duality"
+artist = "Slipknot"
+year = 2004
+tuning = "Drop B"
+
+[[part]]
+id = "rhythm-root"
+name = "Jim Root's rhythm guitar"
+player = "Jim Root"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "A gear database lists a Rivera Knucklehead head as Jim Root's main amp for this album. The guitar is not listed there, so the active humbucker is our choice."
+sources = ["https://equipboard.com/albums/slipknot-vol-3-the-subliminal-verses"]
+tips = "Pan it to one side and Mick Thomson's guitar to the other."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+amp = { model = "us-high-gain", gain = 7.0, bass = 5.2, middle = 4.5, treble = 6.2, presence = 5.7, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm-thomson"
+name = "Mick Thomson's rhythm guitar"
+player = "Mick Thomson"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "A VHT Pitbull head with a 4x12 cabinet, listed in a gear database for Slipknot's second and third records. We use the modern high-gain type with less low end and more bite."
+sources = ["https://equipboard.com/albums/slipknot-vol-3-the-subliminal-verses"]
+tips = "Pan it opposite Jim Root's guitar."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 4.3, middle = 5.2, treble = 6.8, presence = 6.3, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 3200.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0

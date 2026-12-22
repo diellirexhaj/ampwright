@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Johnny B. Goode"
+artist = "Chuck Berry"
+year = 1958
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Intro lead and fills"
+player = "Chuck Berry"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Gibson ES-350T hollowbody. Sources disagree on whether his guitar of that time had P-90s or the first humbuckers, and the amp is not known for certain, so a small tweed amp is our choice."
+sources = [
+    "https://www.metmuseum.org/art/collection/search/752087",
+    "https://killerguitarrigs.com/chuck-berry-guitar-rig/",
+]
+tips = "Double stops with a firm pick attack; let the amp only just break up."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 5.5, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 25.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Boogie rhythm"
+player = "Chuck Berry"
+role = "rhythm"
+target_pickup = "p90-neck"
+confidence = "estimated"
+gear = "No source describes the boogie rhythm separately, so using the same guitar and small amp is a guess."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.0, bass = 5.0, middle = 5.5, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 30.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = -1.0

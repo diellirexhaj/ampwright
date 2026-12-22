@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "Du hast"
+artist = "Rammstein"
+year = 1997
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-rectifier"
+name = "Main riff, tube amp layer"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "The producer describes his method for the band's debut two years earlier: every take ran through a Mesa/Boogie Rectifier and a SansAmp together, with two to four takes. That he worked the same way here is our assumption."
+sources = [
+    "https://www.guitarworld.com/features/rammstein-producer-jacob-hellner-details-the-making-of-the-industrial-metal-icons-1995-debut-herzeleid",
+    "https://equipboard.com/richard-zven-kruspe",
+]
+tips = "Machine-like timing. Add the direct layer more quietly."
+
+[part.chain]
+# Estimated: short times, because this riff lives from dead stops.
+gate = { threshold_db = -44.0, hold_ms = 12.0, release_ms = 10.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 6.0, middle = 4.3, treble = 5.8, presence = 5.3, master = 6.0 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 8.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm-direct"
+name = "Main riff, direct layer"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "The SansAmp part of the producer's blend, about one third of the sound. A distortion pedal into the direct channel stands in for the unit."
+sources = [
+    "https://www.guitarworld.com/features/rammstein-producer-jacob-hellner-details-the-making-of-the-industrial-metal-icons-1995-debut-herzeleid",
+    "https://equipboard.com/richard-zven-kruspe",
+]
+tips = "Mix it under the tube amp layer."
+
+[part.chain]
+# Estimated: short times, because this riff lives from dead stops.
+gate = { threshold_db = -44.0, hold_ms = 12.0, release_ms = 10.0 }
+drive = { model = "hard-distortion", drive = 7.0, tone = 5.0, level = 6.0 }
+amp = { model = "direct", gain = 5.0, bass = 5.5, middle = 4.0, treble = 5.5, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 500.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 6000.0, gain_db = -3.0, q = 0.7 },
+]
+level_db = -3.0

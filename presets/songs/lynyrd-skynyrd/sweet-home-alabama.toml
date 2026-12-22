@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Sweet Home Alabama"
+artist = "Lynyrd Skynyrd"
+year = 1974
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main picking riff and solos"
+player = "Ed King"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Ed King's late-sixties Stratocaster with weak pickups into a Fender Twin turned nearly full up, with a valve condenser close to the speaker, per engineer Rodney Mills. The pickup position is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-lynyrd-skynyrd-sweet-home-alabama"]
+tips = "Pick and fingers; keep the attack sharp."
+
+[part.chain]
+amp = { model = "us-clean", gain = 7.0, bass = 4.0, middle = 5.5, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-marshall"
+name = "Overdubbed rhythm guitars"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Gary Rossington and Allen Collins added rhythm parts through Marshalls, according to Mills. He does not list their guitars; humbuckers fit both players."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-lynyrd-skynyrd-sweet-home-alabama"]
+tips = "Record it twice for the two players."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.0, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.08 }
+level_db = -1.0

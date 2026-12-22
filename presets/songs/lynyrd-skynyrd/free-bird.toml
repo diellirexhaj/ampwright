@@ -1,0 +1,67 @@
+schema = 1
+
+[song]
+title = "Free Bird"
+artist = "Lynyrd Skynyrd"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "slide"
+name = "Slide melody"
+player = "Gary Rossington"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "1969 Gibson SG played with a small medicine bottle as a slide. No amp is named in our sources."
+sources = [
+    "https://guitarworld.com/artists/hear-allen-collins-isolated-guitar-solo-lynyrd-skynyrds-free-bird",
+    "https://www.udiscovermusic.com/stories/lynyrd-skynyrd-pronounced-gear-feature",
+]
+tips = "Glass slide, light touch, neck pickup."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.5, bass = 5.0, middle = 6.5, treble = 5.5, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.18 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar in the fast section"
+player = "Gary Rossington"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Rossington's Les Paul carries the rhythm under the long solo, per Guitar World. The amp is our assumption."
+sources = [
+    "https://guitarworld.com/artists/hear-allen-collins-isolated-guitar-solo-lynyrd-skynyrds-free-bird",
+    "https://www.udiscovermusic.com/stories/lynyrd-skynyrd-pronounced-gear-feature",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.5, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = -1.0
+
+[[part]]
+id = "solo"
+name = "Long closing solo"
+player = "Allen Collins"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Allen Collins played the whole solo. Guitar World says Explorer, another article says a modified Firebird; the amp is not named, so the Marshall-type head is ours."
+sources = [
+    "https://guitarworld.com/artists/hear-allen-collins-isolated-guitar-solo-lynyrd-skynyrds-free-bird",
+    "https://www.udiscovermusic.com/stories/lynyrd-skynyrd-pronounced-gear-feature",
+]
+tips = "Recording it twice makes it thicker; that is our suggestion."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 7.0, treble = 6.5, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.12 }
+level_db = 1.5

@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "I Bet You Look Good on the Dancefloor"
+artist = "Arctic Monkeys"
+year = 2005
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Intro riff, main guitar and solo"
+player = "Alex Turner"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Alex Turner's Hiwatt with its spring reverb, played live with the band and hardly any overdubs, per producer Jim Abbiss. The guitar model is not stated."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-arctic-monkeys-bet-you-look-good-dancefloor"]
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 6.0, level = 6.5 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 4.5, middle = 6.5, treble = 7.0, presence = 6.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "second"
+name = "Second guitar"
+player = "Jamie Cook"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Jamie Cook's amp for the live take is not described in our source, so a driven British combo is a guess."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-arctic-monkeys-bet-you-look-good-dancefloor"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0

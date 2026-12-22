@@ -1,0 +1,24 @@
+schema = 1
+
+[song]
+title = "Hocus Pocus"
+artist = "Focus"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and solos"
+player = "Jan Akkerman"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Les Paul Custom, bridge pickup, with a Colorsound Power Boost into a Fender Super Showman (treble 9, bright switch on) and its powered 4x12 cabinets, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-jan-akkermans-guitar-tone-on-hocus-pocus-by-focus"]
+
+[part.chain]
+drive = { model = "clean-boost", drive = 5.0, tone = 7.0, level = 7.0 }
+amp = { model = "us-clean", gain = 8.0, bass = 3.0, middle = 7.0, treble = 7.5, presence = 6.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "spring", decay_s = 1.2, mix = 0.06 }
+level_db = 0.0

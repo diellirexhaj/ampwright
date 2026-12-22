@@ -1,0 +1,51 @@
+schema = 1
+
+[song]
+title = "Purple Haze"
+artist = "The Jimi Hendrix Experience"
+year = 1967
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and rhythm"
+player = "Jimi Hendrix"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Stratocaster, Fuzz Face and a 100-watt Marshall are the usual account of the main guitar. The pickup position is not stated in our sources."
+sources = [
+    "https://guitarworld.com/news/jimi-hendrix-telecaster-purple-haze",
+    "https://www.loudersound.com/music/tracks-singles/jimi-hendrix-purple-haze",
+    "https://en.wikipedia.org/wiki/Purple_Haze",
+]
+tips = "Turn the guitar volume down a little to clean up the fuzz for the verse chords."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 7.0, tone = 5.5, level = 6.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo with octave fuzz"
+player = "Jimi Hendrix"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Roger Mayer, who built the Octavia, says the solos were played on a borrowed Telecaster through that pedal at Olympic Studios. The amp is assumed to be the same Marshall."
+sources = [
+    "https://guitarworld.com/news/jimi-hendrix-telecaster-purple-haze",
+    "https://spectrum.ieee.org/jimi-hendrix-systems-engineer",
+    "https://en.wikipedia.org/wiki/Purple_Haze",
+]
+tips = "Neck pickup and notes above the twelfth fret bring out the upper octave most."
+
+[part.chain]
+drive = { model = "octave-fuzz", drive = 7.5, tone = 5.5, level = 6.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.16 }
+level_db = 1.0

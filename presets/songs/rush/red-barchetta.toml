@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Red Barchetta"
+artist = "Rush"
+year = 1981
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm, harmonics and chorus chords"
+player = "Alex Lifeson"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "White Stratocaster with a Gibson humbucker in the bridge into Marshall Club and Country combos and Hiwatt heads, with a Boss CE-1 chorus, per Guitar World."
+sources = ["https://guitarworld.com/artists/tonal-recall-part-2"]
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 6.5, bass = 4.5, middle = 6.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 5.0, mix = 0.4 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Alex Lifeson"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gibson ES-355, bridge pickup, with an MXR Distortion+ into the same Marshall and Hiwatt blend, per Guitar World."
+sources = ["https://guitarworld.com/artists/tonal-recall-part-2"]
+
+[part.chain]
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 6.5, bass = 4.5, middle = 6.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 4.0, mix = 0.3 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.0

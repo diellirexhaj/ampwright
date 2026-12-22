@@ -1,0 +1,26 @@
+schema = 1
+
+[song]
+title = "Walking on the Moon"
+artist = "The Police"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "chords"
+name = "Ringing chord stabs with echo"
+player = "Andy Summers"
+role = "clean"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "1961 Telecaster Custom, Dyna Comp, Electric Mistress flanger on a chorus-like setting, Echoplex with one 330 ms repeat and a clean 100-watt Marshall, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/tonal-recall-the-police-andy-summers"]
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 3.5, bass = 4.0, middle = 3.5, treble = 6.0, presence = 3.5, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "flanger", rate_hz = 0.6, depth = 4.0, mix = 0.4 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.05, mix = 0.42 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0

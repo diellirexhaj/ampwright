@@ -1,0 +1,59 @@
+schema = 1
+
+[song]
+title = "Seven Nation Army"
+artist = "The White Stripes"
+year = 2003
+tuning = "Open A"
+
+[[part]]
+id = "bass-riff"
+name = "Octave-down main riff"
+player = "Jack White"
+role = "riff"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Kay hollow-body, neck pickup, through a DigiTech Whammy set one octave down into a Silvertone 1485 with a 6x10 cabinet, just starting to break up, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-jack-whites-guitar-tone-on-the-white-stripes-seven-nation-army"]
+tips = "Play the riff where it is normally fingered; the pitch block drops it an octave. Switch the block off if you use your own octave pedal."
+
+[part.chain]
+pitch = { semitones = -12.0, mix = 1.0 }
+amp = { model = "us-tweed", gain = 4.5, bass = 6.0, middle = 5.5, treble = 5.0, presence = 4.0, master = 5.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [{ freq_hz = 3500.0, gain_db = -3.0, q = 0.7 }]
+level_db = 0.0
+
+[[part]]
+id = "slide-chords"
+name = "Loud slide rhythm chords"
+player = "Jack White"
+role = "rhythm"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Same Kay guitar with a slide, amp overdriven a little more, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-jack-whites-guitar-tone-on-the-white-stripes-seven-nation-army"]
+tips = "Open A tuning and a metal slide."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.5, bass = 5.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "slide-solo"
+name = "Slide solo"
+player = "Jack White"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Overdub with slide and an Electro-Harmonix Big Muff with the sustain near the top, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-jack-whites-guitar-tone-on-the-white-stripes-seven-nation-army"]
+
+[part.chain]
+drive = { model = "big-fuzz", drive = 9.0, tone = 7.0, level = 6.0 }
+amp = { model = "us-tweed", gain = 6.0, bass = 5.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 1.0

@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Another Brick in the Wall, Part 2"
+artist = "Pink Floyd"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Clean rhythm, doubled"
+player = "David Gilmour"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Stratocaster straight into the desk and recorded twice, per the Gilmourish research page."
+sources = ["https://www.gilmourish.com/?page_id=50"]
+tips = "Two takes, panned apart; tight sixteenth-note muting."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+amp = { model = "direct", gain = 3.0, bass = 4.0, middle = 5.0, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 2500.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "fills"
+name = "Distorted fills"
+player = "David Gilmour"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Stratocaster with a Big Muff and a slow Phase 90. The page does not name the amp for this part."
+sources = ["https://www.gilmourish.com/?page_id=50"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "big-fuzz", drive = 5.5, tone = 4.5, level = 6.0 }
+amp = { model = "brit-loud-clean", gain = 4.5, bass = 4.5, middle = 5.5, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "phaser", rate_hz = 0.25, depth = 4.5, mix = 0.4 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "David Gilmour"
+role = "lead"
+target_pickup = "p90-neck"
+confidence = "reported"
+gear = "Goldtop Les Paul, neck pickup, compressed and recorded straight into the desk, then played back through a Mesa/Boogie amp."
+sources = ["https://www.gilmourish.com/?page_id=50"]
+tips = "Neck P-90, soft pick attack, wide bends."
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 2.0 }
+amp = { model = "us-lead", gain = 4.0, bass = 4.5, middle = 6.5, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.0

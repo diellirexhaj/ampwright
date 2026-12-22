@@ -1,0 +1,70 @@
+schema = 1
+
+[song]
+title = "Back in Black"
+artist = "AC/DC"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-angus"
+name = "Angus Young rhythm riff"
+player = "Angus Young"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Gibson SG into Marshall heads, 50 or 100 watts depending on the song, turned up only until the cabinets started to bite; two Neumann U67/U87 mics on different speakers, says engineer Tony Platt."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+    "https://www.premierguitar.com/the-making-of-back-in-black-a-conversation-with-tony-platt",
+]
+tips = "Less gain than you think: roll the guitar volume to 8 and hit the strings hard."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.0, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-malcolm"
+name = "Malcolm Young rhythm riff"
+player = "Malcolm Young"
+role = "riff"
+target_pickup = "filtertron-bridge"
+confidence = "documented"
+gear = "Gretsch guitar into his own Marshall, cut live together with Angus and miked with two large condensers, says Platt. Which Marshall head he used is not confirmed."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+    "https://www.premierguitar.com/the-making-of-back-in-black-a-conversation-with-tony-platt",
+    "https://www.guitarworld.com/features/the-inside-story-of-acdcs-back-in-black",
+]
+tips = "Almost clean when you pick softly. Pan it opposite Angus."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Angus Young"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "SG through a radio (wireless) unit into Marshalls in two rooms at once, one of them a live chamber. Platt says the wireless changed the midrange edge and that ambience replaced added reverb."
+sources = [
+    "https://www.premierguitar.com/the-making-of-back-in-black-a-conversation-with-tony-platt",
+    "https://www.bmi.com/news/entry/Tips_From_the_Top_Tony_Platt_on_Back_in_Black",
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+]
+
+[part.chain]
+drive = { model = "clean-boost", drive = 4.0, tone = 5.5, level = 6.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 3.5, middle = 7.0, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 25.0 }
+eq = [{ freq_hz = 1800.0, gain_db = 1.5, q = 0.9 }]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.2 }
+level_db = 1.0

@@ -1,0 +1,72 @@
+schema = 1
+
+[song]
+title = "Whiskey in the Jar"
+artist = "Metallica"
+year = 1998
+tuning = "D standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitars"
+player = "James Hetfield"
+role = "rhythm"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "A gear database lists an ESP, a Gibson SG and a Mesa/Boogie Mark IIC+ next to a Wizard amp for this covers album. Which of them is on this song is not known."
+sources = ["https://equipboard.com/albums/metallica-garage-inc"]
+tips = "Loose strumming, not tight muting."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "us-lead", gain = 6.0, bass = 5.5, middle = 5.2, treble = 6.0, presence = 5.5, master = 5.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 500.0, gain_db = -1.5, q = 0.9 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "lead-melody"
+name = "Lead melody"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "The famous melody comes from the version by Thin Lizzy. The lead rig for Metallica's recording is not documented; a boosted Boogie type is our guess."
+sources = ["https://equipboard.com/albums/metallica-garage-inc"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.0, middle = 6.5, treble = 6.2, presence = 5.5, master = 5.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.18, mix = 0.09 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.08 }
+level_db = 1.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "No source describes the solo sound. A boosted lead tone with an automatic wah is our guess, because Hammett names a wah pedal for many of his solos."
+sources = [
+    "https://equipboard.com/albums/metallica-garage-inc",
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+]
+tips = "With your own wah pedal in front, switch the wah block off."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "auto", freq_hz = 1300.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.2, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 1.5

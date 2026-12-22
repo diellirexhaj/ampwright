@@ -1,0 +1,74 @@
+schema = 1
+
+[song]
+title = "Enter Sandman"
+artist = "Metallica"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "intro-clean"
+name = "Intro clean picking"
+role = "clean"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+gear = "The gear for the clean intro is not described in our sources. Gear articles often credit Hetfield's clean sounds of this period to a Roland JC-120, so that is our guess."
+sources = ["https://www.mixonline.com/recording/classic-tracks-metallicas-enter-sandman-366232"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.5, bass = 5.0, middle = 4.5, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 4.0, mix = 0.35 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.15 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Main riff, three stacked takes"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "ESP Explorer-style guitar with EMG pickups into the Mesa/Boogie Mark II head he had used on earlier albums, with vintage amps for texture and many cabinets in one tent. He layered three takes and accepted more midrange than before."
+sources = [
+    "https://www.guitarworld.com/gw-archive/metallicas-james-hetfield-and-kirk-hammett-talk-guitar-solos-and-gear-1991-guitar-world-interview",
+    "https://www.mixonline.com/recording/classic-tracks-metallicas-enter-sandman-366232",
+    "https://en.wikipedia.org/wiki/Enter_Sandman",
+]
+tips = "All downstrokes. Record three takes: left, right and centre."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.0, level = 7.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.5, middle = 4.0, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.5, q = 1.0 },
+    { freq_hz = 500.0, gain_db = -2.5, q = 0.9 },
+    { freq_hz = 5000.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo with wah"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "EMG-equipped ESP or Les Paul, a Bradshaw preamp for lows and mids plus Marshalls for the highs, and a Vox wah; Hammett explains the setup for the album, not for this solo alone."
+sources = [
+    "https://www.guitarworld.com/gw-archive/metallicas-james-hetfield-and-kirk-hammett-talk-guitar-solos-and-gear-1991-guitar-world-interview",
+    "https://www.mixonline.com/recording/classic-tracks-metallicas-enter-sandman-366232",
+]
+tips = "Use your own wah pedal in front if you can and rock it with the phrases."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "auto", freq_hz = 1300.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 6.0, level = 6.5 }
+amp = { model = "us-lead", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 370.0, feedback = 0.25, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 1.5

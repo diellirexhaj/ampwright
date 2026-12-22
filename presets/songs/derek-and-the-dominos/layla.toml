@@ -1,0 +1,67 @@
+schema = 1
+
+[song]
+title = "Layla"
+artist = "Derek and the Dominos"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and harmony layers"
+player = "Eric Clapton"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Tweed Fender Champs standing on the piano lid with close dynamic mics, as recalled by engineer Howard Albert. Clapton layered the riff and two harmonies, and Duane Allman doubles the opening lick. The Strat-type pickup is the usual account, not in the interview."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-derek-dominos-layla",
+    "https://guitarworld.com/artists/eric-clapton-and-duane-allmans-isolated-guitar-tracks-layla",
+]
+tips = "Record the harmony lines one by one with the same sound."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Verse rhythm"
+player = "Eric Clapton"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "One of Clapton's rhythm tracks through the same small tweed amps. The pickup choice is ours."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-derek-dominos-layla",
+    "https://guitarworld.com/artists/eric-clapton-and-duane-allmans-isolated-guitar-tracks-layla",
+]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.0, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = -1.0
+
+[[part]]
+id = "slide"
+name = "High slide guitar"
+player = "Duane Allman"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Duane Allman on slide through the same kind of small Fender amp. The sources we list do not name his guitar; a Les Paul type humbucker is our choice."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-derek-dominos-layla",
+    "https://guitarworld.com/artists/eric-clapton-and-duane-allmans-isolated-guitar-tracks-layla",
+    "https://en.wikipedia.org/wiki/Layla",
+]
+tips = "Slide with light touch, damp behind the slide."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.5, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.15 }
+level_db = 1.0

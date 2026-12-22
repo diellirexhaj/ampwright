@@ -1,0 +1,85 @@
+schema = 1
+
+[song]
+title = "So Far Away"
+artist = "Avenged Sevenfold"
+year = 2010
+tuning = "E standard"
+
+[[part]]
+id = "acoustic"
+name = "Acoustic guitar"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "Synyster Gates used Taylor acoustics for the big, bright acoustic parts of this album. That this song is one of them is our guess, and so are the microphone and room settings."
+sources = ["https://www.guitarworld.com/features/avenged-sevenfold-afterlife"]
+tips = "A real acoustic guitar with a microphone will always be closer."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 1.1, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "lead-melody"
+name = "Singing lead melody"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "documented"
+gear = "An interview describes smooth, singing lead lines by Synyster Gates on this song. It does not name the exact amp, so the amp and the neck pickup are our choice from the album's gear."
+sources = ["https://www.guitarworld.com/features/synyster-gates-talks-chops-and-a7xs-new-nightmare"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-high-gain", gain = 5.8, bass = 4.5, middle = 6.5, treble = 5.2, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.28, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.17 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Electric chorus chords"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "The band describes a blend of a Bogner Uberschall, a Diezel and two Marshalls (a JVM and a JCM800) for this album, with some Gibson and Fender guitars next to the Schecters. The lower gain for this ballad is our setting."
+sources = ["https://www.guitarworld.com/features/avenged-sevenfold-afterlife"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 5.8, bass = 5.0, middle = 5.5, treble = 5.8, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "documented"
+gear = "The smooth lead sound that an interview describes for this song, with a little more gain. Amp, echo and reverb settings are our own."
+sources = [
+    "https://www.guitarworld.com/features/synyster-gates-talks-chops-and-a7xs-new-nightmare",
+    "https://www.guitarworld.com/features/avenged-sevenfold-afterlife",
+]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 4.5, middle = 6.5, treble = 5.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.17 }
+level_db = 1.5

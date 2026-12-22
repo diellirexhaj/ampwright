@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "La Grange"
+artist = "ZZ Top"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "intro-rhythm"
+name = "Intro boogie"
+player = "Billy Gibbons"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Gibbons says he paired a 1955 hardtail Stratocaster with his Marshall Super Lead for this album, and Guitar World ties that rig to this song, with no pedals. The cleaner start comes from the guitar's volume knob in our version."
+sources = [
+    "https://www.musicradar.com/news/guitars/billy-gibbons-picks-his-standout-moments-from-a-47-year-career-with-zz-top-641221",
+    "https://guitarworld.com/features/prime-cuts-zz-top",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+tips = "Guitar volume around 5 for the intro."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-solo"
+name = "Full-band rhythm and solo"
+player = "Billy Gibbons"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Same Strat and Super Lead, turned up. One magazine quotes him on a small Fender Tremolux instead, so accounts are not fully consistent."
+sources = [
+    "https://www.musicradar.com/news/guitars/billy-gibbons-picks-his-standout-moments-from-a-47-year-career-with-zz-top-641221",
+    "https://guitarworld.com/features/prime-cuts-zz-top",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+    "https://www.pressreader.com/australia/total-guitar/20210604/282269553310804",
+]
+tips = "Guitar volume full; use the edge of the pick for squealing harmonics."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.5

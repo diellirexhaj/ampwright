@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Paranoid"
+artist = "Black Sabbath"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and verse"
+player = "Tony Iommi"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Iommi is quoted saying that on this album he basically used an SG and a Laney; articles add the Rangemaster style treble booster in front. The exact Laney model is given differently by different writers."
+sources = [
+    "https://www.thomann.de/blog/en/hit-the-tone-black-sabbaths-paranoid",
+    "https://hifinews.com/content/black-sabbath-paranoid-production-notes",
+]
+tips = "Fast palm-muted downstrokes on the verse."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "treble-boost", drive = 6.0, tone = 4.5, level = 6.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 2.5, middle = 8.0, treble = 6.5, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Buzzy solo"
+player = "Tony Iommi"
+role = "lead"
+target_pickup = "p90-neck"
+confidence = "estimated"
+gear = "One side of the solo has a strange, clangy effect that is often called a ring modulator, but we found no solid source. An octave fuzz is used here as our guess."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "octave-fuzz", drive = 6.5, tone = 5.5, level = 6.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 3.0, middle = 8.0, treble = 6.5, presence = 6.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 1.0

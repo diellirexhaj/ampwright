@@ -1,0 +1,28 @@
+schema = 1
+
+[song]
+title = "Run Like Hell"
+artist = "Pink Floyd"
+year = 1979
+tuning = "Drop D"
+
+[[part]]
+id = "echo-rhythm"
+name = "Echo rhythm, layered"
+player = "David Gilmour"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "1955 Esquire, a mild booster, Electric Mistress flanger and two linked digital delays; four tracks. The page gives 380 ms for the live version, so that value is used here."
+sources = ["https://www.gilmourish.com/?page_id=50"]
+tips = "Mute the strings and let the repeats build the rhythm; record at least two passes."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 0.5 }
+drive = { model = "transparent-overdrive", drive = 3.0, tone = 5.0, level = 6.0 }
+amp = { model = "brit-loud-clean", gain = 4.0, bass = 4.0, middle = 5.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "flanger", rate_hz = 0.2, depth = 4.0, mix = 0.35 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.5, mix = 0.42 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.1 }
+level_db = 0.0

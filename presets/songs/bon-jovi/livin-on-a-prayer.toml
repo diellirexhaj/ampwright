@@ -1,0 +1,67 @@
+schema = 1
+
+[song]
+title = "Livin' on a Prayer"
+artist = "Bon Jovi"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "talk-box"
+name = "Talk-box riff"
+player = "Richie Sambora"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Richie Sambora brought in a talk box, probably a Heil unit. We have no talk-box block, so an automatic wah with a strong mid peak stands in for it, and the amp is assumed."
+sources = [
+    "https://musicradar.com/artists/when-i-brought-up-the-talk-box-everybody-in-the-band-started-laughing-at-me-but-when-it-actually-worked-it-became-an-integral-part-of-that-hit-song-how-bon-jovi-created-their-signature-rock-anthem-with-a-hit-doctor-and-a-goofy-guitar-effect",
+    "https://www.soundonsound.com/people/bon-jovi",
+]
+tips = "With a real talk box, switch the wah block off."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+wah = { mode = "auto", freq_hz = 850.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.0, middle = 7.5, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 850.0, gain_db = 4.0, q = 1.2 },
+    { freq_hz = 4500.0, gain_db = -3.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitars"
+player = "Richie Sambora"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "No session source names the rhythm gear. A hot humbucker into an eighties British master-volume head is the usual recommendation and our guess."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 2.5, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Richie Sambora"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The solo gear is not documented either. This is the guessed rhythm sound with more gain, delay and plate reverb."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 6.5 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 365.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.18 }
+level_db = 1.5

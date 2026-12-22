@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "Touch and Go"
+artist = "The Cars"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "arpeggio"
+name = "Chorus arpeggios, doubled"
+player = "Elliot Easton"
+role = "clean"
+target_pickup = "single-coil-both"
+confidence = "reported"
+gear = "Telecaster with both pickups on into a Fender Twin, played twice."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-elliot-eastons-tone-on-the-cars-touch-and-go"]
+tips = "Record it twice and pan the takes."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.0, treble = 6.5, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "twelve-string"
+name = "12-string chords with echo"
+player = "Elliot Easton"
+role = "clean"
+target_pickup = "single-coil-both"
+confidence = "reported"
+gear = "Rickenbacker 12-string electric with a stereo delay of 370 to 375 ms. The amp is not certain in our notes, so the clean combo is ours."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-elliot-eastons-tone-on-the-cars-touch-and-go"]
+tips = "Best on an electric 12-string; on a six-string add a high-octave double."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 3.0, bass = 3.5, middle = 5.0, treble = 7.0, presence = 6.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 3.0, mix = 0.25 }
+delay = { kind = "digital", time_ms = 372.0, feedback = 0.25, mix = 0.28 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Elliot Easton"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Fender Lead I with a humbucker into the lead channel of a Mesa/Boogie Mark II and a greenback 4x12, per Guitar World, which lists the amp settings."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-elliot-eastons-tone-on-the-cars-touch-and-go"]
+
+[part.chain]
+amp = { model = "us-lead", gain = 8.0, bass = 3.5, middle = 9.0, treble = 5.5, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "analog", time_ms = 370.0, feedback = 0.15, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 1.0

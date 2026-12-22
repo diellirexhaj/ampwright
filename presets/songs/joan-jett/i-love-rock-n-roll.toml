@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "I Love Rock 'n Roll"
+artist = "Joan Jett & the Blackhearts"
+year = 1981
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Main riff"
+player = "Joan Jett"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Gibson Melody Maker with a replacement humbucker into a Music Man combo with a Tube Screamer, per Guitar World; engineer Glen Kolotkin is only fairly sure of the guitar and recalls one mic at the edge of the cone."
+sources = [
+    "https://www.soundonsound.com/techniques/classic-tracks-joan-jett-love-rock-roll",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-clean", gain = 7.5, bass = 5.0, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead guitar"
+player = "Ricky Byrd"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Ricky Byrd played the lead, with lines recorded twice, according to the session account. His gear is not given."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-joan-jett-love-rock-roll"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 6.0, bass = 4.5, middle = 7.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.14 }
+level_db = 1.0

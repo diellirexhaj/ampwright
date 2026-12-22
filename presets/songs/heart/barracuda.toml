@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "Barracuda"
+artist = "Heart"
+year = 1977
+tuning = "E standard"
+
+[[part]]
+id = "riff-fisher"
+name = "Galloping riff with flanger"
+player = "Roger Fisher"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Stratocaster into a Music Man head and a home-built flanger, per gear articles. Producer Mike Flicker remembers one warm-sounding Beyer mic close up and a condenser in the room."
+sources = [
+    "https://www.mixonline.com/recording/classic-tracks/classic-tracks-hearts-barracuda-372340",
+    "https://forum.fractalaudio.com/goto/post?id=769608",
+    "https://www.pressreader.com/australia/total-guitar/20210604/282041920044116",
+]
+tips = "Let the harmonics ring into the flanger sweep."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "us-clean", gain = 8.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 7.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+mod = { kind = "flanger", rate_hz = 0.12, depth = 8.0, mix = 0.5 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "riff-leese"
+name = "Second riff guitar"
+player = "Howard Leese"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "1966 Telecaster into a fifties 4x10 Fender Bassman, played by Howard Leese according to gear articles; the studio account does not mention this part."
+sources = [
+    "https://forum.fractalaudio.com/goto/post?id=769608",
+    "https://www.pressreader.com/australia/total-guitar/20210604/282041920044116",
+]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "us-tweed", gain = 8.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.08 }
+level_db = 0.0

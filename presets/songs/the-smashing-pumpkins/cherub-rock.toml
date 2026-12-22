@@ -1,0 +1,56 @@
+schema = 1
+
+[song]
+title = "Cherub Rock"
+artist = "The Smashing Pumpkins"
+year = 1993
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Layered fuzz rhythm"
+player = "Billy Corgan"
+role = "rhythm"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "reported"
+gear = "Op-amp Big Muff into the low input of a 100-watt JCM800 with a clean preamp and a loud master, as Corgan is quoted on a forum and gear articles repeat. The pickup type is our choice."
+sources = [
+    "https://forum.fractalaudio.com/goto/post?id=1736193",
+    "https://reverb.com/news/the-gear-of-the-smashing-pumpkins",
+    "https://blog.andertons.co.uk/?p=60",
+]
+tips = "Stack several takes; the wall of guitars is made of layers."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "big-fuzz", drive = 8.5, tone = 6.0, level = 6.5 }
+amp = { model = "brit-800", gain = 3.5, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 500.0, gain_db = 2.5, q = 0.8 },
+    { freq_hz = 4500.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo with tape flanging"
+player = "Billy Corgan"
+role = "lead"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "documented"
+gear = "Corgan shows an MXR Distortion+ into his Big Muff for the album's leads. The sweeping effect was made with two tape machines, so our flanger only approximates it."
+sources = [
+    "https://loudersound.com/features/billy-corgans-guide-to-getting-the-classic-pumpkins-guitar-sound",
+    "https://en.wikipedia.org/wiki/Cherub_Rock",
+]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "big-fuzz", drive = 9.0, tone = 6.5, level = 7.0 }
+amp = { model = "brit-800", gain = 4.5, bass = 4.5, middle = 7.0, treble = 6.5, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 900.0, gain_db = 3.0, q = 0.8 }]
+mod = { kind = "flanger", rate_hz = 0.1, depth = 8.0, mix = 0.5 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.08 }
+level_db = 1.5

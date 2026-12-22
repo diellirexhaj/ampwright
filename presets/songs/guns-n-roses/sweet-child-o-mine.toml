@@ -1,0 +1,130 @@
+schema = 1
+
+[song]
+title = "Sweet Child O' Mine"
+artist = "Guns N' Roses"
+year = 1987
+tuning = "Eb standard"
+
+[[part]]
+id = "intro-riff"
+name = "Opening string-skipping riff"
+player = "Slash"
+role = "riff"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "Les Paul replica built by Kris Derrig, used for the whole album, and a modified Marshall Super Lead head per Guitar World. The neck pickup for this riff is common advice, not a documented fact."
+sources = [
+    "https://www.musicradar.com/news/guns-n-roses-sweet-child-o-mine-song-story-slash-interview",
+    "https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction",
+]
+tips = "Neck pickup, tone a little down."
+
+[part.chain]
+amp = { model = "brit-800", gain = 5.5, bass = 4.5, middle = 7.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.15, mix = 0.08 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "verse-clean"
+name = "Clean verse chords"
+player = "Slash"
+role = "clean"
+target_pickup = "humbucker-both"
+confidence = "documented"
+gear = "Slash says the clean chords went through a Roland Jazz Chorus 120 that happened to be in the studio."
+sources = ["https://www.musicradar.com/news/guns-n-roses-sweet-child-o-mine-song-story-slash-interview"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 4.0, mix = 0.35 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-izzy"
+name = "Izzy Stradlin rhythm guitar"
+player = "Izzy Stradlin"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Usually given as a hollow-body Gibson ES-175 into a Fender Bassman head and a Mesa/Boogie cabinet; one database also lists an ES-125, so the exact guitar is not settled."
+sources = [
+    "https://equipboard.com/pros/izzy-stradlin",
+    "https://www.guitarworld.com/news/izzy-stradlins-appetite-for-destruction-gibson-es-175d-is-hitting-the-auction-block-for-dollar50000",
+]
+tips = "Loose open chords with less gain than Slash."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.0, bass = 4.0, middle = 5.5, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-slash"
+name = "Slash chorus and solo rhythm"
+player = "Slash"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Derrig Les Paul with Alnico II Pro pickups into a modified 100-watt Marshall Super Lead and a Vintage 30 cabinet, per Guitar World's look at the same album."
+sources = [
+    "https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction",
+    "https://www.musicradar.com/news/guns-n-roses-sweet-child-o-mine-song-story-slash-interview",
+]
+
+[part.chain]
+gate = { threshold_db = -62.0 }
+amp = { model = "brit-800", gain = 6.5, bass = 5.0, middle = 7.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo-1"
+name = "Solo, warm first half"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Slash says the warm solo sound was the Les Paul into a Marshall, and that he switched pickups during the solo instead of using a boost. The neck pickup with the tone down is the usual reading."
+sources = [
+    "https://www.musicradar.com/news/guns-n-roses-sweet-child-o-mine-song-story-slash-interview",
+    "https://www.guitarworld.com/gw-archive/slash-and-izzy-stradlin-discuss-life-guns-n-roses-1989-guitar-world-interview",
+]
+tips = "Neck pickup, tone knob around 2 to 4 for the flute-like sound."
+
+[part.chain]
+amp = { model = "brit-800", gain = 7.0, bass = 5.0, middle = 7.5, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 3500.0, gain_db = -2.0, q = 0.7 }]
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.0
+
+[[part]]
+id = "solo-2"
+name = "Solo, wah climax"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Bridge pickup and a wah pedal for the climax, into the same Marshall. The wah is described by Louder; Slash himself talks about liking its vocal quality."
+sources = [
+    "https://www.loudersound.com/features/slashs-10-best-guitar-solos-from-guns-n-roses-to-velvet-revolver-and-beyond",
+    "https://www.guitarworld.com/gw-archive/slash-and-izzy-stradlin-discuss-life-guns-n-roses-1989-guitar-world-interview",
+    "https://www.musicradar.com/news/guns-n-roses-sweet-child-o-mine-song-story-slash-interview",
+]
+tips = "Put your own wah in front if you have one; the auto wah here is only a stand-in for the foot movement."
+
+[part.chain]
+wah = { mode = "auto", freq_hz = 1100.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.5, middle = 7.5, treble = 6.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.5

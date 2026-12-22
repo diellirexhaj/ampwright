@@ -1,0 +1,38 @@
+schema = 1
+
+[song]
+title = "My Sharona"
+artist = "The Knack"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Octave riff and rhythm"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Vox amps for both guitarists, Berton Averre and Doug Fieger, with a valve condenser a foot away and a dynamic mic close up, as engineer Dave Tickle recalls. The guitars are not named."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-knack-my-sharona"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 6.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Long solo, two layers"
+player = "Berton Averre"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Vox amp with the same two mics; the solo is layered in two parts according to engineer Dave Tickle. The pickup is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-knack-my-sharona"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 7.5, bass = 4.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 1.0

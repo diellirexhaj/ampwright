@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "(I Can't Get No) Satisfaction"
+artist = "The Rolling Stones"
+year = 1965
+tuning = "E standard"
+
+[[part]]
+id = "fuzz-riff"
+name = "Fuzz riff"
+player = "Keith Richards"
+role = "riff"
+target_pickup = "humbucker-mini-bridge"
+confidence = "reported"
+gear = "Gibson Firebird VII into a Maestro Fuzz-Tone, first meant as a sketch for a horn section. The amp is not named in our sources."
+sources = [
+    "https://www.guitarworld.com/features/history-of-the-maestro-fz1",
+    "https://www.pressreader.com/uk/guitar-player/20220308/282024740716576",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+tips = "Step on the fuzz only for the riff. Guitar volume full."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 8.5, tone = 7.0, level = 6.5 }
+amp = { model = "us-clean", gain = 4.5, bass = 4.0, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 1500.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 6000.0, gain_db = -4.0, q = 0.7 },
+]
+level_db = 0.0
+
+[[part]]
+id = "clean-rhythm"
+name = "Clean electric chords"
+role = "rhythm"
+target_pickup = "humbucker-mini-neck"
+confidence = "estimated"
+gear = "A clean electric plays the chords between the riffs. We found nothing on its gear, so this is a plain mid-sixties American combo as a guess."
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 5.5, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "spring", decay_s = 1.3, mix = 0.08 }
+level_db = -1.0

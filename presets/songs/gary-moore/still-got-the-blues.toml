@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Still Got the Blues"
+artist = "Gary Moore"
+year = 1990
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Main melody and solo"
+player = "Gary Moore"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "1959 Les Paul, neck pickup with a switch to the bridge in places, a Marshall Guv'nor pedal with the midrange full and a JTM45 reissue prototype into an EV-loaded 4x12, per Guitar World."
+sources = ["https://guitarworld.com/artists/the-secrets-behind-gary-moores-tone-on-still-got-the-blues"]
+tips = "Neck pickup, tone about 6. Switch to the bridge for the last solo phrases."
+
+[part.chain]
+drive = { model = "hard-distortion", drive = 5.5, tone = 6.0, level = 6.0 }
+amp = { model = "brit-plexi", gain = 5.5, bass = 3.5, middle = 8.5, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 800.0, gain_db = 1.5, q = 0.9 }]
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.18 }
+level_db = 1.5
+
+[[part]]
+id = "rhythm-clean"
+name = "Clean chords"
+player = "Gary Moore"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "Same Les Paul with the volume at 5 into the clean JTM45; Guitar World suspects a Roland Dimension D chorus, never confirmed by Moore."
+sources = ["https://guitarworld.com/artists/the-secrets-behind-gary-moores-tone-on-still-got-the-blues"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 3.0, bass = 3.0, middle = 7.5, treble = 6.5, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.4 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.15 }
+level_db = 0.0

@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Kashmir"
+artist = "Led Zeppelin"
+year = 1975
+tuning = "DADGAD"
+
+[[part]]
+id = "riff"
+name = "Main riff, layered"
+player = "Jimmy Page"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Engineer Ron Nevison recalls the amps in a separate room with dynamic mics, but is not sure whether the guitar was Page's main Les Paul or a Danelectro. He does not name the amp; a loud British head is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-led-zeppelin-kashmir"]
+tips = "Guitar in D A D G A D. Record two takes and pan them."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.5, bass = 5.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 1.4, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "trails"
+name = "Descending 12-string overdub"
+player = "Jimmy Page"
+role = "texture"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "An electric 12-string was overdubbed for the descending lines, according to Nevison. The rest of the chain is ours."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-led-zeppelin-kashmir"]
+tips = "On a six-string, double the line an octave up."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 5.5, bass = 4.5, middle = 6.0, treble = 6.5, presence = 6.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.18 }
+level_db = -1.0

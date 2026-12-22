@@ -1,0 +1,68 @@
+schema = 1
+
+[song]
+title = "Highway to Hell"
+artist = "AC/DC"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-angus"
+name = "Angus's rhythm guitar"
+player = "Angus Young"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gibson SG into 50-watt Marshalls, which he preferred in the studio. The room sound was added by playing the dry tracks through speakers in another room."
+sources = [
+    "https://guitarplayer.com/players/angus-malcolm-young-on-highway-to-hell",
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+    "https://www.premierguitar.com/the-making-of-back-in-black-a-conversation-with-tony-platt",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-malcolm"
+name = "Malcolm's rhythm guitar"
+player = "Malcolm Young"
+role = "rhythm"
+target_pickup = "filtertron-bridge"
+confidence = "reported"
+gear = "1963 Gretsch Jet Firebird into an early Marshall Super Bass head, which he also used on stage. The interview is about the band's gear of the time, not this song alone."
+sources = [
+    "https://guitarplayer.com/players/angus-malcolm-young-on-highway-to-hell",
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+    "https://www.premierguitar.com/the-making-of-back-in-black-a-conversation-with-tony-platt",
+]
+tips = "Heavy strings, open chords, guitar volume slightly down."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.0, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Angus Young"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same SG and 50-watt Marshall, a little louder. The engineer recalls several heads and cabinets being swapped from song to song."
+sources = [
+    "https://guitarplayer.com/players/angus-malcolm-young-on-highway-to-hell",
+    "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black",
+    "https://www.premierguitar.com/the-making-of-back-in-black-a-conversation-with-tony-platt",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.16 }
+level_db = 1.5

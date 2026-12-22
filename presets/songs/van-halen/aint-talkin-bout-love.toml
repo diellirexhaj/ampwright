@@ -1,0 +1,73 @@
+schema = 1
+
+[song]
+title = "Ain't Talkin' 'bout Love"
+artist = "Van Halen"
+year = 1978
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and rhythm"
+player = "Eddie Van Halen"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Recorded at Sunset Sound with two dynamic mics on the speakers and a room mic. The mic details come from an article on the album; for the amp we use the Variac-fed 1968 Super Lead that Guitar World lists for a 1980 song. The faint flanger is our guess."
+sources = [
+    "https://vintageking.com/blogs/making-of/van-halen",
+    "https://www.guitarworld.com/features/the-secrets-behind-eddie-van-halens-guitar-tone-on-everybody-wants-some",
+]
+tips = "Pick with the palm resting lightly on the strings."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 9.0, bass = 5.5, middle = 7.0, treble = 7.0, presence = 6.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "flanger", rate_hz = 0.15, depth = 3.0, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo guitar"
+player = "Eddie Van Halen"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Same guitar rig as the riff. The amp details are inferred from the player's rig of the period, not from an account of this take."
+sources = [
+    "https://www.guitarworld.com/gw-archive/eddie-van-halen-prime-cuts",
+    "https://vintageking.com/blogs/making-of/van-halen",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 9.0, bass = 5.5, middle = 7.0, treble = 7.0, presence = 6.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.16 }
+level_db = 1.0
+
+[[part]]
+id = "solo-sitar"
+name = "Electric sitar double of the solo"
+player = "Eddie Van Halen"
+role = "texture"
+target_pickup = "lipstick-bridge"
+confidence = "documented"
+gear = "Van Halen and producer Ted Templeman both recall that the solo is doubled with an electric sitar. No model or amp is confirmed, and a buzzing bridge cannot be modelled here, so this is only a thin, bright stand-in."
+sources = [
+    "https://www.guitarworld.com/gw-archive/eddie-van-halen-prime-cuts",
+    "https://guitarplayer.com/players/van-halen-ted-templeman-interview",
+]
+tips = "Pick close to the bridge and mix it well under the solo."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "direct", gain = 4.0, bass = 3.0, middle = 4.0, treble = 7.0, presence = 5.0, master = 5.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = -5.0, q = 0.8 },
+    { freq_hz = 2800.0, gain_db = 5.0, q = 1.4 },
+    { freq_hz = 5500.0, gain_db = 3.0, q = 1.0 },
+]
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.14 }
+level_db = -2.0

@@ -1,0 +1,78 @@
+schema = 1
+
+[song]
+title = "Walk This Way"
+artist = "Aerosmith"
+year = 1975
+tuning = "E standard"
+
+[[part]]
+id = "riff-perry"
+name = "Main riff (Joe Perry)"
+player = "Joe Perry"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "1960 Les Paul Junior with one P-90 into an Ampeg V-2 with the 800 Hz midrange pushed and a Marshall 4x12, per Guitar World. The engineer remembers a small Gibson stereo amp instead, so the amp is disputed."
+sources = [
+    "https://www.guitarworld.com/gear/the-secrets-behind-joe-perrys-guitar-tone-on-aerosmiths-walk-this-way",
+    "https://www.soundonsound.com/techniques/classic-tracks-aerosmith-walk-way",
+]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.5, bass = 3.0, middle = 7.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 800.0, gain_db = 3.0, q = 1.0 }]
+reverb = { kind = "room", decay_s = 0.4, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-whitford"
+name = "Brad Whitford rhythm (right side)"
+player = "Brad Whitford"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Guitar World says his part sits on the right but gives no gear. Humbucker guitar and crunchy British amp are our guess."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-joe-perrys-guitar-tone-on-aerosmiths-walk-this-way"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.5, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.4, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo-2"
+name = "Second solo"
+player = "Joe Perry"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "1959 Stratocaster, bridge pickup, into the same Ampeg, per Guitar World; the first solo is the Les Paul Junior again."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-joe-perrys-guitar-tone-on-aerosmiths-walk-this-way"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.5, bass = 3.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 800.0, gain_db = 3.0, q = 1.0 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 1.0
+
+[[part]]
+id = "outro-solo"
+name = "Outro solo with fuzz"
+player = "Joe Perry"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Stratocaster neck pickup through a Maestro Fuzz-Tone FZ-1S into the same amp, per Guitar World."
+sources = ["https://www.guitarworld.com/gear/the-secrets-behind-joe-perrys-guitar-tone-on-aerosmiths-walk-this-way"]
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 7.0, tone = 5.5, level = 6.0 }
+amp = { model = "us-tweed", gain = 5.5, bass = 3.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 800.0, gain_db = 2.5, q = 1.0 }]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 1.0

@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Holy Diver"
+artist = "Dio"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Main riff and verses"
+player = "Vivian Campbell"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Vivian Campbell's only guitar on the album was a Les Paul Deluxe with a DiMarzio humbucker at the bridge. The amp is not in our source, so the boosted Marshall type is an assumption."
+sources = ["https://musicradar.com/guitarist/revisited-holy-diver-249816"]
+tips = "Pinch the first note of the slides for the squeal."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 5.2, middle = 6.0, treble = 6.3, presence = 5.7, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Vivian Campbell"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Les Paul Deluxe with a DiMarzio humbucker at the bridge, the only guitar Vivian Campbell used on the album. The amp, the boost and the echo are assumed."
+sources = ["https://musicradar.com/guitarist/revisited-holy-diver-249816"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 6.0, level = 7.3 }
+amp = { model = "brit-800", gain = 7.6, bass = 4.8, middle = 6.5, treble = 6.4, presence = 5.8, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.22, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5

@@ -1,0 +1,56 @@
+schema = 1
+
+[song]
+title = "Thunderstruck"
+artist = "AC/DC"
+year = 1990
+tuning = "E standard"
+
+[[part]]
+id = "intro-riff"
+name = "Angus Young fretted intro riff"
+player = "Angus Young"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Angus and his SG are certain, but our source only covers his brother's rig on this record. A tight Marshall crunch is our guess."
+sources = ["https://www.guitarworld.com/artists/acdc-thunderstruck-secrets-behind-malcolm-young-guitar-sound-tonal-recall"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 3.5, middle = 6.0, treble = 6.5, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-malcolm"
+name = "Malcolm Young rhythm"
+player = "Malcolm Young"
+role = "rhythm"
+target_pickup = "filtertron-bridge"
+confidence = "reported"
+gear = "1963 Gretsch Jet Firebird with one Filter'tron into a 1971 Marshall Super Bass head and Vintage 30 speakers, bass almost off and no effects, per Guitar World."
+sources = ["https://www.guitarworld.com/artists/acdc-thunderstruck-secrets-behind-malcolm-young-guitar-sound-tonal-recall"]
+tips = "Heavy strings, big open chords, less gain than it seems."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.0, bass = 2.0, middle = 5.5, treble = 6.0, presence = 4.0, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Angus Young"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Gear for the solo is not documented in our sources; SG into a cranked Marshall is assumed as a guess."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.5, bass = 3.5, middle = 6.5, treble = 6.5, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 1.0

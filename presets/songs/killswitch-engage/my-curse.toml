@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "My Curse"
+artist = "Killswitch Engage"
+year = 2006
+tuning = "Drop C"
+
+[[part]]
+id = "intro-melody"
+name = "Opening lead melody"
+player = "Adam Dutkiewicz"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The lead sound is not described. A tour template from two years earlier lists a Maxon OD808 in front of the amp, so a boosted tone with some echo is our guess."
+sources = ["https://line6.com/tone-templates-diagrams/adam-dutkiewicz--end-of-heartache-tour.html"]
+tips = "Let the notes ring over the chords."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.3, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.22, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Heavy rhythm guitars"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A forum post quotes Adam Dutkiewicz on this album: a guitar straight into a Soldano head and a Mesa/Boogie cabinet. We use the modern high-gain type for the Soldano."
+sources = ["https://gearspace.com/threads/adam-dutkiewicz.310105/"]
+tips = "Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -47.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 5.0, middle = 4.8, treble = 6.3, presence = 5.9, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "clean"
+name = "Clean verse and bridge picking"
+role = "clean"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "No source describes the clean guitar. A clean amp with light chorus and reverb is our guess."
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 3.5, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.16 }
+level_db = 0.0

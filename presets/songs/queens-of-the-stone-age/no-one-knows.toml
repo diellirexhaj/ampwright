@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "No One Knows"
+artist = "Queens of the Stone Age"
+year = 2002
+tuning = "C standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Josh Homme"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Small transistor practice amps and bass amps instead of big stacks; Josh Homme has named a Peavey Decade as his secret weapon. The guitar is probably an Ovation, but not confirmed."
+sources = [
+    "https://www.gearnews.com/the-sound-of-no-one-knows-guitar/",
+    "https://guitarworld.com/news/josh-homme-secret-weapon",
+    "https://www.musicradar.com/news/watch-recreation-queens-of-the-stone-age-no-one-knows-guitar-tone-living-room-gear-demos",
+]
+tips = "Tuned down two whole steps; short, dry notes."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 4.5, level = 7.0 }
+amp = { model = "solid-state-clean", gain = 7.5, bass = 5.0, middle = 8.5, treble = 5.0, presence = 4.0, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 700.0, gain_db = 4.0, q = 0.8 },
+    { freq_hz = 4500.0, gain_db = -3.0, q = 0.7 },
+]
+level_db = 0.0
+
+[[part]]
+id = "chorus-layer"
+name = "Chorus layer"
+player = "Josh Homme"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "An Ampeg VT-40 is reported for the chorus overdubs behind the main riff, based on producer Eric Valentine's account."
+sources = ["https://www.gearnews.com/the-sound-of-no-one-knows-guitar/"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "us-clean", gain = 8.5, bass = 6.0, middle = 7.5, treble = 5.5, presence = 4.5, master = 8.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [{ freq_hz = 400.0, gain_db = 2.0, q = 0.8 }]
+level_db = -1.0

@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Unholy Confessions"
+artist = "Avenged Sevenfold"
+year = 2003
+tuning = "Drop D"
+
+[[part]]
+id = "rhythm"
+name = "Main riffs and breakdown"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "We found no source for the gear on this album. A hot humbucker into a tight, modern high-gain amp is our guess, based on the Bogner and Mesa/Boogie amps the band named in later interviews."
+sources = ["https://guitarworld.com/features/dear-guitar-hero-avenged-sevenfold"]
+tips = "Keep the palm mute hard and record it twice, left and right."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 5.5, middle = 4.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 3800.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "harmony-lead"
+name = "Harmonised riff lines"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Two guitars in harmony over the riff. The gear is not documented; the same rig with more midrange and a little echo is our guess. Gates has said that he usually takes the harmony line, mostly in thirds and sixths."
+sources = ["https://guitarworld.com/features/dear-guitar-hero-avenged-sevenfold"]
+tips = "Record the two harmony lines on separate tracks. The app does not add the second voice."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.18, mix = 0.08 }
+reverb = { kind = "plate", decay_s = 1.3, mix = 0.07 }
+level_db = 0.5

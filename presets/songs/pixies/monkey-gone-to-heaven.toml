@@ -1,0 +1,39 @@
+schema = 1
+
+[song]
+title = "Monkey Gone to Heaven"
+artist = "Pixies"
+year = 1989
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+player = "Black Francis"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Marshall or Peavey amps with one close mic and a little plate and spring reverb, per producer Gil Norton. The guitar is not named; the single-coil is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pixies-monkey-gone-heaven"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 5.0, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead guitar"
+player = "Joey Santiago"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Joey Santiago's part with the same choice of amps and mics; his guitar is not named in the session account."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pixies-monkey-gone-heaven"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 6.0, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "spring", decay_s = 1.5, mix = 0.14 }
+level_db = 1.0

@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "Scar Tissue"
+artist = "Red Hot Chili Peppers"
+year = 1999
+tuning = "E standard"
+
+[[part]]
+id = "main"
+name = "Main two-note riff"
+player = "John Frusciante"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Mid-fifties maple-neck Stratocaster into a Fender Showman, because the Marshall was not clean enough, Frusciante said in a 1999 interview quoted by Ground Guitar. The pickup is our choice."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciante-californication-rig/"]
+tips = "Pluck the two notes and mute the strings between."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.0, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo-1"
+name = "First slide solo"
+player = "John Frusciante"
+role = "lead"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "1960 Telecaster Custom played clean with a slide, per the 1999 interview quoted by Ground Guitar."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciante-californication-rig/"]
+tips = "Slide in standard tuning; damp behind it."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 5.0, bass = 4.5, middle = 6.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "solo-2"
+name = "Second slide solo with fuzz"
+player = "John Frusciante"
+role = "lead"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Same Telecaster and slide with a Boss FZ-3 fuzz."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciante-californication-rig/"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "round-fuzz", drive = 6.5, tone = 5.0, level = 6.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 4.5, middle = 6.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 1.0

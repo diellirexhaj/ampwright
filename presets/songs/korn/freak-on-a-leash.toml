@@ -1,0 +1,51 @@
+schema = 1
+
+[song]
+title = "Freak on a Leash"
+artist = "Korn"
+year = 1998
+tuning = "A D G C F A D"
+
+[[part]]
+id = "intro"
+name = "Eerie intro and verse line"
+role = "texture"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "Tour gear for this album held a phaser, a Uni-Vibe, a flanger and a Whammy pedal. Which of them is on the intro is not settled; a clean amp with a slow phaser and echo is our guess."
+sources = [
+    "https://line6.com/tone-templates-diagrams/james-_munky_-shaffer--follow-the-leader-tour-rig.html",
+    "https://www.thefader.com/2018/08/14/korn-freak-leash-oral-history",
+]
+tips = "Two guitars share this part. Written for a seven-string guitar."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "phaser", rate_hz = 0.4, depth = 5.0, mix = 0.5 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "heavy"
+name = "Heavy riffs"
+player = "James Shaffer"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Seven-string Ibanez into a Mesa/Boogie Triple Rectifier and Marshall cabinets with Vintage 30 speakers, from a template of the tour rig for this album."
+sources = ["https://line6.com/tone-templates-diagrams/james-_munky_-shaffer--follow-the-leader-tour-rig.html"]
+tips = "Written for a seven-string guitar with the lowest string at A."
+
+[part.chain]
+gate = { threshold_db = -45.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 6.2, middle = 4.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 80.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -3.5, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 2.0, q = 0.8 },
+]
+level_db = 0.0

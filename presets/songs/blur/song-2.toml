@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Song 2"
+artist = "Blur"
+year = 1997
+tuning = "E standard"
+
+[[part]]
+id = "clean-riff"
+name = "Clean opening riff"
+player = "Graham Coxon"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "Our sources do not describe the thin clean guitar at the start; a Telecaster into a slightly driven combo is a guess from his usual guitars."
+
+[part.chain]
+amp = { model = "us-clean", gain = 4.5, bass = 3.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.4, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Loud chorus"
+player = "Graham Coxon"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "A gear database ties one pedal to this recording, the DOD Punkifier fuzz-distortion, and names a Marshall Super Lead as his main amp of the Blur years."
+sources = ["https://www.groundguitar.com/graham-coxon-blur-guitars-gear/"]
+tips = "Two takes, panned; the bass is distorted too."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "round-fuzz", drive = 8.5, tone = 6.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 6.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 120.0, gain_db = 2.5, q = 0.8 }]
+level_db = 1.0

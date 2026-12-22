@@ -1,0 +1,88 @@
+schema = 1
+
+[song]
+title = "Nothing Else Matters"
+artist = "Metallica"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "intro-clean"
+name = "Clean fingerpicked intro and verses"
+player = "James Hetfield"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "A gear article names a Roland JC-120 for this intro, which is where our clean amp comes from. The guitar is not certain, so the single-coil pickup is our choice."
+sources = [
+    "https://www.bonedo.de/?p=1422237",
+    "https://en.wikipedia.org/wiki/Nothing_Else_Matters",
+]
+tips = "Fingers, no pick. The intro starts on the open strings."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.25 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "white-falcon"
+name = "Falling clean figure with reverb"
+role = "texture"
+target_pickup = "filtertron-both"
+confidence = "reported"
+gear = "A Gretsch White Falcon made a short, falling clean figure with a lot of reverb. Gear articles disagree on whether it was James Hetfield's or producer Bob Rock's guitar. The amp is not named."
+sources = ["https://www.groundguitar.com/james-hetfield-guitars-and-gear/james-hetfields-gretsch-white-falcon/"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "hall", decay_s = 4.5, mix = 0.4 }
+level_db = -1.0
+
+[[part]]
+id = "rhythm"
+name = "Distorted chords"
+player = "James Hetfield"
+role = "rhythm"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "The album's rhythm guitar was an ESP Explorer type with EMG pickups into a Mesa/Boogie Mark II. The lower gain for this ballad is our setting."
+sources = [
+    "https://www.guitarworld.com/features/metallica-the-black-album",
+    "https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history",
+]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "us-lead", gain = 5.5, bass = 5.5, middle = 4.5, treble = 5.8, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 500.0, gain_db = -2.0, q = 0.9 }]
+reverb = { kind = "hall", decay_s = 1.8, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "James Hetfield"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Hetfield plays the solo himself; Hammett is not on this recording. The guitar and the amp of the solo are not described, so they follow the album's main rig."
+sources = [
+    "https://en.wikipedia.org/wiki/Nothing_Else_Matters",
+    "https://www.guitarworld.com/features/metallica-the-black-album",
+]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 7.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.5, master = 5.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.14 }
+level_db = 1.5

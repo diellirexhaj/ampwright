@@ -1,0 +1,106 @@
+schema = 1
+
+[song]
+title = "Master of Puppets"
+artist = "Metallica"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-hetfield"
+name = "Main rhythm (left and right)"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Gibson Explorer without a pedal into a Mesa/Boogie Mark IIC+ used as a preamp, a Marshall power section and 4x12 cabinets, with a studio EQ in the amp's loop, says producer Flemming Rasmussen. No reverb."
+sources = [
+    "https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets",
+    "https://www.mixonline.com/recording/classic-tracks/classic-track-master-of-puppets-metallica",
+]
+tips = "Downstrokes only. Double it left and right."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 3.5, middle = 3.0, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 3.0, q = 1.0 },
+    { freq_hz = 750.0, gain_db = -5.0, q = 0.9 },
+    { freq_hz = 3500.0, gain_db = 2.5, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "rhythm-second-rig"
+name = "Rhythm layer through the second rig"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Rasmussen says Hetfield's rhythm parts were doubled again through Hammett's amp rig, for four or more rhythm guitars in total; Hammett describes Boogie and Marshall heads combined."
+sources = [
+    "https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets",
+    "https://www.mixonline.com/recording/classic-tracks/classic-track-master-of-puppets-metallica",
+]
+tips = "Mix it under the main pair."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.0, middle = 6.0, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 400.0, gain_db = -2.0, q = 0.9 }]
+level_db = -2.0
+
+[[part]]
+id = "interlude-clean"
+name = "Clean interlude arpeggio"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "The article mentions the clean picked chords but not how they were recorded. Clean solid-state amp with light chorus is our guess."
+sources = ["https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 4.0, mix = 0.4 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "harmony-lead"
+name = "Interlude harmony leads"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Rasmussen says the twin-lead harmonies in the middle were mostly Hammett, boosted Boogie and Marshall heads, with a Flying V or a Fernandes Strat-style guitar as his album guitars."
+sources = ["https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets"]
+tips = "Record each harmony line on its own track."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 7.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.08 }
+level_db = 1.0
+
+[[part]]
+id = "solo"
+name = "Fast solo"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Tube Screamer and Cry Baby wah into the combined Boogie and Marshall heads, recorded in short sections, according to the producer."
+sources = ["https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-lead", gain = 7.5, bass = 4.0, middle = 6.5, treble = 6.5, presence = 6.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.08 }
+level_db = 1.5

@@ -1,0 +1,106 @@
+schema = 1
+
+[song]
+title = "Smells Like Teen Spirit"
+artist = "Nirvana"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "intro-clean"
+name = "Intro clean strum"
+player = "Kurt Cobain"
+role = "clean"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Strat with a Seymour Duncan JB humbucker in the bridge into a Mesa/Boogie Studio preamp on the clean rhythm setting, per Guitar World; producer Butch Vig confirms a Mesa, a Fender Bassman and a Vox AC30 for the album."
+sources = [
+    "https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit",
+    "https://www.soundonsound.com/people/butcvig-nevermind-garbage",
+]
+
+[part.chain]
+amp = { model = "us-clean", gain = 4.5, bass = 3.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 2200.0, gain_db = 2.0, q = 1.0 }]
+level_db = 0.0
+
+[[part]]
+id = "verse-chorus-pedal"
+name = "Verse two-note line"
+player = "Kurt Cobain"
+role = "clean"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The clean Mesa sound with an Electro-Harmonix Small Clone chorus, rate in the middle and the depth switch up, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit"]
+tips = "Two ringing notes, light touch. The album layers were double-tracked."
+
+[part.chain]
+amp = { model = "us-clean", gain = 4.5, bass = 3.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 1.4, depth = 7.0, mix = 0.5 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "pre-chorus"
+name = "Pre-chorus, distortion and chorus together"
+player = "Kurt Cobain"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Boss DS-1 switched on with the Small Clone still running, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "hard-distortion", drive = 6.0, tone = 4.0, level = 6.5 }
+amp = { model = "us-clean", gain = 5.0, bass = 3.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 1.4, depth = 6.0, mix = 0.4 }
+level_db = 0.0
+
+[[part]]
+id = "chorus-wall"
+name = "Chorus power chords (double-track and pan)"
+player = "Kurt Cobain"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Boss DS-1 (distortion about 7, tone about 4) into the Mesa preamp, layered left and right; the mix engineer pushed roughly 2.5 to 3 kHz and cut low mids, per Guitar World. Vig says Cobain doubled many rhythm parts."
+sources = [
+    "https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit",
+    "https://www.soundonsound.com/people/butcvig-nevermind-garbage",
+]
+tips = "Record it twice and pan the takes apart."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "hard-distortion", drive = 7.0, tone = 4.0, level = 7.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 3.5, middle = 7.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 750.0, gain_db = -2.5, q = 1.0 },
+    { freq_hz = 2700.0, gain_db = 3.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Kurt Cobain"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The verse melody through the DS-1 and Small Clone into the same Mesa rig, per Guitar World."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "hard-distortion", drive = 7.0, tone = 4.5, level = 7.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 3.0, middle = 7.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 1.4, depth = 6.5, mix = 0.45 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = 1.0

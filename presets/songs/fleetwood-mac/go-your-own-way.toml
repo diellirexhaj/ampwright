@@ -1,0 +1,59 @@
+schema = 1
+
+[song]
+title = "Go Your Own Way"
+artist = "Fleetwood Mac"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "acoustic"
+name = "Acoustic rhythm"
+player = "Lindsey Buckingham"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Co-producer Ken Caillat remembers an acoustic guitar as part of the basic track. The model is not stated."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-fleetwood-mac-go-your-own-way"]
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 4.5, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 18.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Electric rhythm"
+player = "Lindsey Buckingham"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "The electric rhythm gear is not described by Caillat, so a slightly driven clean combo is our guess."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-fleetwood-mac-go-your-own-way"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "brit-loud-clean", gain = 5.5, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Lindsey Buckingham"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Mixed together from about six takes by riding the faders, with a dynamic and a small condenser mic on the amp and a Leslie when wanted, per Caillat. Guitar and amp models are not given; ours are a choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-fleetwood-mac-go-your-own-way"]
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 4.5, tone = 5.0, level = 6.0 }
+amp = { model = "brit-loud-clean", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "rotary", rate_hz = 5.5, depth = 2.0, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 1.5
