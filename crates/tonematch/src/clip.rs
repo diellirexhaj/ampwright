@@ -217,8 +217,9 @@ impl Clip {
 
     /// Power below, within and above the range of a guitar for one piece after another.
     ///
-    /// A guitar cabinet has next to nothing below 70 Hz and above 8 kHz. Kick and bass live
-    /// below, cymbals and the breath of a singer above.
+    /// A guitar cabinet has next to nothing above 8 kHz, where cymbals and the breath of a singer
+    /// are. Kick and bass go lower than a guitar. The border has to be this low, because palm
+    /// mutes on a string tuned down reach well below 70 Hz.
     fn pieces(&self, place: Place, side: Side) -> Vec<[f64; 3]> {
         let sound = self.mono(place, side);
         let fft = RealFftPlanner::<f32>::new().plan_fft_forward(PIECE);
@@ -241,7 +242,7 @@ impl Clip {
                     bins.iter().map(|c| c.norm_sqr() as f64).sum()
                 };
                 [
-                    power(25.0, 68.0),
+                    power(25.0, 50.0),
                     power(80.0, 6000.0),
                     power(8500.0, 15_000.0),
                 ]
@@ -261,7 +262,8 @@ fn company(pieces: &[[f64; 3]]) -> (f64, f64) {
         let db = 10.0 * (x / guitar.max(1e-12)).max(1e-12).log10();
         ((db - clean) / (full - clean)).clamp(0.0, 1.0)
     };
-    // The tones of the library have at most -23 dB below and -37 dB above when they play alone.
-    let company = part(below, -32.0, -8.0).max(part(above, -40.0, -20.0));
+    // Tones of the library that play alone have at most -18 dB below, with palm mutes on a low A,
+    // and -39 dB above. Turned up until it clips, a guitar gets to -26 dB above.
+    let company = part(below, -30.0, -2.0).max(part(above, -36.0, -12.0));
     (company, guitar)
 }

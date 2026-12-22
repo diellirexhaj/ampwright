@@ -239,3 +239,31 @@ fn the_guitar_is_looked_for_where_no_band_plays() {
     assert!(place.from >= half - 0.2, "{place:?}");
     assert!(clip.company(place, Side::Both) < 0.5);
 }
+
+#[test]
+fn palm_mutes_on_a_low_string_are_no_band() {
+    use ampwright_engine::chain::Chain;
+    use ampwright_engine::model::{AmpModel, CabModel, ChainSettings, Pickup};
+    use ampwright_engine::synth::{Note, midi_hz, play};
+    let mutes: Vec<Note> = (0..24)
+        .map(|i| {
+            let mut note = Note::new(0.05 + 0.2 * i as f64, midi_hz(33.0), 0.15);
+            note.palm_mute = true;
+            note
+        })
+        .collect();
+    let strings = play(&mutes, Pickup::default(), 5.0, 48_000.0);
+    let mut amp = ChainSettings::default();
+    amp.amp.model = AmpModel::UsHighGain;
+    amp.amp.gain = 6.5;
+    amp.cab.model = CabModel::V304x12;
+    let (mut left, mut right) = (vec![0.0; strings.len()], vec![0.0; strings.len()]);
+    Chain::new(&amp, 48_000.0, None).process(&strings, &mut left, &mut right);
+    let clip = Clip::read(&wav(32, 48_000, &[&left])).unwrap();
+    let whole = Place {
+        from: 0.0,
+        length: clip.seconds(),
+    };
+    let company = clip.company(whole, Side::Both);
+    assert!(company < 0.4, "{company}");
+}

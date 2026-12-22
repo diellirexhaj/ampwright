@@ -483,8 +483,18 @@ impl Window {
             form.tried = false;
         }
         let found = form.found.clone();
+        // With a band around the guitar the search fits the tone to all of it.
+        let crowded = form.opened.as_mut().is_some_and(Opened::is_crowded);
         if let Some(found) = &found {
             let (title, text) = match found.verdict {
+                Verdict::Close | Verdict::Rough if crowded => (
+                    "Probably not the tone of the guitar",
+                    "There is more than a guitar in this part, and the tone was fitted to all of it.",
+                ),
+                Verdict::Clean | Verdict::NotCloser if crowded => (
+                    "Nothing found",
+                    "There is more than a guitar in this part, so its tone cannot be told. Nothing was changed.",
+                ),
                 Verdict::Close => ("Found", "This tone comes close to the recording."),
                 Verdict::Rough => (
                     "Nothing that comes close",
@@ -510,7 +520,7 @@ impl Window {
             ui.spacing_mut().item_spacing.x = 20.0;
             if let Some(found) = offered.as_ref().filter(|_| !self.forms.recording.tried) {
                 let play = match found.verdict {
-                    Verdict::Close => primary(ui, "Play it"),
+                    Verdict::Close if !crowded => primary(ui, "Play it"),
                     _ => link(ui, "Try it anyway"),
                 };
                 follow(&mut self.forms.recording.follow, &play);

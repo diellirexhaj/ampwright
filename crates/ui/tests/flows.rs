@@ -870,8 +870,8 @@ impl Player {
     }
 }
 
-/// A stereo file with a heavy guitar on it.
-fn record(path: &Path) {
+/// A stereo file with a heavy guitar on it, and with bass and cymbals when there is a band.
+fn record(path: &Path, band: bool) {
     let mut amp = ChainSettings::default();
     amp.amp.model = AmpModel::UsHighGain;
     amp.amp.gain = 6.5;
@@ -890,6 +890,15 @@ fn record(path: &Path) {
     let strings = play(&notes, Pickup::default(), 5.0, RATE);
     let (mut left, mut right) = (vec![0.0; strings.len()], vec![0.0; strings.len()]);
     Chain::new(&amp, RATE, None).process(&strings, &mut left, &mut right);
+    if band {
+        let mut noise = Noise::new(3);
+        for (n, (l, r)) in left.iter_mut().zip(&mut right).enumerate() {
+            let bass = (n as f64 / RATE * 45.0 * std::f64::consts::TAU).sin();
+            let others = (0.2 * bass + 0.05 * noise.sample()) as f32;
+            *l = 0.5 * *l + others;
+            *r = 0.5 * *r + others;
+        }
+    }
     let spec = hound::WavSpec {
         channels: 2,
         sample_rate: RATE as u32,
@@ -908,7 +917,7 @@ fn record(path: &Path) {
 fn a_tone_is_found_in_a_recording_tried_out_and_saved() {
     let (home, desktop) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
     let riff = desktop.path().join("My riff.wav");
-    record(&riff);
+    record(&riff, false);
     let mut p = Player::at(Paths::at(home.path()));
     p.window.open_start(None);
     let before = p.is_playing();
@@ -979,10 +988,30 @@ fn a_tone_is_found_in_a_recording_tried_out_and_saved() {
 }
 
 #[test]
+fn a_band_on_a_recording_is_no_guitar() {
+    let desktop = tempfile::tempdir().unwrap();
+    let song = desktop.path().join("song.wav");
+    record(&song, true);
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.window.open_sheet(Some(Sheet::Recording));
+    p.drop_file(&song);
+    p.wait_for("Find the tone");
+    let text = p.text();
+    assert!(text.contains("more than a guitar in this part"), "{text}");
+    p.press("Find the tone");
+    p.wait_for_text("There is more than a guitar in this part, ");
+    let text = p.text();
+    assert!(!text.contains("comes close to the recording"), "{text}");
+    assert!(!text.contains("sounds clean"), "{text}");
+    assert!(p.find("Play it").is_none());
+}
+
+#[test]
 fn a_search_in_a_recording_can_be_stopped() {
     let desktop = tempfile::tempdir().unwrap();
     let riff = desktop.path().join("riff.wav");
-    record(&riff);
+    record(&riff, false);
     let mut p = Player::new();
     p.window.open_start(None);
     p.window.open_sheet(Some(Sheet::Recording));
