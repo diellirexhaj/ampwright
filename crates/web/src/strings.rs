@@ -226,9 +226,9 @@ impl PluckedString {
             let mut sums = [0f32; 4];
             let split = n / 4 * 4;
             for i in (0..split).step_by(4) {
-                for lane in 0..4 {
+                for (lane, sum) in sums.iter_mut().enumerate() {
                     let k = i + lane;
-                    sums[lane] += im[k] * weight[k];
+                    *sum += im[k] * weight[k];
                     let r = re[k] * tr[k] - im[k] * ti[k];
                     im[k] = re[k] * ti[k] + im[k] * tr[k];
                     re[k] = r;
@@ -421,7 +421,7 @@ impl StringBank {
     /// For the drawing: how far each partial of each string swings, and which part of the
     /// string vibrates. 1 is the first partial of a hard pluck in the middle.
     pub fn view(&self, out: &mut [f32; COUNT * VIEW]) {
-        for (s, out) in self.strings.iter().zip(out.chunks_exact_mut(VIEW)) {
+        for (s, out) in self.strings.iter().zip(out.as_chunks_mut::<VIEW>().0) {
             for (i, v) in out[..DRAWN].iter_mut().enumerate() {
                 *v = if i < s.alive {
                     s.re[i].hypot(s.im[i])
@@ -494,7 +494,7 @@ mod tests {
 
     #[test]
     fn every_string_has_its_pitch_also_when_held_down() {
-        for string in 0..COUNT {
+        for (string, open) in STRINGS.iter().enumerate() {
             for fret in [0.0, 5.0, 12.0] {
                 let mut bank = bank();
                 bank.pluck(
@@ -505,7 +505,7 @@ mod tests {
                     },
                 );
                 let out = listen_to(&mut bank, 0.5);
-                let hz = STRINGS[string].0 * semitones(fret);
+                let hz = open.0 * semitones(fret);
                 let right = tone(&out[4800..], hz);
                 assert!(
                     right > 6.0 * tone(&out[4800..], hz * 1.06),

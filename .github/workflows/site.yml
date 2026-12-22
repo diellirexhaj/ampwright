@@ -1,0 +1,57 @@
+name: Website
+
+# Started by hand, on the Actions page.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Compile the engine for browsers
+        env:
+          RUSTFLAGS: -C target-feature=+simd128,+bulk-memory
+        run: |
+          cargo build --release --locked -p ampwright-web --target wasm32-unknown-unknown
+          cp target/wasm32-unknown-unknown/release/ampwright_web.wasm site/public/engine.wasm
+      - name: Write the tones for the page
+        run: cargo xtask site-data
+      - name: Build the page
+        working-directory: site
+        run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  publish:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

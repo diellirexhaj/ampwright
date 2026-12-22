@@ -82,7 +82,7 @@ choose(rack.amp.phrase)
 apply()
 
 const library = new Library(tones, BASE, {
-  find: $('#find'), filters: $('.filters'), found: $('#found'), list: $('#songs'), panel: $('#tone'),
+  find: $('#find'), kinds: $('#kinds'), filters: $('.filters'), found: $('#found'), list: $('#songs'), panel: $('#tone'),
   play: (p) => {
     if (!p) { sound.halt(); return }
     part = p
@@ -93,6 +93,7 @@ const library = new Library(tones, BASE, {
 {
   const wanted = location.hash.startsWith('#tone=') && tones.byLink(location.hash.slice(6))
   part = wanted || (list.find((p) => p.key === FIRST) ?? library.songs[0]).parts[0]
+  if (!part.preset.song) library.show('guitars')
   library.open(part.preset, false, part)
   if (wanted) $('#tones').scrollIntoView()
 }

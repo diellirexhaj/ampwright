@@ -226,9 +226,9 @@ mod tests {
         stage.set_guitar(true);
         let mut out = Vec::new();
         for block in 0..400 {
-            for i in 0..128 {
+            for (i, x) in stage.shared.input[..128].iter_mut().enumerate() {
                 let t = (block * 128 + i) as f64 / RATE;
-                stage.shared.input[i] = 0.05 * (t * 146.83 * std::f64::consts::TAU).sin() as f32;
+                *x = 0.05 * (t * 146.83 * std::f64::consts::TAU).sin() as f32;
             }
             stage.render(128);
             out.extend_from_slice(&stage.shared.left[..128]);
