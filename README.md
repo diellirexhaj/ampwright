@@ -12,6 +12,7 @@ No song in mind? There are 132 general tones as well: 106 made for 16 kinds of g
 
 - **Knows your guitar.** Tell it which pickups you have, and it changes the signal towards the pickup the tone was made for. Single coil, P90, humbucker, split coil, active, mini humbucker and more, in every switch position. Keep as many guitars as you own.
 - **Tests your guitar.** On the first start you play hard for a few seconds, then try each pickup and knob. The app measures how loud your guitar arrives and how strong each pickup is, and every tone gets the level it was made for.
+- **Answers at once.** On Windows the guitar needs about 5 ms through the computer, measured on a built-in Realtek device, when Ampwright has the device for itself. Shared with other programs it is 26 to 32 ms. The settings show the delay on your computer.
 - **Switches while you play.** Put the parts of a song in order and go through them with the keyboard, a foot switch or the plugin's part control. Echoes ring out over the change.
 - **Lets a fuzz clean up from the guitar.** On a real fuzz you turn down the volume knob and the sound becomes clean. An audio interface normally takes that away, because it loads the pickup differently. Ampwright calculates the missing circuit.
 - **Holds notes.** The sustainer keeps a single note ringing as long as your finger stays down, as itself or as a high overtone, and follows bends and vibrato. Put it on a foot switch for solos.
@@ -30,7 +31,7 @@ The app can be used without a mouse, and every control has a name for screen rea
 
 ## Status
 
-This is the first version. Everything was measured with a simulated guitar: the levels of all tones, the tuner, the sustainer, the tuning change, the search for a tone from a recording, and the plugin in a small test host. It has not been tried with real guitars, interfaces and music programs yet, so please [say so](https://github.com/diellirexhaj/ampwright/issues) when something does not work with yours.
+This is an early version. Everything was measured with a simulated guitar: the levels of all tones, the tuner, the sustainer, the tuning change, the search for a tone from a recording, and the plugin in a small test host. It has not been tried with real guitars, interfaces and music programs yet, so please [say so](https://github.com/diellirexhaj/ampwright/issues) when something does not work with yours.
 
 ## How close are the tones?
 
