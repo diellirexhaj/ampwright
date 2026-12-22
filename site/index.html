@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ampwright: free, open-source guitar amp and plugin</title>
+  <meta name="description" content="A complete guitar rig as an app and as a VST3 and CLAP plugin, with a separate tone for every guitar part of a song. Free and open source, created by Dielli Rexhaj.">
+  <meta name="author" content="Dielli Rexhaj">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Ampwright">
+  <meta property="og:description" content="A complete guitar rig, free and open source. Created by Dielli Rexhaj.">
+  <meta property="og:image" content="./pictures/wall.webp">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="i-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9.2 20.6a9.6 9.6 0 1 1 5.6 0"/><circle cx="8.6" cy="8.8" r="1.7"/><circle cx="15.4" cy="8.8" r="1.7"/><circle cx="12" cy="16.6" r="1.7"/><path d="M8.6 10.5c0 2.4 3.4 1.6 3.4 4.4M15.4 10.5c0 2.4-3.4 1.6-3.4 4.4"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4a1 1 0 0 0 0-1.6l-11-7.4c-.7-.5-1.6 0-1.6.8z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+    <symbol id="i-jack" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20c4.500 0 3-6 7-6M10.500 15.500l-2-2 5.500-5.500 2 2zM15 9l5-5"/></symbol>
+  </svg>
+
+  <a class="skip" href="#amps">Skip to the amplifiers</a>
+
+  <header class="top">
+    <a class="mark" href="#hero"><img src="./icon.svg" alt="" width="26" height="26">Ampwright</a>
+    <nav aria-label="Page">
+      <a href="#amps">Amplifiers</a>
+      <a href="#pedals">Pedals</a>
+      <a href="#tones">Tones</a>
+      <a href="#features">Features</a>
+    </nav>
+    <a class="open" href="https://github.com/diellirexhaj/ampwright"><svg aria-hidden="true"><use href="#i-open"/></svg>Open source</a>
+  </header>
+
+  <div class="bar" aria-hidden="true">
+    <span class="bar-name">Ampwright</span>
+    <span class="now" hidden><i></i><span id="now"></span><button type="button" id="stop"><svg aria-hidden="true"><use href="#i-stop"/></svg>Stop</button></span>
+    <a class="button small" href="#download">Download</a>
+  </div>
+
+  <main>
+    <section id="hero">
+      <div class="hero-back" aria-hidden="true"></div>
+      <div class="hero-text">
+        <h1>Ampwright</h1>
+        <p class="lead">A complete guitar rig, free for everyone. Every guitar part of a song has its own tone.</p>
+        <p class="by">Created by Dielli Rexhaj</p>
+        <div class="actions">
+          <a class="button" data-get href="https://github.com/diellirexhaj/ampwright/releases/latest">Download</a>
+          <button type="button" class="button line" id="listen"><svg aria-hidden="true"><use href="#i-play"/></svg>Hear it</button>
+        </div>
+        <p class="small">App, VST3 and CLAP for Windows, macOS and Linux.</p>
+      </div>
+      <figure class="window">
+        <div class="title" aria-hidden="true"><i></i><i></i><i></i><span>Ampwright</span></div>
+        <img src="./pictures/app-song.webp" width="1200" height="760" alt="The app with Bohemian Rhapsody open: the song and its guitar part on the left, a wooden amp on a blue cabinet, and the pedals in use beside it" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section id="overview" class="split reveal">
+      <img class="stack" src="./pictures/stack.webp" width="1440" height="1600" alt="A valve amp with a brass panel on a cabinet with green cloth, a microphone in front of it" loading="lazy">
+      <div>
+        <h2>Overview</h2>
+        <p>On most records the verse, the riff and the solo are different guitars. Ampwright has a tone for each of them: seven for <em>Bohemian Rhapsody</em>, nine for <em>Hotel California</em>, <span data-count="parts">hundreds</span> in <span data-count="songs">all the</span> songs.</p>
+        <p>It knows which pickups you play and brings your signal towards the guitar on the record. It also measures how loud your guitar arrives, so every tone gets the level it was made for.</p>
+        <p>There is no account and no trial period. The whole program is open source, written in Rust.</p>
+        <ul class="counts">
+          <li><b>10</b> amplifiers</li>
+          <li><b>9</b> cabinets</li>
+          <li><b>4</b> microphones</li>
+          <li><b>8</b> drive pedals</li>
+          <li><b>14</b> effects</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="amps">
+      <div class="head reveal">
+        <h2>Amplifiers</h2>
+        <p>Turn the knobs and listen. The amp runs right here in the page, with the same engine as the app.</p>
+      </div>
+      <div class="amp" id="amp">
+        <div class="photo"></div>
+      </div>
+      <div class="about" aria-live="polite">
+        <h3 id="amp-name"></h3>
+        <p id="amp-text"></p>
+      </div>
+      <div class="desk">
+        <button type="button" class="button" id="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+        <div class="choice" role="radiogroup" aria-label="What is played">
+          <button type="button" role="radio" data-phrase="0">Chords</button>
+          <button type="button" role="radio" data-phrase="1">Riff</button>
+          <button type="button" role="radio" data-phrase="2">Solo</button>
+        </div>
+        <button type="button" class="button line" id="plug"><svg aria-hidden="true"><use href="#i-jack"/></svg><span>Plug in your guitar</span></button>
+      </div>
+      <div class="live" hidden>
+        <label>Pickup in use <select id="coil"></select></label>
+        <label>Input <select id="input"></select></label>
+        <label>Tune down
+          <select id="tune">
+            <option value="0">As it is</option>
+            <option value="-1">E flat</option>
+            <option value="-2">D</option>
+            <option value="-3">C sharp</option>
+            <option value="-4">C</option>
+          </select>
+        </label>
+        <button type="button" class="button line small" id="hold" aria-pressed="false">Endless sustain</button>
+        <button type="button" class="button line small" id="record" aria-pressed="false">Record a take</button>
+        <a id="take" hidden></a>
+        <div class="level" role="meter" aria-label="Input level" aria-valuemin="-60" aria-valuemax="0"><i></i></div>
+        <p><span id="advice" role="status"></span> <button type="button" class="text" id="again">Set the level again</button></p>
+      </div>
+      <div class="rack" role="radiogroup" aria-label="Amplifier"></div>
+    </section>
+
+    <section id="controls" class="wide reveal">
+      <img src="./pictures/controls.webp" width="1920" height="1080" alt="Close view of the gain and bass knobs on brass, valves glowing behind them" loading="lazy">
+      <div class="over">
+        <h2>Controls</h2>
+        <p>Gain, bass, middle, treble, presence and master work on each other, as they do in a valve amp. Turn up the bass and the middle changes too.</p>
+      </div>
+    </section>
+
+    <section id="cabinets" class="wide right reveal">
+      <img src="./pictures/cabinet.webp" width="1920" height="1080" alt="A dynamic, a ribbon and a condenser microphone in front of a dark cabinet with four speakers" loading="lazy">
+      <div class="over">
+        <h2>Cabinets and microphones</h2>
+        <p>Nine cabinets, four microphone positions, and the distance is up to you. Or load your own impulse responses.</p>
+      </div>
+    </section>
+
+    <section id="pedals">
+      <div class="head reveal">
+        <h2>Drive pedals</h2>
+        <p>Boosts, overdrives, a distortion and three fuzzes. Turn down the volume on your guitar and a fuzz cleans up, which an audio interface normally prevents.</p>
+      </div>
+      <div class="row reveal">
+        <img src="./pictures/drives.webp" width="2240" height="592" alt="Eight drive pedals in a row" loading="lazy">
+        <ol>
+          <li>Round fuzz</li><li>Treble boost</li><li>Transparent overdrive</li><li>Green overdrive</li><li>Hard distortion</li><li>Octave fuzz</li><li>Big fuzz</li><li>Clean boost</li>
+        </ol>
+      </div>
+      <div class="head reveal">
+        <h2>Effects</h2>
+        <p>Seven kinds of modulation, three echoes and four reverbs. In front of the amp there are also a compressor, a gate, a wah and an octave pedal, and an equaliser comes after it.</p>
+      </div>
+      <div class="row reveal">
+        <img src="./pictures/effects.webp" width="2240" height="592" alt="Delay and modulation pedals in a row, in black, grey, pale blue, lilac, teal, green and red" loading="lazy">
+      </div>
+    </section>
+
+    <section id="tones">
+      <div class="head reveal">
+        <h2><span data-count="songs">Hundreds of</span> songs</h2>
+        <p>Choose a song, then the guitar you want to play. You hear a phrase of our own through the tone, not the recording.</p>
+      </div>
+      <div class="browser">
+        <div class="library">
+          <div class="search">
+            <input id="find" type="search" placeholder="Song, band or player" aria-label="Search the tones" autocomplete="off" spellcheck="false">
+            <div class="filters"></div>
+          </div>
+          <p class="found" id="found" role="status"></p>
+          <ul id="songs"></ul>
+        </div>
+        <article class="tone" id="tone" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="head reveal">
+        <h2>Made for playing songs</h2>
+      </div>
+      <div class="cards">
+        <article class="card big reveal">
+          <img src="./pictures/app-drop.webp" width="1200" height="760" alt="Chop Suey in drop C: the app asks for the low string on D and does the rest" loading="lazy">
+          <h3>Other tunings, same guitar</h3>
+          <p>Stay in standard tuning and sound in E flat, D or C. For drop tunings you turn down one string, and the app moves the others.</p>
+        </article>
+        <article class="card big reveal">
+          <img src="./pictures/app-tuner.webp" width="1200" height="760" alt="The tuner shows the A string 8 cents too low" loading="lazy">
+          <h3>A tuner that knows the song</h3>
+          <p>It shows the strings of the tuning you need next.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Change tone from the guitar</h3>
+          <p>Put the parts of a song in order and step through them with a foot switch or a key. Echoes ring out over the change.</p>
+        </article>
+        <article class="card reveal">
+          <h3>A check-up for every guitar</h3>
+          <p>Play for a few seconds and Ampwright measures each pickup and knob. Keep as many guitars as you own.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Notes that do not end</h3>
+          <p>The sustainer holds a note for as long as your finger stays down, and follows bends and vibrato.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Full sound at low volume</h3>
+          <p>Quiet amps seem to lose their bass. Say how loud you listen, and the app makes up for it.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Honest about its sources</h3>
+          <p>Every tone says whether its gear is documented, reported by the press or our estimate.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Tones are text files</h3>
+          <p>Make your own, share them, or send them in for everyone. <a href="https://github.com/diellirexhaj/ampwright/blob/main/docs/TONES.md">How to add a tone</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download">
+      <img class="lineup reveal" src="./pictures/wall.webp" width="2240" height="992" alt="Three amps on their cabinets, in black, green and blue" loading="lazy">
+      <div class="head reveal">
+        <h2>Free. No account, no trial.</h2>
+        <div class="actions">
+          <a class="button" data-get href="https://github.com/diellirexhaj/ampwright/releases/latest">Download</a>
+          <a class="button line" href="https://github.com/diellirexhaj/ampwright"><svg aria-hidden="true"><use href="#i-open"/></svg>Source code</a>
+        </div>
+      </div>
+      <dl class="needs reveal">
+        <div><dt>Systems</dt><dd>Windows 10 and 11, macOS on Apple silicon, Linux</dd></div>
+        <div><dt>Formats</dt><dd>App, VST3 and CLAP</dd></div>
+        <div><dt>You need</dt><dd>An audio interface with a guitar input</dd></div>
+        <div><dt>Load</dt><dd>About 3.5% of one processor core for an amp and a cabinet</dd></div>
+        <div><dt>Status</dt><dd>First version. Measured carefully, but not yet tried with many guitars and interfaces. <a href="https://github.com/diellirexhaj/ampwright/issues">Tell us</a> what does not work with yours.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <a class="open" href="https://github.com/diellirexhaj/ampwright/blob/main/LICENSE"><svg aria-hidden="true"><use href="#i-open"/></svg>Open source, MIT licence</a>
+    <p>Created by <a href="https://github.com/diellirexhaj">Dielli Rexhaj</a>, 2026</p>
+    <p class="note">The amps, pedals and speakers are our own models of common circuits. Names of songs and bands belong to their owners, who have nothing to do with Ampwright.</p>
+  </footer>
+
+  <p id="say" role="status"></p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

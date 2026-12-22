@@ -49,7 +49,8 @@ pub extern "C" fn apply(stage: &mut Stage, gain: f32) {
     stage.apply(gain as f64);
 }
 
-/// `speed` goes from 0 to 1, `place` from the bridge (0) to the nut (1).
+/// `speed` goes from 0 to 1, `place` from the bridge (0) to the nut (1). Frets below 0 stand for a
+/// string that is tuned lower.
 #[unsafe(no_mangle)]
 pub extern "C" fn pluck(
     stage: &mut Stage,
@@ -64,7 +65,7 @@ pub extern "C" fn pluck(
         Pluck {
             place: place as f64,
             level: level_of(speed as f64),
-            fret: fret.clamp(0.0, 24.0) as f64,
+            fret: fret.clamp(-12.0, 24.0) as f64,
             palm_mute: palm != 0,
             ..Pluck::default()
         },

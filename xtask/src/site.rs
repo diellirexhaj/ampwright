@@ -3,6 +3,7 @@
 use crate::Result;
 use ampwright_engine::loudness;
 use ampwright_engine::model::*;
+use ampwright_engine::pickup::strum_volts;
 use ampwright_engine::synth::Phrase;
 use ampwright_engine::tuning::{Difference, Tuning};
 use ampwright_presets::{Origin, Part, Preset, builtin, stored_makeup_db};
@@ -67,64 +68,79 @@ fn part(preset: &Preset, part: &Part) -> Value {
     })
 }
 
-/// One note is followed through this tone on the page. The loudness is the same everywhere, so
-/// that only the sound changes.
-fn journey() -> Vec<Value> {
-    let mut whole = ChainSettings::default();
-    whole.gate.on = false;
-    whole.drive = Drive {
-        on: true,
-        model: DriveModel::GreenOverdrive,
-        drive: 3.5,
-        tone: 5.0,
-        level: 6.0,
-    };
-    whole.amp = Amp {
-        on: true,
-        model: AmpModel::BritPlexi,
-        gain: 6.5,
-        bass: 4.5,
-        middle: 6.5,
-        treble: 5.5,
-        presence: 4.5,
-        master: 6.5,
-    };
-    whole.cab = Cab {
-        on: true,
-        model: CabModel::Green4x12,
-        mic: MicModel::DynamicEdge,
-        distance_cm: 5.0,
-        user_ir: 0,
-    };
-    whole.delay = Delay {
-        on: true,
-        kind: DelayKind::Tape,
-        time_ms: 416.0,
-        feedback: 0.3,
-        mix: 0.18,
-    };
-    whole.reverb = Reverb {
-        on: true,
-        kind: ReverbKind::Hall,
-        decay_s: 3.2,
-        mix: 0.26,
-    };
-    ["string", "pedal", "valves", "speaker", "hall"]
-        .iter()
-        .enumerate()
-        .map(|(i, name)| {
-            let mut s = whole;
-            s.drive.on = i >= 1;
-            s.amp.on = i >= 2;
-            s.cab.on = i >= 3;
-            s.delay.on = i >= 4;
-            s.reverb.on = i >= 4;
-            s.makeup_db = loudness::makeup_db(&s, Phrase::Riff);
-            // The bare amp is nothing but buzz, which sounds louder than it measures.
-            s.level_db = if i == 2 { -4.0 } else { 0.0 };
-            json!({ "id": name, "chain": differences(&s) })
+/// Every amp on the cabinet it stands on in the pictures, with settings that suit it, and the
+/// makeup for each whole number on the gain knob: turning it changes the sound, not the volume.
+fn rack() -> Vec<Value> {
+    use AmpModel::*;
+    use CabModel::*;
+    [
+        (BritPlexi, Green4x12, 6.5, 1),
+        (Brit800, V304x12, 6.5, 1),
+        (UsClean, Us2x12, 3.5, 0),
+        (UsHighGain, V304x12, 6.5, 1),
+        (UsLead, Green4x12, 6.0, 2),
+        (UsTweed, Tweed4x10, 6.0, 1),
+        (BritChime, Blue2x12, 5.0, 0),
+        (BritLoudClean, Green4x12, 4.5, 0),
+        (SolidStateClean, Solid2x12, 3.5, 0),
+    ]
+    .map(|(amp, cab, gain, play)| {
+        let mut s = ChainSettings::default();
+        s.amp.on = true;
+        s.amp.model = amp;
+        s.amp.gain = gain;
+        s.cab.on = true;
+        s.cab.model = cab;
+        s.reverb.on = true;
+        s.reverb.kind = ReverbKind::Room;
+        s.reverb.mix = 0.12;
+        let makeup: Vec<f64> = (0..=10)
+            .map(|gain| {
+                let mut s = s;
+                s.amp.gain = gain as f32;
+                rounded(loudness::makeup_db(&s, Phrase::Riff) as f64)
+            })
+            .collect();
+        json!({
+            "id": amp.id(),
+            "name": amp.label(),
+            "cab": cab.label(),
+            "phrase": play,
+            "chain": differences(&s),
+            "makeup": makeup,
         })
-        .collect()
+    })
+    .to_vec()
+}
+
+/// What a visitor can say about their own guitar.
+fn coils() -> Vec<Value> {
+    use PickupPosition::*;
+    use PickupType::*;
+    [
+        (Humbucker, Bridge),
+        (Humbucker, Neck),
+        (HumbuckerHot, Bridge),
+        (HumbuckerActive, Bridge),
+        (SingleCoil, Bridge),
+        (SingleCoil, Middle),
+        (SingleCoil, Neck),
+        (P90, Bridge),
+        (P90, Neck),
+    ]
+    .map(|(kind, position)| {
+        let pickup = Pickup::new(kind, position);
+        let mut s = ChainSettings::default();
+        s.pickup.source = pickup;
+        let numbers = numbers::write(&s);
+        json!({
+            "id": pickup.id(),
+            "label": pickup.label(),
+            "volts": rounded(strum_volts(pickup)),
+            "source": &numbers[1..4],
+        })
+    })
+    .to_vec()
 }
 
 pub fn write(folder: &Path) -> Result<bool> {
@@ -172,7 +188,8 @@ pub fn write(folder: &Path) -> Result<bool> {
         "cabs": labels!(CabModel),
         "drives": labels!(DriveModel),
         "mics": labels!(MicModel),
-        "journey": journey(),
+        "rack": rack(),
+        "coils": coils(),
         "songs": songs,
         "parts": parts,
     });
