@@ -44,7 +44,7 @@ const load = (name) => fetch(`${BASE}${name}.json`).then((r) => { if (!r.ok) thr
 const [engine, list, places] = await Promise.all([load('data/engine'), load('data/tones'), load('pictures/knobs')])
 const sound = new Sound(engine, BASE), tones = new Tones(engine, list)
 $$('[data-count=songs]').forEach((el) => { el.textContent = engine.songs })
-$$('[data-count=parts]').forEach((el) => { el.textContent = `${list.filter((p) => p.song).reduce((n, p) => n + p.parts.length, 0)} tones` })
+$$('[data-count=parts]').forEach((el) => { el.textContent = `${list.filter((p) => p.song).reduce((n, p) => n + p.parts.length, 0).toLocaleString('en')} tones` })
 
 // Either the amp of the first half of the page sounds, or a tone of a song.
 let source = 'rack', phrase = 1, part = null

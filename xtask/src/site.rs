@@ -6,7 +6,7 @@ use ampwright_engine::model::*;
 use ampwright_engine::pickup::strum_volts;
 use ampwright_engine::synth::Phrase;
 use ampwright_engine::tuning::{Difference, Tuning};
-use ampwright_presets::{Origin, Part, Preset, builtin, stored_makeup_db};
+use ampwright_presets::{Genre, GuitarKind, Origin, Part, Preset, builtin, stored_makeup_db};
 use ampwright_web::numbers;
 use ampwright_web::strings::gain_for;
 use serde_json::{Value, json};
@@ -172,6 +172,8 @@ pub fn write(folder: &Path) -> Result<bool> {
             "artist": preset.artist,
             "year": preset.year,
             "about": preset.tone.as_ref().and_then(|t| t.description.clone()),
+            "styles": preset.styles().iter().map(|g| g.id()).collect::<Vec<_>>(),
+            "guitars": preset.guitars.iter().map(|g| g.id()).collect::<Vec<_>>(),
             "parts": preset.parts.iter().map(|p| part(preset, p)).collect::<Vec<_>>(),
         }));
     }
@@ -188,6 +190,8 @@ pub fn write(folder: &Path) -> Result<bool> {
         "cabs": labels!(CabModel),
         "drives": labels!(DriveModel),
         "mics": labels!(MicModel),
+        "styles": labels!(Genre),
+        "kinds": labels!(GuitarKind),
         "rack": rack(),
         "coils": coils(),
         "songs": songs,

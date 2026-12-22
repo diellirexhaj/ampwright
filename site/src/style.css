@@ -168,8 +168,8 @@ select, input[type=search] { height: 42px; max-width: 100%; padding: 0 12px; bor
 .library { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--rule); }
 .search { display: grid; gap: 10px; padding: 16px; }
 .search input { width: 100%; }
-.choice.wide { display: flex; }
-.choice.wide button { flex: 1; }
+.choice.both { display: flex; }
+.choice.both button { flex: 1; white-space: nowrap; padding: 0 8px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters select { flex: 1 1 120px; min-width: 0; height: 38px; font-size: 15px; }
 .found { padding: 0 18px 8px; font-size: 14px; color: var(--soft); }

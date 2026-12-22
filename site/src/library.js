@@ -112,7 +112,7 @@ export class Library {
     const fact = (k, v) => v && facts.append(make('dt', k), make('dd', v))
     fact('In Ampwright', tones.gear(part))
     fact('On the record', part.gear)
-    fact('How sure', SURE[part.confidence])
+    fact('How sure', song.song && SURE[part.confidence])
     fact('Pickup', part.pickup)
     fact('Tuning', part.tuning)
     fact('Tip', part.tips)
