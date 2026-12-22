@@ -36,6 +36,12 @@ pub struct AudioView {
     pub running: bool,
     /// What is running, or why it is not.
     pub status: String,
+    /// Inputs that are microphones, which howl when the sound comes out of loudspeakers.
+    pub microphones: Vec<String>,
+    /// Time from the input to the output, without what the devices themselves add.
+    pub delay_ms: Option<f32>,
+    /// Times that the sound broke off because the input came too late.
+    pub gaps: u32,
 }
 
 /// What the window needs from the program around it.

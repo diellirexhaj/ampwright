@@ -1,0 +1,22 @@
+[package]
+name = "ampwright-app"
+description = "Ampwright as a program of its own"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "ampwright"
+path = "src/main.rs"
+
+[dependencies]
+ampwright-engine = { path = "../engine" }
+ampwright-session = { path = "../session" }
+ampwright-ui = { path = "../ui" }
+cpal = "0.18.2"
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "glow", "wayland", "x11"] }
+midir = "0.11.2"
+rtrb = "0.4.1"
