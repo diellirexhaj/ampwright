@@ -1,5 +1,6 @@
 use super::{Purpose, field};
 use crate::theme::{self, SHEET_QUIET};
+use crate::view::made_for;
 use crate::widgets::{heading, link, note, option, primary, rule, toggle};
 use crate::{Host, Snapshot, Window};
 use ampwright_engine::tuning::Tuning;
@@ -40,10 +41,7 @@ impl Window {
         heading(ui, "Pickup for this part");
         let index = shot.performance.current_index();
         let part = &shot.performance.current().part;
-        note(
-            ui,
-            format!("On the record: {}", part.pickup().label().to_lowercase()),
-        );
+        note(ui, made_for(&shot.performance.preset, part.pickup()));
         let voice = self.session.read(|s| s.voice_for(index));
         self.pickups(ui, guitar, voice);
         let suggested = guitar.best_voice(part.pickup());

@@ -6,7 +6,8 @@ use crate::objects::{Control as Dial, Object, Unit, mic_picture};
 use crate::theme::{self, ACCENT, FLOOR, INK, MARGIN, PLINTH, PLINTH_TOP, QUIET, SHEET, WALL};
 use crate::widgets::{self, caption, word};
 use crate::{Host, Sheet, Snapshot, Window};
-use ampwright_engine::model::ChainSettings;
+use ampwright_engine::model::{ChainSettings, Pickup};
+use ampwright_presets::Preset;
 use ampwright_session::Control;
 use egui::{
     Align2, Color32, CornerRadius, CursorIcon, Id, Rect, Role, Sense, Stroke, Ui, UiBuilder,
@@ -436,8 +437,13 @@ impl Window {
                 3.0,
             );
         }
-        let on_record = format!("On the record: {}", part.pickup().label().to_lowercase());
-        line(ui, &on_record, theme::text(13.5), QUIET, 3.0);
+        line(
+            ui,
+            &made_for(&p.preset, part.pickup()),
+            theme::text(13.5),
+            QUIET,
+            3.0,
+        );
         let yours = match (&shot.guitar, shot.source) {
             (Some(name), Some(p)) => format!("{name}: {}", p.label().to_lowercase()),
             _ => "Your guitar: not chosen yet".into(),
@@ -932,6 +938,15 @@ fn elide(ui: &Ui, text: &str, font: egui::FontId, width: f32) -> String {
         }
     }
     String::new()
+}
+
+/// Which pickup a tone was made for.
+pub(crate) fn made_for(preset: &Preset, pickup: Pickup) -> String {
+    let what = match preset.artist {
+        Some(_) => "On the record",
+        None => "Made for",
+    };
+    format!("{what}: {}", pickup.label().to_lowercase())
 }
 
 pub(crate) fn capital(text: &str) -> String {

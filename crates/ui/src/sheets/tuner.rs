@@ -193,7 +193,9 @@ impl Window {
         let picture = Picture::tuner(&self.assets);
         let foot = pos2(stage.left() + 340.0, stage.top() + 628.0);
         let placed = picture.place(foot, picture.fit(vec2(560.0, 500.0)));
-        let s = shot.performance.current().part.chain;
+        let mut s = shot.performance.current().part.chain;
+        // Its lamp is on for as long as it is there.
+        s.gate.on = true;
         let look = Look {
             name: "Tuner",
             light: 1.0,
@@ -396,6 +398,7 @@ impl Window {
             let other = match choice {
                 Choice::Other(name) => name.clone(),
                 Choice::Chromatic => ANY_NOTE.into(),
+                _ if song.is_none() && guitar.is_none() => TUNINGS[0].into(),
                 _ => "another one".into(),
             };
             let combo = egui::ComboBox::from_id_salt("tuning")
