@@ -50,7 +50,7 @@ player = "Randy Rhoads"
 role = "lead"
 target_pickup = "humbucker-hot-bridge"
 confidence = "documented"
-gear = "Layered solo takes with the outer doubles kept low, as producer Max Norman describes, over the Marshall and distortion pedal sound."
+gear = "Producer Max Norman describes layered solo takes, with the outer doubles a few decibels lower. The interview does not name the amp, so the Marshall and distortion pedal follow the reports on this album."
 sources = ["https://guitarworld.com/features/max-norman-randy-rhoads"]
 
 [part.chain]
