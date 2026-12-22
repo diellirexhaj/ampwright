@@ -10,3 +10,8 @@ publish = false
 [dependencies]
 ampwright-engine = { path = "../crates/engine" }
 ampwright-presets = { path = "../crates/presets" }
+libloading = "0.9.1"
+serde_json = "1.0.157"
+tempfile = "3.27.0"
+toml = "1.2.3"
+vst3 = "0.3.0"

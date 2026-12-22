@@ -1,5 +1,7 @@
 //! Chores of the repository. Run with `cargo xtask <command>`.
 
+mod bundle;
+mod host;
 mod presets;
 
 use std::path::{Path, PathBuf};
@@ -10,6 +12,8 @@ Usage: cargo xtask <command>
 
   check-presets [folder]   check every preset below presets/ (or below a folder)
   levels                   measure the loudness of all built-in presets again
+  bundle                   build the plugin into target/bundled
+  check-vst3               load the bundled plugin in a small test host
 ";
 
 /// The folder of the workspace, wherever the command is started.
@@ -27,6 +31,8 @@ fn main() -> ExitCode {
         ["check-presets"] => presets::check(&root().join("presets")),
         ["check-presets", folder] => presets::check(Path::new(folder)),
         ["levels"] => presets::levels(&root().join("presets")),
+        ["bundle"] => bundle::bundle(&root()).map(|_| true),
+        ["check-vst3"] => host::check(&bundle::vst3_file(&root().join("target/bundled"))),
         _ => {
             eprint!("{HELP}");
             return ExitCode::from(2);

@@ -1,0 +1,18 @@
+[package]
+name = "ampwright-plugin"
+description = "Ampwright as a VST3 and CLAP plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "ampwright_plugin"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ampwright-session = { path = "../session" }
+# One person looks after this framework, so the version is pinned.
+nice-plug = { version = "=0.4.2", default-features = false, features = ["vst3", "editor"] }
