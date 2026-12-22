@@ -1,0 +1,76 @@
+schema = 1
+
+[song]
+title = "Black or White"
+artist = "Michael Jackson"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Bill Bottrell"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Co-producer Bill Bottrell on a Kramer American into a Mesa/Boogie with a ribbon mic. The riff was hummed to him by Michael Jackson."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-michael-jackson-black-or-white"]
+tips = "Only a little dirt; the bounce comes from the open strings."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-lead", gain = 3.5, bass = 5.0, middle = 5.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "acoustic"
+name = "Slammed acoustic"
+player = "Bill Bottrell"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "All-mahogany Gibson LG-2 from the 1940s, strummed hard."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-michael-jackson-black-or-white"]
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 5.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "rap-funk"
+name = "Funk part in the rap"
+player = "Bill Bottrell"
+role = "rhythm"
+target_pickup = "split-coil-neck"
+confidence = "documented"
+gear = "The same Kramer for a funky part under the rap. The clean setting and the split coil are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-michael-jackson-black-or-white"]
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "us-lead", gain = 2.8, bass = 4.0, middle = 5.0, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = -1.0
+
+[[part]]
+id = "heavy-bridge"
+name = "Heavy guitars in the bridge"
+player = "Tim Pierce"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Tim Pierce with a Les Paul and a big Marshall, layered. Bottrell also laid in sampled distorted riffs from his Akai."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-michael-jackson-black-or-white"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 6.0, middle = 5.5, treble = 6.5, presence = 6.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.5

@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "Common People"
+artist = "Pulp"
+year = 1995
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rising electric rhythm"
+player = "Russell Senior"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Fender Jazzmaster played live in a booth. The engineer's usual mics were a small dynamic and a condenser ten to fifteen centimetres away, then a compressor and no EQ. The amp is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pulp-common-people"]
+tips = "Start with light eighth notes and dig in a little more with every verse."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 6.0 }
+amp = { model = "brit-chime", gain = 6.0, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "marauder"
+name = "Jangling layer"
+player = "Jarvis Cocker"
+role = "texture"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Jarvis Cocker had a Vox Marauder and an Ovation 12-string at the session. Which bars they play is not said, and the amp is a guess."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pulp-common-people"]
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 5.0, bass = 3.5, middle = 5.0, treble = 7.0, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 3.0, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.16 }
+level_db = -1.5
+
+[[part]]
+id = "acoustic"
+name = "Acoustic that glues it together"
+player = "Jarvis Cocker"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Sigma acoustic recorded with the vocal mic. The producer credits this take with holding the whole track together."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pulp-common-people"]
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 3.5, middle = 4.5, treble = 7.0, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.06 }
+level_db = 0.0

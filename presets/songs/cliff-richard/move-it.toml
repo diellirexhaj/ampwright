@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Move It"
+artist = "Cliff Richard"
+year = 1958
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Intro and fills"
+player = "Ernie Shear"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Session player Ernie Shear on a Höfner President with a brightened pickup, valve mics almost touching the speakers, per engineer Malcolm Addey. The amp is not named; a small valve combo is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-cliff-richard-move-it"]
+tips = "Descending double stops, picked close to the bridge."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 5.5, bass = 3.5, middle = 5.0, treble = 7.0, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 4.0 }
+eq = [{ freq_hz = 3000.0, gain_db = 3.0, q = 0.8 }]
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.14 }
+level_db = 0.5
+
+[[part]]
+id = "rhythm"
+name = "Palm-muted rhythm"
+player = "Ian Samwell"
+role = "rhythm"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Songwriter Ian Samwell kept the rhythm under the fills. His guitar and amp are not described, so this is a plain valve sound."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-cliff-richard-move-it"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 4.5, bass = 4.0, middle = 5.5, treble = 5.5, presence = 4.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.1 }
+level_db = -1.0

@@ -1,0 +1,76 @@
+schema = 1
+
+[song]
+title = "Champagne Supernova"
+artist = "Oasis"
+year = 1995
+tuning = "E standard"
+
+[[part]]
+id = "acoustic"
+name = "Acoustic opening"
+player = "Noel Gallagher"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "The source we read does not cover the acoustic of this song. A close condenser on a steel-string is the usual way and our guess."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "bowed-lines"
+name = "Bowed-sounding layers"
+player = "Noel Gallagher"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Two guitars played with an e-bow run through the whole song and sound almost like violins, says producer Owen Morris. Our sustain section replaces the e-bow."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-oasis-wonderwall"]
+tips = "Fade the notes in with the volume knob."
+
+[part.chain]
+sustain = { mode = "natural", amount = 8.0 }
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 6.0, bass = 4.5, middle = 6.0, treble = 5.0, presence = 4.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.4, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 3.2, mix = 0.32 }
+level_db = -2.0
+
+[[part]]
+id = "rhythm"
+name = "Big rhythm chords"
+player = "Paul “Bonehead” Arthurs"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Epiphone Casino into a Marshall with a dynamic and a condenser mic. He was quick at getting his takes down."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-oasis-wonderwall"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 6.5, bass = 5.5, middle = 6.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Paul Weller"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Guest Paul Weller with a white Gibson SG straight into an old Vox AC30, no pedals, one dynamic mic. He played about four solos to choose from."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-oasis-wonderwall"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 9.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 4.5, master = 9.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 1.5

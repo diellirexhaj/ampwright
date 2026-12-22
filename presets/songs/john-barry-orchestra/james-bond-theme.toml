@@ -1,0 +1,24 @@
+schema = 1
+
+[song]
+title = "James Bond Theme"
+artist = "John Barry Orchestra"
+year = 1962
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Spy riff"
+player = "Vic Flick"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Clifford Essex Paragon archtop with a DeArmond pickup near the bridge, raised with a crushed cigarette packet, into a Vox AC15. The orchestra's mics also caught it, which added the room."
+sources = ["https://www.guitarplayer.com/players/sixties-session-king-vic-flick-reflects-on-scoring-bond-his-most-famous-gigs-and-reminds-us-to-make-every-note-music"]
+tips = "Low strings, hard plectrum, right next to the bridge."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 5.5, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "room", decay_s = 1.4, mix = 0.24 }
+level_db = 1.0

@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Teenage Kicks"
+artist = "The Undertones"
+year = 1978
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Fuzzy downstroke rhythm"
+player = "John O'Neill"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Black Telecaster copy by Zenta into an H&H transistor amp with its gain turned right up, one dynamic mic. An extra rhythm track was added."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-undertones-teenage-kicks"]
+tips = "Straight down-strokes, doubled."
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 9.0, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "2x12-solid", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead breaks"
+player = "Damian O'Neill"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "CSL copy of a Les Paul into the same kind of H&H amp, punched in later the same day."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-undertones-teenage-kicks"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 9.5, bass = 4.5, middle = 7.5, treble = 6.0, presence = 5.5, master = 8.0 }
+cab = { model = "2x12-solid", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 1.0
