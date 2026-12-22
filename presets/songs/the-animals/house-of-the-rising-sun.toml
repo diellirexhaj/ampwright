@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "The House of the Rising Sun"
+artist = "The Animals"
+year = 1964
+tuning = "E standard"
+
+[[part]]
+id = "arpeggio"
+name = "Rolling arpeggios"
+player = "Hilton Valentine"
+role = "clean"
+target_pickup = "filtertron-neck"
+confidence = "reported"
+gear = "Gretsch Tennessean into a Selmer Selectortone."
+sources = ["https://www.guitarworld.com/news/the-animals-guitarist-and-founding-member-hilton-valentine-dies-aged-77"]
+tips = "One note after the other, three to a beat, from the first to the last bar."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 5.2, bass = 3.5, middle = 6.0, treble = 6.0, presence = 4.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.16 }
+level_db = 0.0

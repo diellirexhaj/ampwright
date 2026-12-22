@@ -1,0 +1,51 @@
+schema = 1
+
+[song]
+title = "Sex on Fire"
+artist = "Kings of Leon"
+year = 2008
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Spacious high riff"
+player = "Matthew Followill"
+role = "riff"
+target_pickup = "humbucker-mini-bridge"
+confidence = "documented"
+gear = "Epiphone Sheraton into two amps at once, one with a dynamic mic and one with a condenser, plus a short slap echo and a reverb that shimmers like a synth, per producer Jacquire King."
+sources = [
+    "https://www.soundonsound.com/techniques/inside-track-kings-leon-sex-fire",
+    "https://www.musicradar.com/news/making-of-sex-on-fire-kings-of-leon",
+]
+tips = "Stay high on the neck and let the open string drone."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.0, level = 6.0 }
+amp = { model = "brit-chime", gain = 6.0, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 105.0, feedback = 0.12, mix = 0.24 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.24 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Pushing eighth notes"
+player = "Caleb Followill"
+role = "rhythm"
+target_pickup = "humbucker-mini-both"
+confidence = "documented"
+gear = "Gibson ES-325 with a very short, thin delay to one side for width."
+sources = [
+    "https://www.soundonsound.com/techniques/inside-track-kings-leon-sex-fire",
+    "https://www.musicradar.com/news/making-of-sex-on-fire-kings-of-leon",
+]
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 5.8, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "digital", time_ms = 22.0, feedback = 0.0, mix = 0.2 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = -0.5
