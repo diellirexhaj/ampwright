@@ -1,0 +1,66 @@
+# Ampwright
+
+A free guitar amp for your computer, with a separate tone for every guitar part of a song. Runs as an app and as a VST3 or CLAP plugin. Written in Rust.
+
+<!-- picture of the window -->
+
+Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapsody* has seven tones, from the clean guitar under the piano to the hard rock riff. *Hotel California* has nine. The library has 169 songs by 101 artists, 455 guitar parts in all.
+
+## What it does
+
+- **Knows your guitar.** Tell it which pickups you have, and it changes the signal towards the pickup the tone was made for. Single coil, P90, humbucker, split coil, active, mini humbucker and more, in every switch position. Keep as many guitars as you own.
+- **Levels your audio interface.** You play hard for a few seconds, and the app measures how loud your guitar arrives. Every tone then gets the level it was made for.
+- **Switches while you play.** Put the parts of a song in order and go through them with the keyboard, a foot switch or the plugin's part control. Echoes ring out over the change.
+- **Lets you change everything.** Ten amps, eight pedals, nine cabinets, four microphones, equaliser, seven modulation effects, three echoes and four reverbs. You can load your own impulse responses.
+- **Is open about its sources.** Every part says whether its gear is documented by the people who recorded it, reported by magazines, or our estimate, with links.
+
+## How close are the tones?
+
+They are starting points. The amps, pedals and speakers are our own models of common circuit types, not measurements of real units. For 92 of the 455 parts no source describes the gear, so the tone is an estimate, and the app says so. Your fingers, guitar and strings make a large part of the sound, and records have mixing on top.
+
+If you know better, please [send a better tone](docs/TONES.md).
+
+## Download
+
+Get the latest version from [Releases](https://github.com/diellirexhaj/ampwright/releases).
+
+- **App:** unpack and start `Ampwright`.
+- **Plugin on Windows:** copy `Ampwright.vst3` to `C:\Program Files\Common Files\VST3`.
+- **Plugin on macOS:** copy `Ampwright.vst3` to `~/Library/Audio/Plug-Ins/VST3`.
+- **Plugin on Linux:** copy `Ampwright.vst3` to `~/.vst3`.
+
+The files are not signed, so Windows and macOS warn you at the first start.
+
+You need an audio interface with a guitar input. On Windows, choose the smallest buffer that plays without crackling.
+
+## Build it yourself
+
+You need a current stable [Rust](https://rustup.rs).
+
+```console
+cargo run --release -p ampwright-app      # the app
+cargo xtask bundle                        # the plugin, into target/bundled
+cargo xtask demo "bohemian rhapsody"      # hear every part of a song as WAV files, without a guitar
+```
+
+On Linux, the packages in [ci.yml](.github/workflows/ci.yml) are needed first.
+
+## How it is built
+
+| Folder | Content |
+| --- | --- |
+| `crates/engine` | The sound: pickups, pedals, amps, cabinets, effects. No dependencies on audio devices or windows |
+| `crates/presets` | Reads, checks and searches tones |
+| `crates/session` | What is loaded, guitars, saved files, switching without gaps |
+| `crates/ui` | The window, shared by the app and the plugin |
+| `crates/plugin`, `crates/app` | VST3 and CLAP plugin, and the app |
+| `presets` | All tones as text files |
+| `art` | Python that builds the amps and pedals in Blender |
+
+One tone with amp and cabinet takes about 3.5% of one processor core at 48 kHz, and about 7.5% with every pedal and effect switched on (measured on a desktop PC with `cargo run --release -p ampwright-engine --example load`).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The Inter font has its own licence in [`assets/fonts`](assets/fonts).
+
+Song and artist names say which recording a tone is meant for. The project has no connection to the artists or to makers of guitar gear, and contains no recordings.
