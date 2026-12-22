@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Mystery Train"
+artist = "Elvis Presley"
+year = 1955
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Train rhythm and fills"
+player = "Scotty Moore"
+role = "lead"
+target_pickup = "p90-neck"
+confidence = "documented"
+gear = "Scotty Moore says that this was the first session with his Gibson L-5 and with the Ray Butts EchoSonic, a combo with a tape echo built in."
+sources = ["https://scottymoore.net/gibson_guitars_of_scotty_moore.html"]
+tips = "Keep the thumb steady on the low strings and let the echo fill the gaps."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.5, bass = 5.0, middle = 5.5, treble = 5.5, presence = 4.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 140.0, feedback = 0.15, mix = 0.35 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.5

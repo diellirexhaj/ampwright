@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "My Generation"
+artist = "The Who"
+year = 1965
+tuning = "D standard"
+
+[[part]]
+id = "rhythm"
+name = "Two-chord attack"
+player = "Pete Townshend"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Steve Bolton, who played the electric parts on the band's 1989 tour, says that it is one 12-string Rickenbacker and that the guitar is tuned a whole tone down. The amp is our choice."
+sources = ["https://www.guitarplayer.com/guitarists/pete-townshends-guitar-secrets-for-my-generation-and-i-can-see-for-miles-revealed"]
+tips = "Thumb on the low string, and knock the chord off with the palm."
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.15 }
+amp = { model = "brit-chime", gain = 7.2, bass = 4.5, middle = 6.0, treble = 7.0, presence = 5.5, master = 7.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "feedback"
+name = "Feedback at the end"
+player = "Pete Townshend"
+role = "texture"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "The noisy ending, with the sustain section helping where volume is missing. This is our own setting."
+sources = ["https://www.guitarplayer.com/guitarists/pete-townshends-guitar-secrets-for-my-generation-and-i-can-see-for-miles-revealed"]
+tips = "Flick the pickup switch on and off while the note howls."
+
+[part.chain]
+sustain = { mode = "harmonic", amount = 8.0 }
+amp = { model = "brit-chime", gain = 9.0, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.0, master = 9.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.2 }
+level_db = 0.0

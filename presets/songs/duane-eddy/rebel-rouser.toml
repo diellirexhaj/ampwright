@@ -1,0 +1,30 @@
+schema = 1
+
+[song]
+title = "Rebel-'Rouser"
+artist = "Duane Eddy"
+year = 1958
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Low twang melody"
+player = "Duane Eddy"
+role = "lead"
+target_pickup = "single-coil-hot-bridge"
+confidence = "documented"
+gear = "Gretsch 6120 into a souped-up Magnatone of 100 watts with a JBL speaker and a tweeter that never broke up. A big empty tank outside the studio was the echo chamber. The slow tremolo is our addition."
+sources = [
+    "https://www.guitarplayer.com/players/how-duane-eddy-wrote-rebel-rouser",
+    "https://www.musicradar.com/news/to-get-the-reverb-we-used-a-2000-gallon-water-tank-out-the-back-of-the-studio-duane-eddie-tells-the-story-of-peter-gunn",
+]
+tips = "Play the tune on the low strings, close to the bridge, with the vibrato arm on every long note."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.0, bass = 5.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "tremolo", rate_hz = 4.6, depth = 4.5, mix = 0.4 }
+delay = { kind = "tape", time_ms = 130.0, feedback = 0.1, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.3 }
+level_db = 1.0

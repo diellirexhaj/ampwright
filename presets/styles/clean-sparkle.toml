@@ -5,6 +5,7 @@ name = "Clean sparkle"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "A bright American clean tone with spring reverb."
+genres = ["country", "pop"]
 
 [[part]]
 id = "main"

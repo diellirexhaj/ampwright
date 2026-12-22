@@ -1,0 +1,65 @@
+schema = 1
+
+[song]
+title = "Davidian"
+artist = "Machine Head"
+year = 1994
+tuning = "Drop B"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Robb Flynn"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Robb Flynn's sound is an unmodified Peavey 5150 with less gain than people expect. The low tuning, natural harmonics and hard picking do the rest."
+sources = ["https://guitarworld.com/gw-archive/dear-guitar-hero-robb-flynn-and-phil-demmel-machine-head"]
+tips = "The recording sits a little above concert pitch; tune by ear if you play along."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 16.0, release_ms = 16.0 }
+amp = { model = "us-high-gain", gain = 6.6, bass = 5.8, middle = 5.2, treble = 6.2, presence = 5.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "flanger"
+name = "Flanged effects guitar"
+player = "Robb Flynn"
+role = "texture"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Flynn says an Electric Mistress flanger is on every one of the band's albums. Use it for harmonics and noises between the riffs."
+sources = ["https://guitarworld.com/gw-archive/dear-guitar-hero-robb-flynn-and-phil-demmel-machine-head"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 5.0, middle = 5.4, treble = 6.2, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "flanger", rate_hz = 0.25, depth = 6.0, mix = 0.45 }
+delay = { kind = "digital", time_ms = 340.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "room", decay_s = 1.4, mix = 0.12 }
+level_db = -1.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Logan Mader"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "A quick, sharp solo with strong mids and a short echo."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.2, middle = 6.8, treble = 6.2, presence = 5.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 280.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 1.5

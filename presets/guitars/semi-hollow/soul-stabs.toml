@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Soul stabs"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Short, warm chord hits that sit behind a singer."
+guitars = ["semi-hollow"]
+genres = ["funk-soul", "blues"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 7, tone at 6. Keep the chords short and on the upper strings."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+comp = { sustain = 5.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 4.5, bass = 3.0, middle = 6.5, treble = 5.0, presence = 4.5, master = 6.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 9.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 1400.0, gain_db = 2.0, q = 0.8 },
+]
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0

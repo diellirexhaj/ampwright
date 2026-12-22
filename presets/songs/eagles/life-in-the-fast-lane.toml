@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Life in the Fast Lane"
+artist = "Eagles"
+year = 1976
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Funky main riff"
+player = "Joe Walsh"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Most likely a Stratocaster into a small Roland Cube transistor combo, according to the magazine."
+sources = ["https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear"]
+tips = "It began as a finger exercise, so practise it slowly and evenly."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 6.8, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Cutting second guitar"
+player = "Don Felder"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The article mentions his Les Paul and a tweed Deluxe for the sessions, but not for this song."
+sources = ["https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.4, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.07 }
+level_db = -0.5

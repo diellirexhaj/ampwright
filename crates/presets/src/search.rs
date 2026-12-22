@@ -1,6 +1,7 @@
-//! Finding presets by title, artist, part, player or year.
+//! Finding presets by title, artist, part, player or year, and by what they are for.
 
 use crate::format::Preset;
+use crate::kinds::{Fit, Genre, GuitarKind, Sound};
 use std::sync::Arc;
 
 /// Lower case without accents: "Blue Öyster Cult" becomes "blue oyster cult".
@@ -31,7 +32,7 @@ pub(crate) fn fold(text: &str) -> String {
     out
 }
 
-fn words(text: &str) -> Vec<String> {
+pub(crate) fn words(text: &str) -> Vec<String> {
     fold(text)
         .replace('&', " and ")
         .split(|c: char| !c.is_alphanumeric())
@@ -54,57 +55,168 @@ fn fit(query: &str, field: &[String], joined: &str) -> u32 {
     }
 }
 
-fn score(query: &[String], preset: &Preset) -> Option<u32> {
-    let field = |text: &str| {
-        let w = words(text);
-        let joined = w.concat();
-        (w, joined)
-    };
-    let title = field(&preset.title);
-    let artist = field(preset.artist.as_deref().unwrap_or_default());
-    let author = preset.tone.as_ref().and_then(|t| t.author.as_deref());
-    let year = preset.year.map(|y| y.to_string()).unwrap_or_default();
-    let mut rest = format!("{year} {}", author.unwrap_or_default());
-    for part in &preset.parts {
-        for text in [Some(&part.name), part.player.as_ref()]
-            .into_iter()
-            .flatten()
-        {
-            rest.push(' ');
-            rest.push_str(text);
-        }
-    }
-    let rest = field(&rest);
+/// Folded words of a text, separate and joined.
+struct Field {
+    words: Vec<String>,
+    joined: String,
+}
 
-    let mut total = 0;
-    for word in query {
-        let best = (8 * fit(word, &title.0, &title.1))
-            .max(6 * fit(word, &artist.0, &artist.1))
-            .max(fit(word, &rest.0, &rest.1));
-        if best == 0 {
-            return None;
+impl Field {
+    fn new(text: &str) -> Self {
+        let words = words(text);
+        Self {
+            joined: words.concat(),
+            words,
         }
-        total += best;
     }
-    if query == title.0 {
-        total += 50;
+
+    fn fit(&self, word: &str) -> u32 {
+        fit(word, &self.words, &self.joined)
     }
-    Some(total)
+}
+
+/// What a list is narrowed down to. Everything that is chosen has to fit, and what is said
+/// about the sound and the guitar has to fit the same part.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Filter {
+    pub artist: Option<String>,
+    pub genre: Option<Genre>,
+    pub guitar: Option<Fit>,
+    pub sound: Option<Sound>,
+}
+
+/// One entry of a list.
+#[derive(Clone, Debug)]
+pub struct Hit {
+    pub preset: Arc<Preset>,
+    /// Indexes of the parts that fit the filter. Never empty.
+    pub parts: Vec<usize>,
+}
+
+struct Entry {
+    preset: Arc<Preset>,
+    title: Field,
+    artist: Field,
+    rest: Field,
+    /// Of every part.
+    sounds: Vec<Vec<Sound>>,
+}
+
+impl Entry {
+    fn new(preset: &Arc<Preset>) -> Self {
+        let sounds: Vec<Vec<Sound>> = preset.parts.iter().map(|p| p.sounds()).collect();
+        let author = preset.tone.as_ref().and_then(|t| t.author.as_deref());
+        let year = preset.year.map(|y| y.to_string()).unwrap_or_default();
+        let mut rest = vec![year.as_str(), author.unwrap_or_default()];
+        for part in &preset.parts {
+            rest.push(&part.name);
+            rest.extend(part.player.as_deref());
+        }
+        for genre in preset.styles() {
+            rest.extend([Genre::label(*genre), genre.also()]);
+        }
+        for guitar in &preset.guitars {
+            rest.extend([GuitarKind::label(*guitar), guitar.also()]);
+        }
+        // For a song with many parts this would say everything about every one of them.
+        if let [only] = sounds.as_slice() {
+            rest.extend(only.iter().flat_map(|s| [Sound::label(*s), s.also()]));
+        }
+        Self {
+            title: Field::new(&preset.title),
+            artist: Field::new(preset.artist.as_deref().unwrap_or_default()),
+            rest: Field::new(&rest.join(" ")),
+            sounds,
+            preset: preset.clone(),
+        }
+    }
+
+    fn score(&self, query: &[String]) -> Option<u32> {
+        let mut total = 0;
+        for word in query {
+            let best = (8 * self.title.fit(word))
+                .max(6 * self.artist.fit(word))
+                .max(self.rest.fit(word));
+            if best == 0 {
+                return None;
+            }
+            total += best;
+        }
+        if query == self.title.words {
+            total += 50;
+        }
+        Some(total)
+    }
+
+    fn fitting(&self, filter: &Filter) -> Vec<usize> {
+        let preset = &self.preset;
+        let artist = filter.artist.as_ref();
+        if artist.is_some_and(|a| preset.artist.as_ref() != Some(a))
+            || filter.genre.is_some_and(|g| !preset.styles().contains(&g))
+        {
+            return Vec::new();
+        }
+        let guitar = filter.guitar.as_ref();
+        (0..preset.parts.len())
+            .filter(|i| filter.sound.is_none_or(|s| self.sounds[*i].contains(&s)))
+            .filter(|i| guitar.is_none_or(|g| g.suits(preset, &preset.parts[*i])))
+            .collect()
+    }
+}
+
+/// A library prepared for searching, so that nothing has to be worked out again for every
+/// letter that is typed.
+#[derive(Default)]
+pub struct Index {
+    entries: Vec<Entry>,
+}
+
+impl Index {
+    pub fn new(presets: &[Arc<Preset>]) -> Self {
+        Self {
+            entries: presets.iter().map(Entry::new).collect(),
+        }
+    }
+
+    /// True when it was made from exactly these presets.
+    pub fn is_for(&self, presets: &[Arc<Preset>]) -> bool {
+        let same = |(entry, preset): (&Entry, &Arc<Preset>)| Arc::ptr_eq(&entry.preset, preset);
+        self.entries.len() == presets.len() && self.entries.iter().zip(presets).all(same)
+    }
+
+    /// Presets that contain every word of the query and fit the filter, best first. An empty
+    /// query lists everything in the order of the library. For a kind of guitar, the tones
+    /// that were made for it come before songs that were only played with such a pickup.
+    pub fn find(&self, query: &str, filter: &Filter) -> Vec<Hit> {
+        let query = words(query);
+        let mut hits: Vec<(bool, u32, Hit)> = self
+            .entries
+            .iter()
+            .filter_map(|entry| {
+                let score = entry.score(&query)?;
+                let parts = entry.fitting(filter);
+                let guitar = filter.guitar.as_ref();
+                let meant = guitar.is_some_and(|g| g.is_meant(&entry.preset));
+                let preset = entry.preset.clone();
+                (!parts.is_empty()).then_some((meant, score, Hit { preset, parts }))
+            })
+            .collect();
+        if !query.is_empty() {
+            hits.sort_by(|a, b| {
+                let by_title = || a.2.preset.title.cmp(&b.2.preset.title);
+                b.1.cmp(&a.1).then_with(by_title)
+            });
+        }
+        hits.sort_by_key(|hit| !hit.0);
+        hits.into_iter().map(|hit| hit.2).collect()
+    }
 }
 
 /// Presets that contain every word of the query, best first. An empty query lists everything
 /// in the given order.
 pub fn find(presets: &[Arc<Preset>], query: &str) -> Vec<Arc<Preset>> {
-    let query = words(query);
-    if query.is_empty() {
-        return presets.to_vec();
-    }
-    let mut hits: Vec<(u32, &Arc<Preset>)> = presets
-        .iter()
-        .filter_map(|p| Some((score(&query, p)?, p)))
-        .collect();
-    hits.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.title.cmp(&b.1.title)));
-    hits.into_iter().map(|(_, p)| p.clone()).collect()
+    let hits = Index::new(presets).find(query, &Filter::default());
+    hits.into_iter().map(|hit| hit.preset).collect()
 }
 
 #[cfg(test)]
@@ -140,5 +252,53 @@ mod tests {
         );
         assert_eq!(first("nothing like this exists"), "");
         assert_eq!(find(builtin(), " ").len(), builtin().len());
+    }
+
+    #[test]
+    fn a_list_is_narrowed_down_by_what_is_chosen() {
+        let index = Index::new(builtin());
+        assert!(index.is_for(builtin()));
+        assert!(!index.is_for(&builtin()[1..]));
+
+        let strat = Filter {
+            guitar: Some(Fit::kind(GuitarKind::Strat)),
+            ..Filter::default()
+        };
+        let hits = index.find("", &strat);
+        let own = |hit: &Hit| hit.preset.guitars.contains(&GuitarKind::Strat);
+        let first = hits.iter().take_while(|h| own(h)).count();
+        assert!(first >= 8, "{first}");
+        assert!(!hits[first..].iter().any(own), "they come first");
+        let other = |hit: &Hit| !hit.preset.guitars.is_empty() && !own(hit);
+        assert!(!hits.iter().any(other), "nothing made for other guitars");
+
+        // The sound and the guitar have to fit the same part.
+        let clean_strat = Filter {
+            sound: Some(Sound::Clean),
+            ..strat
+        };
+        for hit in index.find("", &clean_strat) {
+            for part in &hit.parts {
+                let part = &hit.preset.parts[*part];
+                assert!(part.sounds().contains(&Sound::Clean));
+                assert!(Fit::kind(GuitarKind::Strat).suits(&hit.preset, part));
+            }
+        }
+        let thrash = Filter {
+            artist: Some("Metallica".into()),
+            genre: Some(Genre::ThrashMetal),
+            ..Filter::default()
+        };
+        assert!(!index.find("", &thrash).is_empty());
+        let surf = Filter {
+            genre: Some(Genre::Surf),
+            ..thrash
+        };
+        assert!(index.find("", &surf).is_empty());
+
+        // The words for all of this can be typed as well.
+        let words = find(builtin(), "les paul lead");
+        assert!(words.iter().any(|p| p.key.starts_with("guitars/les-paul/")));
+        assert!(find(builtin(), "neoclassical").len() >= 16);
     }
 }

@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Sonne"
+artist = "Rammstein"
+year = 2001
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Richard Kruspe"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "A simple, massive riff. Machine-like timing, very tight gate and a scooped, wide rectifier-type sound."
+
+[part.chain]
+gate = { threshold_db = -43.0, hold_ms = 9.0, release_ms = 9.0 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 6.2, middle = 4.0, treble = 6.4, presence = 6.0, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 80.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 500.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3200.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Melody guitar"
+player = "Richard Kruspe"
+role = "lead"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+gear = "A slow melodic line in the chorus and middle section, with sustain and hall."
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-lead", gain = 6.8, bass = 4.6, middle = 6.6, treble = 5.4, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "digital", time_ms = 430.0, feedback = 0.28, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.24 }
+level_db = 0.5

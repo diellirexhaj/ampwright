@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "All Your Love"
+artist = "John Mayall & the Bluesbreakers"
+year = 1966
+tuning = "E standard"
+
+[[part]]
+id = "riff-lead"
+name = "Minor blues lead"
+player = "Eric Clapton"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "Les Paul Standard, believed to be from 1960, into a Marshall combo with two 12-inch speakers, turned up loud. The magazine describes this rig for the album."
+sources = [
+    "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones",
+    "https://www.guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats",
+]
+tips = "Vibrato from the wrist; the fast middle part wants the bridge pickup."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 7.0, treble = 5.5, presence = 4.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "shuffle-lead"
+name = "Fast middle section"
+player = "Eric Clapton"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The same guitar and combo, switched to the bridge pickup. The switch is our choice."
+sources = [
+    "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones",
+    "https://www.guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.5, middle = 7.0, treble = 6.5, presence = 5.0, master = 8.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
+level_db = 1.5

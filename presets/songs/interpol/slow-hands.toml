@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Slow Hands"
+artist = "Interpol"
+year = 2004
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Sharp, tense riff"
+player = "Daniel Kessler"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Epiphone Casino into a Fender Princeton, a Vox Valvetone overdrive and a Boss DD-5 delay belong to the sound of this album, as Daniel Kessler says."
+sources = ["https://www.guitarworld.com/artists/guitarists/interpol-daniel-kessler-looks-back-on-antics"]
+tips = "Down-strokes only and very short notes."
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-clean", gain = 6.0, bass = 3.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "second"
+name = "Second guitar"
+player = "Paul Banks"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The interview is with Daniel Kessler only. A Les Paul type into a Fender combo is our guess for the other side."
+sources = ["https://www.guitarworld.com/artists/guitarists/interpol-daniel-kessler-looks-back-on-antics"]
+
+[part.chain]
+drive = { model = "clean-boost", drive = 4.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-clean", gain = 6.8, bass = 4.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = -0.5

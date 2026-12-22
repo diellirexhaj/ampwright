@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Metal Health (Bang Your Head)"
+artist = "Quiet Riot"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Carlos Cavazo"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Simple, chunky power chords with a dry Marshall sound. Medium gain and lots of space between the hits."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 6.8, bass = 5.2, middle = 6.0, treble = 6.6, presence = 6.0, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Carlos Cavazo"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Fast, bright tapping and bends with more pedal gain and a plate."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 7.8, bass = 4.2, middle = 6.8, treble = 6.2, presence = 5.8, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 320.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.15 }
+level_db = 1.5

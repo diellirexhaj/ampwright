@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Downstroke wall"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Straight master-volume crunch for fast downstrokes, without a pedal, in a lively room."
+guitars = ["les-paul"]
+genres = ["punk", "alternative"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Play all downstrokes and record it twice."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 4.5, bass = 5.0, middle = 6.0, treble = 5.0, presence = 4.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 130.0, gain_db = -1.5, q = 0.9 },
+    { freq_hz = 2200.0, gain_db = 3.5, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 1.0, mix = 0.26 }
+level_db = 0.0

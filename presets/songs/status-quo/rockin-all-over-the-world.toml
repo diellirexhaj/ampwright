@@ -1,0 +1,57 @@
+schema = 1
+
+[song]
+title = "Rockin' All Over the World"
+artist = "Status Quo"
+year = 1977
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-parfitt"
+name = "Tight boogie rhythm"
+player = "Rick Parfitt"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "Rick Parfitt's strict down-strokes, close-miked with dynamics, per producer Pip Williams. The Telecaster and the valve combo are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-status-quo-rockin-all-over-world"]
+tips = "Only down-strokes, the little finger moves between two frets."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 7.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.0, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-rossi"
+name = "Looser second rhythm"
+player = "Francis Rossi"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "Francis Rossi has the looser right hand and usually doubled the basic rhythm himself. Guitar and amp are our choice again."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-status-quo-rockin-all-over-world"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 6.5, bass = 4.5, middle = 5.5, treble = 7.0, presence = 5.0, master = 6.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = -0.5
+
+[[part]]
+id = "slide"
+name = "Slide at the end"
+player = "Pip Williams"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Producer Pip Williams played the wailing slide himself. He lists old Gretsches, Les Pauls and Stratocasters and several amps for another album; for this one the gear is our guess."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-status-quo-rockin-all-over-world"]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.14 }
+level_db = 1.0

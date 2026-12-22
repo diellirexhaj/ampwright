@@ -1,0 +1,51 @@
+schema = 1
+
+[song]
+title = "She Sells Sanctuary"
+artist = "The Cult"
+year = 1985
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Swirling intro and riff"
+player = "Billy Duffy"
+role = "riff"
+target_pickup = "filtertron-bridge"
+confidence = "documented"
+gear = "Gretsch White Falcon into a Roland JC-120 together with a valve amp. For the intro Billy Duffy stepped on every pedal he had: flanger, phaser and two delays of about 400 and 800 milliseconds."
+sources = [
+    "https://www.musicradar.com/artists/singles-albums/i-played-the-middle-section-of-the-song-which-was-kind-of-a-pick-thing-with-all-the-boss-pedals-on-and-that-sound-just-leaped-out-the-producer-went-hold-it-hold-it-thats-great-the-story-of-the-cults-she-sells-sanctuary",
+    "https://musicradar.com/news/25-of-the-greatest-guitar-tones",
+]
+tips = "Pick over the open D string and let the repeats fill the holes."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 4.0, bass = 4.0, middle = 5.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "flanger", rate_hz = 0.25, depth = 4.5, mix = 0.35 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.4, mix = 0.34 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Driving rhythm"
+player = "Billy Duffy"
+role = "rhythm"
+target_pickup = "filtertron-both"
+confidence = "documented"
+gear = "The same guitar with the valve amp to the front and fewer effects. The balance is our estimate."
+sources = [
+    "https://www.musicradar.com/artists/singles-albums/i-played-the-middle-section-of-the-song-which-was-kind-of-a-pick-thing-with-all-the-boss-pedals-on-and-that-sound-just-leaped-out-the-producer-went-hold-it-hold-it-thats-great-the-story-of-the-cults-she-sells-sanctuary",
+    "https://musicradar.com/news/25-of-the-greatest-guitar-tones",
+]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.2, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0

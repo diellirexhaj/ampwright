@@ -1,0 +1,23 @@
+schema = 1
+
+[tone]
+name = "Stinging blues solo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Clean power with a sting, for short phrases and wide vibrato."
+guitars = ["semi-hollow"]
+genres = ["blues"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 8, tone at 8. Leave the amp alone and use the volume knob."
+
+[part.chain]
+amp = { model = "us-clean", gain = 7.0, bass = 3.0, middle = 6.5, treble = 7.0, presence = 6.0, master = 7.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.12 }
+level_db = 0.0

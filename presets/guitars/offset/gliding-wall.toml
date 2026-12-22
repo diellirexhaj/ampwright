@@ -1,0 +1,27 @@
+schema = 1
+
+[tone]
+name = "Gliding wall of noise"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Fuzz chords that bend and blur into a long reverb."
+guitars = ["offset"]
+genres = ["alternative", "indie"]
+
+[[part]]
+id = "main"
+name = "Fuzz wash"
+role = "texture"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 10, tone at 7. Hold the arm while you strum, so that every chord glides."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "big-fuzz", drive = 5.5, tone = 5.5, level = 5.5 }
+amp = { model = "brit-chime", gain = 4.5, bass = 4.5, middle = 5.0, treble = 5.0, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "ribbon", distance_cm = 8.0 }
+mod = { kind = "vibrato", rate_hz = 0.9, depth = 3.5, mix = 0.5 }
+delay = { kind = "analog", time_ms = 330.0, feedback = 0.35, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 4.5, mix = 0.38 }
+level_db = 0.0

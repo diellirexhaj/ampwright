@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Born to Run"
+artist = "Bruce Springsteen"
+year = 1975
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Twanging main melody"
+player = "Bruce Springsteen"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "His old Fender Esquire is on the album sleeve, but we found no reliable list of the many guitar layers. A Fender type with tremolo and a lot of chamber is our estimate."
+tips = "Low strings, a little vibrato, and double it an octave higher."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+amp = { model = "us-clean", gain = 6.0, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "tremolo", rate_hz = 5.2, depth = 2.5, mix = 0.3 }
+delay = { kind = "tape", time_ms = 130.0, feedback = 0.1, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.24 }
+level_db = 1.0
+
+[[part]]
+id = "wall"
+name = "Wall of rhythm"
+player = "Bruce Springsteen"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "One of several stacked rhythm guitars, kept thin so the stack does not turn to mud."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.6, bass = 3.0, middle = 5.5, treble = 7.0, presence = 6.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "hall", decay_s = 1.8, mix = 0.2 }
+level_db = -1.5

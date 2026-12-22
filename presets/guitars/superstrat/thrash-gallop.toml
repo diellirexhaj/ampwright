@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Thrash gallop"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Scooped, dry and fast, for palm mutes in triplets."
+guitars = ["superstrat"]
+genres = ["thrash-metal", "heavy-metal"]
+
+[[part]]
+id = "main"
+name = "Fast rhythm"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Pick close to the bridge."
+
+[part.chain]
+gate = { threshold_db = -48.0, hold_ms = 25.0, release_ms = 35.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 3.5, middle = 1.5, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 4.0, q = 1.0 },
+    { freq_hz = 600.0, gain_db = -7.0, q = 0.6 },
+    { freq_hz = 5500.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0

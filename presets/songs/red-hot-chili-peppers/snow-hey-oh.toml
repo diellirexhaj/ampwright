@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Snow (Hey Oh)"
+artist = "Red Hot Chili Peppers"
+year = 2006
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Running riff"
+player = "John Frusciante"
+role = "riff"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Probably his 1962 Stratocaster, with Marshall Major and Silver Jubilee heads as the amps of the album."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciantes-gear-on-stadium-arcadium-guitars-amps-pedals-and-effects-explained/"]
+tips = "Hammer-ons do half of the work. Start slowly and stay relaxed, the riff never stops."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+amp = { model = "brit-plexi", gain = 3.4, bass = 4.0, middle = 5.0, treble = 7.0, presence = 6.0, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "outro"
+name = "Organ-like octave layer"
+player = "John Frusciante"
+role = "texture"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "For the ending the page describes an octave generator stacked into something like an organ."
+sources = ["https://www.groundguitar.com/tone-breakdown/john-frusciantes-gear-on-stadium-arcadium-guitars-amps-pedals-and-effects-explained/"]
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.5 }
+comp = { sustain = 7.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "rotary", rate_hz = 5.0, depth = 4.0, mix = 0.35 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.24 }
+level_db = -1.5

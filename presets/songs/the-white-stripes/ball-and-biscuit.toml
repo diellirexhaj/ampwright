@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Ball and Biscuit"
+artist = "The White Stripes"
+year = 2003
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Lazy blues riff"
+player = "Jack White"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Plastic-bodied Airline into a Fender Twin together with a Silvertone 1485. The amp settings are our choice."
+sources = ["https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"]
+tips = "Behind the beat, with plenty of space for the voice."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.8, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "spring", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Screaming octave solo"
+player = "Jack White"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The same amps with a Big Muff and a Whammy pedal set one octave up."
+sources = ["https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"]
+tips = "Short, violent phrases; stamp the octave on for the peaks."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+pitch = { semitones = 12.0, mix = 0.5 }
+drive = { model = "big-fuzz", drive = 8.5, tone = 6.0, level = 6.5 }
+amp = { model = "us-clean", gain = 6.0, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 3.0 }
+reverb = { kind = "spring", decay_s = 1.0, mix = 0.08 }
+level_db = 1.5

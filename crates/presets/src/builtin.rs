@@ -15,10 +15,15 @@ pub(crate) fn files() -> &'static [(&'static str, &'static str)] {
     embedded::FILES
 }
 
+/// The styles of music by artist, as text.
+pub(crate) fn genres_file() -> &'static str {
+    embedded::GENRES
+}
+
 pub(crate) fn origin_of(key: &str) -> Origin {
     match key.split('/').next() {
         Some("songs") => Origin::Song,
-        Some("styles") => Origin::Style,
+        Some("styles" | "guitars") => Origin::Style,
         Some("community") => Origin::Community,
         _ => Origin::User,
     }

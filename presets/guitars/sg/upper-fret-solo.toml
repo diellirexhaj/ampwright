@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Upper fret solo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A biting lead for the high frets, where this guitar is easy to reach."
+guitars = ["sg"]
+genres = ["hard-rock", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 7 to 9."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "treble-boost", drive = 4.0, tone = 3.5, level = 6.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 3.5, middle = 6.5, treble = 5.5, presence = 4.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 1700.0, gain_db = 3.0, q = 0.8 },
+    { freq_hz = 6000.0, gain_db = -3.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.14 }
+level_db = 0.0

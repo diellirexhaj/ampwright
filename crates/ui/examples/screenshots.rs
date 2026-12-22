@@ -12,7 +12,7 @@ use ampwright_session::{
 };
 use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Delay, Host, Object, STAGE, Sheet, StartStep, Window};
-use egui::{Event, Modifiers, PointerButton, Pos2, pos2};
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use image::codecs::png::{CompressionType, FilterType, PngEncoder};
 use image::{ExtendedColorType, ImageEncoder};
 use std::error::Error;
@@ -85,6 +85,18 @@ impl Camera {
                 modifiers: Modifiers::NONE,
             };
             self.send(vec![Event::PointerMoved(pos), button]);
+        }
+    }
+
+    fn key(&mut self, key: Key) {
+        for pressed in [true, false] {
+            self.send(vec![Event::Key {
+                key,
+                physical_key: None,
+                pressed,
+                repeat: false,
+                modifiers: Modifiers::NONE,
+            }]);
         }
     }
 
@@ -251,6 +263,33 @@ fn main() -> Result<(), Box<dyn Error>> {
     c.click(pos2(960.0, 81.0));
     c.write("avenged");
     c.shoot("search")?;
+    // The four ways to narrow the list down, from left to right below the search.
+    c.click(pos2(960.0, 81.0));
+    for _ in "avenged".chars() {
+        c.key(Key::Backspace);
+    }
+    let (band, style, guitar, sound) = (760.0, 880.0, 990.0, 1110.0);
+    let facet = |x: f32| pos2(x, 170.0);
+    c.click(facet(band));
+    c.shoot("library-bands")?;
+    c.key(Key::Escape);
+    c.click(facet(style));
+    c.shoot("library-styles")?;
+    c.key(Key::Escape);
+    c.click(facet(guitar));
+    c.shoot("library-guitars")?;
+    // The second line is the player's own guitar.
+    c.click(pos2(800.0, 250.0));
+    c.shoot("library-my-guitar")?;
+    c.click(facet(sound));
+    c.click(pos2(800.0, 285.0));
+    c.shoot("library-my-guitar-crunch")?;
+    c.song("guitars/strat/texas-neck-lead")?;
+    c.window.open_sheet(Some(Sheet::Tone));
+    c.shoot("general-tone-about")?;
+    c.window.open_sheet(None);
+    c.shoot("general-tone")?;
+    c.song("songs/queen/bohemian-rhapsody")?;
 
     c.window.open_sheet(None);
     // The heavy riff, which comes after the ballad and the solo, and then without its pedal.

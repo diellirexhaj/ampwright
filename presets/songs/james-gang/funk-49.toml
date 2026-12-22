@@ -1,0 +1,28 @@
+schema = 1
+
+[song]
+title = "Funk #49"
+artist = "James Gang"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Snappy riff and rhythm"
+player = "Joe Walsh"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Fifties Telecaster with everything on ten into a black-panel Fender Champ, also with everything on ten, and nothing in between."
+sources = [
+    "https://www.guitarworld.com/artists/the-secrets-behind-joe-walshs-tone-on-the-james-gangs-funk-49",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+tips = "Bend behind the beat and mute with both hands; the amp cleans up when you play softly."
+
+[part.chain]
+amp = { model = "us-clean", gain = 9.0, bass = 4.0, middle = 6.0, treble = 8.0, presence = 6.0, master = 9.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [{ freq_hz = 180.0, gain_db = -2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

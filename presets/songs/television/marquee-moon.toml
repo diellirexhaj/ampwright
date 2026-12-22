@@ -1,0 +1,39 @@
+schema = 1
+
+[song]
+title = "Marquee Moon"
+artist = "Television"
+year = 1977
+tuning = "E standard"
+
+[[part]]
+id = "rhythm-left"
+name = "Trilling rhythm and long solo"
+player = "Tom Verlaine"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Tom Verlaine's guitar is in the left channel, Richard Lloyd's in the right, and the mix was left without effects or compression. Guitar and amp are our choice."
+sources = ["https://en.wikipedia.org/wiki/Marquee_Moon"]
+tips = "Shake notes with the fingers sideways like on a violin and build the solo step by step."
+
+[part.chain]
+amp = { model = "us-clean", gain = 5.6, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-right"
+name = "Double-stop riff and first solo"
+player = "Richard Lloyd"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "The answering guitar on the right side, just as dry. Again guitar and amp are our choice."
+sources = ["https://en.wikipedia.org/wiki/Marquee_Moon"]
+tips = "Lock the two stabs between the notes of the other guitar."
+
+[part.chain]
+amp = { model = "us-clean", gain = 6.4, bass = 3.5, middle = 6.5, treble = 7.0, presence = 6.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+level_db = 0.0

@@ -1,0 +1,64 @@
+schema = 1
+
+[song]
+title = "Save Me"
+artist = "Avenged Sevenfold"
+year = 2010
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Odd-metre riffs"
+player = "Synyster Gates"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "The long closing song of Nightmare uses the album's amp blend of Bogner, Diezel and Marshall. Dark, dense and precisely muted."
+sources = ["https://www.guitarworld.com/features/avenged-sevenfold-afterlife"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 14.0, release_ms = 16.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.8, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.6, bass = 5.2, middle = 5.0, treble = 6.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "clean"
+name = "Clean interlude"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Dark clean arpeggios with slow modulation and a long hall."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.2, bass = 5.0, middle = 5.0, treble = 5.0, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 4.0, mix = 0.35 }
+delay = { kind = "digital", time_ms = 450.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solos"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "documented"
+gear = "Gates' Schecter through the same family of amps, with a longer echo for the slow, singing phrases."
+sources = ["https://www.guitarworld.com/features/avenged-sevenfold-afterlife"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.2, middle = 7.2, treble = 5.5, presence = 5.0, master = 6.4 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 8.0 }
+delay = { kind = "digital", time_ms = 430.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.16 }
+level_db = 1.5

@@ -1,0 +1,56 @@
+schema = 1
+
+[song]
+title = "Cirice"
+artist = "Ghost"
+year = 2015
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A slow, dark riff with seventies humbucker crunch rather than modern gain. Firm mids, little treble and a dry room."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "round-fuzz", drive = 2.5, tone = 4.5, level = 5.5 }
+amp = { model = "brit-800", gain = 6.5, bass = 5.5, middle = 6.2, treble = 5.6, presence = 5.2, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 100.0, gain_db = 1.5, q = 0.9 }]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "clean"
+name = "Quiet verse guitar"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Soft, clean picking with an old-fashioned hall."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.4, bass = 5.0, middle = 5.0, treble = 5.2, presence = 4.6, master = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.17 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "A melodic solo in the style of seventies hard rock, with a rounded top end and an analogue echo."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "transparent-overdrive", drive = 4.5, tone = 4.8, level = 7.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.8, middle = 7.0, treble = 5.2, presence = 4.8, master = 7.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "analog", time_ms = 380.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

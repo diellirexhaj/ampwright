@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Kiss"
+artist = "Prince and the Revolution"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "funk-lick"
+name = "Dry funk lick and break"
+player = "Prince"
+role = "rhythm"
+target_pickup = "single-coil-middle-bridge"
+confidence = "documented"
+gear = "Prince added a clipped lick in the spirit of James Brown. Engineer David Z describes the guitar as dry and gated while other tracks had reverb. Guitar and direct sound are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-prince-kiss"]
+tips = "No reverb on purpose; stop every chord dead with the left hand."
+
+[part.chain]
+gate = { threshold_db = -44.0 }
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "direct", gain = 4.0, bass = 3.5, middle = 6.0, treble = 7.0, presence = 6.5, master = 5.5 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 2600.0, gain_db = 3.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "gated-chords"
+name = "Chopped acoustic chords"
+player = "David Z"
+role = "texture"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "Open chords on an acoustic, chopped by a gate that listened to the hi-hat. We have no gate with an outside trigger, so a hard tremolo in sixteenths stands in for it."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-prince-kiss"]
+tips = "Hold full chords and set the tremolo to sixteenths at your tempo."
+
+[part.chain]
+comp = { sustain = 8.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 3.5, middle = 5.0, treble = 7.0, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "tremolo", rate_hz = 7.4, depth = 10.0, mix = 1.0 }
+level_db = -2.0

@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Split funk for sessions"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Humbucker and middle pickup together, split, with an automatic wah."
+guitars = ["hss"]
+genres = ["funk-soul"]
+
+[[part]]
+id = "main"
+name = "Funk rhythm"
+role = "rhythm"
+target_pickup = "split-coil-middle-bridge"
+confidence = "estimated"
+tips = "Bridge and middle together, volume and tone at 10. Pick harder to open the wah."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 0.0 }
+wah = { mode = "auto", freq_hz = 900.0 }
+amp = { model = "us-clean", gain = 4.0, bass = 4.0, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 400.0, gain_db = 3.0, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = -3.5, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0

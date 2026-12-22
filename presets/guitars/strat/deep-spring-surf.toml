@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Deep spring surf"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A clean bridge pickup drowned in spring reverb, with a fast tremolo."
+guitars = ["strat"]
+genres = ["surf", "rock-n-roll"]
+
+[[part]]
+id = "main"
+name = "Surf lead"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 9, tone at 8. Pick fast on the wound strings."
+
+[part.chain]
+amp = { model = "us-clean", gain = 4.5, bass = 5.0, middle = 5.0, treble = 7.0, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 12.0 }
+mod = { kind = "tremolo", rate_hz = 6.5, depth = 3.5, mix = 0.6 }
+reverb = { kind = "spring", decay_s = 3.8, mix = 0.42 }
+level_db = 0.0

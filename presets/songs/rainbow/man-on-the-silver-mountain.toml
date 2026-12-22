@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Man on the Silver Mountain"
+artist = "Rainbow"
+year = 1975
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Ritchie Blackmore"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Blackmore's concert and studio sound of these years: a scalloped Stratocaster, a Hornby-Skewes treble booster and an Aiwa tape recorder as a preamp into a modified Marshall Major. The riff itself is fat but not very distorted."
+sources = ["https://rainbowfanclan.com/interviews/blackmore240.html"]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.0, tone = 6.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 5.0, middle = 6.5, treble = 5.8, presence = 4.8, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 700.0, gain_db = 1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Slide and lead solo"
+player = "Ritchie Blackmore"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "The same chain on the neck pickup. The tape recorder preamp adds sustain and rounds off the treble."
+sources = ["https://rainbowfanclan.com/interviews/blackmore240.html"]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 5.5, tone = 5.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 7.0, treble = 5.2, presence = 4.2, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.2, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.13 }
+level_db = 1.5

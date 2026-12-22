@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Caprice, almost dry"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Little gain and no echo, so that every note has to be right."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Etude lead"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 6. Good for practising with a metronome."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+comp = { sustain = 4.5, level_db = 0.0 }
+drive = { model = "green-overdrive", drive = 1.0, tone = 4.5, level = 5.5 }
+amp = { model = "us-lead", gain = 2.2, bass = 4.5, middle = 7.0, treble = 4.0, presence = 3.0, master = 5.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 9.0 }
+eq = [{ freq_hz = 800.0, gain_db = 2.5, q = 0.7 }]
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0

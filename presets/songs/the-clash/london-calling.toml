@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "London Calling"
+artist = "The Clash"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "chords"
+name = "Stabbing minor chords"
+player = "Joe Strummer"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "His worn 1966 Telecaster. The article repeats the claim that his clean tones came from a Fender Twin, without a firm source."
+sources = ["https://mixdownmag.com.au/features/gear-rundown-the-clashs-london-calling/"]
+tips = "Marching down-strokes on all four beats."
+
+[part.chain]
+amp = { model = "us-clean", gain = 6.6, bass = 4.0, middle = 5.5, treble = 7.0, presence = 6.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Echoing lead and solo"
+player = "Mick Jones"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Les Paul into a Mesa/Boogie combo that fed a Marshall cabinet, with a Roland Space Echo and an MXR phaser on hand. They are listed for the album, not for this song alone."
+sources = ["https://mixdownmag.com.au/features/gear-rundown-the-clashs-london-calling/"]
+
+[part.chain]
+amp = { model = "us-lead", gain = 5.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "phaser", rate_hz = 0.25, depth = 3.5, mix = 0.25 }
+delay = { kind = "tape", time_ms = 340.0, feedback = 0.35, mix = 0.24 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.16 }
+level_db = 1.0

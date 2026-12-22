@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Precise metal rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Tight and even, with the scooped shape that active pickups are known for."
+guitars = ["active"]
+genres = ["thrash-metal", "heavy-metal"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Change the battery before you blame the amp."
+
+[part.chain]
+gate = { threshold_db = -50.0, hold_ms = 30.0, release_ms = 40.0 }
+drive = { model = "green-overdrive", drive = 1.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.0, middle = 1.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 3.5, q = 1.0 },
+    { freq_hz = 550.0, gain_db = -6.0, q = 0.7 },
+    { freq_hz = 3200.0, gain_db = 2.0, q = 0.9 },
+]
+level_db = 0.0

@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Slide with bite"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Clear and cutting for slide, half way between single coil and humbucker."
+guitars = ["mini-humbucker"]
+genres = ["blues", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Slide lead"
+role = "lead"
+target_pickup = "humbucker-mini-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 7. Raise the action a little if you can."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 7.0, bass = 4.5, middle = 6.5, treble = 5.0, presence = 4.0, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 7.0 }
+eq = [{ freq_hz = 5500.0, gain_db = -4.0, q = 0.7 }]
+delay = { kind = "tape", time_ms = 170.0, feedback = 0.15, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.1 }
+level_db = 0.0

@@ -1,0 +1,59 @@
+schema = 1
+
+[song]
+title = "The Call of Ktulu"
+artist = "Metallica"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Clean introduction"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Dark, slow arpeggios. A clean solid-state type amp with gentle chorus and hall leaves the strange intervals clear."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.8, middle = 5.0, treble = 5.4, presence = 4.8, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 14.0 }
+mod = { kind = "chorus", rate_hz = 0.45, depth = 3.0, mix = 0.25 }
+reverb = { kind = "hall", decay_s = 2.5, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Heavy riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A slow, open riff with a boosted Marshall. Let the chords ring; the gate only has to clean up the pauses."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.5, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 5.6, middle = 5.4, treble = 6.4, presence = 6.0, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo with wah"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Hammett says the album was made with Marshalls and a Flying V, and he recalls a chromatic lick with the wah in this solo."
+sources = ["https://www.guitarworld.com/magazine/prime-cuts-metallicas-james-hetfield-and-kirk-hammett-critique-key-songs-band-s-harsh-noble-history"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "auto", freq_hz = 1200.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.4, middle = 7.0, treble = 5.8, presence = 5.4, master = 6.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.24, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

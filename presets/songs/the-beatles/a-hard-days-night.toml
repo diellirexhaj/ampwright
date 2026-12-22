@@ -1,0 +1,64 @@
+schema = 1
+
+[song]
+title = "A Hard Day's Night"
+artist = "The Beatles"
+year = 1964
+tuning = "E standard"
+
+[[part]]
+id = "twelve-string"
+name = "12-string rhythm and first chord"
+player = "George Harrison"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "reported"
+gear = "Rickenbacker 360/12 into a Vox AC50. A six-string only gets near it with the added octave voice, so use an electric 12-string if you have one."
+sources = [
+    "https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy",
+    "https://www.guitarworld.com/news/guide-songs-and-instruments-featured-beatles-hard-days-night-album",
+]
+tips = "The famous first chord is several instruments at once; F with a G on top gets you close."
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "brit-chime", gain = 4.0, bass = 2.5, middle = 5.5, treble = 7.5, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Fast solo"
+player = "George Harrison"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "The same 12-string, recorded with the tape at half speed while a piano doubled it. The octave voice stands in for the sped-up shimmer."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+tips = "Practise it slowly; on the record it was played slowly too."
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.45 }
+comp = { sustain = 7.5, level_db = 1.5 }
+amp = { model = "brit-chime", gain = 4.0, bass = 2.5, middle = 6.0, treble = 7.5, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.1 }
+level_db = 1.0
+
+[[part]]
+id = "acoustic"
+name = "Electro-acoustic rhythm"
+player = "John Lennon"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "Gibson J-160E, added to his Rickenbacker rhythm part."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.5, middle = 5.5, treble = 5.0, presence = 4.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = -1.0

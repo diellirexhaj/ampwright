@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "Sidewinder"
+artist = "Avenged Sevenfold"
+year = 2005
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A swinging riff through the Bogner Uberschall that is reported for the album, with a little less gain so the groove stays open."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-city-of-evil"]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 5.2, middle = 5.5, treble = 6.0, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 380.0, gain_db = -1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "flamenco"
+name = "Spanish guitar ending"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "The song turns into a flamenco-style acoustic section. Close, dry and percussive, with a small room."
+tips = "Play near the bridge with a firm pick or nails for the snap."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 18.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -2.5, q = 0.9 },
+    { freq_hz = 5000.0, gain_db = 2.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 1.2, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Electric solo"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A smooth high-gain lead with a medium echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.5, level = 8.0 }
+amp = { model = "us-high-gain", gain = 6.6, bass = 4.2, middle = 7.0, treble = 5.8, presence = 5.2, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.22, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.13 }
+level_db = 1.5

@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Mellow neck chords"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "The covered neck pickup as a small jazz guitar."
+guitars = ["tele"]
+genres = ["jazz-fusion", "folk"]
+
+[[part]]
+id = "main"
+name = "Chords"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 8, tone at 2 to 4. Heavy flat-wound strings help."
+
+[part.chain]
+comp = { sustain = 2.0, level_db = 0.0 }
+amp = { model = "us-tweed", gain = 2.2, bass = 2.5, middle = 6.5, treble = 4.5, presence = 3.5, master = 4.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 150.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 900.0, gain_db = 1.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0

@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Round and Round"
+artist = "Ratt"
+year = 1984
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Warren DeMartini"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "For DeMartini's early years a Charvel with a hot humbucker, modified Marshalls and 25-watt Greenbacks are reported, and this song is tuned down a half step. Crisp muting, not too much gain."
+sources = ["https://www.bonedo.de/artikel/warren-demartini-biografie-spielweise-und-equipment-der-glam-metal-legende-workshop/"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.8, middle = 6.0, treble = 7.0, presence = 6.2, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "harmony-solo"
+name = "Solo with harmony ending"
+player = "Warren DeMartini"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A fluid solo that ends in a two-guitar harmony. A bit more boost and a short rack echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.5, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.2, middle = 7.0, treble = 6.2, presence = 5.8, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.35, depth = 2.5, mix = 0.15 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.14 }
+level_db = 1.5

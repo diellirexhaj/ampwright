@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Can't Stop"
+artist = "Red Hot Chili Peppers"
+year = 2002
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Percussive riff"
+player = "John Frusciante"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Fender Telecaster Custom from 1960; the 200-watt Marshall Major was his main amp on this album."
+sources = ["https://www.groundguitar.com/john-frusciante-gear/"]
+tips = "Hit all strings, let only one sound. The left hand mutes everything else."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 5.0, bass = 3.5, middle = 6.0, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Ringing chorus chords"
+player = "John Frusciante"
+role = "clean"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "The same guitar and amp with both pickups. The softer setting is ours."
+sources = ["https://www.groundguitar.com/john-frusciante-gear/"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 3.6, bass = 4.0, middle = 5.0, treble = 7.0, presence = 6.0, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 4.0, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.14 }
+level_db = -0.5

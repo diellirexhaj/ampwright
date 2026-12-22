@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Texas neck lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A loud clean amp and a mild overdrive, for thick strings and a hard pick."
+guitars = ["strat"]
+genres = ["blues"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 10, tone at 10. Turn the volume down to 6 for the rhythm."
+
+[part.chain]
+gate = { threshold_db = -64.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 7.5 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.5, middle = 5.5, treble = 5.0, presence = 4.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.12 }
+level_db = 0.0

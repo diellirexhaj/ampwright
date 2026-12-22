@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Fifties slapback twang"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A tweed amp with a single short echo behind every note."
+guitars = ["semi-hollow"]
+genres = ["rock-n-roll", "country"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 7, tone at 8."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.0, bass = 3.5, middle = 5.5, treble = 6.0, presence = 4.5, master = 5.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 350.0, gain_db = -1.5, q = 0.9 }]
+delay = { kind = "tape", time_ms = 118.0, feedback = 0.05, mix = 0.32 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0

@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Acoustic through a combo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "An acoustic guitar plugged into an electric amp, half unplugged and half not."
+guitars = ["acoustic"]
+genres = ["grunge", "blues"]
+
+[[part]]
+id = "main"
+name = "Dirty strumming"
+role = "rhythm"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+tips = "Pickup under the saddle, volume at 10 to break up, 5 to clean up, tone below the middle. Cover the sound hole against feedback."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+amp = { model = "us-tweed", gain = 5.0, bass = 2.5, middle = 6.5, treble = 5.0, presence = 4.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = -2.5, q = 0.8 },
+]
+reverb = { kind = "spring", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0

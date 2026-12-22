@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "The Sails of Charon"
+artist = "Scorpions"
+year = 1977
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Uli Jon Roth"
+role = "riff"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "A 1975 Stratocaster with maple neck, on the neck pickup, into a 1972 Marshall Super Lead Tremolo and a 4x12 with greenbacks. The published settings keep bass low and mids high."
+sources = ["https://www.guitarworld.com/features/the-scorpions-sails-of-charon-guitar-tone"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 3.0, middle = 8.0, treble = 7.0, presence = 5.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.15, mix = 0.08 }
+reverb = { kind = "plate", decay_s = 1.5, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead with fixed wah"
+player = "Uli Jon Roth"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "The leads use the bridge pickup and a Cry Baby parked about two thirds towards the toe. That gives the piercing, vocal midrange."
+sources = ["https://www.guitarworld.com/features/the-scorpions-sails-of-charon-guitar-tone"]
+tips = "Leave the wah in one place; it is a filter here, not a pedal to move."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "cocked", freq_hz = 1250.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 3.0, middle = 8.0, treble = 7.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 360.0, feedback = 0.22, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.14 }
+level_db = 1.5

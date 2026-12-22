@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Abigail"
+artist = "King Diamond"
+year = 1987
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+player = "Andy LaRocque"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A tone template for this song shows a Jackson King V, a Tube Screamer and a 50-watt Marshall 2204 with a 4x12. Sharp and tight for the many riff changes."
+sources = ["https://line6.com/tone-templates-diagrams/andy-larocque--abigail.html"]
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 18.0, release_ms = 20.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.6, bass = 4.6, middle = 5.6, treble = 6.8, presence = 6.4, master = 6.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 380.0, gain_db = -1.0, q = 0.8 }]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Andy LaRocque"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The King V, Tube Screamer and Marshall 2204 with more boost. LaRocque's lines are fluid and close to neoclassical."
+sources = ["https://line6.com/tone-templates-diagrams/andy-larocque--abigail.html"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 4.5, tone = 5.4, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.2, middle = 7.0, treble = 5.8, presence = 5.4, master = 6.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.24, mix = 0.17 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.16 }
+level_db = 1.5

@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "When My Train Pulls In"
+artist = "Gary Clark Jr."
+year = 2012
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Smouldering blues riff"
+player = "Gary Clark Jr."
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Sixties Epiphone Casino, a mild fuzz into a full overdrive, and a Fender Vibro-King with three 10-inch speakers."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-gary-clark-jr-s-guitar-tone-on-when-my-train-pulls-in"]
+tips = "Work with the guitar's volume: half open for the voice, full for the answers."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 2.5, tone = 6.0, level = 7.0 }
+amp = { model = "us-clean", gain = 6.4, bass = 3.0, middle = 5.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 2.6, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Second solo with wah"
+player = "Gary Clark Jr."
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "The magazine hears a wah only in the second solo."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-gary-clark-jr-s-guitar-tone-on-when-my-train-pulls-in"]
+
+[part.chain]
+wah = { mode = "cocked", freq_hz = 1300.0 }
+drive = { model = "round-fuzz", drive = 5.0, tone = 6.0, level = 7.5 }
+amp = { model = "us-clean", gain = 7.0, bass = 3.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 2.6, mix = 0.2 }
+level_db = 1.5

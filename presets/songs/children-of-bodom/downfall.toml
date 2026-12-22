@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Downfall"
+artist = "Children of Bodom"
+year = 1999
+tuning = "D standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+player = "Alexi Laiho"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Laiho says the older albums were made with a Lee Jackson preamp, which is strong in the mids and light in the bass. That explains the dry, cutting rhythm sound."
+sources = ["https://www.premierguitar.com/artists/interview-children-of-bodoms-alexi-laiho-fast-and-slow"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 14.0, release_ms = 16.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.8, bass = 3.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 750.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 3000.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead and keyboard duels"
+player = "Alexi Laiho"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "The mid-focused Lee Jackson preamp with a hot bridge humbucker. Nearly as bright as the synthesizer it trades lines with."
+sources = ["https://www.premierguitar.com/artists/interview-children-of-bodoms-alexi-laiho-fast-and-slow"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 3.5, middle = 7.0, treble = 6.2, presence = 5.5, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5

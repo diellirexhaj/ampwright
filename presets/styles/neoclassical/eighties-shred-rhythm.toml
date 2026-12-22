@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Eighties shred rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A hot-rodded British head with a bright plate, for riffs between the solos."
+genres = ["neoclassical", "hard-rock", "heavy-metal"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Keep the palm mutes short and accent the first of four."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 5.5, bass = 6.0, middle = 3.5, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 120.0, gain_db = 4.0, q = 0.9 },
+    { freq_hz = 600.0, gain_db = -5.5, q = 0.6 },
+    { freq_hz = 6000.0, gain_db = -3.5, q = 0.7 },
+]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.2 }
+level_db = 0.0

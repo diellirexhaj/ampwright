@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Open tuned rock rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Loose tweed crunch for open chords that ring on."
+guitars = ["tele"]
+genres = ["classic-rock", "rock-n-roll"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 8, tone at 7. It is at its best in open G without the lowest string."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+drive = { model = "clean-boost", drive = 2.0, tone = 5.0, level = 5.5 }
+amp = { model = "us-tweed", gain = 5.5, bass = 3.5, middle = 7.0, treble = 5.5, presence = 4.5, master = 7.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 7.0 }
+eq = [{ freq_hz = 220.0, gain_db = -2.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.18 }
+level_db = 0.0

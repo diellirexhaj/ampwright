@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Nothing Left"
+artist = "As I Lay Dying"
+year = 2007
+tuning = "Drop C"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "Fast metalcore with thrash roots: clean articulation, a quick gate and a bright top end."
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 11.0, release_ms = 11.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.4, level = 7.8 }
+amp = { model = "us-high-gain", gain = 6.3, bass = 4.6, middle = 5.2, treble = 6.6, presence = 6.4, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 430.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Harmony lead"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "Twin melodies with a plate and a bit more midrange than the rhythm."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.6, level = 7.8 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 4.0, middle = 6.6, treble = 5.8, presence = 5.6, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 320.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.14 }
+level_db = 1.0

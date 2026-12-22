@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Smooth active lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Even neck lead with a clear attack and a long echo."
+guitars = ["active"]
+genres = ["heavy-metal", "modern-metal"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 10, tone at 8."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.5, level = 6.0 }
+amp = { model = "us-high-gain", gain = 4.5, bass = 3.0, middle = 7.5, treble = 5.0, presence = 4.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 8.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 700.0, gain_db = 3.0, q = 0.8 },
+]
+delay = { kind = "digital", time_ms = 440.0, feedback = 0.35, mix = 0.26 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.2 }
+level_db = 0.0

@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Angular dry rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Direct and dry with a hard attack, for riffs with holes in them."
+guitars = ["offset"]
+genres = ["indie", "punk"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 9, tone at 8."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 6.0, level = 6.5 }
+amp = { model = "us-clean", gain = 7.0, bass = 4.0, middle = 5.5, treble = 5.0, presence = 4.5, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [{ freq_hz = 160.0, gain_db = -2.0, q = 0.9 }]
+level_db = 0.0

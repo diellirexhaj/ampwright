@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Diminished runs in minor thirds"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A second voice three frets higher, which always fits a diminished chord."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Two-voice lead"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 6. Play single notes of a diminished arpeggio only; other scales will clash with the added voice."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+pitch = { semitones = 3.0, mix = 0.42 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 5.5, bass = 3.5, middle = 6.5, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 7.0 }
+delay = { kind = "analog", time_ms = 310.0, feedback = 0.22, mix = 0.14 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.18 }
+level_db = 0.0

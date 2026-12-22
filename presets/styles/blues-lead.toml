@@ -5,6 +5,7 @@ name = "Blues lead"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "A tweed combo pushed by a mild overdrive."
+genres = ["blues"]
 
 [[part]]
 id = "main"

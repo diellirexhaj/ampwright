@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Moth into Flame"
+artist = "Metallica"
+year = 2016
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "James Hetfield"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "A modern reading of the classic thrash rhythm sound: tight, less scooped than in the eighties, with an audible midrange."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 15.0, release_ms = 16.0 }
+amp = { model = "us-lead", gain = 7.8, bass = 5.0, middle = 4.4, treble = 6.8, presence = 6.4, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 600.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "harmony"
+name = "Harmony lead theme"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "The introduction melody in two voices, bright with a short echo."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.8, level = 7.5 }
+amp = { model = "us-lead", gain = 7.4, bass = 4.2, middle = 6.4, treble = 6.2, presence = 5.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 310.0, feedback = 0.15, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "solo"
+name = "Solo with wah"
+player = "Kirk Hammett"
+role = "lead"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+gear = "Hammett's wah moves through the whole solo. An automatic wah stands in for the pedal."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "auto", freq_hz = 1250.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.4, level = 8.0 }
+amp = { model = "us-lead", gain = 8.0, bass = 4.4, middle = 6.8, treble = 5.8, presence = 5.4, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.22, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.13 }
+level_db = 1.5

@@ -5,6 +5,7 @@ name = "Classic crunch"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "A loud non-master British amp for open chords and riffs."
+genres = ["classic-rock", "hard-rock"]
 
 [[part]]
 id = "main"

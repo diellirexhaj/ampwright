@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Thumb over the neck"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Clean chords with little melodies inside, and a slow rotary shimmer."
+guitars = ["strat"]
+genres = ["psychedelic", "funk-soul"]
+
+[[part]]
+id = "main"
+name = "Chord melody"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 7, tone at 8. Fret the bass note with the thumb and keep the fingers free."
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 4.5, bass = 2.5, middle = 5.5, treble = 6.0, presence = 6.0, master = 5.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+eq = [{ freq_hz = 150.0, gain_db = -5.0, q = 0.6 }]
+mod = { kind = "rotary", rate_hz = 0.9, depth = 4.0, mix = 0.4 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0

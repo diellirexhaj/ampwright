@@ -1,0 +1,26 @@
+schema = 1
+
+[song]
+title = "Guitars, Cadillacs"
+artist = "Dwight Yoakam"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "twang"
+name = "Biting Bakersfield twang"
+player = "Pete Anderson"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "1956 Telecaster with the tone almost closed into a modified 1965 Deluxe Reverb with much headroom, blended with a direct Rockman signal."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-pete-andersons-tone-on-dwight-yoakams-guitars-cadillacs"]
+tips = "Stiff pick, right against the bridge, and bend behind the beat."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.6, bass = 3.0, middle = 8.0, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [{ freq_hz = 3200.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.13 }
+level_db = 1.0

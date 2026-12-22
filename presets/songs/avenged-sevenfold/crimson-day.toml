@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Crimson Day"
+artist = "Avenged Sevenfold"
+year = 2013
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Clean guitar"
+player = "Synyster Gates"
+role = "clean"
+target_pickup = "humbucker-both"
+confidence = "documented"
+gear = "Gates explains that this is an electric baritone with a capo, which lets him play in E standard, recorded only through miked amps and without an acoustic guitar. Both pickups and a big clean amp give the deep, piano-like tone."
+sources = ["https://www.musicradar.com/news/guitars/synyster-gates-talks-avenged-sevenfolds-hail-to-the-king-track-by-track-582256"]
+tips = "On a normal guitar, use heavier strings and pick close to the neck."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 5.5, middle = 4.8, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+eq = [
+    { freq_hz = 130.0, gain_db = 1.5, q = 0.8 },
+    { freq_hz = 400.0, gain_db = -1.5, q = 0.8 },
+]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.18 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+gear = "A slow, singing ballad solo. A creamy neck pickup lead with a wide echo suits it."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 4.8, level = 8.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.5, middle = 7.0, treble = 5.2, presence = 4.6, master = 6.6 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "tape", time_ms = 430.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.17 }
+level_db = 1.5

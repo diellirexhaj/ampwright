@@ -1,0 +1,29 @@
+schema = 1
+
+[song]
+title = "Papa's Got a Brand New Bag"
+artist = "James Brown"
+year = 1965
+tuning = "E standard"
+
+[[part]]
+id = "scratch"
+name = "Scratching ninth chords"
+player = "Jimmy Nolen"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Jimmy Nolen used a Gibson ES-175 and a Switchmaster on his first James Brown records, and the treble of his Fender Twin is praised. Pickup and settings are our choice."
+sources = [
+    "https://www.guitarplayer.com/players/the-50-greatest-rhythm-guitar-players-of-all-time",
+    "https://www.guitarworld.com/features/jimmy-nolen-james-brown-funk-guitar",
+]
+tips = "Press the chord only for the moment you want to hear it; the right hand never stops."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.6, bass = 3.0, middle = 5.5, treble = 8.0, presence = 6.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 8.0 }
+eq = [{ freq_hz = 200.0, gain_db = -2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

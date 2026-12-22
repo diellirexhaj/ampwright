@@ -236,7 +236,9 @@ impl Window {
         let nothing_focused = ctx.memory(|m| m.focused().is_none());
         let pressed = |key| ctx.input(|i| i.key_pressed(key));
         if pressed(Key::Escape) {
-            if self.sheet.is_some() {
+            if self.sheet == Some(Sheet::Library) && self.forms.stop_choosing() {
+                // Back to the list first.
+            } else if self.sheet.is_some() {
                 self.sheet = None;
             } else {
                 self.close = false;

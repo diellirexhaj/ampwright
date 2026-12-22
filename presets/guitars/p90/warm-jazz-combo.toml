@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Warm jazz combo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A soft clean tone with the wooden attack of a P90."
+guitars = ["p90"]
+genres = ["jazz-fusion"]
+
+[[part]]
+id = "main"
+name = "Chords"
+role = "clean"
+target_pickup = "p90-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 6, tone at 4 to 6."
+
+[part.chain]
+amp = { model = "us-clean", gain = 3.0, bass = 3.0, middle = 6.5, treble = 4.0, presence = 4.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 15.0 }
+eq = [{ freq_hz = 180.0, gain_db = -2.0, q = 0.8 }]
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0

@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "A Forest"
+artist = "The Cure"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Flanged picked chords"
+player = "Robert Smith"
+role = "clean"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Mike Hedges, the producer, thinks it was a Fender Jazzmaster by then, into a Roland JC-120 with a close dynamic mic and a condenser about a metre away for a stereo chorus effect, plus flanging. The pickup choice is ours."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-cure-a-forest"]
+tips = "Even eighth notes with a light, dry pick; let the flanger do the moving."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "flanger", rate_hz = 0.3, depth = 5.5, mix = 0.45 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "closing-lead"
+name = "Doubled lead line at the end"
+player = "Robert Smith"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Hedges remembers a second layer of guitars with more effects and embellishments, through the same amp. Which effects this line had is not said; deeper flanging and an echo are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-cure-a-forest"]
+tips = "Record it twice, as they did."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "solid-state-clean", gain = 5.0, bass = 4.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "flanger", rate_hz = 0.45, depth = 6.5, mix = 0.5 }
+delay = { kind = "tape", time_ms = 370.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 2.4, mix = 0.22 }
+level_db = 1.0

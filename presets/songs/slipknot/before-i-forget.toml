@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Before I Forget"
+artist = "Slipknot"
+year = 2004
+tuning = "Drop B"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Jim Root"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "A gear database lists a Rivera Knucklehead as Jim Root's main amp for this album. Punchy, with more mids and less buzz than on the debut."
+sources = ["https://equipboard.com/albums/slipknot-vol-3-the-subliminal-verses"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 16.0, release_ms = 16.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 5.8, middle = 5.4, treble = 6.0, presence = 5.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "second"
+name = "Second rhythm guitar"
+player = "Mick Thomson"
+role = "rhythm"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "For Mick Thomson the same database lists a Thomson VHT Pittbull with a Carvin cabinet. Tighter, drier and brighter than Root's side."
+sources = ["https://equipboard.com/albums/slipknot-vol-3-the-subliminal-verses"]
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 13.0, release_ms = 13.0 }
+amp = { model = "us-high-gain", gain = 6.6, bass = 5.0, middle = 5.0, treble = 6.6, presence = 6.2, master = 5.8 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = -0.5

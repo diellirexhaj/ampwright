@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Bridge pickup crunch"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A loud British head and a mild overdrive that tame the bridge pickup."
+guitars = ["strat"]
+genres = ["hard-rock", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 5 if the bridge pickup is wired to it."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 4.5, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 4.0, middle = 8.5, treble = 4.5, presence = 3.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 180.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 900.0, gain_db = 3.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0

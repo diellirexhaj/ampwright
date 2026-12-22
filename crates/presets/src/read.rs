@@ -2,6 +2,7 @@
 //! ids, ranges and text. Nothing in a file is ever followed, opened or run.
 
 use crate::format::{Confidence, License, Origin, Part, Preset, Role, SCHEMA, ToneInfo, limits};
+use crate::kinds::{Genre, GuitarKind};
 use ampwright_engine::model::*;
 use std::fmt;
 use toml::{Table, Value};
@@ -161,6 +162,36 @@ impl Section {
         }
     }
 
+    /// Several ids out of a fixed list.
+    fn choices<T: Copy + PartialEq>(
+        &mut self,
+        key: &'static str,
+        all: &[T],
+        id: impl Fn(T) -> &'static str,
+    ) -> Result<Vec<T>> {
+        let mut found = Vec::new();
+        for value in self.list(key, all.len())? {
+            let Value::String(text) = value else {
+                return self.wrong_type(key, "a list of texts in quotes", &value);
+            };
+            match all.iter().find(|x| id(**x) == text) {
+                Some(x) if found.contains(x) => {
+                    return self.fail(key, format!("{text:?} is there twice"));
+                }
+                Some(x) => found.push(*x),
+                None => {
+                    let ids: Vec<_> = all.iter().map(|x| id(*x)).collect();
+                    let text = printable(&text);
+                    return self.fail(
+                        key,
+                        format!("unknown id {text:?} (known: {})", ids.join(", ")),
+                    );
+                }
+            }
+        }
+        Ok(found)
+    }
+
     fn section(&mut self, key: &'static str) -> Result<Option<Section>> {
         match self.take(key) {
             None => Ok(None),
@@ -261,6 +292,8 @@ pub fn read(text: &str, key: &str, origin: Origin) -> Result<Preset> {
         tuning: None,
         capo: None,
         reference_hz: None,
+        guitars: Vec::new(),
+        genres: Vec::new(),
         tone: None,
         parts: Vec::new(),
     };
@@ -294,6 +327,8 @@ pub fn read(text: &str, key: &str, origin: Origin) -> Result<Preset> {
             license,
             description: tone.text("description", limits::TEXT_CHARS)?,
         });
+        preset.guitars = tone.choices("guitars", GuitarKind::ALL, GuitarKind::id)?;
+        preset.genres = tone.choices("genres", Genre::ALL, Genre::id)?;
         let (mut tuning, mut capo) = (None, None);
         read_tuning(&mut tone, &mut tuning, &mut capo)?;
         preset.tuning = preset.tuning.or(tuning);

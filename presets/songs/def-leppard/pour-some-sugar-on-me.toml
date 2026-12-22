@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "Pour Some Sugar on Me"
+artist = "Def Leppard"
+year = 1987
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Phil Collen"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Phil Collen says that nearly all guitars on Hysteria went through a small Rockman headphone amp. Direct, compressed and with a clear peak in the mids, stacked many times."
+sources = ["https://www.guitarworld.com/gw-archive/interview-phil-collen-making-def-leppards-hysteria"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+comp = { sustain = 4.0, level_db = 1.0 }
+drive = { model = "hard-distortion", drive = 5.0, tone = 5.5, level = 6.5 }
+amp = { model = "direct", gain = 5.0, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "none", mic = "condenser", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 700.0, gain_db = 2.0, q = 0.8 },
+    { freq_hz = 2600.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 6500.0, gain_db = -5.0, q = 0.8 },
+]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "texture"
+name = "Chorus layers"
+player = "Phil Collen"
+role = "texture"
+target_pickup = "single-coil-hot-bridge"
+confidence = "documented"
+gear = "More Rockman layers with less distortion and a wide chorus sit behind the vocals."
+sources = ["https://www.guitarworld.com/gw-archive/interview-phil-collen-making-def-leppards-hysteria"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+drive = { model = "transparent-overdrive", drive = 4.0, tone = 6.0, level = 6.5 }
+amp = { model = "direct", gain = 4.0, bass = 4.0, middle = 5.5, treble = 6.5, presence = 6.0, master = 5.5 }
+cab = { model = "none", mic = "condenser", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 3200.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 7000.0, gain_db = -3.0, q = 0.8 },
+]
+mod = { kind = "chorus", rate_hz = 0.6, depth = 5.0, mix = 0.45 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.2, mix = 0.15 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.2 }
+level_db = -1.5

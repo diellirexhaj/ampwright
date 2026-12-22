@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Bo Diddley"
+artist = "Bo Diddley"
+year = 1955
+tuning = "Open E"
+
+[[part]]
+id = "rhythm"
+name = "Throbbing tremolo rhythm"
+player = "Bo Diddley"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Bo Diddley used a DeArmond tremolo box, one of the first effects, and often an open E tuning with a capo. Guitar, amp and the settings are our choice."
+sources = ["https://www.premierguitar.com/bo-diddley-was-a-guitar-slinger"]
+tips = "Mute the strings and strum the beat like a drum; set the tremolo to your tempo."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.0, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 20.0 }
+mod = { kind = "tremolo", rate_hz = 6.6, depth = 9.0, mix = 0.9 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.16 }
+level_db = 0.0

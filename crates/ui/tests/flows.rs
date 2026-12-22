@@ -4,11 +4,12 @@
 use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
 use ampwright_engine::synth::{Noise, Note, hard_strums, midi_hz, play};
 use ampwright_engine::tuner::Tuner;
+use ampwright_presets::Sound;
 use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session, SoundAs, Stage};
 use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::accesskit::{Node, NodeId, Role};
-use egui::{Event, Modifiers, PointerButton, Pos2, pos2};
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use std::time::{Duration, Instant};
 
 const RATE: f64 = 48000.0;
@@ -158,6 +159,41 @@ impl Player {
             self.frame(vec![Event::PointerMoved(pos), button]);
         }
         self.settle();
+    }
+
+    fn key(&mut self, key: Key) {
+        for pressed in [true, false] {
+            self.frame(vec![Event::Key {
+                key,
+                physical_key: None,
+                pressed,
+                repeat: false,
+                modifiers: Modifiers::NONE,
+            }]);
+        }
+    }
+
+    /// Presses the first thing whose name begins like this.
+    fn press_first(&mut self, start: &str) {
+        let names = self.nodes.iter().filter(|n| n.1.role() != Role::Label);
+        let mut names = names.map(|n| self.name(&n.1));
+        let name = names.find(|n| n.starts_with(start));
+        let name = name.unwrap_or_else(|| panic!("{start:?} is not in {}", self.text()));
+        self.press(&name);
+    }
+
+    /// Names of the entries of a list, from top to bottom.
+    fn rows(&self) -> Vec<String> {
+        let rows = self.nodes.iter().filter(|n| n.1.role() == Role::ListItem);
+        let mut rows: Vec<&Node> = rows.map(|n| &n.1).collect();
+        rows.sort_by_key(|n| n.position_in_set());
+        rows.into_iter().map(|n| self.name(n)).collect()
+    }
+
+    /// The number of the first entry that is made, counted from 1.
+    fn first_row(&self) -> Option<usize> {
+        let rows = self.nodes.iter().filter(|n| n.1.role() == Role::ListItem);
+        rows.filter_map(|n| n.1.position_in_set()).min()
     }
 
     fn write(&mut self, text: &str) {
@@ -333,20 +369,12 @@ fn parts_are_switched_with_the_mouse_and_with_keys() {
     let step = |p: &Player| p.session.read(|s| s.performance.step);
     assert_eq!(step(&p), 0);
     for (key, expected) in [
-        (egui::Key::PageDown, 1),
-        (egui::Key::Space, 2),
-        (egui::Key::PageUp, 1),
-        (egui::Key::Num5, 4),
+        (Key::PageDown, 1),
+        (Key::Space, 2),
+        (Key::PageUp, 1),
+        (Key::Num5, 4),
     ] {
-        let event = |pressed| Event::Key {
-            key,
-            physical_key: None,
-            pressed,
-            repeat: false,
-            modifiers: Modifiers::NONE,
-        };
-        p.frame(vec![event(true)]);
-        p.frame(vec![event(false)]);
+        p.key(key);
         assert_eq!(step(&p), expected, "{key:?}");
     }
 }
@@ -568,4 +596,156 @@ fn the_listening_level_can_be_seen_while_it_works() {
     assert!(p.find(&word).is_some());
     p.press("Close this page");
     assert!(p.find(&word).is_some());
+}
+
+#[test]
+fn tones_for_the_own_guitar_are_one_click_away() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    let guitar = Guitar::new("Blue one", Layout::HumbuckerTwoSingles);
+    p.session.save_guitar(guitar).unwrap();
+    p.press("Library");
+    let everything = p.text();
+    p.press("Tones for Blue one");
+    assert!(p.find("Guitar: Blue one").is_some());
+    let rows = p.rows();
+    let kind = "Humbucker and two single coils: ";
+    assert!(rows.len() > 5, "{rows:?}");
+    assert!(rows[..6].iter().all(|r| r.contains(kind)), "{rows:?}");
+
+    // The first of them opens on the part it was found for.
+    p.press(&rows[0]);
+    let open = p.session.read(|s| s.performance.preset.key.clone());
+    assert!(open.starts_with("guitars/hss/"), "{open}");
+
+    p.press("Show all again");
+    assert!(p.find("Guitar: Any").is_some());
+    let count = |text: &str| {
+        text.lines()
+            .find(|l| l.ends_with(" entries"))
+            .map(str::to_owned)
+    };
+    assert_eq!(count(&p.text()), count(&everything));
+
+    // The page of the guitar leads there, too.
+    p.press("Close this page");
+    p.press("Guitar");
+    p.press("Tones for this guitar");
+    assert!(p.find("Guitar: Blue one").is_some());
+    assert_eq!(p.rows(), rows);
+}
+
+fn entries(count: usize) -> String {
+    match count {
+        1 => "1 entry".into(),
+        n => format!("{n} entries"),
+    }
+}
+
+#[test]
+fn the_library_is_narrowed_by_band_style_and_sound() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.press("Library");
+    p.press("Search the library");
+    p.write("queen");
+    p.press("Band: Any");
+    p.press_first("Queen, ");
+    assert!(p.find("Band: Queen").is_some());
+    assert!(
+        p.rows().iter().all(|r| r.contains("Queen")),
+        "{:?}",
+        p.rows()
+    );
+    let songs = p.rows().len();
+    p.press("Sound: Any");
+    p.press_first("Lead, ");
+    let rows = p.rows();
+    assert!(!rows.is_empty() && rows.len() <= songs, "{rows:?}");
+    p.press_first("Bohemian Rhapsody");
+    let sounds = p.session.read(|s| s.performance.current().part.sounds());
+    assert!(sounds.contains(&Sound::Lead), "{sounds:?}");
+
+    // What is chosen is in sight when the choices are opened.
+    p.press("Sound: Lead");
+    assert!(p.find(&format!("Lead, {}", entries(rows.len()))).is_some());
+    p.key(Key::Escape);
+    p.settle();
+
+    // Choices that would leave nothing are not offered.
+    p.press("Style: Any");
+    assert!(!p.text().contains("Surf"), "{}", p.text());
+    p.key(Key::Escape);
+    p.settle();
+    assert!(p.find("Style: Any").is_some(), "the page is still open");
+    assert_eq!(p.rows(), rows);
+    p.key(Key::Escape);
+    p.settle();
+    assert!(p.find("Style: Any").is_none(), "the page is closed");
+}
+
+#[test]
+fn the_library_works_with_the_keyboard_alone() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.press("Library");
+    let focused = |p: &Player| {
+        let focus = p.screen.ctx.memory(|m| m.focused())?;
+        let node = p.nodes.iter().find(|n| n.0 == focus.accesskit_id())?;
+        Some(p.name(&node.1))
+    };
+    assert_eq!(focused(&p).as_deref(), Some("Search the library"));
+    // Far below what is visible at first.
+    let mut last = None;
+    for _ in 0..40 {
+        p.key(Key::ArrowDown);
+        p.frame(Vec::new());
+        let now = focused(&p);
+        assert!(now.is_some() && now != last, "{now:?} after {last:?}");
+        last = now;
+    }
+    p.settle();
+    let name = last.unwrap();
+    assert!(p.first_row() > Some(20), "{:?}", p.first_row());
+    assert!(p.rows().contains(&name), "{name} is not in {:?}", p.rows());
+    p.key(Key::Enter);
+    let title = p.session.read(|s| s.performance.preset.title.clone());
+    assert!(
+        name.starts_with(&title),
+        "{title} was opened and not {name}"
+    );
+
+    p.key(Key::Home);
+    p.frame(Vec::new());
+    p.key(Key::ArrowUp);
+    p.frame(Vec::new());
+    assert_eq!(focused(&p).as_deref(), Some("Search the library"));
+
+    // The choices: into the list, to the second one, and back to the button with it.
+    while focused(&p).as_deref() != Some("Style: Any") {
+        p.key(Key::Tab);
+        p.frame(Vec::new());
+    }
+    p.key(Key::Enter);
+    p.frame(Vec::new());
+    p.key(Key::ArrowDown);
+    p.frame(Vec::new());
+    assert!(focused(&p).unwrap().starts_with("Any style, "));
+    p.key(Key::ArrowDown);
+    p.frame(Vec::new());
+    p.key(Key::Enter);
+    p.settle();
+    assert_eq!(focused(&p).as_deref(), Some("Style: Rock ’n’ roll"));
+
+    // Another list starts at its top again.
+    p.press("Show all again");
+    p.press("Search the library");
+    p.key(Key::ArrowDown);
+    p.frame(Vec::new());
+    p.key(Key::End);
+    p.settle();
+    assert!(p.first_row() > Some(1), "{:?}", p.first_row());
+    p.press("Sound: Any");
+    p.press_first("Clean, ");
+    assert_eq!(p.first_row(), Some(1));
 }

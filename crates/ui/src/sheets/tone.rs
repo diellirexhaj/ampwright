@@ -36,6 +36,16 @@ impl Window {
         if let Some(player) = &part.player {
             note(ui, player.clone());
         }
+        if let Some(about) = p.preset.tone.as_ref().and_then(|t| t.description.as_ref()) {
+            ui.label(about);
+        }
+        if !p.preset.guitars.is_empty() {
+            let kinds: Vec<&str> = p.preset.guitars.iter().map(|g| g.label()).collect();
+            note(
+                ui,
+                format!("Made for this kind of guitar: {}", kinds.join(", ")),
+            );
+        }
         if let Some(gear) = &part.gear {
             heading(ui, "The gear");
             ui.label(gear);
@@ -45,12 +55,19 @@ impl Window {
             ui.label(tips);
         }
         heading(ui, "How sure this is");
-        ui.label(part.confidence.explanation());
+        let general = p.preset.origin == Origin::Style;
+        ui.label(if general {
+            "A general tone. It was not made after a record."
+        } else {
+            part.confidence.explanation()
+        });
         if p.preset.origin == Origin::Song {
             note(
                 ui,
                 "The settings were built from published information about the gear and checked by measurement. They were not compared with the record by ear.",
             );
+        } else if general {
+            note(ui, "The settings were checked by measurement, not by ear.");
         }
         if !part.sources.is_empty() {
             heading(ui, "Sources");

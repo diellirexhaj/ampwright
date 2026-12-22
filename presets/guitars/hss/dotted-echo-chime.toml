@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Chiming echo rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A chiming amp and two dotted repeats, for rhythms that drive a chorus."
+guitars = ["hss"]
+genres = ["alternative", "pop"]
+
+[[part]]
+id = "main"
+name = "Echo rhythm"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+tips = "Neck and middle pickup together, volume at 9, tone at 10. Mute the strings and play only eighths."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 0.0 }
+amp = { model = "brit-chime", gain = 5.0, bass = 3.5, middle = 5.0, treble = 6.5, presence = 7.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 8.0 }
+eq = [{ freq_hz = 250.0, gain_db = -3.5, q = 0.7 }]
+delay = { kind = "digital", time_ms = 345.0, feedback = 0.4, mix = 0.36 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.14 }
+level_db = 0.0

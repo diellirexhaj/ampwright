@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Blind"
+artist = "Korn"
+year = 1994
+tuning = "A D G C F A D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "James Shaffer"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A gear database names a Big Muff and a Tube Screamer for Munky and an Electric Mistress flanger on the first two albums. Thick and loose, with seven strings tuned a whole step down."
+sources = ["https://equipboard.com/albums/korn-korn"]
+
+[part.chain]
+gate = { threshold_db = -48.0, hold_ms = 22.0, release_ms = 22.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 4.8, level = 6.5 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 6.2, middle = 4.6, treble = 5.8, presence = 5.6, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 75.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 2400.0, gain_db = 1.5, q = 0.9 },
+]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "intro"
+name = "Dissonant introduction"
+player = "Brian Welch"
+role = "texture"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Before the riff, single dissonant notes ring over the cymbal groove. Half-dirty, with slow modulation."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "us-high-gain", gain = 3.4, bass = 5.0, middle = 5.2, treble = 6.0, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "flanger", rate_hz = 0.3, depth = 4.5, mix = 0.35 }
+delay = { kind = "analog", time_ms = 300.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "room", decay_s = 1.8, mix = 0.18 }
+level_db = 0.0

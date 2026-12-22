@@ -4,7 +4,9 @@ A free guitar amp for your computer, with a separate tone for every guitar part 
 
 ![Bohemian Rhapsody in Ampwright: title and guitar part on the left, a wooden amp with a blue cabinet in the middle, pedals on white plinths on both sides](docs/pictures/bohemian-rhapsody.png)
 
-Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapsody* has seven tones, from the clean guitar under the piano to the hard rock riff. *Hotel California* has nine. The library has 169 songs by 101 artists, 455 guitar parts in all.
+Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapsody* has seven tones, from the clean guitar under the piano to the hard rock riff. *Hotel California* has nine. The library has 487 songs by 254 artists, 1,165 guitar parts in all.
+
+No song in mind? There are 132 general tones as well: 106 made for 16 kinds of guitar, from a Les Paul or a Stratocaster type to seven strings and an acoustic, 16 for neoclassical playing, and 10 others. Browse everything by band, style of music, kind of guitar and kind of sound. Once you have told the app which guitar you play, one click shows what suits it.
 
 ## What it does
 
@@ -31,7 +33,7 @@ This is the first version. Everything was measured with a simulated guitar: the 
 
 ## How close are the tones?
 
-They are starting points. The amps, pedals and speakers are our own models of common circuit types, not measurements of real units. For 92 of the 455 parts no source describes the gear, so the tone is an estimate, and the app says so. Your fingers, guitar and strings make a large part of the sound, and records have mixing on top.
+They are starting points. The amps, pedals and speakers are our own models of common circuit types, not measurements of real units. For 383 of the 1,165 parts no source describes the gear, so the tone is an estimate, and the app says so. Your fingers, guitar and strings make a large part of the sound, and records have mixing on top.
 
 If you know better, please [send a better tone](docs/TONES.md).
 

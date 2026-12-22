@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Soft blues on the neck pickup"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A sweet and slightly dirty lead for the neck single coil."
+guitars = ["hss"]
+genres = ["blues", "jazz-fusion"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 8, tone at 7."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+drive = { model = "transparent-overdrive", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-clean", gain = 6.0, bass = 4.0, middle = 6.5, treble = 5.0, presence = 4.5, master = 6.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 7.0 }
+delay = { kind = "analog", time_ms = 340.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 0.0

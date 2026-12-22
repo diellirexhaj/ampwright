@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Tremolo arm surf"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A mellow surf melody for both pickups and a slow hand on the tremolo arm."
+guitars = ["offset"]
+genres = ["surf"]
+
+[[part]]
+id = "main"
+name = "Surf melody"
+role = "lead"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 8, tone at 6. Dip the arm after the note has started."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 4.0, bass = 4.5, middle = 6.0, treble = 5.0, presence = 4.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 10.0 }
+delay = { kind = "tape", time_ms = 150.0, feedback = 0.2, mix = 0.16 }
+reverb = { kind = "spring", decay_s = 3.0, mix = 0.34 }
+level_db = 0.0

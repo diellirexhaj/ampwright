@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Ballad lead with echo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A smooth neck lead that floats on a long echo."
+guitars = ["prs"]
+genres = ["hard-rock", "pop"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 9, tone at 8. Leave gaps so that the echo can answer."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 5.5, bass = 3.0, middle = 6.0, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-v30", mic = "ribbon", distance_cm = 10.0 }
+delay = { kind = "digital", time_ms = 480.0, feedback = 0.35, mix = 0.25 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.2 }
+level_db = 0.0

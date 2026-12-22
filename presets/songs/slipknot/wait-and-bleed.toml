@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "Wait and Bleed"
+artist = "Slipknot"
+year = 1999
+tuning = "Drop B"
+
+[[part]]
+id = "thomson"
+name = "Main riff"
+player = "Mick Thomson"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "Mick Thomson recorded the debut with a Jackson King V and an EMG 81, a Rocktron Piranha preamp, a graphic equalizer, a Mesa power amp and a Carvin cabinet. Grainy and very equalised."
+sources = ["https://www.guitarworld.com/artists/guitarists/slipknot-mick-thomson-on-25-years-of-their-debut-album"]
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 14.0, release_ms = 14.0 }
+amp = { model = "us-high-gain", gain = 7.0, bass = 5.6, middle = 4.0, treble = 6.8, presence = 6.4, master = 5.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 500.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = 1.5, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "brainard"
+name = "Second rhythm guitar"
+player = "Josh Brainard"
+role = "rhythm"
+target_pickup = "humbucker-active-bridge"
+confidence = "documented"
+gear = "According to Thomson, Josh Brainard's rhythm tracks went through a modified 100-watt Laney AOR head. Looser and with more lower mids."
+sources = ["https://www.guitarworld.com/artists/guitarists/slipknot-mick-thomson-on-25-years-of-their-debut-album"]
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 18.0, release_ms = 18.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 5.4, middle = 5.8, treble = 6.2, presence = 5.8, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 85.0, gain_db = 2.0, q = 0.9 }]
+level_db = -0.5
+
+[[part]]
+id = "clean"
+name = "Verse figure"
+role = "clean"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+gear = "The nervous, clean verse line with a cold chorus."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.6, bass = 4.6, middle = 5.2, treble = 6.0, presence = 5.6, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 5.0, mix = 0.4 }
+delay = { kind = "digital", time_ms = 260.0, feedback = 0.2, mix = 0.12 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.12 }
+level_db = 0.0

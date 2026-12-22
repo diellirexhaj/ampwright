@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Heart-Shaped Box"
+artist = "Nirvana"
+year = 1993
+tuning = "Db Ab Db Gb Bb Eb"
+
+[[part]]
+id = "verse"
+name = "Eerie clean verse"
+player = "Kurt Cobain"
+role = "clean"
+target_pickup = "single-coil-hot-neck"
+confidence = "reported"
+gear = "The page attributes the clean verses to a metal Veleno guitar owned by engineer Steve Albini with an EHX Polychorus, and warns that much of its list is guesswork."
+sources = ["https://www.groundguitar.com/tone-breakdown/kurt-cobains-in-utero-guitars-and-gear/"]
+tips = "The lowest string is dropped one more tone. Pick each chord from low to high and let it ring."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.6, bass = 5.0, middle = 5.5, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+mod = { kind = "chorus", rate_hz = 0.9, depth = 6.0, mix = 0.35 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Bursting chorus"
+player = "Kurt Cobain"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Probably a Univox or a Mustang into a SansAmp pedal and a worn Fender Quad Reverb, according to the same page."
+sources = ["https://www.groundguitar.com/tone-breakdown/kurt-cobains-in-utero-guitars-and-gear/"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 7.5, tone = 5.5, level = 6.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 5.5, middle = 5.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Wobbling solo"
+player = "Kurt Cobain"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A ring modulator is said to be on the solo, turned down in the mix. We have none, so a deep vibrato gives the seasick feeling."
+sources = ["https://www.groundguitar.com/tone-breakdown/kurt-cobains-in-utero-guitars-and-gear/"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "hard-distortion", drive = 7.5, tone = 6.0, level = 6.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "vibrato", rate_hz = 6.2, depth = 4.0, mix = 0.6 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.18 }
+level_db = 1.0

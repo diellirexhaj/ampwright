@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Taxman"
+artist = "The Beatles"
+year = 1966
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Chopped chords"
+player = "George Harrison"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Gibson SG into a half-transistor Vox 7120. He played the part twice, note for note."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+tips = "Short stabs with silence after each one."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 6.5, bass = 3.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 1200.0, gain_db = 1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.4, mix = 0.04 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Wild solo"
+player = "Paul McCartney"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Epiphone Casino, Tone Bender type fuzz and a blonde Fender Bassman, per Guitar World. Another article of the same magazine names a different amp."
+sources = ["https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy"]
+tips = "Fast pull-offs on one string with a scale that sounds Indian."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 7.0, tone = 6.5, level = 6.0 }
+amp = { model = "us-tweed", gain = 6.0, bass = 3.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 1.0

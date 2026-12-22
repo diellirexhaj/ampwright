@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Are You Gonna Go My Way"
+artist = "Lenny Kravitz"
+year = 1993
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Raw funk-rock riff"
+player = "Craig Ross"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Lenny Kravitz names a tiny Gibson Skylark amp and a Les Paul for this song, not the Flying V of the video. Whether the goldtop had P-90s or humbuckers is told differently, so try both."
+sources = [
+    "https://www.guitarworld.com/magazine/dear-guitar-hero-lenny-kravitz-talks-vintage-gear-let-love-rule-and-new-album-strut",
+    "https://www.premierguitar.com/podcast/shred-with-shifty/craig-ross-are-you-gonna-go-my-way",
+]
+tips = "Hammer the low E, stay loose in the wrist, and mute everything else."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.0, bass = 4.0, middle = 6.5, treble = 7.0, presence = 6.0, master = 8.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [{ freq_hz = 700.0, gain_db = 1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.3, mix = 0.04 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Woman-tone solo"
+player = "Craig Ross"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Kravitz's goldtop Les Paul straight into the little Gibson combo, with no pedals. Craig Ross was after the sound of Clapton in his Cream days."
+sources = [
+    "https://www.premierguitar.com/podcast/shred-with-shifty/craig-ross-are-you-gonna-go-my-way",
+    "https://www.guitarworld.com/magazine/dear-guitar-hero-lenny-kravitz-talks-vintage-gear-let-love-rule-and-new-album-strut",
+]
+tips = "Roll the tone knob off and push the strings hard."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 9.0, bass = 3.5, middle = 7.5, treble = 5.0, presence = 4.0, master = 9.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [{ freq_hz = 2500.0, gain_db = -3.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.4, mix = 0.05 }
+level_db = 1.5
