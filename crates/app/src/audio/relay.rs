@@ -500,6 +500,7 @@ fn mix(a: f32, b: f32, i: usize, length: usize) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::allocations;
     use std::f64::consts::TAU;
 
     /// Two devices and a thread, all with a time of their own.
@@ -662,7 +663,7 @@ mod tests {
                 let samples: Vec<f32> = (0..input.step)
                     .map(|i| guitar((blocks as f64 + i as f64 / input.step as f64) * block))
                     .collect();
-                relay.captured(&samples, blocks as f64 * block, now);
+                allocations::none(|| relay.captured(&samples, blocks as f64 * block, now));
                 blocks += 1;
             }
             let waiting = if stage.shared {
@@ -670,13 +671,14 @@ mod tests {
             } else {
                 ((end - now).max(0.0) * output.rate).round() as usize
             };
-            let n = relay.wanted(&Moment {
+            let moment = Moment {
                 now,
                 waiting,
                 room: 40 * output.step - waiting,
                 took,
                 worked,
-            });
+            };
+            let n = allocations::none(|| relay.wanted(&moment));
             if relay.is_settled() {
                 heard.settled_at = heard.settled_at.min(now);
             }
@@ -692,7 +694,7 @@ mod tests {
             } else {
                 end.max(now)
             };
-            relay.read(&mut out, plays);
+            allocations::none(|| relay.read(&mut out, plays));
             worked = stage.work;
             free = now + stage.work;
             if stage.shared {

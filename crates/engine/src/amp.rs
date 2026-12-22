@@ -8,7 +8,7 @@
 //! of plate swing, which is where a preamp tube runs out of room.
 
 use crate::dsp::clip::{KneeClip, SoftClip};
-use crate::dsp::filters::{Biquad, Coeffs};
+use crate::dsp::filters::{Biquad, Coeffs, FirstOrder};
 use crate::dsp::smooth::{Ramp, Smoothed};
 use crate::dsp::{TINY, audio_taper, one_pole_coeff};
 use crate::model::AmpModel;
@@ -459,11 +459,12 @@ fn spec(model: AmpModel) -> Option<Spec> {
     })
 }
 
+#[derive(Clone, Copy)]
 struct GainStage {
     s: Stage,
-    highpass: Biquad,
-    shelf: Biquad,
-    lowpass: Biquad,
+    highpass: FirstOrder,
+    shelf: FirstOrder,
+    lowpass: FirstOrder,
     soft: SoftClip,
     knee: KneeClip,
     bias: f64,
@@ -480,9 +481,9 @@ impl GainStage {
         };
         Self {
             s,
-            highpass: Biquad::new(Coeffs::highpass1(s.highpass_hz, rate)),
-            shelf: Biquad::new(shelf),
-            lowpass: Biquad::new(Coeffs::lowpass1(s.lowpass_hz, rate)),
+            highpass: FirstOrder::new(Coeffs::highpass1(s.highpass_hz, rate)),
+            shelf: FirstOrder::new(shelf),
+            lowpass: FirstOrder::new(Coeffs::lowpass1(s.lowpass_hz, rate)),
             soft: SoftClip::default(),
             knee: KneeClip::default(),
             bias: 0.0,
@@ -528,15 +529,15 @@ impl GainStage {
 struct PowerStage {
     p: Power,
     rate: f64,
-    input: Biquad,
+    input: FirstOrder,
     presence: Biquad,
     clip: KneeClip,
     /// Rectified output current, slowly smoothed: what drags the supply down.
     current: f64,
     current_up: f64,
     current_down: f64,
-    transformer_low: Biquad,
-    transformer_high: Biquad,
+    transformer_low: FirstOrder,
+    transformer_high: FirstOrder,
     speaker_peak: Biquad,
     speaker_rise: Biquad,
 }
@@ -546,14 +547,14 @@ impl PowerStage {
         let mut stage = Self {
             p,
             rate,
-            input: Biquad::new(Coeffs::highpass1(16.0, rate)),
+            input: FirstOrder::new(Coeffs::highpass1(16.0, rate)),
             presence: Biquad::new(Coeffs::UNITY),
             clip: KneeClip::default(),
             current: 0.0,
             current_up: one_pole_coeff(0.018, rate),
             current_down: one_pole_coeff(0.140, rate),
-            transformer_low: Biquad::new(Coeffs::highpass1(28.0, rate)),
-            transformer_high: Biquad::new(Coeffs::lowpass1(p.lowpass_hz, rate)),
+            transformer_low: FirstOrder::new(Coeffs::highpass1(28.0, rate)),
+            transformer_high: FirstOrder::new(Coeffs::lowpass1(p.lowpass_hz, rate)),
             speaker_peak: Biquad::new(Coeffs::peak(95.0, 5.0 * p.load, 1.1, rate)),
             speaker_rise: Biquad::new(Coeffs::high_shelf(2200.0, 5.0 * p.load, rate)),
         };
@@ -597,9 +598,13 @@ impl PowerStage {
     fn settle(&mut self) {
         for f in [
             &mut self.input,
-            &mut self.presence,
             &mut self.transformer_low,
             &mut self.transformer_high,
+        ] {
+            f.settle();
+        }
+        for f in [
+            &mut self.presence,
             &mut self.speaker_peak,
             &mut self.speaker_rise,
         ] {

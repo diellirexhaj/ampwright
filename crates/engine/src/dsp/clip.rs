@@ -6,9 +6,17 @@
 
 /// Smooth, tube-like saturation `x / sqrt(1 + (x/limit)²)` with separate limits for the two
 /// half waves. Both halves have slope 1 and no curvature at zero, so they join smoothly.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug)]
 pub struct SoftClip {
     x0: f64,
+    /// The root that belongs to `x0`.
+    r0: f64,
+}
+
+impl Default for SoftClip {
+    fn default() -> Self {
+        Self { x0: 0.0, r0: 1.0 }
+    }
 }
 
 impl SoftClip {
@@ -23,11 +31,9 @@ impl SoftClip {
     #[inline]
     pub fn tick(&mut self, x1: f64, pos: f64, neg: f64) -> f64 {
         let x0 = std::mem::replace(&mut self.x0, x1);
-        let root = |x: f64| {
-            let u = x / if x >= 0.0 { pos } else { neg };
-            (1.0 + u * u).sqrt()
-        };
-        let (r0, r1) = (root(x0), root(x1));
+        let u = x1 / if x1 >= 0.0 { pos } else { neg };
+        let r1 = (1.0 + u * u).sqrt();
+        let r0 = std::mem::replace(&mut self.r0, r1);
         if (x0 >= 0.0) == (x1 >= 0.0) {
             // (F1 - F0) / (x1 - x0) with F = limit² sqrt(1 + (x/limit)²) simplifies to a form
             // without any subtraction of nearly equal numbers.

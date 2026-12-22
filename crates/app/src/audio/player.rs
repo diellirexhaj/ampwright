@@ -164,6 +164,7 @@ impl Player {
 mod tests {
     use super::super::bridge::{Wires, bridge};
     use super::*;
+    use crate::allocations;
     use ampwright_session::{Paths, Session};
 
     #[test]
@@ -189,7 +190,9 @@ mod tests {
                 let time = n as f64 * 0.025;
                 feed.push(&input, time, time, |x| x);
                 let mut out = vec![7.0f32; 1200 * channels];
-                player.fill(&mut drain, &mut out, channels, time, |x| x);
+                allocations::none(|| {
+                    player.fill(&mut drain, &mut out, channels, time, |x| x);
+                });
                 for frame in out.chunks(channels) {
                     for (peak, x) in heard.iter_mut().zip(frame) {
                         *peak = peak.max(x.abs());

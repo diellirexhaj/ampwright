@@ -20,7 +20,8 @@ const MEASURE_SECONDS: f64 = 2.4;
 /// How often messages of the audio side are looked at while it is running.
 const PACE: Duration = Duration::from_millis(10);
 const SLOW_PACE: Duration = Duration::from_millis(200);
-const METER_PACE: Duration = Duration::from_millis(33);
+/// Every step of the meters draws the whole window, which costs more than the amp.
+const METER_PACE: Duration = Duration::from_millis(50);
 const CLIP_HOLD: Duration = Duration::from_secs(3);
 
 pub(crate) fn run(inner: &Inner, stop: &AtomicBool) {

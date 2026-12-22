@@ -73,7 +73,7 @@ On Linux, the packages in [ci.yml](.github/workflows/ci.yml) are needed first.
 | `presets` | All tones as text files |
 | `art` | Python that builds the amps and pedals in Blender |
 
-One tone with amp and cabinet takes about 3.5% of one processor core at 48 kHz, and about 8% with every pedal and effect switched on (measured on a desktop PC with `cargo run --release -p ampwright-engine --example load`).
+One tone with amp and cabinet takes about 2.5% of one processor core at 48 kHz, and about 5% with every pedal and effect switched on (measured on a desktop PC with `cargo run --release -p ampwright-engine --example load`).
 
 ## Licence
 
