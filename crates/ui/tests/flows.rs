@@ -127,11 +127,17 @@ impl Player {
     /// Waits until something with this name can be used.
     fn wait_for(&mut self, name: &str) -> Pos2 {
         let started = Instant::now();
+        let mut last = None;
         loop {
             self.frame(Vec::new());
-            if let Some(at) = self.find(name) {
+            // Audio and window share a thread here, so a slow frame stops the audio. The page
+            // then says so at the top, and everything below moves down for a moment.
+            let running = self.session.read(|s| s.meters.running);
+            let at = self.find(name).filter(|_| running);
+            if let Some(at) = at.filter(|_| at == last) {
                 return at;
             }
+            last = at;
             if started.elapsed() > Duration::from_secs(20) {
                 let labels: Vec<_> = self.nodes.iter().map(|n| self.name(&n.1)).collect();
                 panic!("{name:?} did not appear among {labels:?}");
