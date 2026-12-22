@@ -2,7 +2,7 @@ use crate::level::FROM_INTERFACE;
 use crate::objects::Control;
 use crate::objects::Unit;
 use crate::theme::{self, INK};
-use crate::widgets::{heading, link, meter, note, option, primary, rule, slider, toggle};
+use crate::widgets::{self, heading, link, meter, note, option, primary, rule, slider, toggle};
 use crate::{Host, Snapshot, Window};
 use ampwright_engine::calibration::{
     Calibration, NoiseReport, Problem, analyze_noise, analyze_strums, calibrate,
@@ -10,7 +10,7 @@ use ampwright_engine::calibration::{
 use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
 use ampwright_session::Control::InputLevel;
 use ampwright_session::{Interface, Session};
-use egui::{Rect, RichText, Sense, Ui, vec2};
+use egui::{RichText, Sense, Ui, vec2};
 
 /// Seconds of silence, and of strumming.
 const SILENCE: f64 = 3.0;
@@ -288,22 +288,7 @@ impl Window {
             .heard(|x, rate| x.len() as f64 / rate)
             .unwrap_or(0.0);
         let t = (heard / seconds).clamp(0.0, 1.0) as f32;
-        let (rect, response) =
-            ui.allocate_exact_size(vec2(ui.available_width(), 20.0), Sense::hover());
-        response.widget_info(|| {
-            let mut info =
-                egui::WidgetInfo::labeled(egui::Role::ProgressIndicator, true, "Listening");
-            info.value = Some(t as f64 * 100.0);
-            info
-        });
-        let y = rect.center().y;
-        let filled = Rect::from_min_max(
-            egui::pos2(rect.left(), y - 1.5),
-            egui::pos2(rect.left() + rect.width() * t, y + 1.5),
-        );
-        ui.painter()
-            .hline(rect.x_range(), y, egui::Stroke::new(1.0, theme::LINE));
-        ui.painter().rect_filled(filled, 0, theme::ACCENT);
+        widgets::progress(ui, "Listening", t);
         if link(ui, "Stop").clicked() {
             self.stop_measuring();
             return false;

@@ -4,6 +4,7 @@ mod guitar;
 mod input;
 mod library;
 mod order;
+mod recording;
 mod settings;
 mod sound_as;
 mod test;
@@ -31,17 +32,19 @@ pub enum Sheet {
     Guitar,
     Input,
     Tuner,
+    Recording,
     Settings,
 }
 
 impl Sheet {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Library,
         Self::Tone,
         Self::Order,
         Self::Guitar,
         Self::Input,
         Self::Tuner,
+        Self::Recording,
         Self::Settings,
     ];
 
@@ -53,6 +56,7 @@ impl Sheet {
             Self::Guitar => "Guitar",
             Self::Input => "Input",
             Self::Tuner => "Tuner",
+            Self::Recording => "Tone from a recording",
             Self::Settings => "Settings",
         }
     }
@@ -66,6 +70,7 @@ pub enum Purpose {
     ImportGuitar,
     ExportGuitar,
     ImpulseResponse,
+    Recording,
 }
 
 /// What the player has typed or chosen but not yet saved.
@@ -78,6 +83,7 @@ pub struct Forms {
     settings: settings::Form,
     test: test::Form,
     tuner: tuner::Form,
+    recording: recording::Form,
     sound_as: sound_as::Form,
     /// The amp is silent because something listens to the guitar.
     muted_by_us: bool,
@@ -97,6 +103,7 @@ impl Forms {
             settings: settings::Form::default(),
             test: test::Form::default(),
             tuner: tuner::Form::default(),
+            recording: recording::Form::default(),
             sound_as: sound_as::Form::default(),
             muted_by_us: false,
             dialog: None,
@@ -202,6 +209,7 @@ impl Window {
                         Sheet::Order => self.order(ui, shot),
                         Sheet::Guitar => self.guitar(ui, shot, host),
                         Sheet::Input => self.input(ui, shot, host),
+                        Sheet::Recording => self.recording(ui, shot, host),
                         Sheet::Settings => self.settings(ui, shot, host),
                         Sheet::Library | Sheet::Tuner => {}
                     }
@@ -217,8 +225,11 @@ impl Window {
     }
 
     fn close_input(&mut self, sheet: Sheet) {
-        if matches!(sheet, Sheet::Input | Sheet::Guitar) {
-            self.stop_measuring();
+        match sheet {
+            Sheet::Input | Sheet::Guitar => self.stop_measuring(),
+            // It should not go on when its page is closed.
+            Sheet::Recording => self.session.stop_recording(),
+            _ => {}
         }
     }
 
@@ -261,6 +272,9 @@ impl Window {
                     Purpose::ImpulseResponse => {
                         dialog.add_filter("Impulse response", &["wav"]).pick_file()
                     }
+                    Purpose::Recording => {
+                        dialog.add_filter("Recording", &["mp3", "wav"]).pick_file()
+                    }
                     Purpose::ExportTone | Purpose::ExportGuitar => dialog
                         .add_filter("Tone", &["toml"])
                         .set_file_name(format!("{name}.toml"))
@@ -281,7 +295,7 @@ impl Window {
             Some(Ok((purpose, path))) => {
                 self.forms.dialog = None;
                 if let Some(path) = path {
-                    self.use_file(purpose, path);
+                    self.use_file(ui.ctx(), purpose, path);
                 }
             }
             Some(Err(std::sync::mpsc::TryRecvError::Disconnected)) => self.forms.dialog = None,
@@ -292,23 +306,37 @@ impl Window {
             files.map(|f| f.path().to_owned()).collect()
         });
         for path in dropped {
-            let is_wav = path
-                .extension()
-                .is_some_and(|e| e.eq_ignore_ascii_case("wav"));
-            let purpose = match (is_wav, self.sheet) {
-                (true, _) => Purpose::ImpulseResponse,
-                (_, Some(Sheet::Guitar)) => Purpose::ImportGuitar,
+            let is = |wanted: &str| {
+                path.extension()
+                    .is_some_and(|e| e.eq_ignore_ascii_case(wanted))
+            };
+            let purpose = match self.sheet {
+                _ if is("mp3") => Purpose::Recording,
+                Some(Sheet::Recording) if is("wav") => Purpose::Recording,
+                _ if is("wav") => Purpose::ImpulseResponse,
+                Some(Sheet::Guitar) => Purpose::ImportGuitar,
                 _ => Purpose::ImportTones,
             };
-            if self.sheet.is_none() {
-                self.sheet = Some(Sheet::Library);
-                self.forms.shown = Some(Sheet::Library);
+            let page = match purpose {
+                Purpose::Recording => Sheet::Recording,
+                _ => self.sheet.unwrap_or(Sheet::Library),
+            };
+            if self.sheet != Some(page) {
+                if let Some(old) = self.forms.shown {
+                    self.close_input(old);
+                }
+                self.sheet = Some(page);
+                self.forms.shown = Some(page);
             }
-            self.use_file(purpose, path);
+            self.use_file(ui.ctx(), purpose, path);
         }
     }
 
-    fn use_file(&mut self, purpose: Purpose, path: PathBuf) {
+    fn use_file(&mut self, ctx: &egui::Context, purpose: Purpose, path: PathBuf) {
+        if purpose == Purpose::Recording {
+            self.open_recording(ctx, path);
+            return;
+        }
         let session = &self.session;
         let index = session.read(|s| s.performance.current_index());
         let name = path
@@ -337,6 +365,7 @@ impl Window {
                 .use_ir(index, &path)
                 .map(|()| format!("{name} replaces the cabinet of this part."))
                 .map_err(std::io::Error::other),
+            Purpose::Recording => return,
         };
         self.forms.message = result.unwrap_or_else(|e| format!("{name}: {e}"));
     }

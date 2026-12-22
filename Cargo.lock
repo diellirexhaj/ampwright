@@ -237,10 +237,13 @@ dependencies = [
  "ampwright-engine",
  "ampwright-presets",
  "ampwright-session",
+ "ampwright-tonematch",
  "egui",
+ "hound",
  "image",
  "rfd",
  "serde",
+ "tempfile",
  "toml",
 ]
 

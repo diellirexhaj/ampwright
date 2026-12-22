@@ -2,7 +2,10 @@
 //! without a graphics card.
 
 use egui::epaint::{ClippedPrimitive, ImageData, Mesh, Primitive};
-use egui::{Color32, Context, FullOutput, Pos2, RawInput, Rect, TextureId, Ui, Vec2, pos2};
+use egui::{
+    Color32, Context, DroppedFileHandle, FullOutput, Pos2, RawInput, Rect, TextureId, Ui, Vec2,
+    pos2,
+};
 use std::collections::HashMap;
 
 /// A texture that egui has handed over.
@@ -18,6 +21,8 @@ pub struct Offscreen {
     pixels_per_point: f32,
     textures: HashMap<TextureId, Texture>,
     time: f64,
+    /// Files that somebody drops on the window in the next frame.
+    pub dropped: Vec<DroppedFileHandle>,
 }
 
 /// RGBA picture with straight alpha, which is opaque everywhere.
@@ -35,6 +40,7 @@ impl Offscreen {
             pixels_per_point,
             textures: HashMap::new(),
             time: 0.0,
+            dropped: Vec::new(),
         }
     }
 
@@ -57,6 +63,7 @@ impl Offscreen {
             // The picture of the room is wider than what egui assumes without this.
             max_texture_side: Some(8192),
             events,
+            dropped_files: std::mem::take(&mut self.dropped),
             ..RawInput::default()
         };
         let id = input.viewport_id;

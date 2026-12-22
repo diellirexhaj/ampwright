@@ -185,6 +185,7 @@ impl Window {
             ("Guitar", Sheet::Guitar),
             ("Input", Sheet::Input),
             ("Tuner", Sheet::Tuner),
+            ("From a recording", Sheet::Recording),
             ("Settings", Sheet::Settings),
         ];
         // Laid out from the right, but reached from left to right with the Tab key.
