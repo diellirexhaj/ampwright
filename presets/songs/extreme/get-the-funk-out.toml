@@ -12,8 +12,9 @@ name = "Funk metal riff"
 player = "Nuno Bettencourt"
 role = "riff"
 target_pickup = "humbucker-hot-bridge"
-confidence = "estimated"
-gear = "Tight, percussive funk riffing with a hot humbucker and a dry amp. A little less gain and a short gate make the ghost notes audible."
+confidence = "reported"
+gear = "A tone template for the album's title song lists a custom Washburn, a RAT pedal and an ADA MP-1 preamp into a power amp and a Marshall cabinet. For the funk riffs the gain stays lower, so the ghost notes remain audible."
+sources = ["https://line6.com/tone-templates-diagrams/nuno-bettencourt--pornograffiti.html"]
 
 [part.chain]
 gate = { threshold_db = -46.0, hold_ms = 20.0, release_ms = 20.0 }

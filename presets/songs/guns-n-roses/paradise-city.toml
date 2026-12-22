@@ -26,10 +26,12 @@ level_db = 0.0
 [[part]]
 id = "riff"
 name = "Main riff"
+player = "Slash"
 role = "riff"
 target_pickup = "humbucker-bridge"
-confidence = "estimated"
-gear = "A Les Paul type humbucker into a hot Marshall. Loose and crunchy, never scooped."
+confidence = "reported"
+gear = "A template of Slash's touring rig for this album shows a Les Paul replica, a modified Marshall Super Lead and a cabinet with Vintage 30 speakers. Loose and crunchy, never scooped."
+sources = ["https://line6.com/tone-templates-diagrams/slash--appetite-for-destruction-tour.html"]
 
 [part.chain]
 gate = { threshold_db = -54.0 }

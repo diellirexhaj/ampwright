@@ -13,8 +13,11 @@ player = "John Sykes"
 role = "riff"
 target_pickup = "humbucker-hot-bridge"
 confidence = "reported"
-gear = "Sykes used his 1978 Les Paul Custom with a Dirty Fingers bridge pickup in all his bands; a Charvel is reported for songs with tremolo bar. The amp is an estimate: a thick, saturated American lead circuit."
-sources = ["https://mixdownmag.com.au/features/gear-rundown-john-sykes/"]
+gear = "Sykes used his 1978 Les Paul Custom with a Dirty Fingers bridge pickup in all his bands; and a tone template names it for this song. The amp is an estimate: a thick, saturated American lead circuit."
+sources = [
+    "https://mixdownmag.com.au/features/gear-rundown-john-sykes/",
+    "https://line6.com/tone-templates-diagrams/john-sykes--still-of-the-night.html",
+]
 
 [part.chain]
 gate = { threshold_db = -48.0 }

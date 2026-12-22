@@ -11,13 +11,14 @@ id = "riff"
 name = "Main riff"
 player = "Mick Mars"
 role = "riff"
-target_pickup = "humbucker-hot-bridge"
-confidence = "estimated"
-gear = "A raw, low-tuned Marshall riff with a lot of upper mids and a loose room around it."
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "A tone template for this song lists a 1972 Les Paul, a small Electro-Harmonix booster and a Marshall Super Lead with 30-watt Celestion speakers, a whole step down. Raw, with a lot of upper mids."
+sources = ["https://line6.com/tone-templates-diagrams/mick-mars--shout-at-the-devil.html"]
 
 [part.chain]
 gate = { threshold_db = -50.0 }
-drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 8.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 5.5, level = 7.5 }
 amp = { model = "brit-plexi", gain = 8.5, bass = 5.5, middle = 6.0, treble = 6.8, presence = 6.2, master = 8.0 }
 cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
 reverb = { kind = "room", decay_s = 1.2, mix = 0.1 }

@@ -9,10 +9,12 @@ tuning = "Eb standard"
 [[part]]
 id = "riff"
 name = "Main riffs"
+player = "Slash"
 role = "riff"
 target_pickup = "humbucker-bridge"
-confidence = "estimated"
-gear = "Dirty Los Angeles street rock with two different guitars: one thick and dark, one lean and bright. This is the thick one."
+confidence = "reported"
+gear = "The thicker of the two guitars. A template of the tour rig for this album lists a Les Paul replica and a modified Marshall Super Lead with Vintage 30 speakers."
+sources = ["https://line6.com/tone-templates-diagrams/slash--appetite-for-destruction-tour.html"]
 
 [part.chain]
 gate = { threshold_db = -54.0 }
