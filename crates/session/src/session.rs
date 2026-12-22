@@ -1298,6 +1298,11 @@ impl Session {
                 put("guitar", slug(&guitar.name).into());
             }
             put("interface", s.interface_name.clone().into());
+            // Settings of the player that change what a recording sounds like.
+            if let Ok(tuning) = toml::Value::try_from(&s.prefs.sound_as) {
+                put("sound_as", tuning);
+            }
+            put("fuzz_follows_guitar", s.prefs.fuzz_follows_guitar.into());
             let edited = Preset {
                 parts: p.parts.iter().map(|p| p.part.clone()).collect(),
                 ..(*p.preset).clone()
@@ -1350,6 +1355,15 @@ impl Session {
                 && let Some(i) = s.guitars.iter().position(|g| slug(&g.name) == name)
             {
                 s.guitar = Some(i);
+            }
+            // For this project only, so they do not go into the file with the settings.
+            if let Some(value) = table.get("sound_as")
+                && let Ok(tuning) = value.clone().try_into()
+            {
+                s.prefs.sound_as = tuning;
+            }
+            if let Some(on) = table.get("fuzz_follows_guitar").and_then(|v| v.as_bool()) {
+                s.prefs.fuzz_follows_guitar = on;
             }
             recall_voices(s);
             s.dirty.load = true;

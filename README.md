@@ -19,9 +19,15 @@ Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapso
 - **Lets you change everything.** Ten amps, eight pedals, nine cabinets, four microphones, equaliser, seven modulation effects, three echoes and four reverbs. You can load your own impulse responses.
 - **Is open about its sources.** Every part says whether its gear is documented by the people who recorded it, reported by magazines, or our estimate, with links.
 
-| Start page | Tuner | A pedal up close |
+| Start page | A song in drop C, with the guitar in standard | Tuner |
 | --- | --- | --- |
-| ![The first of four steps asks where the guitar is plugged in](docs/pictures/start.png) | ![The tuner shows that the A string is 8 cents too low](docs/pictures/tuner.png) | ![A copper treble booster with three knobs](docs/pictures/pedal.png) |
+| ![The first of four steps asks where the guitar is plugged in](docs/pictures/start.png) | ![Chop Suey: a black high-gain amp. The window says to tune the low E down to D, the app does the rest](docs/pictures/drop-c.png) | ![The tuner shows that the A string is 8 cents too low](docs/pictures/tuner.png) |
+
+The app can be used without a mouse, and every control has a name for screen readers. The plugin window cannot do that yet.
+
+## Status
+
+This is the first version. Everything was measured with a simulated guitar: the levels of all tones, the tuner, the sustainer, the tuning change, and the plugin in a small test host. It has not been tried with real guitars, interfaces and music programs yet, so please [say so](https://github.com/diellirexhaj/ampwright/issues) when something does not work with yours.
 
 ## How close are the tones?
 

@@ -211,7 +211,17 @@ fn order_and_choices_are_remembered_and_projects_come_back() {
         let source = session.read(|s| s.source_for(solo)).unwrap();
         assert!(source.out_of_phase);
         session.edit(3, |c| c.amp.gain = 1.5);
-        session.save_state()
+        session.save_prefs(|p| {
+            p.sound_as = SoundAs::Tuning("Drop C".into());
+            p.fuzz_follows_guitar = false;
+        });
+        let state = session.save_state();
+        // Later the player goes back to the usual settings.
+        session.save_prefs(|p| {
+            p.sound_as = SoundAs::Guitar;
+            p.fuzz_follows_guitar = true;
+        });
+        state
     };
     let session = Session::new(Paths::at(home.path()));
     session.read(|s| {
@@ -228,6 +238,18 @@ fn order_and_choices_are_remembered_and_projects_come_back() {
         assert_eq!(s.performance.step, 3);
         assert_eq!(s.performance.parts[3].part.chain.amp.gain, 1.5);
         assert!(s.performance.is_edited(3) && !s.performance.is_edited(0));
+        assert_eq!(s.prefs.sound_as, SoundAs::Tuning("Drop C".into()));
+        assert_eq!(s.retuning(0).unwrap().shift, -2);
+        assert!(!s.prefs.fuzz_follows_guitar);
+    });
+    // Another setting is saved without those of the project.
+    session.save_prefs(|p| p.a4_hz = 442.0);
+    Session::new(Paths::at(home.path())).read(|s| {
+        assert_eq!(
+            (s.prefs.a4_hz, &s.prefs.sound_as),
+            (442.0, &SoundAs::Guitar)
+        );
+        assert!(s.prefs.fuzz_follows_guitar);
     });
     session.set_sequence((0..session.read(|s| s.performance.parts.len())).collect());
     let songs = std::fs::read_to_string(home.path().join("songs.toml")).unwrap();
