@@ -18,8 +18,8 @@ sources = ["https://www.guitarworld.com/features/the-secrets-behind-buddy-guys-t
 tips = "Very soft, then suddenly very loud. The amp follows your hand."
 
 [part.chain]
-amp = { model = "us-tweed", gain = 8.5, bass = 2.0, middle = 8.5, treble = 8.0, presence = 8.5, master = 8.5 }
-cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 6.0 }
+amp = { model = "us-tweed", gain = 8.5, bass = 2.0, middle = 8.5, treble = 7.5, presence = 7.5, master = 8.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
 reverb = { kind = "room", decay_s = 1.0, mix = 0.12 }
 level_db = 1.0
 
