@@ -20,7 +20,7 @@ tips = "Double it left and right, with no reverb at all."
 gate = { threshold_db = -49.0 }
 drive = { model = "green-overdrive", drive = 1.5, tone = 6.0, level = 7.0 }
 amp = { model = "brit-800", gain = 7.0, bass = 6.8, middle = 2.5, treble = 7.0, presence = 6.0, master = 6.5 }
-cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [
     { freq_hz = 120.0, gain_db = 1.5, q = 1.0 },
     { freq_hz = 500.0, gain_db = -2.0, q = 0.8 },

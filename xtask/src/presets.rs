@@ -1,16 +1,15 @@
 //! Checks for preset files, and the loudness table that ships with them.
 
+use crate::Result;
 use ampwright_engine::loudness::makeup_db;
-use ampwright_engine::model::ChainSettings;
-use ampwright_presets::{Confidence, Origin, Preset, fingerprint, read, slug, stored_makeup_db};
-use std::error::Error;
+use ampwright_presets::{
+    Confidence, Origin, Part, Preset, fingerprint, read, slug, stored_makeup_db,
+};
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::{fs, thread};
-
-type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 /// Claims that nobody can prove about a sound.
 const NO_CLAIMS: [&str; 5] = [
@@ -156,12 +155,12 @@ pub fn check(folder: &Path) -> Result<bool> {
 pub fn levels(folder: &Path) -> Result<bool> {
     let mut files = Vec::new();
     collect(folder, folder, &mut files)?;
-    let mut jobs: Vec<(String, ChainSettings)> = Vec::new();
+    let mut jobs: Vec<(String, Part)> = Vec::new();
     for file in &files {
         let preset = read(&file.text, &file.key, origin(&file.key))
             .map_err(|e| format!("{}: {e}", file.path.display()))?;
         for part in &preset.parts {
-            jobs.push((format!("{}#{}", preset.key, part.id), part.chain));
+            jobs.push((format!("{}#{}", preset.key, part.id), part.clone()));
         }
     }
     let next = AtomicUsize::new(0);
@@ -171,9 +170,9 @@ pub fn levels(folder: &Path) -> Result<bool> {
     thread::scope(|scope| {
         for _ in 0..threads {
             scope.spawn(|| {
-                while let Some((key, chain)) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
-                    let db = makeup_db(chain);
-                    let entry = (key.clone(), db, fingerprint(chain));
+                while let Some((key, part)) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let db = makeup_db(&part.chain, part.role.phrase());
+                    let entry = (key.clone(), db, fingerprint(part));
                     results.lock().expect("no thread panics").push(entry);
                 }
             });

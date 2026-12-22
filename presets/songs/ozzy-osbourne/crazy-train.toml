@@ -23,7 +23,7 @@ sources = [
 gate = { threshold_db = -58.0 }
 drive = { model = "hard-distortion", drive = 3.0, tone = 5.5, level = 8.5 }
 amp = { model = "brit-plexi", gain = 6.5, bass = 3.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 6.5 }
-cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [
     { freq_hz = 500.0, gain_db = 4.0, q = 0.8 },
     { freq_hz = 4500.0, gain_db = 1.5, q = 0.8 },

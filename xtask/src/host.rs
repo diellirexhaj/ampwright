@@ -4,16 +4,14 @@
 // The constants have other types on other systems.
 #![allow(clippy::unnecessary_cast)]
 
+use crate::Result;
 use std::cell::{Cell, RefCell};
-use std::error::Error;
 use std::ffi::{c_char, c_void};
 use std::path::Path;
 use std::ptr::null_mut;
 use vst3::Steinberg::Vst::*;
 use vst3::Steinberg::*;
 use vst3::{Class, ComPtr, ComWrapper};
-
-type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 fn ok(what: &str, result: tresult) -> Result<()> {
     if result == kResultOk {

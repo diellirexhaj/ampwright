@@ -34,7 +34,7 @@ sources = ["https://www.soundonsound.com/people/recording-franz-ferdinand"]
 
 [part.chain]
 amp = { model = "brit-chime", gain = 5.5, bass = 4.0, middle = 6.0, treble = 7.0, presence = 6.0, master = 6.5 }
-cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 6.0 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
 delay = { kind = "tape", time_ms = 140.0, feedback = 0.15, mix = 0.12 }
 reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
 level_db = 0.0

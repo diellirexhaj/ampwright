@@ -74,7 +74,7 @@ gate = { threshold_db = -52.0 }
 comp = { sustain = 4.0, level_db = 0.0 }
 drive = { model = "hard-distortion", drive = 6.5, tone = 6.5, level = 6.0 }
 amp = { model = "solid-state-clean", gain = 3.0, bass = 2.5, middle = 5.0, treble = 7.0, presence = 6.0, master = 5.0 }
-cab = { model = "2x12-solid", mic = "dynamic-center", distance_cm = 6.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 6.0 }
 eq = [
     { freq_hz = 200.0, gain_db = -6.0, q = 0.7 },
     { freq_hz = 3500.0, gain_db = 3.0, q = 0.8 },

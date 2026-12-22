@@ -27,7 +27,7 @@ tips = "Down a whole step, and by most accounts a further quarter step flat."
 gate = { threshold_db = -46.0, hold_ms = 12.0, release_ms = 10.0 }
 drive = { model = "hard-distortion", drive = 6.5, tone = 6.5, level = 6.5 }
 amp = { model = "solid-state-clean", gain = 5.0, bass = 6.5, middle = 3.0, treble = 7.0, presence = 6.5, master = 6.0 }
-cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [
     { freq_hz = 110.0, gain_db = 3.0, q = 0.9 },
     { freq_hz = 450.0, gain_db = -5.0, q = 0.8 },
@@ -53,7 +53,7 @@ sources = [
 gate = { threshold_db = -50.0 }
 drive = { model = "hard-distortion", drive = 7.5, tone = 6.5, level = 7.0 }
 amp = { model = "solid-state-clean", gain = 5.5, bass = 5.5, middle = 4.5, treble = 7.0, presence = 6.5, master = 6.0 }
-cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [
     { freq_hz = 500.0, gain_db = -3.0, q = 0.8 },
     { freq_hz = 2500.0, gain_db = 3.0, q = 0.8 },

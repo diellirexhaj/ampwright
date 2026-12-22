@@ -1,6 +1,7 @@
 //! What a tone file contains.
 
 use ampwright_engine::model::{ChainSettings, Pickup};
+use ampwright_engine::synth::Phrase;
 use ampwright_engine::tuning::Tuning;
 
 /// Version of the file format. Files with a newer version are refused with a clear message;
@@ -74,6 +75,15 @@ impl Role {
         Self::Riff,
         Self::Texture,
     ];
+
+    /// What such a part is mostly played with, for measuring and for trying it out.
+    pub const fn phrase(self) -> Phrase {
+        match self {
+            Self::Lead => Phrase::Lead,
+            Self::Rhythm | Self::Riff => Phrase::Riff,
+            Self::Clean | Self::Acoustic | Self::Texture => Phrase::Arpeggio,
+        }
+    }
 
     pub const fn id(self) -> &'static str {
         match self {

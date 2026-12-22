@@ -11,6 +11,7 @@ use crate::shared::{MeterView, Shared};
 use crate::stage::{
     Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts, Tones,
 };
+use ampwright_engine::loudness::makeup_db;
 use ampwright_engine::model::{ChainSettings, Pickup};
 use ampwright_presets::{
     Confidence, Library, License, Origin, Part, Preset, ToneInfo, load_folder, read, save, slug,
@@ -632,7 +633,7 @@ impl Session {
                 // The loudness is measured again when the tone is opened. The player should
                 // get back what they hear now, including what their changes added.
                 if let Some(now) = state.makeup_db {
-                    let later = ampwright_engine::loudness::makeup_db(&part.chain);
+                    let later = makeup_db(&part.chain, part.role.phrase());
                     part.chain.level_db = (part.chain.level_db + now - later).clamp(-24.0, 24.0);
                 }
             }
@@ -720,6 +721,28 @@ impl Session {
         });
         self.reload_library();
         Ok(added)
+    }
+
+    /// The current part with all changes, as a tone of its own.
+    pub fn current_as_preset(&self) -> Arc<Preset> {
+        self.read(|s| {
+            let p = &s.performance;
+            let part = p.current().part.clone();
+            Arc::new(Preset {
+                title: format!("{}, {}", p.preset.title, part.name),
+                origin: Origin::User,
+                artist: None,
+                year: None,
+                tuning: part.tuning.clone().or_else(|| p.preset.tuning.clone()),
+                tone: Some(p.preset.tone.clone().unwrap_or(ToneInfo {
+                    author: s.prefs.author.clone(),
+                    license: License::default(),
+                    description: None,
+                })),
+                parts: vec![part],
+                ..(*p.preset).clone()
+            })
+        })
     }
 
     /// Writes tones as one `.toml` file, or as a zip pack.
@@ -851,6 +874,53 @@ impl Session {
         Ok(())
     }
 
+    /// Deletes the active guitar with its file.
+    pub fn remove_guitar(&self) -> io::Result<()> {
+        let Some((index, name)) = self.read(|s| Some((s.guitar?, slug(&s.active_guitar()?.name))))
+        else {
+            return Ok(());
+        };
+        if let Some(folder) = self.inner.paths.guitars() {
+            match fs::remove_file(folder.join(format!("{name}.toml"))) {
+                Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e),
+                _ => {}
+            }
+        }
+        self.change(|s| {
+            s.guitar = None;
+            s.guitars.remove(index);
+        });
+        self.choose_guitar(None);
+        Ok(())
+    }
+
+    /// Writes the active guitar into a file.
+    pub fn export_guitar(&self, path: &Path) -> io::Result<()> {
+        let guitar = self
+            .read(|s| s.active_guitar().cloned())
+            .ok_or_else(|| io::Error::other("no guitar is chosen"))?;
+        let text = toml::to_string_pretty(&guitar).map_err(io::Error::other)?;
+        files::write_whole(path, text.as_bytes())
+    }
+
+    /// Adds a guitar from a file and chooses it. Returns its name.
+    pub fn import_guitar(&self, path: &Path) -> io::Result<String> {
+        let mut guitar = read_guitar(path).map_err(io::Error::other)?;
+        // Somebody else's "Red one" must not replace the player's own.
+        let taken =
+            |name: &str| self.read(|s| s.guitars.iter().any(|g| slug(&g.name) == slug(name)));
+        let name = guitar.name.clone();
+        for n in 2.. {
+            if !taken(&guitar.name) {
+                break;
+            }
+            guitar.name = format!("{name} {n}");
+        }
+        let name = guitar.name.clone();
+        self.save_guitar(guitar)?;
+        Ok(name)
+    }
+
     /// Which pickup setting the player uses for a part; `None` goes back to the suggestion.
     pub fn choose_voice(&self, index: usize, voice: Option<usize>) {
         let saved = self.change(|s| {
@@ -934,6 +1004,11 @@ impl Session {
             None => {}
         }
         self.inner.wake();
+    }
+
+    /// Forgets the latest message, so that "learn" waits for a new one.
+    pub fn forget_midi(&self) {
+        self.change(|s| s.last_midi = None);
     }
 
     /// Changes the app's adjustments; the audio callback reads them with every block.
@@ -1121,14 +1196,28 @@ fn load_guitars(folder: Option<&Path>, problem: &mut impl FnMut(String)) -> Vec<
     files.sort();
     let mut guitars = Vec::new();
     for file in files.iter().take(500) {
-        let guitar = fs::read_to_string(file)
-            .map_err(|e| e.to_string())
-            .and_then(|text| toml::from_str::<Guitar>(&text).map_err(|e| e.message().to_owned()));
-        match guitar {
-            Ok(g) if !g.voices.is_empty() => guitars.push(g),
-            Ok(_) => problem(format!("{}: has no pickups", file.display())),
+        match read_guitar(file) {
+            Ok(guitar) => guitars.push(guitar),
             Err(e) => problem(format!("{}: {e}", file.display())),
         }
     }
     guitars
+}
+
+/// Reads a guitar, which may come from somebody else.
+fn read_guitar(file: &Path) -> Result<Guitar, String> {
+    const MOST_BYTES: u64 = 256 * 1024;
+    let size = fs::metadata(file).map_err(|e| e.to_string())?.len();
+    if size > MOST_BYTES {
+        return Err("the file is too large for a guitar".into());
+    }
+    let text = fs::read_to_string(file).map_err(|e| e.to_string())?;
+    let guitar: Guitar = toml::from_str(&text).map_err(|e| e.message().to_owned())?;
+    if slug(&guitar.name).is_empty() || guitar.name.chars().count() > 80 {
+        return Err("the guitar has no usable name".into());
+    }
+    if guitar.voices.is_empty() || guitar.voices.len() > 40 {
+        return Err("the guitar has no usable list of pickups".into());
+    }
+    Ok(guitar)
 }

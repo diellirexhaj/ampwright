@@ -205,10 +205,11 @@ fn write_chain(out: &mut String, c: &ChainSettings, user_ir: Option<&str>) {
     }
 }
 
-/// Changes whenever anything changes that the measured loudness depends on. The author's own
-/// level is not part of it.
-pub fn fingerprint(chain: &ChainSettings) -> u64 {
-    let mut text = chain.pickup.target.id();
+/// Changes whenever anything changes that the measured loudness of a part depends on. The
+/// author's own level is not part of it.
+pub fn fingerprint(part: &Part) -> u64 {
+    let chain = &part.chain;
+    let mut text = format!("{:?} {}", part.role.phrase(), chain.pickup.target.id());
     text.push(if chain.pickup.target.out_of_phase {
         '-'
     } else {

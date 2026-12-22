@@ -32,6 +32,8 @@ impl fmt::Display for IrError {
     }
 }
 
+impl std::error::Error for IrError {}
+
 struct Response {
     samples: Vec<f32>,
     rate: f64,

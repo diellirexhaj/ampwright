@@ -39,6 +39,6 @@ sources = ["https://www.guitarworld.com/gear/the-secrets-behind-jonny-greenwoods
 gate = { threshold_db = -50.0 }
 drive = { model = "hard-distortion", drive = 8.5, tone = 7.0, level = 6.0 }
 amp = { model = "solid-state-clean", gain = 8.0, bass = 7.0, middle = 8.0, treble = 7.0, presence = 5.0, master = 7.5 }
-cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [{ freq_hz = 800.0, gain_db = 2.5, q = 0.8 }]
 level_db = 1.0

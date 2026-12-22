@@ -54,7 +54,7 @@ pub fn stored_makeup_db(preset_key: &str, part: &Part) -> Option<f32> {
             .collect()
     });
     let (db, of) = levels.get(&format!("{preset_key}#{}", part.id))?;
-    (*of == fingerprint(&part.chain)).then_some(*db)
+    (*of == fingerprint(part)).then_some(*db)
 }
 
 #[cfg(test)]

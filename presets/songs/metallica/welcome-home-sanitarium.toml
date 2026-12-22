@@ -58,7 +58,7 @@ tips = "Double it left and right."
 [part.chain]
 gate = { threshold_db = -50.0 }
 amp = { model = "us-lead", gain = 7.0, bass = 3.5, middle = 3.0, treble = 6.5, presence = 6.0, master = 6.0 }
-cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [
     { freq_hz = 110.0, gain_db = 3.0, q = 1.0 },
     { freq_hz = 750.0, gain_db = -5.0, q = 0.9 },

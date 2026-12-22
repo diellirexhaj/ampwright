@@ -25,6 +25,6 @@ tips = "The pedal moves the pitch while a note rings, which a fixed interval can
 gate = { threshold_db = -54.0 }
 drive = { model = "big-fuzz", drive = 6.5, tone = 5.5, level = 6.5 }
 amp = { model = "us-clean", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
-cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 6.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
 reverb = { kind = "spring", decay_s = 1.2, mix = 0.1 }
 level_db = 0.0

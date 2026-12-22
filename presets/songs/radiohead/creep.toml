@@ -41,7 +41,7 @@ tips = "Hit the muted strings hard just before the chorus."
 gate = { threshold_db = -54.0 }
 drive = { model = "hard-distortion", drive = 7.5, tone = 6.5, level = 7.0 }
 amp = { model = "solid-state-clean", gain = 6.0, bass = 5.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.0 }
-cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
 reverb = { kind = "plate", decay_s = 1.2, mix = 0.08 }
 level_db = 1.0
 

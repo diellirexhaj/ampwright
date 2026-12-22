@@ -45,7 +45,7 @@ tips = "Double it left and right."
 gate = { threshold_db = -48.0 }
 drive = { model = "green-overdrive", drive = 1.5, tone = 5.5, level = 7.0 }
 amp = { model = "us-high-gain", gain = 6.5, bass = 5.5, middle = 4.5, treble = 6.0, presence = 5.5, master = 6.0 }
-cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
 eq = [
     { freq_hz = 100.0, gain_db = 2.0, q = 0.9 },
     { freq_hz = 420.0, gain_db = -2.5, q = 0.8 },

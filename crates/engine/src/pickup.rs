@@ -73,7 +73,8 @@ pub fn resonance(kind: PickupType) -> Resonance {
         PickupType::SingleCoil => coil(2.4, 6.2, 110.0, 115.0),
         PickupType::SingleCoilHot => coil(4.2, 9.5, 150.0, 120.0),
         PickupType::SingleCoilStacked => coil(3.4, 9.0, 180.0, 90.0),
-        PickupType::P90 => coil(6.0, 8.2, 110.0, 200.0),
+        // Steel screws and a steel bar in the coil cost it some of its peak.
+        PickupType::P90 => coil(6.0, 8.2, 110.0, 150.0),
         PickupType::Humbucker => coil(4.5, 7.8, 130.0, 170.0),
         PickupType::HumbuckerHot => coil(8.0, 15.0, 160.0, 210.0),
         PickupType::HumbuckerMini => coil(2.8, 6.6, 110.0, 130.0),

@@ -1,11 +1,15 @@
 //! Chores of the repository. Run with `cargo xtask <command>`.
 
 mod bundle;
+mod demo;
 mod host;
 mod presets;
 
+use std::error::Error;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 const HELP: &str = "\
 Usage: cargo xtask <command>
@@ -14,6 +18,8 @@ Usage: cargo xtask <command>
   levels                   measure the loudness of all built-in presets again
   bundle                   build the plugin into target/bundled
   check-vst3               load the bundled plugin in a small test host
+  demo <song> [folder]     play short phrases through every part of a song, as WAV files
+                           (into target/demo)
 ";
 
 /// The folder of the workspace, wherever the command is started.
@@ -33,6 +39,8 @@ fn main() -> ExitCode {
         ["levels"] => presets::levels(&root().join("presets")),
         ["bundle"] => bundle::bundle(&root()).map(|_| true),
         ["check-vst3"] => host::check(&bundle::vst3_file(&root().join("target/bundled"))),
+        ["demo", song] => demo::demo(song, &root().join("target/demo")),
+        ["demo", song, folder] => demo::demo(song, Path::new(folder)),
         _ => {
             eprint!("{HELP}");
             return ExitCode::from(2);

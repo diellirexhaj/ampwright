@@ -7,13 +7,14 @@ use crate::stage::{Command, Message, build};
 use ampwright_engine::dsp::gain_to_db;
 use ampwright_engine::loudness::measure;
 use ampwright_engine::model::ChainSettings;
+use ampwright_engine::synth::Phrase;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::thread;
 use std::time::{Duration, Instant};
 
 /// Length of the test phrase for tones without a stored loudness. Short, because the player is
 /// waiting for the tone.
-const MEASURE_SECONDS: f64 = 1.5;
+const MEASURE_SECONDS: f64 = 2.4;
 /// How often messages of the audio side are looked at while it is running.
 const PACE: Duration = Duration::from_millis(10);
 const SLOW_PACE: Duration = Duration::from_millis(200);
@@ -156,7 +157,7 @@ fn send_song(inner: &Inner) -> bool {
 
 /// Measures the loudness of one part that has none, the current one first.
 pub(crate) fn measure_one(inner: &Inner) -> bool {
-    let (index, chain, id) = {
+    let (index, chain, id, phrase) = {
         let state = inner.lock();
         let p = &state.performance;
         let current = p.current_index();
@@ -171,12 +172,13 @@ pub(crate) fn measure_one(inner: &Inner) -> bool {
             index,
             p.parts[index].part.chain,
             p.parts[index].part.id.clone(),
+            p.parts[index].part.role.phrase(),
         )
     };
     let db = if chain.cab.user_ir != 0 {
-        measure_with_ir(&chain, inner)
+        measure_with_ir(&chain, phrase)
     } else {
-        measure(&chain, MEASURE_SECONDS)
+        measure(&chain, phrase, MEASURE_SECONDS)
     };
     let mut state = inner.lock();
     if let Some(part) = state.performance.parts.get_mut(index)
@@ -197,10 +199,10 @@ pub(crate) fn measure_one(inner: &Inner) -> bool {
 
 /// The player's own impulse response replaces the generated cabinet, which is brought to the
 /// same average level, so the measurement without it is a fair estimate.
-fn measure_with_ir(chain: &ChainSettings, _inner: &Inner) -> f32 {
+fn measure_with_ir(chain: &ChainSettings, phrase: Phrase) -> f32 {
     let mut without = *chain;
     without.cab.user_ir = 0;
-    measure(&without, MEASURE_SECONDS)
+    measure(&without, phrase, MEASURE_SECONDS)
 }
 
 struct Meters {

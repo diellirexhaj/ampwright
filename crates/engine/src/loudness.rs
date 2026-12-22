@@ -6,12 +6,20 @@
 use crate::chain::Chain;
 use crate::dsp::filters::{Biquad, Coeffs};
 use crate::model::ChainSettings;
-use crate::synth::test_guitar;
+use crate::synth::{Phrase, play};
 
-/// Integrated loudness every preset is brought to before its own `level_db`. Low enough that
-/// clean tones with strong attacks stay under the limiter.
+/// Loudness every tone is brought to before its own `level_db`. Low enough that clean tones
+/// with strong attacks stay under the limiter.
 pub const TARGET_LUFS: f64 = -20.0;
-const TEST_SECONDS: f64 = 4.0;
+/// The whole phrase, whichever it is.
+const TEST_SECONDS: f64 = 10.0;
+/// Weight of the phrase that a tone is mostly played with. A clean tone gets some 6 dB louder
+/// from picked notes to hard chords, a saturated one stays as it is. Matching them with
+/// chords alone would bury the clean parts of a song, matching them with picked notes alone
+/// would make their chords jump out.
+const OWN_WEIGHT: f64 = 0.85;
+/// The low E, in MIDI. The tuning makes little difference to the loudness.
+const LOWEST: f64 = 40.0;
 
 /// Integrated loudness of a stereo signal, or `None` when it is silent.
 pub fn integrated_lufs(left: &[f32], right: &[f32], rate: f64) -> Option<f64> {
@@ -49,34 +57,39 @@ pub fn integrated_lufs(left: &[f32], right: &[f32], rate: f64) -> Option<f64> {
     mean_above(relative_gate).map(lufs)
 }
 
-/// Plays the test guitar through the settings and returns left, right.
-pub fn render_test(settings: &ChainSettings, rate: f64) -> (Vec<f32>, Vec<f32>) {
-    render(settings, TEST_SECONDS, rate)
-}
-
-fn render(settings: &ChainSettings, seconds: f64, rate: f64) -> (Vec<f32>, Vec<f32>) {
-    let input = test_guitar(settings.pickup.source, seconds, rate);
+/// Loudness of a phrase of the test guitar played through the settings as they are, at 48 kHz.
+pub fn phrase_lufs(settings: &ChainSettings, phrase: Phrase, seconds: f64) -> Option<f64> {
+    let rate = 48_000.0;
+    let (notes, length) = phrase.notes(LOWEST);
+    let input = play(&notes, settings.pickup.source, seconds.min(length), rate);
     let mut chain = Chain::new(settings, rate, None);
     let (mut l, mut r) = (vec![0.0; input.len()], vec![0.0; input.len()]);
     chain.process(&input, &mut l, &mut r);
-    (l, r)
+    integrated_lufs(&l, &r, rate)
 }
 
-/// The correction that brings these settings to [`TARGET_LUFS`], measured with the pickup
-/// the preset was written for and with the author's own level left out.
-pub fn makeup_db(settings: &ChainSettings) -> f32 {
-    measure(settings, TEST_SECONDS)
+/// The correction that brings these settings to [`TARGET_LUFS`] when they are mostly played
+/// with this phrase. Measured with the pickup the preset was written for and with the
+/// author's own level left out.
+pub fn makeup_db(settings: &ChainSettings, phrase: Phrase) -> f32 {
+    measure(settings, phrase, TEST_SECONDS)
 }
 
 /// [`makeup_db`] with a test signal of another length. Shorter is faster and less exact.
-pub fn measure(settings: &ChainSettings, seconds: f64) -> f32 {
+pub fn measure(settings: &ChainSettings, phrase: Phrase, seconds: f64) -> f32 {
     let mut s = *settings;
     s.pickup.source = s.pickup.target;
     s.level_db = 0.0;
     s.makeup_db = 0.0;
-    let rate = 48_000.0;
-    let (l, r) = render(&s, seconds, rate);
-    let measured = integrated_lufs(&l, &r, rate).unwrap_or(TARGET_LUFS);
+    let other = match phrase {
+        Phrase::Riff => Phrase::Arpeggio,
+        Phrase::Arpeggio | Phrase::Lead => Phrase::Riff,
+    };
+    let Some(own) = phrase_lufs(&s, phrase, seconds) else {
+        return 0.0;
+    };
+    let other = phrase_lufs(&s, other, seconds / 2.0).unwrap_or(own);
+    let measured = OWN_WEIGHT * own + (1.0 - OWN_WEIGHT) * other;
     ((TARGET_LUFS - measured) as f32).clamp(-60.0, 60.0)
 }
 
@@ -109,10 +122,14 @@ mod tests {
         for model in crate::model::AmpModel::ALL {
             let mut s = ChainSettings::default();
             s.amp.model = *model;
-            s.makeup_db = makeup_db(&s);
-            let (l, r) = render_test(&s, 48_000.0);
-            let lufs = integrated_lufs(&l, &r, 48_000.0).unwrap();
-            assert!((lufs - TARGET_LUFS).abs() < 0.2, "{model:?}: {lufs:.2}");
+            for phrase in [Phrase::Arpeggio, Phrase::Riff, Phrase::Lead] {
+                s.makeup_db = 0.0;
+                s.makeup_db = makeup_db(&s, phrase);
+                let lufs = phrase_lufs(&s, phrase, TEST_SECONDS).unwrap();
+                let error = lufs - TARGET_LUFS;
+                // What is left is the share that belongs to the other phrase.
+                assert!(error.abs() < 1.5, "{model:?} {phrase:?}: {error:.2}");
+            }
         }
     }
 }

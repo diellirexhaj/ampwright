@@ -13,6 +13,7 @@ use crate::dsp::smooth::{Ramp, Smoothed};
 use crate::dsp::{TINY, audio_taper, one_pole_coeff};
 use crate::model::AmpModel;
 use crate::tonestack::{self, Parts, ToneStack};
+use std::f64::consts::TAU;
 
 /// Knob values from 0 to 10.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -66,6 +67,11 @@ const INPUT: Stage = Stage {
     ..TUBE
 };
 
+/// The next tube with its wiring.
+const TUBE_PF: f64 = 150.0;
+/// The gain control.
+const POT_OHM: f64 = 1e6;
+
 #[derive(Clone, Copy, Debug)]
 struct Power {
     /// Signal at the output tubes for a tone-stack output of 1 with the master up full.
@@ -76,9 +82,11 @@ struct Power {
     balance: f64,
     /// Part of the supply voltage that collapses at full output.
     sag: f64,
-    /// Range of the presence control in the feedback loop.
+    /// Range of the presence control in the feedback loop, and where on its way it does
+    /// nothing. That is the middle for amps that never had one.
     presence_hz: f64,
     presence_db: f64,
+    presence_flat: f64,
     /// Amps without feedback have a "cut" control instead: the knob closes a low-pass.
     cut: bool,
     /// How much the speaker's impedance curve shapes the response (0 to 1). Feedback
@@ -92,9 +100,12 @@ struct Spec {
     before_gain: &'static [Stage],
     /// The tone stack sits between the first stage and the gain control.
     tone_first: bool,
-    /// Capacitor across the gain control: corner and boost in dB with the knob near zero.
-    bright_hz: f64,
-    bright_db: f64,
+    /// Capacitor across the upper part of the gain control, in picofarad. The more the knob is
+    /// turned down, the more treble goes round it.
+    bright_pf: f64,
+    /// Input capacitance of the stage after the gain control, which takes treble away while
+    /// the knob is in the middle.
+    load_pf: f64,
     after_gain: &'static [Stage],
     parts: Parts,
     power: Power,
@@ -106,8 +117,9 @@ const US_TWEED: Spec = Spec {
         ..INPUT
     }],
     tone_first: false,
-    bright_hz: 1500.0,
-    bright_db: 4.0,
+    // Between the two inputs of the original: 100 pF on one, nothing on the other.
+    bright_pf: 47.0,
+    load_pf: TUBE_PF,
     after_gain: &[Stage {
         gain: 48.0,
         highpass_hz: 10.0,
@@ -123,6 +135,7 @@ const US_TWEED: Spec = Spec {
         sag: 0.32,
         presence_hz: 2000.0,
         presence_db: 7.0,
+        presence_flat: 0.25,
         cut: false,
         load: 0.6,
         lowpass_hz: 9500.0,
@@ -132,8 +145,9 @@ const US_TWEED: Spec = Spec {
 const US_CLEAN: Spec = Spec {
     before_gain: &[INPUT],
     tone_first: true,
-    bright_hz: 1800.0,
-    bright_db: 6.0,
+    // The smaller amps of this family have 47 pF; the big ones have 120 pF on a switch.
+    bright_pf: 47.0,
+    load_pf: TUBE_PF,
     after_gain: &[Stage {
         gain: 46.0,
         lowpass_hz: 14_000.0,
@@ -142,12 +156,16 @@ const US_CLEAN: Spec = Spec {
     }],
     parts: Parts::US_CLEAN,
     power: Power {
-        drive: 3.2,
+        // The signal levels that Rob Robinette lists for the 22 W amp of this family put its
+        // power stage at full output with 45 mV at the input and the volume at 5. The big one
+        // needs about 4 dB more. This is that figure with the master, which it never had, at 10.
+        drive: 13.0,
         knee: 0.55,
         balance: 1.0,
         sag: 0.18,
         presence_hz: 2800.0,
         presence_db: 5.0,
+        presence_flat: 0.5,
         cut: false,
         load: 0.35,
         lowpass_hz: 13_000.0,
@@ -157,8 +175,8 @@ const US_CLEAN: Spec = Spec {
 const US_LEAD: Spec = Spec {
     before_gain: &[Stage { gain: 0.6, ..INPUT }],
     tone_first: true,
-    bright_hz: 1600.0,
-    bright_db: 6.0,
+    bright_pf: 0.0,
+    load_pf: TUBE_PF,
     after_gain: &[
         Stage {
             gain: 48.0,
@@ -189,6 +207,7 @@ const US_LEAD: Spec = Spec {
         sag: 0.10,
         presence_hz: 2500.0,
         presence_db: 7.0,
+        presence_flat: 0.25,
         cut: false,
         load: 0.35,
         lowpass_hz: 11_000.0,
@@ -203,8 +222,8 @@ const US_HIGH_GAIN: Spec = Spec {
         ..INPUT
     }],
     tone_first: false,
-    bright_hz: 1500.0,
-    bright_db: 8.0,
+    bright_pf: 100.0,
+    load_pf: TUBE_PF,
     after_gain: &[
         Stage {
             gain: 40.0,
@@ -238,6 +257,7 @@ const US_HIGH_GAIN: Spec = Spec {
         sag: 0.24,
         presence_hz: 3000.0,
         presence_db: 8.0,
+        presence_flat: 0.25,
         cut: false,
         load: 0.95,
         lowpass_hz: 10_000.0,
@@ -250,8 +270,9 @@ const BRIT_CHIME: Spec = Spec {
         ..INPUT
     }],
     tone_first: false,
-    bright_hz: 1400.0,
-    bright_db: 8.0,
+    // 120 pF, but across a control of half the usual resistance.
+    bright_pf: 60.0,
+    load_pf: TUBE_PF,
     after_gain: &[Stage {
         gain: 46.0,
         highpass_hz: 40.0,
@@ -267,6 +288,7 @@ const BRIT_CHIME: Spec = Spec {
         sag: 0.26,
         presence_hz: 0.0,
         presence_db: 0.0,
+        presence_flat: 0.25,
         cut: true,
         load: 0.9,
         lowpass_hz: 13_000.0,
@@ -281,8 +303,10 @@ const BRIT_PLEXI: Spec = Spec {
         ..INPUT
     }],
     tone_first: false,
-    bright_hz: 900.0,
-    bright_db: 11.0,
+    // Both channels linked, as most players run them: one has a large capacitor, the other
+    // has none.
+    bright_pf: 100.0,
+    load_pf: TUBE_PF,
     after_gain: &[Stage {
         gain: 50.0,
         highpass_hz: 12.0,
@@ -300,6 +324,7 @@ const BRIT_PLEXI: Spec = Spec {
         sag: 0.22,
         presence_hz: 2200.0,
         presence_db: 9.0,
+        presence_flat: 0.25,
         cut: false,
         load: 0.5,
         lowpass_hz: 11_000.0,
@@ -314,8 +339,8 @@ const BRIT_800: Spec = Spec {
         ..INPUT
     }],
     tone_first: false,
-    bright_hz: 1200.0,
-    bright_db: 9.0,
+    bright_pf: 220.0,
+    load_pf: TUBE_PF,
     after_gain: &[
         Stage {
             gain: 14.0,
@@ -343,6 +368,7 @@ const BRIT_800: Spec = Spec {
         sag: 0.13,
         presence_hz: 2300.0,
         presence_db: 9.0,
+        presence_flat: 0.25,
         cut: false,
         load: 0.45,
         lowpass_hz: 11_000.0,
@@ -355,8 +381,8 @@ const BRIT_LOUD_CLEAN: Spec = Spec {
         ..INPUT
     }],
     tone_first: false,
-    bright_hz: 1600.0,
-    bright_db: 5.0,
+    bright_pf: 47.0,
+    load_pf: TUBE_PF,
     after_gain: &[Stage {
         gain: 22.0,
         lowpass_hz: 15_000.0,
@@ -372,6 +398,7 @@ const BRIT_LOUD_CLEAN: Spec = Spec {
         sag: 0.05,
         presence_hz: 2600.0,
         presence_db: 8.0,
+        presence_flat: 0.25,
         cut: false,
         load: 0.3,
         lowpass_hz: 14_000.0,
@@ -390,8 +417,8 @@ const SOLID_STATE_CLEAN: Spec = Spec {
         ..TUBE
     }],
     tone_first: false,
-    bright_hz: 2500.0,
-    bright_db: 4.0,
+    bright_pf: 0.0,
+    load_pf: 0.0,
     after_gain: &[Stage {
         gain: 9.0,
         highpass_hz: 10.0,
@@ -410,6 +437,7 @@ const SOLID_STATE_CLEAN: Spec = Spec {
         sag: 0.0,
         presence_hz: 3500.0,
         presence_db: 6.0,
+        presence_flat: 0.5,
         cut: false,
         load: 0.1,
         lowpass_hz: 18_000.0,
@@ -540,7 +568,7 @@ impl PowerStage {
         } else {
             Coeffs::high_shelf(
                 self.p.presence_hz,
-                self.p.presence_db * (k - 0.25),
+                self.p.presence_db * (k - self.p.presence_flat),
                 self.rate,
             )
         };
@@ -628,6 +656,21 @@ fn gain_factor(knob: f64, desk: bool) -> f64 {
     } else {
         audio_taper(knob / 10.0)
     }
+}
+
+/// What the gain control does to the treble: the capacitor lets it pass round the upper part of
+/// the pot, the load drains it at the wiper. The level itself is [`gain_factor`].
+fn gain_control(spec: &Spec, knob: f64, rate: f64) -> Coeffs {
+    let lower = audio_taper(knob / 10.0).clamp(0.005, 0.995);
+    let upper = 1.0 - lower;
+    let seconds = |pf: f64| POT_OHM * pf * 1e-12;
+    let zero = upper * seconds(spec.bright_pf);
+    let pole = lower * upper * seconds(spec.bright_pf + spec.load_pf);
+    if pole <= 0.0 {
+        return Coeffs::UNITY;
+    }
+    let pole_hz = (1.0 / (TAU * pole)).min(0.45 * rate);
+    Coeffs::shelf1(1.0, TAU * pole_hz * zero, pole_hz, rate)
 }
 
 /// Square law, so that the middle of the travel is useful on amps that never had this knob.
@@ -750,10 +793,7 @@ impl AmpStage {
                     treble,
                 });
                 amp.power.set_presence(presence);
-                // The bright capacitor bridges the upper half of the pot, so its effect
-                // fades out as the knob goes up.
-                let boost = amp.spec.bright_db * (1.0 - gain / 10.0);
-                amp.bright.c = Coeffs::high_shelf(amp.spec.bright_hz, boost, self.rate);
+                amp.bright.c = gain_control(&amp.spec, gain, self.rate);
             }
             Circuit::Desk(desk) => {
                 self.gain.set(gain_factor(gain, true));

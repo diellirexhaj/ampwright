@@ -44,5 +44,5 @@ sources = [
 [part.chain]
 drive = { model = "green-overdrive", drive = 4.5, tone = 5.5, level = 6.0 }
 amp = { model = "us-clean", gain = 5.5, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.0, master = 6.0 }
-cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
 level_db = 0.0

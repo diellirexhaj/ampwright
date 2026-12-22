@@ -47,7 +47,7 @@ tips = "Pan it away from the main riff."
 gate = { threshold_db = -60.0 }
 wah = { mode = "cocked", freq_hz = 800.0 }
 amp = { model = "brit-800", gain = 6.0, bass = 4.0, middle = 6.5, treble = 5.0, presence = 4.5, master = 6.0 }
-cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 20.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 20.0 }
 eq = [
     { freq_hz = 400.0, gain_db = -2.0, q = 0.9 },
     { freq_hz = 1000.0, gain_db = 2.5, q = 1.0 },

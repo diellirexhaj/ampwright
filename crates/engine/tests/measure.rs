@@ -10,7 +10,7 @@ use ampwright_engine::dsp::spectrum::{amplitude_spectrum, tone_level};
 use ampwright_engine::loudness::makeup_db;
 use ampwright_engine::model::*;
 use ampwright_engine::rig::Rig;
-use ampwright_engine::synth::{Noise, test_guitar};
+use ampwright_engine::synth::{Noise, Phrase, test_guitar};
 use std::f64::consts::TAU;
 
 fn sine(freq: f64, amp: f64, rate: f64, len: usize) -> Vec<f32> {
@@ -388,7 +388,7 @@ fn switching_presets_does_not_click() {
     other.amp.model = AmpModel::UsTweed;
     other.reverb.on = true;
     // Matched in level like real presets, which also keeps the limiter out of the picture.
-    other.makeup_db = makeup_db(&other);
+    other.makeup_db = makeup_db(&other, Phrase::Riff);
     let input = sine(196.0, 0.3, rate, 96_000);
     // Second difference: small for a smooth wave, large for a jump. An amp that was at rest
     // answers the first notes harder than a warm one, so that attack is part of the yardstick.
@@ -403,7 +403,7 @@ fn switching_presets_does_not_click() {
             .fold(0f32, f32::max)
     };
     let mut a = ChainSettings::default();
-    a.makeup_db = makeup_db(&a);
+    a.makeup_db = makeup_db(&a, Phrase::Riff);
     let limit = own(&a).max(own(&other));
 
     let mut rig = Rig::new(Box::new(Chain::new(&a, rate, None)), 1.0, rate);
