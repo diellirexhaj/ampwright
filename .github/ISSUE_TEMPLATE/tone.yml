@@ -1,0 +1,35 @@
+name: Send a tone
+description: A tone you made, or a better one for a song that is in the library
+title: "Tone: "
+labels: [tone]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Save your tone in the app and export it as a file. Open the file with a text editor and paste its content here.
+        If you know Git, a pull request is even better: see [Making and sharing tones](https://github.com/diellirexhaj/ampwright/blob/main/docs/TONES.md).
+  - type: input
+    id: song
+    attributes:
+      label: Song and guitar part
+      placeholder: Artist, song, which guitar
+  - type: textarea
+    id: file
+    attributes:
+      label: Tone file
+      description: The whole content of the .toml file
+      render: toml
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How did you make it?
+      description: Your guitar and pickup, and links if you know what gear was used on the record
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Licence
+      options:
+        - label: I made this tone myself, and anyone may use it for anything (CC0)
+          required: true
