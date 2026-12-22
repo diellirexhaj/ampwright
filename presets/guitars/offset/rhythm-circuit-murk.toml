@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Rhythm circuit"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "The dark circuit of the neck pickup, for bass-like lines and soft chords."
+guitars = ["offset"]
+genres = ["jazz-fusion", "indie"]
+
+[[part]]
+id = "main"
+name = "Dark lines"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 8, with the upper switch on the dark circuit, or the tone knob at 2."
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 4.0, bass = 3.0, middle = 7.0, treble = 4.0, presence = 3.0, master = 5.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 130.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 700.0, gain_db = 2.0, q = 0.7 },
+]
+mod = { kind = "tremolo", rate_hz = 3.0, depth = 3.0, mix = 0.5 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.12 }
+level_db = 0.0

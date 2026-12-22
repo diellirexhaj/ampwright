@@ -1,0 +1,27 @@
+schema = 1
+
+[tone]
+name = "Evening slide"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Smooth overdrive for slide, with sustain but without scratching."
+guitars = ["sg"]
+genres = ["blues", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Slide lead"
+role = "lead"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 9, tone at 6. An open tuning suits it; mute behind the slide."
+
+[part.chain]
+gate = { threshold_db = -62.0 }
+comp = { sustain = 4.0, level_db = 0.0 }
+drive = { model = "transparent-overdrive", drive = 4.5, tone = 4.5, level = 6.0 }
+amp = { model = "us-tweed", gain = 5.0, bass = 3.0, middle = 6.0, treble = 5.0, presence = 4.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 140.0, feedback = 0.12, mix = 0.12 }
+reverb = { kind = "spring", decay_s = 2.0, mix = 0.14 }
+level_db = 0.0

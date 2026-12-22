@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Thumb picking with slapback"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Clean and springy, for bass notes and melody at the same time."
+guitars = ["hollow"]
+genres = ["country", "rock-n-roll"]
+
+[[part]]
+id = "main"
+name = "Finger picking"
+role = "clean"
+target_pickup = "filtertron-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 7, tone at 8. Mute the bass strings with the side of the hand."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 0.0 }
+amp = { model = "us-tweed", gain = 2.3, bass = 3.5, middle = 5.0, treble = 6.0, presence = 5.0, master = 4.5 }
+cab = { model = "4x10-tweed", mic = "condenser", distance_cm = 12.0 }
+delay = { kind = "tape", time_ms = 130.0, feedback = 0.08, mix = 0.3 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0

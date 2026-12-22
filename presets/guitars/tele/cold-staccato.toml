@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Cold staccato"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Thin, dry and nervous, with a flanger that never quite stands still."
+guitars = ["tele"]
+genres = ["punk", "alternative"]
+
+[[part]]
+id = "main"
+name = "Staccato rhythm"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Short upstrokes on the top strings."
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 4.5, bass = 3.0, middle = 4.5, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 8.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = -3.0, q = 0.7 },
+    { freq_hz = 6500.0, gain_db = -3.0, q = 0.7 },
+]
+mod = { kind = "flanger", rate_hz = 0.35, depth = 5.0, mix = 0.4 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0

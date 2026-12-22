@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Clean on the single coils"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A polished clean for pop songs, on neck and middle pickup."
+guitars = ["hss"]
+genres = ["pop"]
+
+[[part]]
+id = "main"
+name = "Clean rhythm"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+tips = "Neck and middle pickup together, volume and tone at 10. The humbucker is for the chorus."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 0.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 3.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 5000.0, gain_db = 0.8, q = 0.8 },
+]
+mod = { kind = "chorus", rate_hz = 0.9, depth = 3.0, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0

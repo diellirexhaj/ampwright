@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Nylon-like clean"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Soft and round, as close as steel strings get to a classical guitar."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Classical picking"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 7, tone at 2. Pluck with the fingertips over the end of the neck."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 0.0 }
+amp = { model = "direct", gain = 2.0, bass = 4.0, middle = 6.0, treble = 3.5, presence = 3.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "ribbon", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 2200.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 6000.0, gain_db = -3.0, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 1.6, mix = 0.22 }
+level_db = 0.0

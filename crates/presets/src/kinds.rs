@@ -426,4 +426,23 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn every_kind_of_guitar_has_tones_of_its_own() {
+        for kind in GuitarKind::ALL {
+            let folder = format!("guitars/{}/", kind.id());
+            let own = builtin().iter().filter(|p| p.key.starts_with(&folder));
+            let own: Vec<_> = own.collect();
+            assert!((5..=8).contains(&own.len()), "{folder}: {}", own.len());
+            let sounds: std::collections::BTreeSet<Sound> =
+                own.iter().flat_map(|p| p.parts[0].sounds()).collect();
+            assert!(sounds.len() > 2, "{folder}: only {sounds:?}");
+            for preset in own {
+                assert_eq!(preset.guitars, [*kind], "{}", preset.key);
+                assert!(!preset.genres.is_empty(), "{}", preset.key);
+                let fit = Fit::kind(*kind);
+                assert!(fit.suits(preset, &preset.parts[0]), "{}", preset.key);
+            }
+        }
+    }
 }

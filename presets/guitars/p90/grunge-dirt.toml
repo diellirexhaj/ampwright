@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Loose grunge dirt"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A distortion pedal into a clean American amp, wide and careless."
+guitars = ["p90"]
+genres = ["grunge", "alternative"]
+
+[[part]]
+id = "main"
+name = "Dirty rhythm"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 7. Switch the pedal off for the verse."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 5.5, tone = 5.0, level = 6.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 5.5, middle = 4.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 5.0 }
+level_db = 0.0

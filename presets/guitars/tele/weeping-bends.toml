@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Weeping bends"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Slow clean bends in the manner of a pedal steel."
+guitars = ["tele"]
+genres = ["country", "folk"]
+
+[[part]]
+id = "main"
+name = "Steel-like lead"
+role = "lead"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+tips = "Both pickups, tone at 6. Fade every bend in with the little finger on the volume knob."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.0, middle = 5.5, treble = 5.0, presence = 4.5, master = 5.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 14.0 }
+delay = { kind = "analog", time_ms = 390.0, feedback = 0.35, mix = 0.26 }
+reverb = { kind = "hall", decay_s = 3.2, mix = 0.24 }
+level_db = 0.0

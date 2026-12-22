@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Splitting octave solo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A fuzz that adds the upper octave, wildest above the twelfth fret."
+guitars = ["p90"]
+genres = ["psychedelic", "blues"]
+
+[[part]]
+id = "main"
+name = "Octave lead"
+role = "lead"
+target_pickup = "p90-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 10, tone at 3. The octave is clearest on single notes high up."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "octave-fuzz", drive = 6.0, tone = 4.5, level = 6.0 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 4.5, middle = 6.5, treble = 5.5, presence = 4.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 0.0

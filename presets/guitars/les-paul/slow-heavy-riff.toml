@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Slow heavy riff"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Dark and heavy, for riffs that take their time."
+guitars = ["les-paul"]
+genres = ["heavy-metal", "hard-rock"]
+
+[[part]]
+id = "main"
+name = "Heavy riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 6. Tune down a step if you like; the lows stay firm."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "treble-boost", drive = 4.5, tone = 2.0, level = 6.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 7.5, middle = 6.0, treble = 3.5, presence = 2.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 130.0, gain_db = 4.5, q = 0.9 },
+    { freq_hz = 1300.0, gain_db = -5.0, q = 0.6 },
+]
+level_db = 0.0

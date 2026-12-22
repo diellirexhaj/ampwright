@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Torn and noisy"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Harsh distortion with a hole in the middle, for chords that should not be pretty."
+guitars = ["offset"]
+genres = ["alternative", "grunge"]
+
+[[part]]
+id = "main"
+name = "Noisy rhythm"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Play behind the bridge if your guitar allows it."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 7.0, tone = 5.0, level = 6.0 }
+amp = { model = "brit-loud-clean", gain = 5.0, bass = 6.0, middle = 3.0, treble = 5.5, presence = 4.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 650.0, gain_db = -6.5, q = 0.6 },
+    { freq_hz = 2600.0, gain_db = 3.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0

@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Lean seventies crunch"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Tight, dry crunch that leaves room for a second guitar."
+guitars = ["mini-humbucker"]
+genres = ["classic-rock", "hard-rock"]
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "humbucker-mini-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 9, tone at 8."
+
+[part.chain]
+gate = { threshold_db = -62.0 }
+amp = { model = "brit-plexi", gain = 5.5, bass = 3.0, middle = 6.5, treble = 5.5, presence = 4.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -4.5, q = 0.8 },
+    { freq_hz = 1200.0, gain_db = 2.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.4, mix = 0.06 }
+level_db = 0.0

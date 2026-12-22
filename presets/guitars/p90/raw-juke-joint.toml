@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Raw juke joint"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A small amp turned up too far, on both pickups."
+guitars = ["p90"]
+genres = ["blues", "rock-n-roll"]
+
+[[part]]
+id = "main"
+name = "Rhythm and lead"
+role = "riff"
+target_pickup = "p90-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 7 for rhythm and 10 for the solo, tone at 7."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+amp = { model = "us-tweed", gain = 6.5, bass = 2.5, middle = 5.5, treble = 6.0, presence = 6.0, master = 8.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 130.0, gain_db = -3.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.15 }
+level_db = 0.0

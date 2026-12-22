@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Chords for an organ"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Clean chords an octave deeper through a rotary speaker, for slow harmonies."
+genres = ["neoclassical", "prog"]
+
+[[part]]
+id = "main"
+name = "Organ chords"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 7, tone at 4. Two or three notes at a time, held long."
+
+[part.chain]
+pitch = { semitones = -12.0, mix = 0.4 }
+comp = { sustain = 7.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 4.5, bass = 3.5, middle = 6.0, treble = 5.5, presence = 4.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "ribbon", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 900.0, gain_db = 2.0, q = 0.7 },
+]
+mod = { kind = "rotary", rate_hz = 5.8, depth = 6.0, mix = 0.8 }
+reverb = { kind = "hall", decay_s = 4.0, mix = 0.3 }
+level_db = 0.0

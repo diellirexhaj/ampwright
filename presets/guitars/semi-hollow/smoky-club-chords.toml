@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Smoky club chords"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A small amp in a small room, for soft chords and walking bass lines."
+guitars = ["semi-hollow"]
+genres = ["jazz-fusion", "blues"]
+
+[[part]]
+id = "main"
+name = "Chords"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 6, tone at 4. Mute the open strings, a hollow body answers quickly."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 2.0, bass = 2.0, middle = 5.0, treble = 5.0, presence = 4.0, master = 4.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 18.0 }
+eq = [{ freq_hz = 130.0, gain_db = -3.5, q = 0.7 }]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.2 }
+level_db = 0.0

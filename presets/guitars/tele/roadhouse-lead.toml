@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Roadhouse lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A biting overdrive with twang left in it."
+guitars = ["tele"]
+genres = ["blues", "country"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 5 to 7."
+
+[part.chain]
+gate = { threshold_db = -62.0 }
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 3.5, level = 6.5 }
+amp = { model = "us-tweed", gain = 5.0, bass = 4.5, middle = 6.5, treble = 4.0, presence = 3.0, master = 6.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 9.0 }
+eq = [
+    { freq_hz = 1200.0, gain_db = 2.5, q = 0.7 },
+    { freq_hz = 5500.0, gain_db = -4.0, q = 0.7 },
+]
+delay = { kind = "tape", time_ms = 240.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "spring", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0

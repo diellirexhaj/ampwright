@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Violin with sustainer"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Bright notes that keep singing and slowly turn into their overtone."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Violin line"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume swells, tone at 7. Play above the twelfth fret, one note at a time."
+
+[part.chain]
+sustain = { mode = "mix", amount = 7.0 }
+gate = { threshold_db = -58.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 6.0, level = 6.0 }
+amp = { model = "us-lead", gain = 4.5, bass = 2.0, middle = 7.0, treble = 5.5, presence = 5.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 350.0, gain_db = -3.0, q = 0.7 },
+    { freq_hz = 2600.0, gain_db = 3.0, q = 0.7 },
+]
+mod = { kind = "vibrato", rate_hz = 5.6, depth = 1.5, mix = 0.5 }
+reverb = { kind = "hall", decay_s = 3.4, mix = 0.28 }
+level_db = 0.0

@@ -253,4 +253,52 @@ mod tests {
         assert_eq!(first("nothing like this exists"), "");
         assert_eq!(find(builtin(), " ").len(), builtin().len());
     }
+
+    #[test]
+    fn a_list_is_narrowed_down_by_what_is_chosen() {
+        let index = Index::new(builtin());
+        assert!(index.is_for(builtin()));
+        assert!(!index.is_for(&builtin()[1..]));
+
+        let strat = Filter {
+            guitar: Some(Fit::kind(GuitarKind::Strat)),
+            ..Filter::default()
+        };
+        let hits = index.find("", &strat);
+        let own = |hit: &Hit| hit.preset.guitars.contains(&GuitarKind::Strat);
+        let first = hits.iter().take_while(|h| own(h)).count();
+        assert!(first >= 8, "{first}");
+        assert!(!hits[first..].iter().any(own), "they come first");
+        let other = |hit: &Hit| !hit.preset.guitars.is_empty() && !own(hit);
+        assert!(!hits.iter().any(other), "nothing made for other guitars");
+
+        // The sound and the guitar have to fit the same part.
+        let clean_strat = Filter {
+            sound: Some(Sound::Clean),
+            ..strat
+        };
+        for hit in index.find("", &clean_strat) {
+            for part in &hit.parts {
+                let part = &hit.preset.parts[*part];
+                assert!(part.sounds().contains(&Sound::Clean));
+                assert!(Fit::kind(GuitarKind::Strat).suits(&hit.preset, part));
+            }
+        }
+        let thrash = Filter {
+            artist: Some("Metallica".into()),
+            genre: Some(Genre::ThrashMetal),
+            ..Filter::default()
+        };
+        assert!(!index.find("", &thrash).is_empty());
+        let surf = Filter {
+            genre: Some(Genre::Surf),
+            ..thrash
+        };
+        assert!(index.find("", &surf).is_empty());
+
+        // The words for all of this can be typed as well.
+        let words = find(builtin(), "les paul lead");
+        assert!(words.iter().any(|p| p.key.starts_with("guitars/les-paul/")));
+        assert!(find(builtin(), "neoclassical").len() >= 16);
+    }
 }

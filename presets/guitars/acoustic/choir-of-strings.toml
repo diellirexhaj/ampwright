@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Strings from far away"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A slow, washed-out acoustic for introductions and film-like scenes."
+guitars = ["acoustic"]
+genres = ["folk", "prog"]
+
+[[part]]
+id = "main"
+name = "Texture"
+role = "texture"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+tips = "Pickup under the saddle, volume at 10, tone at 3. One chord per bar is enough."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 0.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 5.5, treble = 4.0, presence = 3.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "ribbon", distance_cm = 50.0 }
+mod = { kind = "chorus", rate_hz = 0.3, depth = 5.0, mix = 0.4 }
+delay = { kind = "tape", time_ms = 560.0, feedback = 0.45, mix = 0.32 }
+reverb = { kind = "hall", decay_s = 6.5, mix = 0.45 }
+level_db = 0.0

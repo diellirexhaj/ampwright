@@ -1,0 +1,31 @@
+schema = 1
+
+[tone]
+name = "Modern rock wall"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Thick high-gain chords that stay readable, doubled by a very short delay."
+guitars = ["prs"]
+genres = ["modern-metal", "alternative"]
+
+[[part]]
+id = "main"
+name = "Heavy rhythm"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Record it twice, left and right."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 1.0, tone = 4.5, level = 6.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 5.0, middle = 6.5, treble = 5.5, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 110.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 500.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 3000.0, gain_db = 3.0, q = 0.7 },
+]
+delay = { kind = "digital", time_ms = 22.0, feedback = 0.0, mix = 0.3 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.1 }
+level_db = 0.0

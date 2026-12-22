@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Tapping on the wood"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Deep and tight, so that hits on the body sound like a drum."
+guitars = ["acoustic"]
+genres = ["pop", "folk"]
+
+[[part]]
+id = "main"
+name = "Percussive playing"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+tips = "Pickup under the saddle, volume at 7, bass full, tone in the middle. Hit the top near the bridge for the low sound."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 0.0 }
+amp = { model = "direct", gain = 3.0, bass = 7.0, middle = 3.0, treble = 6.0, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "dynamic-center", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 3.5, q = 1.0 },
+    { freq_hz = 380.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 5500.0, gain_db = 2.0, q = 0.8 },
+]
+delay = { kind = "digital", time_ms = 250.0, feedback = 0.15, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.14 }
+level_db = 0.0
