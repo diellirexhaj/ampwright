@@ -14,6 +14,8 @@ const LOWEST_NOTE: usize = 35;
 const HIGHEST_NOTE: usize = 88;
 const HARMONICS: usize = 8;
 const MOST_AT_ONCE: usize = 5;
+/// A note whose fundamental falls below this part when something new is picked was stopped.
+const STOPPED: f32 = 0.6;
 
 struct Listener {
     /// Amplitude of every bin in every frame.
@@ -42,6 +44,17 @@ pub fn listen(sound: &[f32]) -> Vec<Note> {
             }
             let end = listener.end(note, from, strength);
             notes.push((note, *start, end, strength));
+        }
+        // A hand that picks something new mostly stops what was ringing.
+        for n in notes.iter_mut().filter(|n| n.1 < *start && n.2 > *start) {
+            let root = |frame: usize| {
+                let frame = &listener.frames[frame.min(frames - 1)];
+                Listener::peak(frame, midi_hz(n.0 as f64))
+            };
+            let (before, after) = (root(start.saturating_sub(4)), root(start + 5));
+            if after < STOPPED * before {
+                n.2 = *start;
+            }
         }
     }
     let loudest = notes.iter().fold(1e-9f32, |m, n| m.max(n.3));
@@ -195,5 +208,43 @@ impl Listener {
         (from..self.frames.len())
             .find(|i| self.strength(note, *i) < 0.07 * strength)
             .unwrap_or(self.frames.len())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ampwright_engine::model::Pickup;
+    use ampwright_engine::synth::play;
+
+    #[test]
+    fn a_riff_is_written_down() {
+        let wanted: Vec<(f64, f64)> = [40.0, 47.0, 43.0, 52.0, 45.0, 57.0, 40.0, 50.0]
+            .into_iter()
+            .enumerate()
+            .map(|(i, midi)| (0.2 + 0.5 * i as f64, midi))
+            .collect();
+        let riff: Vec<Note> = wanted
+            .iter()
+            .map(|(at, midi)| Note::new(*at, midi_hz(*midi), 0.45))
+            .collect();
+        let heard = listen(&play(&riff, Pickup::default(), 4.5, RATE));
+        for (at, midi) in wanted {
+            let same = |n: &&Note| {
+                let up = 12.0 * (n.hz / midi_hz(midi)).log2();
+                (n.at_seconds - at).abs() < 0.08 && up.abs() < 0.5
+            };
+            let note = heard.iter().find(same);
+            let note = note.unwrap_or_else(|| panic!("{midi} at {at} is not in {heard:?}"));
+            assert!((0.25..0.75).contains(&note.seconds), "{note:?}");
+        }
+    }
+
+    #[test]
+    fn silence_has_no_notes_that_sound() {
+        for silence in [vec![], vec![0.0; 100], vec![0.0; 48_000]] {
+            let sound = play(&listen(&silence), Pickup::default(), 1.0, RATE);
+            assert!(sound.iter().all(|x| x.is_finite()));
+        }
     }
 }
