@@ -438,7 +438,7 @@ impl Chain {
             sustain.process(mono);
         }
         // The gate decides on the clean guitar and mutes behind the amp. The oversampler's
-        // delay gives it a head start, so a pick attack finds it open.
+        // delay gives it the head start that it needs to open for a pick attack.
         let mut gate_gains = [1f64; CONTROL_BLOCK];
         if let Some(gate) = &mut self.gate {
             gate.track(mono, &mut gate_gains);

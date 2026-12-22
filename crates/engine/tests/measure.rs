@@ -365,14 +365,28 @@ fn reported_latency_is_the_real_delay() {
         s.amp.on = false;
         s.cab.on = false;
         s.pickup.on = false;
-        let mut input = vec![0.0; 1000];
-        input[100] = 1.0;
+        // A hump of one millisecond, because the filters of the oversampler hold the highest
+        // treble back a little and a single sample is mostly that.
+        let width = rate * 0.001;
+        let input: Vec<f32> = (0..2000)
+            .map(|n| (n as f64 - 500.0) / width)
+            .map(|t| {
+                if t.abs() < 0.5 {
+                    0.5 + 0.5 * (TAU * t).cos()
+                } else {
+                    0.0
+                }
+            })
+            .map(|x| x as f32)
+            .collect();
         let chain = Chain::new(&s, rate, None);
         let (l, _) = run(&s, rate, &input, 64);
         let peak = (0..l.len())
             .max_by(|a, b| l[*a].abs().total_cmp(&l[*b].abs()))
             .unwrap();
-        assert_eq!(peak - 100, chain.latency(), "{rate} Hz");
+        assert_eq!(peak - 500, chain.latency(), "{rate} Hz");
+        // Every millisecond counts for the player.
+        assert!((chain.latency() as f64) < 0.00013 * rate, "{rate} Hz");
         println!(
             "{rate:>7} Hz: {} samples, {:.2} ms",
             chain.latency(),

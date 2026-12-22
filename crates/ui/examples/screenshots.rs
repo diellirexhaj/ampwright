@@ -185,7 +185,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     c.host.audio.running = true;
     c.host.audio.delay = Some(Delay {
         input: 3.0,
-        amp: 0.8,
+        amp: 0.1,
         output: 1.7,
     });
     c.host.audio.status =
