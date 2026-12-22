@@ -31,6 +31,8 @@ pub struct Object {
     /// x, y, width and height without the shadow, in close-up pixels.
     pub body: [f32; 4],
     pub floor_y: f32,
+    /// The glass of the tuner: x, y, width and height.
+    pub screen: Option<[f32; 4]>,
     #[serde(default, rename = "control")]
     pub controls: Vec<Spot>,
 }

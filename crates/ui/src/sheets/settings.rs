@@ -2,7 +2,7 @@ use super::field;
 use crate::theme::{self, INK, SHEET_QUIET};
 use crate::widgets::{heading, link, note, option, primary, rule};
 use crate::{AudioView, Host, Snapshot, Window};
-use ampwright_session::{Action, AudioPrefs, Binding, Control};
+use ampwright_session::{Action, Binding, Control};
 use egui::{RichText, Ui, vec2};
 
 #[derive(Default)]
@@ -21,6 +21,15 @@ const ACTIONS: [Action; 7] = [
     Action::Control(Control::DelayMix),
 ];
 
+const KEYS: &[(&str, &str)] = &[
+    ("Space or Page Down", "next part"),
+    ("Page Up", "previous part"),
+    ("1 to 9", "that part of the song"),
+    ("T", "tuner"),
+    ("B", "bypass"),
+    ("Escape", "back"),
+];
+
 impl Window {
     pub(super) fn settings(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
         if let Some(audio) = host.audio() {
@@ -29,6 +38,20 @@ impl Window {
             rule(ui);
         }
         self.foot_switches(ui, shot, host);
+        rule(ui);
+
+        heading(ui, "Keys");
+        for (key, what) in KEYS {
+            // A DAW starts and stops its playback with the space bar.
+            let key = match *key {
+                "Space or Page Down" if host.is_plugin() => "Page Down",
+                key => key,
+            };
+            ui.horizontal(|ui| {
+                cell(ui, 180.0, RichText::new(key).color(INK));
+                ui.label(*what);
+            });
+        }
         rule(ui);
 
         heading(ui, "Window");
@@ -141,6 +164,12 @@ impl Window {
                 }
             }
         });
+        if cfg!(windows) {
+            note(
+                ui,
+                "Windows passes sound on in steps of about 10 ms to programs that share a device, so a small buffer changes little here. The plugin with an ASIO driver in a DAW reacts faster.",
+            );
+        }
         pick(ui, "MIDI input", &mut prefs.midi, audio.midi_inputs.iter());
         if prefs != before {
             self.session.save_prefs(|p| p.audio = prefs.clone());
@@ -238,7 +267,6 @@ impl Window {
                 });
             });
         }
-        let _ = AudioPrefs::default;
     }
 }
 

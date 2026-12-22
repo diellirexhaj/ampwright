@@ -189,6 +189,7 @@ impl Window {
         let window = ui.max_rect();
         let stage =
             Rect::from_center_size(pos2(window.center().x, window.top() + STAGE.y / 2.0), STAGE);
+        self.tend_tuner(ui, &shot);
         if let Some(step) = self.start {
             self.start_page(ui, stage, &shot, host, step);
             return;
@@ -228,6 +229,13 @@ impl Window {
         if nothing_focused && !host.is_plugin() && pressed(Key::Space) {
             self.session.next();
         }
+        if ctx.input(|i| i.modifiers.is_none()) {
+            for (step, key) in NUMBERS.into_iter().enumerate() {
+                if pressed(key) {
+                    self.session.go_to(step);
+                }
+            }
+        }
         if pressed(Key::T) {
             self.toggle_sheet(Sheet::Tuner);
         }
@@ -247,6 +255,26 @@ impl Window {
         host.edited();
     }
 }
+
+impl Drop for Window {
+    /// A closed window must not leave the amp silent.
+    fn drop(&mut self) {
+        self.close_tuner();
+        self.stop_measuring();
+    }
+}
+
+const NUMBERS: [Key; 9] = [
+    Key::Num1,
+    Key::Num2,
+    Key::Num3,
+    Key::Num4,
+    Key::Num5,
+    Key::Num6,
+    Key::Num7,
+    Key::Num8,
+    Key::Num9,
+];
 
 /// Scales everything so that the stage fills the window in one direction.
 fn fit(ctx: &Context) {

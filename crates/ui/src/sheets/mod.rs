@@ -7,6 +7,7 @@ mod order;
 mod settings;
 mod test;
 mod tone;
+mod tuner;
 
 pub use test::is_tested;
 
@@ -74,6 +75,7 @@ pub struct Forms {
     input: input::Form,
     settings: settings::Form,
     test: test::Form,
+    tuner: tuner::Form,
     /// The amp is silent because something listens to the guitar.
     muted_by_us: bool,
     dialog: Option<Receiver<(Purpose, Option<PathBuf>)>>,
@@ -91,6 +93,7 @@ impl Forms {
             input: input::Form::new(session),
             settings: settings::Form::default(),
             test: test::Form::default(),
+            tuner: tuner::Form::default(),
             muted_by_us: false,
             dialog: None,
             message: String::new(),
@@ -117,6 +120,9 @@ impl Window {
         if let Some(sheet) = self.sheet {
             if self.forms.shown != Some(sheet) {
                 self.forms.message.clear();
+                if let Some(old) = self.forms.shown {
+                    self.close_input(old);
+                }
             }
             self.forms.shown = Some(sheet);
         }
@@ -204,12 +210,6 @@ impl Window {
     fn close_input(&mut self, sheet: Sheet) {
         if matches!(sheet, Sheet::Input | Sheet::Guitar) {
             self.stop_measuring();
-        }
-    }
-
-    fn tuner(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
-        if !shot.meters.running {
-            self.no_audio(ui, host);
         }
     }
 

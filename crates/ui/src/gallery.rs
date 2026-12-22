@@ -15,6 +15,10 @@ const SCALE: f32 = 2.0;
 /// Size in the room in relation to the close-up.
 const ROOM: f32 = 0.42;
 
+fn from_corner([x, y, w, h]: [f32; 4]) -> Rect {
+    Rect::from_min_size(pos2(x, y), vec2(w, h))
+}
+
 /// What an object looks like and where its controls sit.
 pub struct Layout {
     /// Names of the two pictures, or `None` for a plain panel.
@@ -26,6 +30,7 @@ pub struct Layout {
     pub spots: Vec<Spot>,
     scale: f32,
     room_has_knobs: bool,
+    screen: Option<Rect>,
 }
 
 /// An object at its place on the screen.
@@ -64,8 +69,26 @@ impl Layout {
         }
     }
 
+    /// The tuner is no part of the signal path, but looks as if it was.
+    pub fn tuner(assets: &Assets) -> Self {
+        let mut tuner = Self::of(assets, "tuner/tuner", Object::Gate);
+        if tuner.is_plain() {
+            tuner = Self::plain(Object::Gate);
+            tuner.spots.retain(|s| s.kind == Kind::Power);
+            let body = tuner.body;
+            tuner.screen = Some(Rect::from_min_size(
+                body.min + vec2(20.0, 40.0),
+                vec2(body.width() - 40.0, 230.0),
+            ));
+        }
+        tuner
+    }
+
+    pub fn screen(&self, placed: &Placed) -> Option<Rect> {
+        self.screen.map(|s| placed.rect(s))
+    }
+
     fn from_picture(p: &Picture, scale: f32, room_has_knobs: bool) -> Self {
-        let [x, y, w, h] = p.body;
         let spots = p
             .controls
             .iter()
@@ -81,11 +104,12 @@ impl Layout {
             pictures: Some([p.closeup.clone(), p.room.clone()]),
             size: p.size.into(),
             room_size: p.room_size.into(),
-            body: Rect::from_min_size(pos2(x, y), vec2(w, h)),
+            body: from_corner(p.body),
             floor_y: p.floor_y,
             spots,
             scale,
             room_has_knobs,
+            screen: p.screen.map(from_corner),
         }
     }
 
@@ -143,6 +167,7 @@ impl Layout {
             spots,
             scale: SCALE,
             room_has_knobs: false,
+            screen: None,
         }
     }
 

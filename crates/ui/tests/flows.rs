@@ -289,6 +289,7 @@ fn parts_are_switched_with_the_mouse_and_with_keys() {
         (egui::Key::PageDown, 1),
         (egui::Key::Space, 2),
         (egui::Key::PageUp, 1),
+        (egui::Key::Num5, 4),
     ] {
         let event = |pressed| Event::Key {
             key,
@@ -301,4 +302,25 @@ fn parts_are_switched_with_the_mouse_and_with_keys() {
         p.frame(vec![event(false)]);
         assert_eq!(step(&p), expected, "{key:?}");
     }
+}
+
+#[test]
+fn the_tuner_silences_the_amp_only_while_it_is_open() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    let muted = |p: &Player| p.session.read(|s| s.muted);
+    p.press("Tuner");
+    assert!(muted(&p));
+    p.press("Silence the amp while tuning");
+    assert!(!muted(&p));
+    p.press("Silence the amp while tuning");
+    assert!(muted(&p));
+    p.press("Close this page");
+    assert!(!muted(&p));
+
+    // Not even a closed window leaves it silent.
+    p.press("Tuner");
+    assert!(muted(&p));
+    p.window = Window::new(&p.screen.ctx, p.session.clone());
+    assert!(!muted(&p));
 }

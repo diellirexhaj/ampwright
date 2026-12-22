@@ -42,6 +42,13 @@ const RIGHT: &[Object] = &[
 
 impl Window {
     pub(crate) fn view(&mut self, ui: &mut Ui, stage: Rect, shot: &Snapshot, host: &mut dyn Host) {
+        if self.sheet == Some(Sheet::Tuner) {
+            self.tuner_display(ui, stage, shot);
+            self.top(ui, stage, shot, host);
+            self.parts(ui, stage, shot);
+            self.levels(ui, stage, shot, host);
+            return;
+        }
         let near = ui
             .ctx()
             .animate_bool_with_time(Id::unique("close-up"), self.close, 0.22);
