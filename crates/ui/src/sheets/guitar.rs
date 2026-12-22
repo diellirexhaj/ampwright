@@ -1,12 +1,36 @@
 use super::{Purpose, field};
+use crate::objects::{Control, Unit};
 use crate::theme::{self, SHEET_QUIET};
 use crate::view::made_for;
-use crate::widgets::{heading, link, note, option, primary, rule, toggle};
+use crate::widgets::{heading, link, note, option, primary, rule, slider, toggle};
 use crate::{Host, Snapshot, Window};
+use ampwright_engine::model::SustainMode;
 use ampwright_engine::tuning::Tuning;
 use ampwright_presets::slug;
-use ampwright_session::{Guitar, Layout, Voice};
+use ampwright_session::{Control as Volume, Guitar, Layout, Voice};
 use egui::{RichText, Ui};
+
+const AMOUNT: Control = Control {
+    id: "amount",
+    label: "Amount",
+    min: 0.0,
+    max: 10.0,
+    log: false,
+    unit: Unit::Plain,
+    get: |s| s.sustain.amount,
+    set: |s, value| s.sustain.amount = value,
+};
+
+const VOLUME: Control = Control {
+    id: "guitar_volume",
+    label: "Guitar volume",
+    min: 0.0,
+    max: 10.0,
+    log: false,
+    unit: Unit::Plain,
+    get: |_| 10.0,
+    set: |_, _| {},
+};
 
 #[derive(Default)]
 pub struct Form {
@@ -29,14 +53,29 @@ impl Window {
                 "Tell the amp which guitar you play. Every tone was made for a certain pickup; knowing yours, the amp corrects the difference as far as that is possible.",
             );
         }
-        if !self.choose_guitar(ui, host) {
+        self.choose_guitar(ui, host);
+        if self.forms.guitar.adding {
             return;
         }
         let guitar = self.session.read(|s| s.active_guitar().cloned());
-        let Some(guitar) = guitar else {
-            return;
-        };
-        let guitar = &guitar;
+        if let Some(guitar) = &guitar {
+            self.pickup_choice(ui, shot, host, guitar);
+        }
+        self.sustainer(ui, shot, host);
+        self.guitar_volume(ui, shot, host);
+        if let Some(guitar) = &guitar {
+            self.guitar_test(ui, shot);
+            self.guitar_details(ui, guitar);
+        }
+    }
+
+    fn pickup_choice(
+        &mut self,
+        ui: &mut Ui,
+        shot: &Snapshot,
+        host: &mut dyn Host,
+        guitar: &Guitar,
+    ) {
         rule(ui);
         heading(ui, "Pickup for this part");
         let index = shot.performance.current_index();
@@ -65,8 +104,77 @@ impl Window {
             ui,
             "Set the selector on your guitar to the marked position. Matching corrects level and tone; it cannot make a single coil out of a humbucker.",
         );
-        self.guitar_test(ui, shot);
-        self.guitar_details(ui, guitar);
+    }
+
+    fn sustainer(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
+        rule(ui);
+        heading(ui, "Sustainer");
+        let mut on = shot.sustains;
+        if toggle(ui, "Hold single notes", &mut on) {
+            self.session.switch_sustain();
+        }
+        note(
+            ui,
+            "Keeps a note ringing for as long as your finger stays on the string, like a pickup that drives the strings. One note at a time; let chords ring without it.",
+        );
+        let sustain = shot.performance.current().part.chain.sustain;
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 18.0;
+            for mode in SustainMode::ALL {
+                if option(ui, mode.label(), sustain.mode == *mode).clicked() {
+                    self.edit(shot, host, |s| s.sustain.mode = *mode);
+                }
+            }
+        });
+        note(
+            ui,
+            match sustain.mode {
+                SustainMode::Natural => "The note itself keeps ringing.",
+                SustainMode::Mix => "The note stays, and a harmonic joins in.",
+                SustainMode::Harmonic => "The note slowly turns into one of its harmonics.",
+            },
+        );
+        let width = ui.available_width();
+        let turned = slider(
+            ui,
+            &AMOUNT,
+            AMOUNT.label,
+            "Sustainer amount",
+            sustain.amount,
+            width,
+        );
+        self.turn(shot, host, &AMOUNT, turned);
+    }
+
+    fn guitar_volume(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
+        rule(ui);
+        heading(ui, "Volume knob");
+        note(
+            ui,
+            "Turns the guitar down in front of all pedals, for a foot pedal or for automation. 10 changes nothing.",
+        );
+        let value = shot.adjust.get(Volume::GuitarVolume);
+        let width = ui.available_width();
+        let turned = slider(ui, &VOLUME, VOLUME.label, VOLUME.label, value, width);
+        let new = if turned.reset {
+            Some(VOLUME.max)
+        } else {
+            turned.value
+        };
+        if let Some(value) = new {
+            host.set_control(Volume::GuitarVolume, value);
+        }
+        let mut follows = shot.prefs.fuzz_follows_guitar;
+        if toggle(
+            ui,
+            "Fuzz cleans up with the guitar's volume knob",
+            &mut follows,
+        ) {
+            self.session.save_prefs(|p| p.fuzz_follows_guitar = follows);
+        }
+        if shot.guitar.is_none() || !shot.calibrated {
+            note(ui, "This needs a chosen guitar and a measured interface.");
+        }
     }
 
     /// The list of guitars, or the form for a new one, in which case it returns false.

@@ -488,6 +488,12 @@ impl Window {
         if word(ui, id, about, Align2::LEFT_CENTER, name, font, ACCENT, name).clicked() {
             self.toggle_sheet(Sheet::Tone);
         }
+        let area = Rect::from_min_size(pos2(left, rect.bottom() + 14.0), vec2(width, 28.0));
+        let mut child = ui.new_child(UiBuilder::new().max_rect(area));
+        let mut on = shot.sustains;
+        if widgets::toggle(&mut child, "Sustainer", &mut on) {
+            self.session.switch_sustain();
+        }
     }
 
     // ----- the close-up -----

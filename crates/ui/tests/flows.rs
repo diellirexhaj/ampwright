@@ -2,7 +2,7 @@
 //! reads out. A synthetic guitar plays into the amp meanwhile.
 
 use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
-use ampwright_engine::synth::{Noise, hard_strums};
+use ampwright_engine::synth::{Noise, Note, hard_strums, play};
 use ampwright_session::{Adjust, Control, Guitar, Layout, Paths, Session, Stage};
 use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
@@ -356,4 +356,56 @@ fn a_window_at_rest_is_not_painted_again() {
         window.open_sheet(Some(sheet));
         rest(&mut window, &format!("{sheet:?}"));
     }
+}
+
+#[test]
+fn the_tuner_hears_a_string_that_is_flat() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.press("Tuner");
+    // The A string, 20 cents too low.
+    let hz = 110.0 * 2f64.powf(-20.0 / 1200.0);
+    p.guitar = play(&[Note::new(0.0, hz, 6.0)], Pickup::default(), 6.0, RATE);
+    p.played = 0;
+    let started = Instant::now();
+    let shown = loop {
+        p.frame(Vec::new());
+        let display = p.nodes.iter().find_map(|(_, n)| {
+            let text = n.label().or(n.value())?;
+            text.contains("5th string, ").then(|| text.to_owned())
+        });
+        // The first readings come from the attack, which is sharp on every string.
+        if let Some(text) = display.filter(|_| p.played > 2 * RATE as usize) {
+            break text;
+        }
+        assert!(started.elapsed() < Duration::from_secs(20), "nothing heard");
+        std::thread::sleep(Duration::from_millis(5));
+    };
+    let reading = p.session.tuner().unwrap();
+    assert_eq!(reading.string, Some(1));
+    assert!((reading.cents + 20.0).abs() < 1.5, "{reading:?}");
+    assert!(
+        shown.starts_with("A ") && shown.ends_with("cents too low"),
+        "{shown}"
+    );
+}
+
+#[test]
+fn the_sustainer_is_switched_without_changing_the_tone() {
+    let mut p = Player::new();
+    p.window.open_start(None);
+    let state = |p: &Player| {
+        p.session.read(|s| {
+            let index = s.performance.current_index();
+            (s.sustains(index), s.performance.is_edited(index))
+        })
+    };
+    assert_eq!(state(&p), (false, false));
+    p.press("Sustainer");
+    assert_eq!(state(&p), (true, false));
+    p.press("Guitar");
+    p.press("Harmonic");
+    assert_eq!(state(&p), (true, true));
+    p.press("Hold single notes");
+    assert_eq!(state(&p), (false, true));
 }

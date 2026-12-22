@@ -89,6 +89,8 @@ pub(crate) struct Snapshot {
     pub notices: Vec<String>,
     pub last_midi: Option<Trigger>,
     pub muted: bool,
+    /// Whether the sustainer is on for the current part.
+    pub sustains: bool,
 }
 
 impl Snapshot {
@@ -106,6 +108,7 @@ impl Snapshot {
             notices: s.notices.clone(),
             last_midi: s.last_midi,
             muted: s.muted,
+            sustains: s.sustains(s.performance.current_index()),
         })
     }
 }
@@ -248,6 +251,9 @@ impl Window {
                     self.session.go_to(step);
                 }
             }
+        }
+        if pressed(Key::S) {
+            self.session.switch_sustain();
         }
         if pressed(Key::T) {
             self.toggle_sheet(Sheet::Tuner);

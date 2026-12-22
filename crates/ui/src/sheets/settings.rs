@@ -11,12 +11,14 @@ pub struct Form {
     author: Option<String>,
 }
 
-const ACTIONS: [Action; 7] = [
+const ACTIONS: [Action; 9] = [
     Action::Next,
     Action::Previous,
     Action::Bypass,
     Action::Tuner,
+    Action::Sustain,
     Action::Control(Control::Volume),
+    Action::Control(Control::GuitarVolume),
     Action::Control(Control::Gain),
     Action::Control(Control::DelayMix),
 ];
@@ -27,6 +29,7 @@ const KEYS: &[(&str, &str)] = &[
     ("Escape", "back"),
     ("Space", "next part"),
     ("1 to 9", "that part of the song"),
+    ("S", "sustainer"),
     ("T", "tuner"),
     ("B", "bypass"),
 ];
