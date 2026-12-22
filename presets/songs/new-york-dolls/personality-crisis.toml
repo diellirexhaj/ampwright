@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Personality Crisis"
+artist = "New York Dolls"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Loose rhythm"
+player = "Sylvain Sylvain"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "Marshall next to the drum kit, mostly live, with condensers or dynamic mics depending on the volume, per engineer Jack Douglas. The guitar is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-new-york-dolls-personality-crisis"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Wailing lead"
+player = "Johnny Thunders"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "documented"
+gear = "A second Marshall with space around it. Some leads were overdubbed four or five times and joined together afterwards. The guitar is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-new-york-dolls-personality-crisis"]
+tips = "Long slides up the neck and wide, sour bends."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 3.5, tone = 5.0, level = 6.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.0, middle = 7.0, treble = 6.5, presence = 5.5, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.16 }
+level_db = 1.0

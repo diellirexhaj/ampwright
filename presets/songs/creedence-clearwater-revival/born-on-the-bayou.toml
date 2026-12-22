@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Born on the Bayou"
+artist = "Creedence Clearwater Revival"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Swampy riff"
+player = "John Fogerty"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "John Fogerty says that he used the built-in tremolo of his Kustom, a transistor amp of about 100 watts, on this song. Guitar and pickup are our choice."
+sources = ["https://www.guitarworld.com/artists/guitarists/john-fogertys-long-lost-amp"]
+tips = "One long E7 shape, picked string by string, with the tremolo set to eighth notes."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 6.5, bass = 5.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "tremolo", rate_hz = 4.4, depth = 6.5, mix = 0.75 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "John Fogerty"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The same amp pushed harder. The article does not describe the solo on its own."
+sources = ["https://www.guitarworld.com/artists/guitarists/john-fogertys-long-lost-amp"]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 3.0, tone = 5.5, level = 6.0 }
+amp = { model = "solid-state-clean", gain = 7.5, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "tremolo", rate_hz = 4.4, depth = 3.0, mix = 0.4 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.16 }
+level_db = 1.0

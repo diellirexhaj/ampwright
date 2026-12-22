@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "The Queen Is Dead"
+artist = "The Smiths"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "wah-rhythm"
+name = "Driving rhythm with wah"
+player = "Johnny Marr"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "A Fender Twin or a Marshall stack with a cheap dynamic and a good valve condenser, according to the article with engineer Stephen Street. Which amp it was here, and which guitar, is not said; both are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-smiths-the-queen-is-dead"]
+tips = "Fast sixteenths; open and close the wah over whole bars."
+
+[part.chain]
+wah = { mode = "cocked", freq_hz = 1100.0 }
+amp = { model = "brit-plexi", gain = 6.5, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "feedback"
+name = "Wah feedback"
+player = "Johnny Marr"
+role = "texture"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Howling feedback whose pitch is changed with a wah pedal, added after the band take and woven through the whole song. Engineer Stephen Street calls it a happy accident."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-the-smiths-the-queen-is-dead"]
+tips = "Hold one note near the amp and move the wah slowly."
+
+[part.chain]
+sustain = { mode = "harmonic", amount = 7.0 }
+wah = { mode = "cocked", freq_hz = 1500.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 2.4, mix = 0.25 }
+level_db = -2.0

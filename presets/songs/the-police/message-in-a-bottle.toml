@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Message in a Bottle"
+artist = "The Police"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Stretching arpeggio riff"
+player = "Andy Summers"
+role = "riff"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Rebuilt Telecaster with a Gibson humbucker at the neck and an Electric Mistress flanger, set close to a chorus. The amp is not settled in the articles; ours is a clean, loud Marshall type."
+sources = [
+    "https://www.guitarplayer.com/guitarists/andy-summers-on-message-in-a-bottle-and-the-police-s-biggest-guitar-riff",
+    "https://musicradar.com/news/25-of-the-greatest-guitar-tones",
+]
+tips = "Wide stretches, thumb behind the neck, and mute between the notes."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "brit-plexi", gain = 4.6, bass = 3.5, middle = 5.5, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "flanger", rate_hz = 0.4, depth = 3.5, mix = 0.35 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "harmony"
+name = "Harmony on top"
+player = "Andy Summers"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "A second guitar in the studio adds a harmony to the riff. The bridge pickup for it is our choice."
+sources = ["https://www.guitarplayer.com/guitarists/andy-summers-on-message-in-a-bottle-and-the-police-s-biggest-guitar-riff"]
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "brit-plexi", gain = 4.6, bass = 3.0, middle = 5.5, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "flanger", rate_hz = 0.4, depth = 4.0, mix = 0.35 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = -1.0

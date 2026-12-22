@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Rock Lobster"
+artist = "The B-52's"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Spy-surf riff"
+player = "Ricky Wilson"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Mosrite Ventures guitar without its two middle strings and in a tuning of his own. In normal tuning the riff still works on the low strings. The amp is our choice."
+sources = ["https://www.loudersound.com/music/tracks-singles/b-52s-rock-lobster"]
+tips = "Dry, stiff and very even. Mute the strings you do not need."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.2, bass = 5.5, middle = 6.0, treble = 6.5, presence = 6.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "spring", decay_s = 1.2, mix = 0.16 }
+level_db = 0.0

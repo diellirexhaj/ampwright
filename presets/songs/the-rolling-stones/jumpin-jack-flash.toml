@@ -1,0 +1,59 @@
+schema = 1
+
+[song]
+title = "Jumpin' Jack Flash"
+artist = "The Rolling Stones"
+year = 1968
+tuning = "E standard"
+
+[[part]]
+id = "cassette-acoustic"
+name = "Overloaded acoustic riff"
+player = "Keith Richards"
+role = "riff"
+target_pickup = "piezo-bridge"
+tuning = "Open D"
+confidence = "documented"
+gear = "Keith Richards on a Gibson Hummingbird in open D with a capo, its mic overloading a small cassette recorder that was played back through a loudspeaker. That is why it sounds electric."
+sources = ["https://www.guitarplayer.com/guitarists/how-keith-richards-reinvented-the-rolling-stones-with-a-cassette-recorder"]
+tips = "Drive an acoustic sound into tape-like distortion, keep the bass low. Put the capo where the song sits for you."
+
+[part.chain]
+comp = { sustain = 8.0, level_db = 1.5 }
+amp = { model = "direct", gain = 8.0, bass = 3.0, middle = 7.0, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 20.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "electric"
+name = "Electric rhythm"
+player = "Brian Jones"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The magazine says that Brian Jones played the electric rhythm and Richards the leads, but not with which gear."
+sources = ["https://www.guitarplayer.com/guitarists/how-keith-richards-reinvented-the-rolling-stones-with-a-cassette-recorder"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 6.5, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = -1.0
+
+[[part]]
+id = "lead"
+name = "Lead fills"
+player = "Keith Richards"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Leads by Keith Richards on an electric guitar that the article does not name."
+sources = ["https://www.guitarplayer.com/guitarists/how-keith-richards-reinvented-the-rolling-stones-with-a-cassette-recorder"]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.0, tone = 5.5, level = 6.0 }
+amp = { model = "brit-chime", gain = 7.5, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.0, master = 7.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.0

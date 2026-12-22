@@ -1,0 +1,56 @@
+schema = 1
+
+[song]
+title = "Where Is My Mind?"
+artist = "Pixies"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Simple haunting line"
+player = "Joey Santiago"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Joey Santiago tells that he bought a Les Paul in the early days because the other guitar was a Telecaster. The amp and room are our choice."
+sources = ["https://www.guitarworld.com/artists/dear-guitar-hero-pixies-joey-santiago-discusses-his-influences-making-fun-of-guitar-solos-and-why-he-gets-lost-on-an-sg"]
+tips = "Four notes, always the same, a bit too loud."
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.8, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 1.4, mix = 0.24 }
+level_db = 1.0
+
+[[part]]
+id = "acoustic"
+name = "Strummed acoustic"
+player = "Black Francis"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "We found nothing about the acoustic on this record. A plain steel-string in a live room is our estimate."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 25.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "electric"
+name = "Rough chorus chords"
+player = "Black Francis"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "A Telecaster was the singer's guitar in those days, as his bandmate remembers. The amp is our choice."
+sources = ["https://www.guitarworld.com/artists/dear-guitar-hero-pixies-joey-santiago-discusses-his-influences-making-fun-of-guitar-solos-and-why-he-gets-lost-on-an-sg"]
+
+[part.chain]
+amp = { model = "brit-800", gain = 6.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.18 }
+level_db = -0.5

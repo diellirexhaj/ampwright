@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Rebel Rebel"
+artist = "David Bowie"
+year = 1974
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Stones-like riff"
+player = "David Bowie"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "We found no trustworthy account of the guitar and amp. A small valve amp turned up, recorded close, comes near it."
+tips = "Keep the open strings ringing between D and E and never let the riff stop."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 7.8, bass = 4.0, middle = 6.5, treble = 6.5, presence = 5.0, master = 7.5 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 900.0, gain_db = 1.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

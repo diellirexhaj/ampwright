@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Holiday in Cambodia"
+artist = "Dead Kennedys"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Haunted echo riff"
+player = "East Bay Ray"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Telecaster copy with a humbucker at the bridge, an Echoplex at just under 300 milliseconds with about four repeats, and a sixties Fender Super Reverb kept free of reverb."
+sources = ["https://www.guitarworld.com/features/east-bay-ray-dead-kennedys-holiday-in-cambodia"]
+tips = "Bend the string behind the nut or use a slow slide; the echo makes it creepy."
+
+[part.chain]
+amp = { model = "us-clean", gain = 7.0, bass = 4.0, middle = 8.0, treble = 7.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 295.0, feedback = 0.45, mix = 0.32 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Surf-punk rhythm and solo"
+player = "East Bay Ray"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The same rig, hit harder and with less echo. The amount is our choice."
+sources = ["https://www.guitarworld.com/features/east-bay-ray-dead-kennedys-holiday-in-cambodia"]
+
+[part.chain]
+amp = { model = "us-clean", gain = 8.0, bass = 4.0, middle = 8.0, treble = 7.0, presence = 6.0, master = 8.0 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 295.0, feedback = 0.25, mix = 0.16 }
+level_db = 1.0

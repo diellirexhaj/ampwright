@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "American Woman"
+artist = "The Guess Who"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Smooth, endless lead"
+player = "Randy Bachman"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Les Paul into the Herzog, one Garnet amp used as a preamp for another. Randy Bachman says he doubled the solo."
+sources = ["https://www.guitarplayer.com/players/randy-bachman-the-guess-who-american-woman"]
+tips = "Roll the tone knob back and let every note sing."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 8.5, tone = 3.5, level = 6.0 }
+amp = { model = "us-tweed", gain = 5.0, bass = 4.0, middle = 6.5, treble = 4.5, presence = 3.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 40.0, feedback = 0.0, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.12 }
+level_db = 1.5
+
+[[part]]
+id = "rhythm"
+name = "Crunchy riff"
+player = "Randy Bachman"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "One rhythm guitar through a different amp, a Fender Concert with four 10-inch speakers, as Randy Bachman tells it."
+sources = ["https://www.guitarplayer.com/players/randy-bachman-the-guess-who-american-woman"]
+
+[part.chain]
+amp = { model = "us-clean", gain = 7.5, bass = 5.0, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.07 }
+level_db = 0.0

@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "With or Without You"
+artist = "U2"
+year = 1987
+tuning = "E standard"
+
+[[part]]
+id = "infinite"
+name = "Endless, singing notes"
+player = "The Edge"
+role = "texture"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "The Edge explains that he plays a Stratocaster changed for a device called the Infinite Guitar, which holds a note forever. Our sustain section does that job; the Vox AC30 is his favourite amp."
+sources = ["https://www.guitarworld.com/gw-archive/u2s-edge-discusses-gear-and-joshua-tree-1987-guitar-world-interview"]
+tips = "Fret the note and leave it alone; shape it with slides and the volume knob."
+
+[part.chain]
+sustain = { mode = "natural", amount = 9.0 }
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 5.5, bass = 4.0, middle = 6.0, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 12.0 }
+delay = { kind = "digital", time_ms = 409.0, feedback = 0.4, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 3.4, mix = 0.32 }
+level_db = 0.0
+
+[[part]]
+id = "arpeggio"
+name = "Pulsing arpeggios"
+player = "The Edge"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+gear = "The interview does not describe the picked part. A clean Vox with a dotted-eighth echo is how he often worked in those years."
+sources = ["https://www.guitarworld.com/gw-archive/u2s-edge-discusses-gear-and-joshua-tree-1987-guitar-world-interview"]
+tips = "Play straight eighth notes softly; the echo makes the sixteenths."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "brit-chime", gain = 4.0, bass = 3.5, middle = 5.0, treble = 6.5, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.18 }
+delay = { kind = "digital", time_ms = 409.0, feedback = 0.35, mix = 0.32 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.18 }
+level_db = 0.0

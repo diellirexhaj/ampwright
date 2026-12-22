@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Fortunate Son"
+artist = "Creedence Clearwater Revival"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Growling riff and rhythm"
+player = "John Fogerty"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The engineer remembers one dynamic mic close to the speaker and slightly off its centre, on John Fogerty's transistor Kustom or his changed Fender Vibrolux. We chose the Fender; the pickup is our choice as well."
+sources = ["https://www.mixonline.com/recording/classic-tracks-creedence-clearwater-revival-fortunate-son-366079"]
+tips = "Let the low open strings ring under the high double stops."
+
+[part.chain]
+amp = { model = "us-clean", gain = 7.5, bass = 5.0, middle = 6.5, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm-two"
+name = "Second rhythm"
+player = "Tom Fogerty"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Tom Fogerty had a transistor Kustom amp with the same type of mic close to it. Guitar and settings are our choice."
+sources = ["https://www.mixonline.com/recording/classic-tracks-creedence-clearwater-revival-fortunate-son-366079"]
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 6.0, bass = 4.5, middle = 5.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = -1.0

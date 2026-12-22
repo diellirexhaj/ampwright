@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Back on the Chain Gang"
+artist = "The Pretenders"
+year = 1982
+tuning = "E standard"
+
+[[part]]
+id = "picking"
+name = "Ringing rhythm and picking"
+player = "Robbie McIntosh"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "Robbie McIntosh played a Stratocaster with the amp in its own booth, picked up by a dynamic mic and a condenser together, per engineer Steve Churchyard. The amp model is not named."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pretenders-back-chain-gang"]
+tips = "Pick the chord tones and let them overlap."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.0, bass = 4.5, middle = 5.0, treble = 6.5, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.6, depth = 3.0, mix = 0.22 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "twelve-string"
+name = "12-string layer"
+role = "texture"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "Churchyard says guitars were always layered and that Rickenbacker 12-strings were among the tools, without naming parts. A quiet 12-string on top of the riff is our guess."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pretenders-back-chain-gang"]
+tips = "An electric 12-string, or six strings with the octave voice of the pitch section."
+
+[part.chain]
+pitch = { semitones = 12.0, mix = 0.25 }
+comp = { sustain = 6.5, level_db = 1.5 }
+amp = { model = "brit-chime", gain = 3.5, bass = 3.5, middle = 5.0, treble = 7.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.18 }
+level_db = -1.5
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Billy Bremner"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Billy Bremner on a Telecaster, probably in one take, with the same pair of mics as McIntosh. The amp settings are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-pretenders-back-chain-gang"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 6.5 }
+amp = { model = "us-clean", gain = 5.5, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+delay = { kind = "tape", time_ms = 150.0, feedback = 0.1, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.18 }
+level_db = 1.0

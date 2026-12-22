@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Rocky Mountain Way"
+artist = "Joe Walsh"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Dense rhythm stack"
+player = "Joe Walsh"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Six or seven guitars on top of each other, says the magazine. Amp and settings are our estimate for one of them."
+sources = ["https://www.loudersound.com/music/tracks-singles/joe-walsh-rocky-mountain-way"]
+tips = "Slow shuffle; record it at least three times."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.2, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 7.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "slide"
+name = "Slide lead"
+player = "Joe Walsh"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Joe Walsh said that he played the slide in one take, sitting on an old tweed Fender Champ in the studio."
+sources = ["https://www.groundguitar.com/joe-walsh/joe-walshs-fender-tweed-champ/"]
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-tweed", gain = 8.4, bass = 3.5, middle = 7.0, treble = 6.5, presence = 5.5, master = 8.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
+level_db = 1.5
+
+[[part]]
+id = "talk-box"
+name = "Talk-box break"
+player = "Joe Walsh"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Bob Heil's talk box sends the sound through a tube into the mouth. The automatic wah gives a hint of the vowels but cannot speak."
+sources = ["https://www.loudersound.com/music/tracks-singles/joe-walsh-rocky-mountain-way"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+wah = { mode = "auto", freq_hz = 900.0 }
+amp = { model = "brit-800", gain = 6.4, bass = 3.5, middle = 7.5, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 800.0, gain_db = 3.0, q = 0.8 },
+    { freq_hz = 4500.0, gain_db = -4.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = 1.0

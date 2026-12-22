@@ -1,0 +1,60 @@
+schema = 1
+
+[song]
+title = "Slow Dancing in a Burning Room"
+artist = "John Mayer"
+year = 2006
+tuning = "E standard"
+
+[[part]]
+id = "main"
+name = "Main riff and rhythm"
+player = "John Mayer"
+role = "riff"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "1964 Stratocaster into an old Fender Deluxe Reverb with a dynamic and a small condenser mic, as his engineer Chad Franscoviak explained later."
+sources = ["https://www.musicradar.com/artists/its-the-biggest-song-in-the-set-and-it-wasnt-a-single-it-wasnt-anywhere-close-to-being-a-single-the-classic-track-that-defines-john-mayer-as-a-guitarist-and-a-songwriter"]
+tips = "Thumb and fingers instead of a pick; answer your own chords with small fills."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 4.5, middle = 5.5, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Vocal lead lines"
+player = "John Mayer"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "The leads went through a Dumble Steel String Singer and a Marshall together. Our single amp sits between the two."
+sources = ["https://www.musicradar.com/artists/its-the-biggest-song-in-the-set-and-it-wasnt-a-single-it-wasnt-anywhere-close-to-being-a-single-the-classic-track-that-defines-john-mayer-as-a-guitarist-and-a-songwriter"]
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+drive = { model = "transparent-overdrive", drive = 3.5, tone = 5.0, level = 6.5 }
+amp = { model = "brit-loud-clean", gain = 5.6, bass = 5.0, middle = 6.5, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 440.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.18 }
+level_db = 1.0
+
+[[part]]
+id = "chorus-chords"
+name = "Chorus chords"
+player = "John Mayer"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "A Marshall combo of the Bluesbreaker type, in the engineer's words."
+sources = ["https://www.musicradar.com/artists/its-the-biggest-song-in-the-set-and-it-wasnt-a-single-it-wasnt-anywhere-close-to-being-a-single-the-classic-track-that-defines-john-mayer-as-a-guitarist-and-a-songwriter"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.2, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = -0.5

@@ -1,0 +1,29 @@
+schema = 1
+
+[song]
+title = "Le Freak"
+artist = "Chic"
+year = 1978
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Chopped rhythm"
+player = "Nile Rodgers"
+role = "rhythm"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "1959 maple-neck Stratocaster straight into the desk without an amp. The neck pickup is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-chic-le-freak"]
+tips = "The right hand never stops; the left hand lifts off after every chord."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "direct", gain = 3.0, bass = 4.0, middle = 5.0, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 2.0, q = 0.8 },
+]
+reverb = { kind = "plate", decay_s = 0.8, mix = 0.05 }
+level_db = 0.0
