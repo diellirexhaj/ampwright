@@ -2,7 +2,7 @@
 
 A free guitar amp for your computer, with a separate tone for every guitar part of a song. Runs as an app and as a VST3 or CLAP plugin. Written in Rust.
 
-<!-- picture of the window -->
+![Bohemian Rhapsody in Ampwright: title and guitar part on the left, a wooden amp with a blue cabinet in the middle, pedals on white plinths on both sides](docs/pictures/bohemian-rhapsody.png)
 
 Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapsody* has seven tones, from the clean guitar under the piano to the hard rock riff. *Hotel California* has nine. The library has 169 songs by 101 artists, 455 guitar parts in all.
 
@@ -13,9 +13,15 @@ Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapso
 - **Switches while you play.** Put the parts of a song in order and go through them with the keyboard, a foot switch or the plugin's part control. Echoes ring out over the change.
 - **Lets a fuzz clean up from the guitar.** On a real fuzz you turn down the volume knob and the sound becomes clean. An audio interface normally takes that away, because it loads the pickup differently. Ampwright calculates the missing circuit.
 - **Holds notes.** The sustainer keeps a single note ringing as long as your finger stays down, as itself or as a high overtone, and follows bends and vibrato. Put it on a foot switch for solos.
+- **Plays in another tuning.** Leave the guitar in standard, and it comes out in E flat, D or C standard. For drop tunings you turn the lowest string down by hand, and the app moves everything else. Single notes and power chords stay clean, full chords can warble a little.
+- **Sounds right when it is quiet.** Turned down, an amp seems to lose its bass, because ears work that way. Set how loud you listen, and the app makes up for it.
 - **Tunes.** The tuner knows the tuning of the song you have open. On a simulated guitar with hum and hiss it is at most 0.4 cents off.
 - **Lets you change everything.** Ten amps, eight pedals, nine cabinets, four microphones, equaliser, seven modulation effects, three echoes and four reverbs. You can load your own impulse responses.
 - **Is open about its sources.** Every part says whether its gear is documented by the people who recorded it, reported by magazines, or our estimate, with links.
+
+| Start page | Tuner | A pedal up close |
+| --- | --- | --- |
+| ![The first of four steps asks where the guitar is plugged in](docs/pictures/start.png) | ![The tuner shows that the A string is 8 cents too low](docs/pictures/tuner.png) | ![A copper treble booster with three knobs](docs/pictures/pedal.png) |
 
 ## How close are the tones?
 
