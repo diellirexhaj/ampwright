@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Miracle Man"
+artist = "Ozzy Osbourne"
+year = 1988
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Zakk Wylde"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "A template of Zakk Wylde's tour rig for this album lists a Les Paul, a Boss Super Overdrive and a Marshall 2203 with 75-watt Celestions. Thick, with plenty of pinch harmonics."
+sources = ["https://line6.com/tone-templates-diagrams/zakk-wylde--no-rest-for-the-wicked-tour.html"]
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.8, level = 8.0 }
+amp = { model = "brit-800", gain = 7.6, bass = 5.2, middle = 6.0, treble = 6.6, presence = 6.0, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 110.0, gain_db = 1.5, q = 0.9 }]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Zakk Wylde"
+role = "lead"
+target_pickup = "humbucker-active-neck"
+confidence = "reported"
+gear = "Les Paul, Super Overdrive and Marshall with the chorus pedal from the same template. Fast pentatonic picking with a round tone."
+sources = ["https://line6.com/tone-templates-diagrams/zakk-wylde--no-rest-for-the-wicked-tour.html"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 5.0, tone = 5.4, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 4.6, middle = 7.0, treble = 5.8, presence = 5.4, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.22 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.2, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.13 }
+level_db = 1.5

@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Over the Mountain"
+artist = "Ozzy Osbourne"
+year = 1981
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Randy Rhoads"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Magazines list two Marshall Super Leads in stereo, MXR pedals and a Jackson Concorde or Les Paul Custom for the album. The riff is tight, bright and mid-forward."
+sources = ["https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.8, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.8, bass = 4.8, middle = 6.0, treble = 6.8, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Randy Rhoads"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The same Marshalls and MXR distortion with layered takes. Max Norman describes one centre take with two quieter doubles for the solos on this album too."
+sources = [
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+    "https://guitarworld.com/features/max-norman-randy-rhoads",
+]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 4.5, tone = 5.5, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.2, bass = 4.0, middle = 7.0, treble = 6.2, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 3.0, mix = 0.22 }
+delay = { kind = "digital", time_ms = 85.0, feedback = 0.1, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

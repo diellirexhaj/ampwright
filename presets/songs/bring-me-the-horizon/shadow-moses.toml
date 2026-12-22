@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "Shadow Moses"
+artist = "Bring Me the Horizon"
+year = 2013
+tuning = "Bb F Bb Eb G C"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Lee Malia"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Lee Malia names a Marshall JCM800, a 4x12 with Vintage 30 speakers, a Klon Centaur and one SM57. He used a Les Paul Standard and a First Act guitar on this album. Less gain than you would expect."
+sources = [
+    "https://www.musicradar.com/artists/lee-malia-on-the-making-of-bring-me-the-horizon-sempiternal-and-why-shadow-moses-was-the-right-anthem-at-the-right-time",
+    "https://www.guitarworld.com/magazine/dear-guitar-hero-lee-malia-bring-me-horizon-talks-gear-inspiration-gary-moore-and-more",
+]
+tips = "The lowest string needs a very heavy gauge in this tuning."
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 18.0, release_ms = 18.0 }
+drive = { model = "transparent-overdrive", drive = 4.0, tone = 5.5, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 5.8, middle = 6.0, treble = 6.2, presence = 5.8, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 80.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 350.0, gain_db = -1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "High theme"
+player = "Lee Malia"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The melody over the riff has a lot of ambience and less low end."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 5.8, level = 7.5 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.0, middle = 6.2, treble = 6.4, presence = 6.0, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.38, mix = 0.28 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.24 }
+level_db = 0.5

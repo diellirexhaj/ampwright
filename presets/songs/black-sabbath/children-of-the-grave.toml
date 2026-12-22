@@ -1,0 +1,51 @@
+schema = 1
+
+[song]
+title = "Children of the Grave"
+artist = "Black Sabbath"
+year = 1971
+tuning = "C# standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Tony Iommi"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "A 1965 SG with a P-90 type pickup, a Dallas Rangemaster treble booster and a Laney Supergroup, tuned down three half steps. The slack strings make it heavy, not the gain."
+sources = [
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+    "https://www.groundguitar.com/tony-iommis-guitars-and-gear/",
+    "https://line6.com/tone-templates-diagrams/tony-iommi--children-of-the-grave.html",
+]
+tips = "Use heavier strings or a lower gate threshold; the low tuning makes the first string beat loud."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 5.0, tone = 5.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 6.0, middle = 6.5, treble = 5.5, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 90.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.8, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Tony Iommi"
+role = "lead"
+target_pickup = "p90-neck"
+confidence = "reported"
+gear = "The same SG, booster and Laney. The solo is doubled and slightly out of step, which a very short echo suggests."
+sources = [
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+    "https://line6.com/tone-templates-diagrams/tony-iommi--children-of-the-grave.html",
+]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.5, tone = 5.0, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.2, bass = 4.5, middle = 7.0, treble = 5.6, presence = 5.0, master = 7.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 60.0, feedback = 0.08, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5

@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "Forty Six & 2"
+artist = "Tool"
+year = 1996
+tuning = "Drop D"
+
+[[part]]
+id = "intro"
+name = "Muted introduction and verse"
+player = "Adam Jones"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "A gear database names Boss digital delays and a Boss BF-2 flanger for this album. The quiet, muted line follows the bass with little gain."
+sources = ["https://equipboard.com/albums/tool-aenima"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+amp = { model = "brit-plexi", gain = 4.0, bass = 5.4, middle = 6.0, treble = 5.4, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "flanger", rate_hz = 0.15, depth = 3.0, mix = 0.22 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "room", decay_s = 1.5, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Heavy riff"
+player = "Adam Jones"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A thick, mid-heavy wall in odd groupings. Marshall-like gain, never scooped."
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+amp = { model = "us-high-gain", gain = 5.8, bass = 5.8, middle = 6.4, treble = 5.6, presence = 5.4, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 90.0, gain_db = 2.0, q = 0.9 }]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo with wah"
+player = "Adam Jones"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A slow, vocal solo. The wah stays half open for long stretches."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "cocked", freq_hz = 850.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 5.0, middle = 6.8, treble = 5.4, presence = 5.0, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.5

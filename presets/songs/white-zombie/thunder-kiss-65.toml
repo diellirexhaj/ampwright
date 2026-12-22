@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Thunder Kiss '65"
+artist = "White Zombie"
+year = 1992
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Jay Yuenger"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A tone template for this song lists a Charvel, a RAT distortion and a Marshall 2203. Groovy, nasal and dirty."
+sources = ["https://line6.com/tone-templates-diagrams/j_-yuenger--thunder-kiss-_65.html"]
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.0, bass = 5.2, middle = 5.6, treble = 6.6, presence = 6.2, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 800.0, gain_db = 1.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Wah lead"
+player = "Jay Yuenger"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The same template includes a wah pedal, which an automatic wah imitates here."
+sources = ["https://line6.com/tone-templates-diagrams/j_-yuenger--thunder-kiss-_65.html"]
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+wah = { mode = "auto", freq_hz = 1300.0 }
+drive = { model = "hard-distortion", drive = 5.0, tone = 5.8, level = 7.8 }
+amp = { model = "brit-800", gain = 7.4, bass = 4.6, middle = 6.4, treble = 6.2, presence = 5.8, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 1.0

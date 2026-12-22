@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Gates of Babylon"
+artist = "Rainbow"
+year = 1978
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Oriental riff"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+gear = "A dark, heavy riff in a Middle Eastern mode. Stratocaster and Marshall with a bit more bass and a larger room."
+
+[part.chain]
+drive = { model = "treble-boost", drive = 4.0, tone = 5.2, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.8, middle = 6.2, treble = 5.5, presence = 4.8, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "hall", decay_s = 1.7, mix = 0.11 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Ritchie Blackmore"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Stratocaster with the tape recorder as a preamp into the Marshall Major. A long, composed solo with a warm neck tone and echo."
+sources = ["https://rainbowfanclan.com/interviews/blackmore240.html"]
+
+[part.chain]
+drive = { model = "treble-boost", drive = 6.0, tone = 4.8, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 7.5, treble = 5.2, presence = 4.2, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "tape", time_ms = 370.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.17 }
+level_db = 1.5

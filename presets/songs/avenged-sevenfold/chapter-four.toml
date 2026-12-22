@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Chapter Four"
+artist = "Avenged Sevenfold"
+year = 2003
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A galloping riff with a scooped, dry rhythm sound and a quick gate for the stops."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 12.0, release_ms = 14.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 5.0, middle = 4.5, treble = 6.8, presence = 6.4, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 480.0, gain_db = -2.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Lead melodies"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Maiden-like melodies over the riffs, with more mids and a short echo."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.5, level = 8.0 }
+amp = { model = "us-high-gain", gain = 6.2, bass = 4.2, middle = 6.8, treble = 5.8, presence = 5.2, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 340.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.0

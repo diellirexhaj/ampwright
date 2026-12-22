@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Flying Whales"
+artist = "Gojira"
+year = 2005
+tuning = "D standard"
+
+[[part]]
+id = "intro"
+name = "Quiet introduction"
+role = "clean"
+target_pickup = "split-coil-neck"
+confidence = "estimated"
+gear = "Long, floating notes. Clean amp, slow chorus, much echo and a very long hall."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.5, middle = 5.0, treble = 5.6, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 14.0 }
+mod = { kind = "chorus", rate_hz = 0.3, depth = 4.0, mix = 0.3 }
+delay = { kind = "digital", time_ms = 520.0, feedback = 0.42, mix = 0.28 }
+reverb = { kind = "hall", decay_s = 4.0, mix = 0.32 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Joe Duplantier"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The famous staccato rhythm needs a hard gate, tight lows and exact muting. Moderate gain makes the pick scrapes stand out."
+
+[part.chain]
+gate = { threshold_db = -44.0, hold_ms = 9.0, release_ms = 10.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.0, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.2, bass = 5.2, middle = 5.0, treble = 6.2, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 3200.0, gain_db = 1.5, q = 0.8 },
+]
+level_db = 0.0

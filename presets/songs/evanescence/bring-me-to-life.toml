@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Bring Me to Life"
+artist = "Evanescence"
+year = 2003
+tuning = "Drop D"
+
+[[part]]
+id = "rhythm"
+name = "Chorus guitars"
+player = "Ben Moody"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Ben Moody used a borrowed Les Paul and SG; producer Dave Fortman recorded a Marshall on one side and a Mesa/Boogie on the other, with two SM57 microphones. One guitar gives you one half of this wall."
+sources = ["https://en.wikipedia.org/wiki/Fallen_(Evanescence_album)"]
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 16.0, release_ms = 16.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 5.8, middle = 4.6, treble = 6.2, presence = 5.8, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "marshall"
+name = "Marshall side"
+player = "Ben Moody"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The other half of the stereo wall: the Marshall. More mids and a rougher top."
+sources = ["https://en.wikipedia.org/wiki/Fallen_(Evanescence_album)"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 18.0, release_ms = 18.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 5.2, middle = 6.0, treble = 6.4, presence = 6.0, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 85.0, gain_db = 1.5, q = 0.9 }]
+level_db = -0.5

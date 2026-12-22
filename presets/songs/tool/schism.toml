@@ -1,0 +1,66 @@
+schema = 1
+
+[song]
+title = "Schism"
+artist = "Tool"
+year = 2001
+tuning = "Drop D"
+
+[[part]]
+id = "clean"
+name = "Quiet guitar layer"
+player = "Adam Jones"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "For softer studio parts Jones took a Gibson SG. The bass plays the main riff; the guitar adds muted chords, delay and flanger."
+sources = ["https://www.guitarplayer.com/players/adam-jones-tool-lateralus"]
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+amp = { model = "brit-plexi", gain = 3.8, bass = 5.0, middle = 6.0, treble = 5.4, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "flanger", rate_hz = 0.15, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.32, mix = 0.22 }
+reverb = { kind = "room", decay_s = 1.8, mix = 0.17 }
+level_db = -0.5
+
+[[part]]
+id = "heavy"
+name = "Heavy riff"
+player = "Adam Jones"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Silverburst Les Paul Customs into three amps at once: a modified Marshall bass head, a Diezel and, for the recording, a Sunn Beta Lead. We press that mixture into one amp with strong mids."
+sources = ["https://www.guitarplayer.com/players/adam-jones-tool-lateralus"]
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 6.0, middle = 6.6, treble = 5.5, presence = 5.2, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 1200.0, gain_db = 1.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "bridge"
+name = "Middle section with wah"
+player = "Adam Jones"
+role = "texture"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Jones used a Dunlop 535Q wah on almost every song of the album, mostly for transitions and small changes of colour."
+sources = ["https://www.guitarplayer.com/players/adam-jones-tool-lateralus"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "cocked", freq_hz = 600.0 }
+amp = { model = "brit-plexi", gain = 6.4, bass = 5.0, middle = 6.6, treble = 5.6, presence = 5.2, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 460.0, feedback = 0.4, mix = 0.28 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.2 }
+level_db = 0.0

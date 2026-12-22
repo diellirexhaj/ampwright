@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Wasted Years"
+artist = "Iron Maiden"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Introduction riff"
+player = "Adrian Smith"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A pedal-tone riff on one string with an open-string drone. A bright Marshall with a little chorus and echo gives the mid-eighties shine."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 6.5, bass = 4.0, middle = 6.2, treble = 6.8, presence = 6.4, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.22 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.15, mix = 0.11 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Adrian Smith"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A singable solo with a smooth, compressed lead sound."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.2, level = 8.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.5, middle = 7.2, treble = 5.8, presence = 5.2, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.16 }
+delay = { kind = "digital", time_ms = 390.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

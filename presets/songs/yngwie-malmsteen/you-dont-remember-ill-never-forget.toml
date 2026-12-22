@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "You Don't Remember, I'll Never Forget"
+artist = "Yngwie Malmsteen"
+year = 1986
+tuning = "Eb standard"
+
+[[part]]
+id = "rhythm"
+name = "Verse and chorus rhythm"
+role = "rhythm"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "Polished mid-eighties rhythm guitar: Marshall crunch with a booster, a little less gain than the solos and a short plate so the keyboards keep their space."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.5, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.0, middle = 5.5, treble = 6.5, presence = 6.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = -0.5
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "estimated"
+gear = "A smooth neck pickup lead with long echo repeats and a large hall, more produced than on the first album."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.0, level = 8.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 10.0 }
+delay = { kind = "digital", time_ms = 430.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.18 }
+level_db = 1.5

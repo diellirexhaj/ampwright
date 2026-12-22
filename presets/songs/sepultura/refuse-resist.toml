@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Refuse/Resist"
+artist = "Sepultura"
+year = 1993
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Max Cavalera"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "A gear database lists a Marshall JCM900 for Max Cavalera on this album. Groove metal with a dry, gritty midrange, a whole step down."
+sources = ["https://equipboard.com/albums/sepultura-chaos-a-d"]
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 18.0, release_ms = 20.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.8, level = 7.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 5.6, middle = 5.4, treble = 6.4, presence = 6.0, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Andreas Kisser"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Noisy, fast lead lines with a filtered midrange."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+wah = { mode = "cocked", freq_hz = 1200.0 }
+drive = { model = "green-overdrive", drive = 4.5, tone = 6.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.4, bass = 4.4, middle = 6.4, treble = 6.4, presence = 6.0, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 270.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 1.5

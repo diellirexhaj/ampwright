@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Silvera"
+artist = "Gojira"
+year = 2016
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Tapped riff"
+player = "Joe Duplantier"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Joe Duplantier recorded this album with his signature Charvel, an EVH 5150 III and one SM57 without further processing. The tapped notes need slightly fewer lows than the chugs."
+sources = ["https://www.musicradar.com/news/guitars/gojiras-joe-duplantier-talks-magma-guitar-gear-and-building-his-new-york-studio-641577"]
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 16.0, release_ms = 16.0 }
+amp = { model = "us-high-gain", gain = 5.8, bass = 4.6, middle = 5.6, treble = 6.4, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "chorus"
+name = "Chorus guitar"
+player = "Joe Duplantier"
+role = "rhythm"
+target_pickup = "single-coil-hot-bridge"
+confidence = "documented"
+gear = "Under the main guitar of the choruses Duplantier added a Telecaster for its bright single-coil tone. This is that second layer."
+sources = ["https://www.musicradar.com/news/guitars/gojiras-joe-duplantier-talks-magma-guitar-gear-and-building-his-new-york-studio-641577"]
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+amp = { model = "us-high-gain", gain = 4.8, bass = 4.8, middle = 5.6, treble = 6.2, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 4.0 }
+level_db = -1.5

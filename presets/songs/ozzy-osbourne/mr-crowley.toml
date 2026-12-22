@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Mr. Crowley"
+artist = "Ozzy Osbourne"
+year = 1980
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Marshall crunch with a distortion pedal in front, a bit fizzy and full of upper mids, doubled left and right."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 5.0, middle = 6.0, treble = 6.8, presence = 6.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "First solo"
+player = "Randy Rhoads"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Producer Max Norman explains that the solos were played three times: one take in the centre and two quieter doubles at the sides. A slow chorus and a plate suggest that effect with one guitar."
+sources = ["https://guitarworld.com/features/max-norman-randy-rhoads"]
+tips = "To double it yourself, record three takes and keep the outer two low."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 4.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 7.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.35, depth = 3.0, mix = 0.25 }
+delay = { kind = "digital", time_ms = 90.0, feedback = 0.1, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.16 }
+level_db = 1.5
+
+[[part]]
+id = "outro-solo"
+name = "Outro solo"
+player = "Randy Rhoads"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Outro solos were usually first takes, according to Max Norman. The sound is a little rougher and carries a longer echo."
+sources = ["https://guitarworld.com/features/max-norman-randy-rhoads"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "hard-distortion", drive = 4.5, tone = 5.8, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.2, middle = 7.0, treble = 6.2, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 350.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.17 }
+level_db = 1.5

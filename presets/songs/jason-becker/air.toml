@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Air"
+artist = "Jason Becker"
+year = 1988
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Clean counterpoint"
+role = "clean"
+target_pickup = "split-coil-bridge"
+confidence = "estimated"
+gear = "Several clean guitars play a baroque counterpoint. A direct, compressed sound without speaker weight keeps each voice separate, and chorus and hall give it size."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.5 }
+amp = { model = "direct", gain = 3.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "none", mic = "condenser", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = -1.5, q = 0.8 },
+    { freq_hz = 5500.0, gain_db = 1.5, q = 0.8 },
+]
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.5, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "bass-voice"
+name = "Low voice"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "The lower voice is darker and fingerstyle-like. Use the neck pickup, less treble and no chorus so it carries the harmony like a bass line."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.0, bass = 5.0, middle = 5.0, treble = 4.5, presence = 4.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.16 }
+level_db = -1.0
