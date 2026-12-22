@@ -66,6 +66,14 @@ pub trait Host {
     fn stop_audio(&mut self) {}
     /// Changes the size of the window, 1.0 being 1200 x 760.
     fn set_scale(&mut self, _scale: f32) {}
+    /// Makes the stage fill the window.
+    fn fit(&mut self, ctx: &Context) {
+        let pixels = ctx.content_rect().size() * ctx.pixels_per_point();
+        let screen = ctx.pixels_per_point() / ctx.zoom_factor();
+        if let Some(zoom) = zoom_for(pixels, screen) {
+            set_zoom(ctx, zoom);
+        }
+    }
 }
 
 /// Everything that one frame shows, taken from the session at once.
@@ -177,7 +185,7 @@ impl Window {
 
     pub fn show(&mut self, ui: &mut Ui, host: &mut dyn Host) {
         self.frames += 1;
-        fit(ui.ctx());
+        host.fit(ui.ctx());
         self.assets.begin_frame(ui.ctx());
         if self.session.take_tuner_request() {
             self.toggle_sheet(Sheet::Tuner);
@@ -226,8 +234,12 @@ impl Window {
         if typing && !nothing_focused {
             return;
         }
+        // A DAW has its own use for the space bar and the letters, and gets them as well.
+        if host.is_plugin() {
+            return;
+        }
         // Space also presses whatever has the focus, so it only steps on when nothing has.
-        if nothing_focused && !host.is_plugin() && pressed(Key::Space) {
+        if nothing_focused && pressed(Key::Space) {
             self.session.next();
         }
         if ctx.input(|i| i.modifiers.is_none()) {
@@ -277,12 +289,16 @@ const NUMBERS: [Key; 9] = [
     Key::Num9,
 ];
 
-/// Scales everything so that the stage fills the window in one direction.
-fn fit(ctx: &Context) {
-    let pixels: Vec2 = ctx.content_rect().size() * ctx.pixels_per_point();
-    let native = ctx.pixels_per_point() / ctx.zoom_factor();
-    let zoom = (pixels.x / STAGE.x).min(pixels.y / STAGE.y) / native;
-    if zoom.is_finite() && zoom > 0.2 && (zoom / ctx.zoom_factor() - 1.0).abs() > 0.002 {
+/// The zoom with which the stage fills a window in one direction. `screen` is the number of
+/// pixels that the system uses for one logical pixel.
+pub fn zoom_for(pixels: Vec2, screen: f32) -> Option<f32> {
+    let zoom = (pixels.x / STAGE.x).min(pixels.y / STAGE.y) / screen;
+    Some(zoom).filter(|z| z.is_finite() && *z > 0.2)
+}
+
+/// Changes the zoom if the difference can be seen.
+pub fn set_zoom(ctx: &Context, zoom: f32) {
+    if (zoom / ctx.zoom_factor() - 1.0).abs() > 0.002 {
         ctx.set_zoom_factor(zoom);
     }
 }

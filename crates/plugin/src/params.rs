@@ -6,6 +6,7 @@
 use ampwright_session::{Adjust, Control, Session};
 use nice_plug::prelude::*;
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 
 const STATE_KEY: &str = "session";
 
@@ -31,11 +32,22 @@ pub struct PluginParams {
 }
 
 impl PluginParams {
+    /// Steps of a song that a host can reach.
+    pub const PARTS: i32 = 64;
+    pub const EDITS: i32 = 1 << 20;
+
     pub fn new(session: Session) -> Self {
         Self {
             session,
             bypass: BoolParam::new("Bypass", false).make_bypass(),
-            part: IntParam::new("Part", 1, IntRange::Linear { min: 1, max: 64 }),
+            part: IntParam::new(
+                "Part",
+                1,
+                IntRange::Linear {
+                    min: 1,
+                    max: Self::PARTS,
+                },
+            ),
             side: EnumParam::new("Input on a stereo track", InputSide::Left).non_automatable(),
             controls: Control::ALL.iter().map(|c| float(*c)).collect(),
             edits: IntParam::new(
@@ -43,7 +55,7 @@ impl PluginParams {
                 0,
                 IntRange::Linear {
                     min: 0,
-                    max: 1 << 20,
+                    max: Self::EDITS,
                 },
             )
             .non_automatable()
@@ -63,6 +75,32 @@ impl PluginParams {
             adjust.set(*control, self.control(*control).value());
         }
         adjust
+    }
+}
+
+/// The window writes a new part into the parameter after it has been switched, so that the host
+/// can record it. When that value comes back through the host, it must not switch again: the
+/// player may be further by then.
+#[derive(Default)]
+pub struct Echo(AtomicU64);
+
+impl Echo {
+    pub fn expect(&self, part: i32) {
+        self.0.fetch_or(Self::bit(part), Relaxed);
+    }
+
+    /// Whether this new value of the parameter is only an echo.
+    pub fn is(&self, part: i32) -> bool {
+        let echo = self.0.load(Relaxed) & Self::bit(part) != 0;
+        if echo {
+            // The host may have left out what came before it.
+            self.0.store(0, Relaxed);
+        }
+        echo
+    }
+
+    fn bit(part: i32) -> u64 {
+        1 << (part.clamp(1, 64) - 1)
     }
 }
 

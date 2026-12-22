@@ -18,6 +18,8 @@ Usage: cargo xtask <command>
   levels                   measure the loudness of all built-in presets again
   bundle                   build the plugin into target/bundled
   check-vst3               load the bundled plugin in a small test host
+  check-window [folder]    open its window there, click, resize, and take pictures
+                           (Windows; into target/window)
   demo <song> [folder]     play short phrases through every part of a song, as WAV files
                            (into target/demo)
 ";
@@ -30,6 +32,10 @@ fn root() -> PathBuf {
         .to_owned()
 }
 
+fn window(folder: &Path) -> Result<bool> {
+    host::check_window(&bundle::vst3_file(&root().join("target/bundled")), folder)
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
@@ -39,6 +45,8 @@ fn main() -> ExitCode {
         ["levels"] => presets::levels(&root().join("presets")),
         ["bundle"] => bundle::bundle(&root()).map(|_| true),
         ["check-vst3"] => host::check(&bundle::vst3_file(&root().join("target/bundled"))),
+        ["check-window"] => window(&root().join("target/window")),
+        ["check-window", folder] => window(Path::new(folder)),
         ["demo", song] => demo::demo(song, &root().join("target/demo")),
         ["demo", song, folder] => demo::demo(song, Path::new(folder)),
         _ => {

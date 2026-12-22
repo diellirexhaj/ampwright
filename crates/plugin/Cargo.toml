@@ -14,5 +14,12 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 ampwright-session = { path = "../session" }
+ampwright-ui = { path = "../ui" }
 # One person looks after this framework, so the version is pinned.
 nice-plug = { version = "=0.4.2", default-features = false, features = ["vst3", "editor"] }
+egui = { version = "0.37.0", default-features = false }
+nice-plug-egui = "=0.6.0"
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6.2"
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }

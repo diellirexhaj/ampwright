@@ -4,6 +4,9 @@
 // The constants have other types on other systems.
 #![allow(clippy::unnecessary_cast)]
 
+#[cfg(windows)]
+mod window;
+
 use crate::Result;
 use std::cell::{Cell, RefCell};
 use std::ffi::{c_char, c_void};
@@ -423,10 +426,35 @@ fn rms(x: &[f32]) -> f32 {
     (x.iter().map(|v| v * v).sum::<f32>() / x.len().max(1) as f32).sqrt()
 }
 
-/// Loads the plugin file and runs all checks. Returns `false` if something is wrong.
+/// Loads the plugin file and runs all checks that need no window. Returns `false` if something
+/// is wrong.
 pub fn check(file: &Path) -> Result<bool> {
+    load(file, run)
+}
+
+/// Opens the window of the plugin and puts pictures of it into a folder.
+#[cfg(windows)]
+pub fn check_window(file: &Path, folder: &Path) -> Result<bool> {
+    load(file, |factory| {
+        let mut class: PClassInfo = unsafe { std::mem::zeroed() };
+        ok("getClassInfo", unsafe {
+            factory.getClassInfo(0, &mut class)
+        })?;
+        let plugin = Instance::new(factory, &class.cid)?;
+        let song = song_state(&plugin.state()?)?;
+        window::check(&plugin, &song, folder)
+    })
+}
+
+#[cfg(not(windows))]
+pub fn check_window(_: &Path, _: &Path) -> Result<bool> {
+    Err("the window can only be checked on Windows".into())
+}
+
+fn load(file: &Path, run: impl FnOnce(&ComPtr<IPluginFactory>) -> Result<()>) -> Result<bool> {
     // The plugin must not read or change the files of a player on this computer.
     let home = tempfile::tempdir()?;
+    std::fs::write(home.path().join("settings.toml"), "first_run_done = true\n")?;
     // SAFETY: no other thread is running yet.
     unsafe { std::env::set_var("AMPWRIGHT_HOME", home.path()) };
     type Entry = unsafe extern "system" fn() -> bool;
@@ -574,7 +602,7 @@ fn run(factory: &ComPtr<IPluginFactory>) -> Result<()> {
         Instance::new(factory, &class.cid)?;
     }
     let view = unsafe { ComPtr::from_raw(plugin.controller.createView(ViewType::kEditor)) };
-    println!("editor: {}", if view.is_some() { "yes" } else { "none" });
+    ensure("there is no window", view.is_some())?;
     Ok(())
 }
 

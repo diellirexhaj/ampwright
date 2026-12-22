@@ -22,12 +22,13 @@ const ACTIONS: [Action; 7] = [
 ];
 
 const KEYS: &[(&str, &str)] = &[
-    ("Space or Page Down", "next part"),
+    ("Page Down", "next part"),
     ("Page Up", "previous part"),
+    ("Escape", "back"),
+    ("Space", "next part"),
     ("1 to 9", "that part of the song"),
     ("T", "tuner"),
     ("B", "bypass"),
-    ("Escape", "back"),
 ];
 
 impl Window {
@@ -41,14 +42,11 @@ impl Window {
         rule(ui);
 
         heading(ui, "Keys");
-        for (key, what) in KEYS {
-            // A DAW starts and stops its playback with the space bar.
-            let key = match *key {
-                "Space or Page Down" if host.is_plugin() => "Page Down",
-                key => key,
-            };
+        // The others belong to the DAW.
+        let keys = if host.is_plugin() { &KEYS[..3] } else { KEYS };
+        for (key, what) in keys {
             ui.horizontal(|ui| {
-                cell(ui, 180.0, RichText::new(key).color(INK));
+                cell(ui, 180.0, RichText::new(*key).color(INK));
                 ui.label(*what);
             });
         }

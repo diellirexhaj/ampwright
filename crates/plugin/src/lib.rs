@@ -1,10 +1,12 @@
 //! Ampwright as a plugin: a thin shell around [`ampwright_session`].
 
+mod editor;
 mod params;
 
 use ampwright_session::{Paths, Session, Stage, Trigger};
+use editor::PluginEditor;
 use nice_plug::prelude::*;
-use params::{InputSide, PluginParams};
+use params::{Echo, InputSide, PluginParams};
 use std::sync::Arc;
 
 pub struct Ampwright {
@@ -14,6 +16,7 @@ pub struct Ampwright {
     /// Value of the "part" parameter that has been acted upon. Only a change switches, so that
     /// the parameter does not fight with foot switches and the mouse.
     part_seen: i32,
+    echo: Arc<Echo>,
     /// The guitar signal of one block, at the largest block size.
     input: Vec<f32>,
 }
@@ -26,6 +29,7 @@ impl Default for Ampwright {
             session,
             stage: None,
             part_seen: 0,
+            echo: Arc::default(),
             input: Vec::new(),
         }
     }
@@ -63,12 +67,20 @@ impl Plugin for Ampwright {
 
     const MIDI_INPUT: MidiConfig = MidiConfig::MidiCCs;
 
-    type Editor = ();
+    type Editor = PluginEditor;
     type SysExMessage = ();
     type BackgroundTask = ();
 
     fn params(&self) -> Arc<dyn Params> {
         self.params.clone()
+    }
+
+    fn editor(&mut self, _executor: AsyncExecutor<Self>) -> Option<PluginEditor> {
+        Some(PluginEditor::new(
+            self.session.clone(),
+            self.params.clone(),
+            self.echo.clone(),
+        ))
     }
 
     fn activate(
@@ -109,7 +121,9 @@ impl Plugin for Ampwright {
         let part = self.params.part.value();
         if part != self.part_seen {
             self.part_seen = part;
-            stage.go_to(part.max(1) as usize - 1);
+            if !self.echo.is(part) {
+                stage.go_to(part.max(1) as usize - 1);
+            }
         }
         stage.set_adjust(self.params.adjust());
 
