@@ -1,7 +1,7 @@
 //! Draws the objects: with their pictures, or as plain panels while there are none.
 
 use crate::assets::Assets;
-use crate::manifest::{Kind, Object as Picture, Spot};
+use crate::manifest::{Kind, Object as Picture, Spot, Strip};
 use crate::objects::Object;
 use crate::theme;
 use ampwright_engine::model::{CabModel, ChainSettings};
@@ -29,6 +29,8 @@ pub struct Layout {
     floor_y: f32,
     pub spots: Vec<Spot>,
     scale: f32,
+    /// Size in the room compared with the usual one there.
+    far: f32,
     room_has_knobs: bool,
     screen: Option<Rect>,
     /// Where something on top of it stands, in the same pixels as `floor_y`.
@@ -115,6 +117,7 @@ impl Layout {
             floor_y: p.floor_y,
             spots,
             scale,
+            far: 1.0,
             room_has_knobs,
             screen: p.screen.map(from_corner),
             stand_y: p.stand_y.unwrap_or(p.body[1]),
@@ -174,14 +177,32 @@ impl Layout {
             floor_y: size.y,
             spots,
             scale: SCALE,
+            far: 1.0,
             room_has_knobs: false,
             screen: None,
             stand_y: 0.0,
         }
     }
 
+    /// Size of the small picture compared with the one for the close-up.
+    fn room_ratio(&self) -> f32 {
+        self.room_size.x / self.size.x
+    }
+
     fn room_factor(&self) -> f32 {
-        self.room_size.x / self.size.x / self.scale
+        self.room_ratio() / self.scale * self.far
+    }
+
+    /// Makes it smaller in the room, where it has to share a plinth with many others.
+    pub fn squeezed(mut self, far: f32) -> Self {
+        self.far = far;
+        self
+    }
+
+    /// Whether the small pictures are the better ones for this size on the screen. Making a
+    /// picture much smaller gives ragged edges, making it a little larger does not hurt.
+    fn is_small(&self, ui: &Ui, placed: &Placed) -> bool {
+        placed.factor * ui.pixels_per_point() <= self.room_ratio() * 1.25
     }
 
     /// Stands the object on a point of the floor. `near` goes from 0, its size in the room, to
@@ -215,7 +236,7 @@ impl Layout {
     /// Radius of the area in which a knob can be grabbed.
     pub fn knob_radius(&self, assets: &Assets, spot: &Spot, placed: &Placed) -> f32 {
         match assets.manifest.sprite(&spot.sprite) {
-            Some(sprite) => placed.length(sprite.cell[0]) * 0.44,
+            Some(sprite) => placed.length(sprite.strip.cell[0]) * 0.44,
             None => placed.length(30.0 * SCALE),
         }
     }
@@ -247,9 +268,7 @@ impl Layout {
             );
             return;
         };
-        // The picture of the room size as long as it is the sharper one of the two.
-        let small = placed.factor < 0.75 / self.scale;
-        let picture = if small {
+        let picture = if self.is_small(ui, placed) {
             assets.picture(room)
         } else {
             assets.picture(closeup).or_else(|| assets.picture(room))
@@ -276,7 +295,16 @@ impl Layout {
         if spot.kind == Kind::Fader {
             at.y += placed.length(spot.travel) * (0.5 - position);
         }
-        if paint_sprite(ui, assets, &spot.sprite, at, placed.factor, position, look) {
+        let sprite = assets.manifest.sprite(&spot.sprite);
+        let strip = sprite.map(|s| match &s.room {
+            Some(room) if self.is_small(ui, placed) => {
+                (room.clone(), placed.factor / self.room_ratio())
+            }
+            _ => (s.strip.clone(), placed.factor),
+        });
+        if let Some((strip, factor)) = strip
+            && paint_strip(ui, assets, &strip, at, factor, position, look)
+        {
             return;
         }
         if self.pictures.is_some() && assets.is_loading() {
@@ -376,23 +404,19 @@ impl Look<'_> {
 }
 
 /// Paints one frame of a film strip. Returns false when there is no picture for it.
-fn paint_sprite(
+fn paint_strip(
     ui: &Ui,
     assets: &mut Assets,
-    id: &str,
+    strip: &Strip,
     at: Pos2,
     factor: f32,
     position: f32,
     look: &Look,
 ) -> bool {
-    let Some(sprite) = assets.manifest.sprite(id) else {
-        return false;
-    };
-    let cell: Vec2 = sprite.cell.into();
-    let origin = sprite.origin.map_or(cell / 2.0, Vec2::from);
-    let (frames, columns) = (sprite.frames.max(1), sprite.columns.max(1));
-    let file = sprite.file.clone();
-    let Some(picture) = assets.picture(&file) else {
+    let cell: Vec2 = strip.cell.into();
+    let origin = strip.origin.map_or(cell / 2.0, Vec2::from);
+    let (frames, columns) = (strip.frames.max(1), strip.columns.max(1));
+    let Some(picture) = assets.picture(&strip.file) else {
         return false;
     };
     let frame = (position.clamp(0.0, 1.0) * (frames - 1) as f32).round() as u32;

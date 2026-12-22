@@ -27,6 +27,10 @@ const CLOSE_Y: f32 = 446.0;
 /// Left end of the volume.
 const VOLUME_X: f32 = 884.0;
 
+const PLINTH_WIDTH: f32 = 349.0;
+/// The least space between two pedals.
+const PEDAL_GAP: f32 = 9.0;
+
 const LEFT: &[Object] = &[
     Object::Gate,
     Object::Pitch,
@@ -109,11 +113,11 @@ impl Window {
             );
         }
         if !has_picture && near < 1.0 {
-            for x in [MARGIN, stage.width() - MARGIN - 349.0] {
+            for x in [MARGIN, stage.width() - MARGIN - PLINTH_WIDTH] {
                 let rect = |top: f32, bottom: f32| {
                     Rect::from_min_max(
                         stage.min + vec2(x, top),
-                        stage.min + vec2(x + 349.0, bottom),
+                        stage.min + vec2(x + PLINTH_WIDTH, bottom),
                     )
                 };
                 let visible = |c: Color32| shade(c).gamma_multiply(1.0 - near);
@@ -216,19 +220,14 @@ impl Window {
         if near == 0.0 {
             self.wall_label(ui, stage, shot);
         }
-        for (objects, left) in [(LEFT, MARGIN), (RIGHT, stage.width() - MARGIN - 349.0)] {
-            // The pitch pedal is only put out when it is used.
-            let shown: Vec<Object> = objects
-                .iter()
-                .copied()
-                .filter(|o| *o != Object::Pitch || s.pitch.on)
-                .collect();
-            let layouts: Vec<Layout> = shown
-                .iter()
-                .map(|o| Layout::of(&self.assets, &o.picture(&s), *o))
-                .collect();
+        for (objects, left) in [
+            (LEFT, MARGIN),
+            (RIGHT, stage.width() - MARGIN - PLINTH_WIDTH),
+        ] {
+            let shown = put_out(objects, &s);
+            let layouts: Vec<Layout> = shown.iter().map(|o| self.layout(*o, &s)).collect();
             let widths: Vec<f32> = layouts.iter().map(|l| l.body_size(0.0).x).collect();
-            let gap = (349.0 - widths.iter().sum::<f32>()) / (shown.len() as f32 + 1.0);
+            let gap = (PLINTH_WIDTH - widths.iter().sum::<f32>()) / (shown.len() as f32 + 1.0);
             let mut x = stage.left() + left + gap;
             for ((object, layout), width) in shown.into_iter().zip(&layouts).zip(widths) {
                 let foot = pos2(x + width / 2.0, stage.top() + PEDAL_Y);
@@ -278,6 +277,20 @@ impl Window {
                 mic.paint(ui, &mut self.assets, &placed, Object::Cab, &s, &look);
             }
         }
+    }
+
+    /// An object of the room. All pedals get a little smaller when one of the plinths is full.
+    fn layout(&self, object: Object, s: &ChainSettings) -> Layout {
+        let of = |o: Object| Layout::of(&self.assets, &o.picture(s), o);
+        if matches!(object, Object::Amp | Object::Cab) {
+            return of(object);
+        }
+        let room = |objects: &[Object]| {
+            let shown = put_out(objects, s);
+            let widths: f32 = shown.iter().map(|o| of(*o).body_size(0.0).x).sum();
+            (PLINTH_WIDTH - PEDAL_GAP * (shown.len() + 1) as f32) / widths
+        };
+        of(object).squeezed(room(LEFT).min(room(RIGHT)).min(1.0))
     }
 
     /// Amp and cabinet of the current tone, only to look at.
@@ -341,7 +354,12 @@ impl Window {
         response.widget_info(|| WidgetInfo::labeled(Role::Button, true, &name));
         widgets::focus_ring(ui, &response, body.expand(3.0));
         if response.hovered() || response.has_focus() {
-            tag(ui, stage, body.center_top() - vec2(0.0, 6.0), &name);
+            // Above the cabinet are the knobs of the amp.
+            let foot = match object {
+                Object::Cab => body.center_bottom() - vec2(0.0, 12.0),
+                _ => body.center_top() - vec2(0.0, 6.0),
+            };
+            tag(ui, stage, foot, &name);
         }
         if response.clicked() {
             self.object = object;
@@ -485,7 +503,7 @@ impl Window {
         let object = self.object;
         let s = shot.performance.current().part.chain;
         let on = object.is_on(&s);
-        let layout = Layout::of(&self.assets, &object.picture(&s), object);
+        let layout = self.layout(object, &s);
         let near_enough = layout.fit(vec2(1000.0, 384.0));
         let foot = pos2(
             stage.center().x,
@@ -865,6 +883,12 @@ impl Window {
             host.set_control(Control::Volume, v);
         }
     }
+}
+
+/// The pedals of a plinth. The pitch pedal is only put out when it is used.
+fn put_out(objects: &[Object], s: &ChainSettings) -> Vec<Object> {
+    let used = |o: &Object| *o != Object::Pitch || s.pitch.on;
+    objects.iter().copied().filter(used).collect()
 }
 
 /// The name of a row of choices, in a column of its own.

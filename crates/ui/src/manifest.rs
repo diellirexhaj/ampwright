@@ -60,9 +60,9 @@ pub struct Spot {
     pub travel: f32,
 }
 
-#[derive(Debug, Deserialize)]
-pub struct Sprite {
-    pub id: String,
+/// A film strip: one picture with all positions of a control.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Strip {
     pub file: String,
     pub frames: u32,
     #[serde(default = "one")]
@@ -71,6 +71,15 @@ pub struct Sprite {
     /// The point of a cell that lies on the control's centre. The middle if it is missing.
     #[serde(default)]
     pub origin: Option<[f32; 2]>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Sprite {
+    pub id: String,
+    #[serde(flatten)]
+    pub strip: Strip,
+    /// The same for the small picture of the object.
+    pub room: Option<Strip>,
 }
 
 fn one() -> u32 {
@@ -164,9 +173,15 @@ mod tests {
             }
             for spot in &object.controls {
                 match manifest.sprite(&spot.sprite) {
-                    Some(sprite) if file(&format!("ui/{}", sprite.file)).is_some() => {}
-                    _ => {
-                        faults.insert(format!("{id}: no picture for {}", spot.sprite));
+                    Some(sprite) => {
+                        for strip in sprite.room.iter().chain([&sprite.strip]) {
+                            if file(&format!("ui/{}", strip.file)).is_none() {
+                                faults.insert(format!("{} is missing", strip.file));
+                            }
+                        }
+                    }
+                    None => {
+                        faults.insert(format!("{id}: there is no {}", spot.sprite));
                     }
                 }
             }
