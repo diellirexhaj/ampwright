@@ -1,6 +1,6 @@
 //! The search for amp, pedal and gain, and the check afterwards.
 
-use crate::measure::{BANDS, LOWEST, Measures, PER_OCTAVE, RATE, Room, band_hz, moments};
+use crate::measure::{BANDS, LOWEST, Measures, PER_OCTAVE, RATE, Room, band_hz, moments, rms};
 use crate::notes::listen;
 use ampwright_engine::cab::Response;
 use ampwright_engine::chain::Chain;
@@ -382,6 +382,10 @@ fn render(settings: &ChainSettings, ir: Option<&[f32]>, input: &[f32]) -> Vec<f3
     left
 }
 
+/// An amp whose gain is all the way down gives nothing. Brought to the level of the recording,
+/// what is left of it would be compared as if it were a sound.
+const SILENT: f64 = 1e-4;
+
 /// A band is believed when it can be compared in this part of the moments.
 const ENOUGH: f64 = 0.03;
 
@@ -425,7 +429,11 @@ impl Search<'_> {
     }
 
     fn judge(&self, settings: &ChainSettings) -> Option<Candidate> {
-        let heard = Measures::of(&self.room.record(&render(settings, None, &self.input)))?;
+        let sound = render(settings, None, &self.input);
+        if rms(&sound) < SILENT {
+            return None;
+        }
+        let heard = Measures::of(&self.room.record(&sound))?;
         let (missing, evidence, uneven) = self.missing(&heard);
         let (cab, mic, rest) = self
             .cabs
@@ -618,6 +626,29 @@ mod tests {
         assert!(after < 0.5 * before, "{before} dB, {after} dB are left");
         assert!(bands.iter().all(|b| b.gain_db.abs() <= MOST_DB as f32));
         assert!(bands.is_sorted_by_key(|b| b.freq_hz));
+    }
+
+    #[test]
+    fn a_silent_amp_is_no_candidate() {
+        let pickup = Pickup::default();
+        let strum = [40.0, 47.0, 52.0].map(|key| synth::Note::new(0.1, synth::midi_hz(key), 4.0));
+        let recording = synth::play(&strum, pickup, 5.0, RATE);
+        let go_on = AtomicBool::new(false);
+        let (search, ..) = prepare(&recording, pickup, &go_on).unwrap();
+        for &model in AmpModel::ALL {
+            let mut s = base(pickup);
+            s.amp.model = model;
+            for gain in [0.0, 1.0, 5.0] {
+                s.amp.gain = gain;
+                let level = rms(&render(&s, None, &search.input));
+                let judged = search.judge(&s).is_some();
+                assert_eq!(judged, level >= SILENT, "{model:?} at {gain}: {level}");
+                assert!(judged || gain == 0.0, "{model:?} at {gain}: {level}");
+            }
+        }
+        let mut s = base(pickup);
+        (s.amp.model, s.amp.gain) = (AmpModel::UsHighGain, 0.0);
+        assert!(search.judge(&s).is_none());
     }
 
     #[test]

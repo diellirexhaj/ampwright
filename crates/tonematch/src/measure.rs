@@ -89,7 +89,7 @@ impl Room {
 /// Width of a Gaussian of one octave in octaves, times ln 2: bins per Hz of the band's centre.
 const KERNEL: f64 = 2.506_628 * std::f64::consts::LN_2;
 
-fn rms(x: &[f32]) -> f64 {
+pub(crate) fn rms(x: &[f32]) -> f64 {
     let power: f64 = x.iter().map(|x| (*x as f64).powi(2)).sum();
     (power / x.len().max(1) as f64).sqrt()
 }
