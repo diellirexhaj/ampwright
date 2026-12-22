@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Unchained"
+artist = "Van Halen"
+year = 1981
+tuning = "Drop C#"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Eddie Van Halen"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The Marshall Super Lead with a Variac, as reported for the first six albums. The well-known sweep on the accents is a flanger; its depth is an estimate."
+sources = ["https://www.guitarworld.com/artists/bands/the-story-of-van-halen-1984"]
+tips = "Switch the modulation on only for the sustained chords if you can."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-plexi", gain = 9.0, bass = 5.2, middle = 6.5, treble = 6.8, presence = 6.2, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "flanger", rate_hz = 0.22, depth = 5.5, mix = 0.4 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Eddie Van Halen"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The same Marshall without the flanger, a little more gain and a short echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-plexi", gain = 9.5, bass = 4.5, middle = 7.0, treble = 6.5, presence = 6.0, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 260.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.14 }
+level_db = 1.5

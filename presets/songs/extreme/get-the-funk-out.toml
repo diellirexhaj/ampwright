@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Get the Funk Out"
+artist = "Extreme"
+year = 1990
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Funk metal riff"
+player = "Nuno Bettencourt"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Tight, percussive funk riffing with a hot humbucker and a dry amp. A little less gain and a short gate make the ghost notes audible."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 20.0, release_ms = 20.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 6.0, level = 7.5 }
+amp = { model = "brit-800", gain = 6.8, bass = 4.2, middle = 5.8, treble = 7.0, presence = 6.5, master = 6.2 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Nuno Bettencourt"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Fast legato and picked runs with a compact, upper-mid-heavy lead sound and almost no ambience."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 6.0, level = 8.0 }
+amp = { model = "brit-800", gain = 7.8, bass = 3.8, middle = 6.8, treble = 6.5, presence = 6.0, master = 6.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 260.0, feedback = 0.15, mix = 0.1 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.09 }
+level_db = 1.5

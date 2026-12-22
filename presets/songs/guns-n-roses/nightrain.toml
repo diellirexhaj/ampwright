@@ -1,0 +1,56 @@
+schema = 1
+
+[song]
+title = "Nightrain"
+artist = "Guns N' Roses"
+year = 1987
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riffs"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Dirty Los Angeles street rock with two different guitars: one thick and dark, one lean and bright. This is the thick one."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 7.2, bass = 5.2, middle = 6.5, treble = 6.2, presence = 5.8, master = 7.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "second-guitar"
+name = "Second rhythm guitar"
+player = "Izzy Stradlin"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "estimated"
+gear = "The leaner partner has less gain and more snap, close to an old rhythm and blues sound."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "us-lead", gain = 5.0, bass = 4.2, middle = 5.5, treble = 6.8, presence = 6.0, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = -1.0
+
+[[part]]
+id = "solo"
+name = "Solos"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Warm neck pickup lines that move to the bridge for the ending, with a little echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 5.0, level = 7.5 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.5, middle = 7.0, treble = 5.6, presence = 5.2, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.2, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 1.5

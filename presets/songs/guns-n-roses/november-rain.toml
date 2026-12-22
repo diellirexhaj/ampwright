@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "November Rain"
+artist = "Guns N' Roses"
+year = 1991
+tuning = "Eb standard"
+
+[[part]]
+id = "solo-1"
+name = "First two solos"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "For the Use Your Illusion albums, the main sound was a Les Paul copy with Alnico II pickups into a Marshall half stack. The slow solos use the round neck pickup and a deep hall."
+sources = ["https://www.guitarplayer.com/news/guns-n-roses-use-your-illusion-albums-turn-30-today"]
+tips = "Let every bend settle on its target before you add vibrato."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 4.8, level = 7.5 }
+amp = { model = "brit-800", gain = 7.5, bass = 4.8, middle = 7.0, treble = 5.2, presence = 4.8, master = 7.0 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "digital", time_ms = 430.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.2 }
+level_db = 1.5
+
+[[part]]
+id = "outro-solo"
+name = "Outro solo"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The Les Paul and Marshall half stack again, now on the bridge pickup and pushed harder over the orchestra."
+sources = ["https://www.guitarplayer.com/news/guns-n-roses-use-your-illusion-albums-turn-30-today"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "clean-boost", drive = 6.0, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 8.5, bass = 4.5, middle = 7.2, treble = 6.0, presence = 5.5, master = 7.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 2.1, mix = 0.15 }
+level_db = 1.5
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Restrained chords behind piano and strings. Medium gain and some hall."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 6.0, bass = 5.0, middle = 5.8, treble = 5.8, presence = 5.2, master = 6.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+reverb = { kind = "hall", decay_s = 1.8, mix = 0.12 }
+level_db = -1.0
