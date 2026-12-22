@@ -1,0 +1,27 @@
+schema = 1
+
+[song]
+title = "Green Onions"
+artist = "Booker T. & the M.G.'s"
+year = 1962
+tuning = "E standard"
+
+[[part]]
+id = "stabs"
+name = "Cutting stabs and solo"
+player = "Steve Cropper"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Telecaster type into a small Fender Harvard, an amp that Steve Cropper later gave to a museum."
+sources = [
+    "https://en.wikipedia.org/wiki/Fender_Harvard",
+    "https://www.guitarworld.com/features/steve-cropper-2024",
+]
+tips = "Snap single notes right at the bridge and leave long holes."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.0, bass = 3.0, middle = 6.0, treble = 7.5, presence = 6.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 1.0

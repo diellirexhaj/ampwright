@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "Eighties"
+artist = "Killing Joke"
+year = 1984
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Chiming main riff"
+player = "Geordie Walker"
+role = "riff"
+target_pickup = "p90-both"
+confidence = "reported"
+gear = "1952 Gibson ES-295 tuned a whole tone down with both pickups on, two Burman valve heads, an analogue chorus and two short doubling units."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-geordie-walkers-guitar-tone-on-eighties"]
+tips = "Hold the drone string through all chord changes."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "brit-loud-clean", gain = 6.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 6.0, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 8.0 }
+mod = { kind = "chorus", rate_hz = 0.55, depth = 6.0, mix = 0.4 }
+delay = { kind = "digital", time_ms = 28.0, feedback = 0.0, mix = 0.3 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "chorus-solo"
+name = "Brighter chorus and solo"
+player = "Geordie Walker"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "The same setup on the bridge pickup."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-geordie-walkers-guitar-tone-on-eighties"]
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "brit-loud-clean", gain = 6.8, bass = 4.0, middle = 6.5, treble = 7.0, presence = 6.5, master = 6.8 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "chorus", rate_hz = 0.55, depth = 6.0, mix = 0.4 }
+delay = { kind = "digital", time_ms = 28.0, feedback = 0.0, mix = 0.32 }
+reverb = { kind = "room", decay_s = 1.4, mix = 0.16 }
+level_db = 1.0

@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Bad Moon Rising"
+artist = "Creedence Clearwater Revival"
+year = 1969
+tuning = "D standard"
+
+[[part]]
+id = "rhythm"
+name = "Bouncy riff and rhythm"
+player = "John Fogerty"
+role = "rhythm"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+gear = "John Fogerty describes a Les Paul Custom tuned a whole tone down into a Fender Vibrolux and a Kustom cabinet with 15-inch speakers. The interview does not tie it to this song, but the low key fits."
+sources = ["https://www.premierguitar.com/artists/john-fogerty-that-old-travelin-bone"]
+tips = "Think in E shapes; the guitar sounds in D."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 5.5, bass = 5.0, middle = 5.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 110.0, feedback = 0.05, mix = 0.12 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "fills"
+name = "Twangy fills and solo"
+player = "John Fogerty"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The same kind of rig with the bridge pickup. Our choice, not a report."
+sources = ["https://www.premierguitar.com/artists/john-fogerty-that-old-travelin-bone"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.0, middle = 6.0, treble = 7.0, presence = 6.0, master = 6.5 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 110.0, feedback = 0.1, mix = 0.18 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 1.0

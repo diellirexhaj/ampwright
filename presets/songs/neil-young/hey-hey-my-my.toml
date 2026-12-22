@@ -1,0 +1,26 @@
+schema = 1
+
+[song]
+title = "Hey Hey, My My (Into the Black)"
+artist = "Neil Young & Crazy Horse"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Torn, collapsing riff"
+player = "Neil Young"
+role = "riff"
+target_pickup = "humbucker-mini-bridge"
+confidence = "reported"
+gear = "Old Black into a 1959 tweed Deluxe whose knobs are turned by a remote-controlled box, together with a Mu-Tron octave divider."
+sources = ["https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"]
+tips = "Strike the low strings so hard that the amp sags and comes back."
+
+[part.chain]
+pitch = { semitones = -12.0, mix = 0.3 }
+drive = { model = "octave-fuzz", drive = 5.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-tweed", gain = 9.5, bass = 5.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 9.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "spring", decay_s = 2.0, mix = 0.14 }
+level_db = 0.0

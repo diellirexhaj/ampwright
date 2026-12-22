@@ -1,0 +1,39 @@
+schema = 1
+
+[song]
+title = "Cinnamon Girl"
+artist = "Neil Young & Crazy Horse"
+year = 1969
+tuning = "Double drop D"
+
+[[part]]
+id = "riff"
+name = "Fat riff"
+player = "Neil Young"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Old Black, a changed 1953 Les Paul, is named for this song. The well-known mini-humbucker came into the bridge position later. The Fender tweed amp is our choice."
+sources = ["https://www.guitarworld.com/artists/guitarists/neil-young-story-of-old-black-les-paul"]
+tips = "Both E strings are tuned to D. The solo is one note, so make every stroke different."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.8, bass = 5.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 8.0 }
+reverb = { kind = "spring", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "rhythm"
+name = "Second guitar"
+player = "Danny Whitten"
+role = "rhythm"
+target_pickup = "single-coil-hot-bridge"
+confidence = "estimated"
+gear = "We found nothing definite about Danny Whitten's rig here. A cleaner Fender type leaves space for the riff."
+
+[part.chain]
+amp = { model = "us-clean", gain = 6.5, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = -1.0

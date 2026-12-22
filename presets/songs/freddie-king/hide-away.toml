@@ -1,0 +1,38 @@
+schema = 1
+
+[song]
+title = "Hide Away"
+artist = "Freddie King"
+year = 1961
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Instrumental lead"
+player = "Freddie King"
+role = "lead"
+target_pickup = "p90-both"
+confidence = "reported"
+gear = "Mid-fifties Les Paul goldtop with P-90s and a Gibson GA-40 combo, played with a plastic thumb pick and a metal finger pick."
+sources = ["https://www.guitarworld.com/lessons/freddie-king-lesson-texas-blues-video-tab-andy-aledort-in-deep"]
+tips = "Snap the high strings with the index finger; open strings make the shuffle work."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.0, bass = 4.0, middle = 6.0, treble = 6.5, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 15.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Shuffle behind the lead"
+role = "rhythm"
+target_pickup = "p90-neck"
+confidence = "estimated"
+gear = "Nothing certain is known to us about the second guitar. A darker and cleaner small amp keeps it out of the way."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.0, bass = 5.0, middle = 5.0, treble = 4.5, presence = 4.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 25.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.12 }
+level_db = -1.5

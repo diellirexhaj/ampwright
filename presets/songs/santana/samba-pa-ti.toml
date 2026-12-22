@@ -1,0 +1,48 @@
+schema = 1
+
+[song]
+title = "Samba Pa Ti"
+artist = "Santana"
+year = 1970
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Tender melody"
+player = "Carlos Santana"
+role = "lead"
+target_pickup = "p90-neck"
+confidence = "documented"
+gear = "Carlos Santana names a Fender Twin for this song. Keyboard player Gregg Rolie thinks the guitar was a Gibson SG, and the magazine adds that it was probably one with P-90 pickups."
+sources = [
+    "https://www.guitarplayer.com/players/how-santana-took-their-blues-rock-jazz-fusion-to-exotic-new-realms-with-abraxas",
+    "https://www.musicradar.com/news/gregg-rolie-santana-abraxas-samba-pa-ti-interview",
+]
+tips = "Begin quietly with the volume knob halfway and open it as the song grows."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.5, middle = 6.5, treble = 5.0, presence = 4.5, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 15.0 }
+reverb = { kind = "spring", decay_s = 2.4, mix = 0.24 }
+level_db = 1.0
+
+[[part]]
+id = "double-time"
+name = "Livelier second half"
+player = "Carlos Santana"
+role = "lead"
+target_pickup = "p90-both"
+confidence = "documented"
+gear = "The same guitar and amp as far as we know. More volume and a little wah position are our own reading of the change."
+sources = [
+    "https://www.guitarplayer.com/players/how-santana-took-their-blues-rock-jazz-fusion-to-exotic-new-realms-with-abraxas",
+    "https://www.musicradar.com/news/gregg-rolie-santana-abraxas-samba-pa-ti-interview",
+]
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 8.0, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "spring", decay_s = 2.0, mix = 0.2 }
+level_db = 1.5

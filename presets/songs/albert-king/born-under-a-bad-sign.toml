@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Born Under a Bad Sign"
+artist = "Albert King"
+year = 1967
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Stinging bends"
+player = "Albert King"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "A Gibson Flying V played left-handed with the strings upside down. The amp in the article belongs to later years, so the small combo on the edge of breakup is our choice. He also used his own low tuning; the preset is meant for a normal one."
+sources = ["https://www.guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats"]
+tips = "Thumb instead of a pick, and bends of up to two whole tones."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Rhythm with the horns"
+player = "Steve Cropper"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "Steve Cropper with a Telecaster type into a small Fender Harvard, the amp named for most classic recordings of the Stax studio. That it was this one here is likely, not certain."
+sources = ["https://en.wikipedia.org/wiki/Fender_Harvard"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.0, bass = 3.5, middle = 6.0, treble = 6.5, presence = 5.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.08 }
+level_db = -1.0

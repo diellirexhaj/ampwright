@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Damn Right, I've Got the Blues"
+artist = "Buddy Guy"
+year = 1991
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Piercing lead"
+player = "Buddy Guy"
+role = "lead"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "reported"
+gear = "Late eighties signature Stratocaster with noiseless pickups into a 1958 Fender Bassman turned right up, with the bass almost off and no effects."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-buddy-guys-tone-on-damn-right-ive-got-the-blues"]
+tips = "Very soft, then suddenly very loud. The amp follows your hand."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 8.5, bass = 2.0, middle = 8.5, treble = 8.0, presence = 8.5, master = 8.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "quiet-lead"
+name = "Whispering fills"
+player = "Buddy Guy"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "reported"
+gear = "The same rig with the neck pickup and the guitar's volume pulled back."
+sources = ["https://www.guitarworld.com/features/the-secrets-behind-buddy-guys-tone-on-damn-right-ive-got-the-blues"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 5.0, bass = 2.5, middle = 7.5, treble = 7.5, presence = 7.5, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.14 }
+level_db = 0.0
