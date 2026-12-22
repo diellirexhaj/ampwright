@@ -5,6 +5,7 @@ name = "Wall of fuzz"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "A sustaining fuzz into a loud clean amp."
+genres = ["alternative", "psychedelic"]
 
 [[part]]
 id = "main"

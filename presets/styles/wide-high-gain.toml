@@ -5,6 +5,7 @@ name = "Wide high gain"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "A thick, scooped rectifier-style tone for low tunings."
+genres = ["modern-metal"]
 
 [[part]]
 id = "main"

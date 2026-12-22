@@ -1,6 +1,7 @@
 //! Writing files in the same layout that people write by hand.
 
 use crate::format::{Confidence, License, Part, Preset, SCHEMA};
+use crate::kinds::{Genre, GuitarKind};
 use ampwright_engine::model::*;
 use std::fmt::Write;
 
@@ -12,6 +13,14 @@ fn quoted(text: &str) -> String {
 fn field(out: &mut String, key: &str, text: Option<&str>) {
     if let Some(text) = text {
         let _ = writeln!(out, "{key} = {}", quoted(text));
+    }
+}
+
+/// `key = ["one", "two"]`, or nothing for an empty list.
+fn list(out: &mut String, key: &str, ids: impl Iterator<Item = &'static str>) {
+    let ids: Vec<String> = ids.map(quoted).collect();
+    if !ids.is_empty() {
+        let _ = writeln!(out, "{key} = [{}]", ids.join(", "));
     }
 }
 
@@ -45,6 +54,16 @@ pub fn write(preset: &Preset) -> String {
         field(&mut out, "author", tone.author.as_deref());
         field(&mut out, "license", Some(License::id(tone.license)));
         field(&mut out, "description", tone.description.as_deref());
+        list(
+            &mut out,
+            "guitars",
+            preset.guitars.iter().map(|g| GuitarKind::id(*g)),
+        );
+        list(
+            &mut out,
+            "genres",
+            preset.genres.iter().map(|g| Genre::id(*g)),
+        );
     }
     for part in &preset.parts {
         write_part(&mut out, part);

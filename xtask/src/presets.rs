@@ -3,8 +3,10 @@
 use crate::Result;
 use ampwright_engine::loudness::makeup_db;
 use ampwright_presets::{
-    Confidence, Origin, Part, Preset, fingerprint, read, slug, stored_makeup_db,
+    Confidence, GuitarKind, Origin, Part, Preset, fingerprint, read, read_genres, slug,
+    stored_makeup_db,
 };
+use std::collections::BTreeSet;
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -20,19 +22,22 @@ const NO_CLAIMS: [&str; 5] = [
     "100%",
 ];
 
-struct File {
-    path: PathBuf,
-    key: String,
-    text: String,
+pub(crate) struct File {
+    pub path: PathBuf,
+    pub key: String,
+    pub text: String,
 }
 
-fn collect(folder: &Path, root: &Path, files: &mut Vec<File>) -> Result<()> {
+pub(crate) fn collect(folder: &Path, root: &Path, files: &mut Vec<File>) -> Result<()> {
     let mut entries: Vec<PathBuf> = fs::read_dir(folder)?.flatten().map(|e| e.path()).collect();
     entries.sort();
     for path in entries {
         if path.is_dir() {
             collect(&path, root, files)?;
-        } else if path.extension().is_some_and(|e| e == "toml") && !path.ends_with("levels.toml") {
+        } else if path.extension().is_some_and(|e| e == "toml")
+            && !path.ends_with("levels.toml")
+            && !path.ends_with("genres.toml")
+        {
             let key = path.strip_prefix(root)?.with_extension("");
             files.push(File {
                 key: key.to_string_lossy().replace('\\', "/"),
@@ -44,17 +49,62 @@ fn collect(folder: &Path, root: &Path, files: &mut Vec<File>) -> Result<()> {
     Ok(())
 }
 
-fn origin(key: &str) -> Origin {
+pub(crate) fn origin(key: &str) -> Origin {
     match key.split('/').next() {
         Some("songs") => Origin::Song,
-        Some("styles") => Origin::Style,
+        Some("styles" | "guitars") => Origin::Style,
         _ => Origin::Community,
     }
+}
+
+fn claim(text: &str) -> Option<&'static str> {
+    let lower = text.to_lowercase();
+    NO_CLAIMS.into_iter().find(|c| lower.contains(c))
+}
+
+/// A tone in `guitars/<kind>` is made for that kind and says how to play it.
+fn guitar_rules(folders: &[&str], preset: &Preset) -> Vec<String> {
+    let kind = match folders {
+        [_, kind, _] => GuitarKind::from_id(kind),
+        _ => None,
+    };
+    let Some(kind) = kind else {
+        let ids: Vec<&str> = GuitarKind::ALL.iter().map(|k| k.id()).collect();
+        return vec![format!(
+            "should be stored as presets/guitars/<kind>/<tone>.toml with one of these kinds: {}",
+            ids.join(", ")
+        )];
+    };
+    let mut problems = Vec::new();
+    if !preset.guitars.contains(&kind) {
+        problems.push(format!("tone.guitars: \"{}\" is missing", kind.id()));
+    }
+    for part in &preset.parts {
+        let pickup = part.chain.pickup.target;
+        if !kind.pickups().contains(&pickup) {
+            problems.push(format!(
+                "part \"{}\", target_pickup: a guitar of the kind \"{}\" has no {}",
+                part.id,
+                kind.id(),
+                pickup.id()
+            ));
+        }
+        if part.tips.is_none() {
+            problems.push(format!("part \"{}\", tips: is missing", part.id));
+        }
+    }
+    problems
 }
 
 /// Rules beyond the file format itself.
 fn house_rules(file: &File, preset: &Preset) -> Vec<String> {
     let mut problems = Vec::new();
+    let description = preset.tone.as_ref().and_then(|t| t.description.as_ref());
+    if let Some(claim) = description.and_then(|d| claim(d)) {
+        problems.push(format!(
+            "tone.description: please do not write \"{claim}\", it cannot be checked"
+        ));
+    }
     for part in &preset.parts {
         if part.user_ir.is_some() {
             problems.push(format!(
@@ -64,8 +114,7 @@ fn house_rules(file: &File, preset: &Preset) -> Vec<String> {
         }
         let texts = [Some(&part.name), part.gear.as_ref(), part.tips.as_ref()];
         for text in texts.into_iter().flatten() {
-            let lower = text.to_lowercase();
-            if let Some(claim) = NO_CLAIMS.iter().find(|c| lower.contains(**c)) {
+            if let Some(claim) = claim(text) {
                 problems.push(format!(
                     "part \"{}\": please do not write \"{claim}\", it cannot be checked",
                     part.id
@@ -74,7 +123,13 @@ fn house_rules(file: &File, preset: &Preset) -> Vec<String> {
         }
     }
     let folders: Vec<&str> = file.key.split('/').collect();
+    if folders[0] == "guitars" {
+        problems.extend(guitar_rules(&folders, preset));
+    }
     if folders[0] != "community" {
+        if folders[0] != "songs" && description.is_none() {
+            problems.push("tone.description: is missing".into());
+        }
         return problems;
     }
     let Some(tone) = &preset.tone else {
@@ -116,6 +171,30 @@ fn house_rules(file: &File, preset: &Preset) -> Vec<String> {
     problems
 }
 
+/// Compares the styles in `genres.toml` with the folders of the songs.
+fn genre_problems(folder: &Path, files: &[File]) -> Result<Vec<String>> {
+    let artists: BTreeSet<&str> = files
+        .iter()
+        .filter_map(|f| f.key.strip_prefix("songs/")?.split_once('/'))
+        .map(|(artist, _)| artist)
+        .collect();
+    let path = folder.join("genres.toml");
+    if artists.is_empty() && !path.exists() {
+        return Ok(Vec::new());
+    }
+    let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let genres = match read_genres(&text) {
+        Ok(genres) => genres,
+        Err(problems) => return Ok(problems),
+    };
+    let missing = artists.iter().filter(|a| !genres.contains_key(**a));
+    let unused = genres.keys().filter(|a| !artists.contains(a.as_str()));
+    Ok(missing
+        .map(|a| format!("{a}: has songs but no style here, add a line like {a} = [\"blues\"]"))
+        .chain(unused.map(|a| format!("{a}: there is no folder presets/songs/{a}")))
+        .collect())
+}
+
 /// Returns true when everything is fine.
 pub fn check(folder: &Path) -> Result<bool> {
     let mut files = Vec::new();
@@ -143,6 +222,10 @@ pub fn check(folder: &Path) -> Result<bool> {
                     .count();
             }
         }
+    }
+    for message in genre_problems(folder, &files)? {
+        println!("{}: {message}", folder.join("genres.toml").display());
+        problems += 1;
     }
     println!("{} files, {parts} parts, {problems} problems", files.len());
     if stale > 0 {

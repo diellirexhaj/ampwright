@@ -5,6 +5,7 @@ name = "Edge of breakup"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "Clean when you pick softly, rough when you dig in."
+genres = ["blues", "indie"]
 
 [[part]]
 id = "main"

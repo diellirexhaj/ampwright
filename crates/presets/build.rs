@@ -25,7 +25,7 @@ fn main() {
         .canonicalize()
         .expect("the presets folder is part of the repository");
     let mut code = String::from("pub static FILES: &[(&str, &str)] = &[\n");
-    for library in ["songs", "styles", "community"] {
+    for library in ["songs", "styles", "guitars", "community"] {
         let mut files = Vec::new();
         collect(&root.join(library), &mut files);
         files.sort();
@@ -40,13 +40,15 @@ fn main() {
         }
     }
     code.push_str("];\n");
-    let levels = root.join("levels.toml");
-    println!("cargo:rerun-if-changed={}", levels.display());
-    if levels.exists() {
-        let path = levels.to_string_lossy();
-        let _ = writeln!(code, "pub static LEVELS: &str = include_str!({path:?});");
-    } else {
-        code.push_str("pub static LEVELS: &str = \"\";\n");
+    for (name, file) in [("LEVELS", "levels.toml"), ("GENRES", "genres.toml")] {
+        let file = root.join(file);
+        println!("cargo:rerun-if-changed={}", file.display());
+        if file.exists() {
+            let path = file.to_string_lossy();
+            let _ = writeln!(code, "pub static {name}: &str = include_str!({path:?});");
+        } else {
+            let _ = writeln!(code, "pub static {name}: &str = \"\";");
+        }
     }
     let out = Path::new(&env::var("OUT_DIR").expect("set by cargo")).join("embedded.rs");
     fs::write(out, code).expect("the build folder is writable");
