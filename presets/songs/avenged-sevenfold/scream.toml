@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Scream"
+artist = "Avenged Sevenfold"
+year = 2007
+tuning = "Drop C#"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Synyster Gates"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A sleazy, chugging riff in a lower tuning. The Bogner Uberschall is reported for this album; the gate closes quickly between the chugs."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-avenged-sevenfold"]
+
+[part.chain]
+gate = { threshold_db = -44.0, hold_ms = 12.0, release_ms = 10.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.8, bass = 5.2, middle = 4.8, treble = 6.2, presence = 6.2, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 85.0, gain_db = 2.5, q = 1.0 },
+    { freq_hz = 450.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A solo with a slightly filtered, vocal midrange. A half-open wah position and a short echo suggest it."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+wah = { mode = "cocked", freq_hz = 1100.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 8.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 4.5, middle = 6.5, treble = 5.8, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5
