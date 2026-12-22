@@ -21,12 +21,13 @@ use std::time::Duration;
 /// Seconds that are marked at first, and the most that can be.
 const LENGTH: f64 = 10.0;
 const LONGEST: f64 = 20.0;
-/// Lines in the outline of the recording.
-const LINES: usize = 220;
+/// Lines in the outline of the recording. The page is twice as many points wide, so there is the
+/// same gap between all of them.
+const LINES: usize = 217;
 /// From here on there is so much besides the guitar that the result will be poor.
 const CROWDED: f64 = 0.5;
 /// Key of the tone on trial. It is in no library.
-const TRIAL: &str = "trial/from-a-recording";
+pub(super) const TRIAL: &str = "trial/from-a-recording";
 
 struct Opened {
     name: String,
@@ -130,7 +131,8 @@ fn preset(chain: ChainSettings) -> Preset {
         name: "Main".into(),
         player: None,
         role: Role::Rhythm,
-        confidence: Confidence::ByEar,
+        // Once the player has listened and saves it, it is one set by ear.
+        confidence: Confidence::Estimated,
         gear: None,
         sources: Vec::new(),
         tips: None,

@@ -56,7 +56,9 @@ impl Window {
         }
         heading(ui, "How sure this is");
         let general = p.preset.origin == Origin::Style;
-        ui.label(if general {
+        ui.label(if p.preset.key == super::recording::TRIAL {
+            "The app compared many settings with the recording. How it sounds with your guitar, only you can hear."
+        } else if general {
             "A general tone. It was not made after a record."
         } else {
             part.confidence.explanation()

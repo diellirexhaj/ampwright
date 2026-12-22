@@ -202,8 +202,10 @@ impl Window {
             Sheet::Library => self.library(ui, shot, host),
             Sheet::Tuner => self.tuner(ui, shot, host),
             _ => {
-                ScrollArea::vertical().id_salt(sheet).show(ui, |ui| {
-                    ui.set_width(ui.available_width() - 10.0);
+                // The bar lies at the edge of the page, and what is on the page stays clear of it.
+                let area = ScrollArea::vertical().id_salt(sheet);
+                area.auto_shrink([false, true]).show(ui, |ui| {
+                    ui.set_width(ui.available_width() - 14.0);
                     match sheet {
                         Sheet::Tone => self.about(ui, shot, host),
                         Sheet::Order => self.order(ui, shot),

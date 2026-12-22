@@ -60,8 +60,6 @@ const FIGURE: Control = Control {
 
 impl Window {
     pub(super) fn input(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
-        // The numbers at the right end stay clear of the scroll bar.
-        ui.set_max_width(ui.available_width() - 14.0);
         let (name, interface) = self
             .session
             .read(|s| (s.interface_name.clone(), s.interface.clone()));
