@@ -10,6 +10,7 @@ fn main() {
     let mut simple = ChainSettings::default();
     simple.pickup.source = Pickup::new(PickupType::SingleCoil, PickupPosition::Bridge);
     let mut full = simple;
+    full.sustain.on = true;
     full.gate.on = true;
     full.pitch.on = true;
     full.comp.on = true;

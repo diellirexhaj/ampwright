@@ -63,6 +63,8 @@ pub enum Action {
     Step(u8),
     Bypass,
     Tuner,
+    /// Switches the sustainer for the part that is on.
+    Sustain,
     /// Turns a control; only useful with a controller.
     #[serde(with = "control_id")]
     Control(Control),
@@ -76,6 +78,7 @@ impl Action {
             Self::Step(n) => format!("Part {}", n as u32 + 1),
             Self::Bypass => "Bypass".into(),
             Self::Tuner => "Tuner".into(),
+            Self::Sustain => "Sustainer".into(),
             Self::Control(c) => c.label().into(),
         }
     }

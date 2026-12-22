@@ -157,6 +157,9 @@ pub struct State {
     pub adjust: Adjust,
     /// Set by a foot switch, taken by the interface.
     pub tuner_requested: bool,
+    /// Parts whose sustainer was switched while playing, one bit each. That is no edit of the
+    /// tone.
+    pub(crate) sustain_switched: u32,
     /// What came in while listening, see [`Session::listen`].
     pub(crate) heard: Vec<f32>,
     pub(crate) keep_heard: f64,
@@ -203,11 +206,25 @@ impl State {
         self.active_guitar()?.voices.get(voice)
     }
 
+    /// Whether the sustainer is on for a part: as the tone says, unless it was switched.
+    pub fn sustains(&self, index: usize) -> bool {
+        let part = self.performance.parts.get(index);
+        let on = part.is_some_and(|p| p.part.chain.sustain.on);
+        on != (self.sustain_switched & (1 << index) != 0)
+    }
+
+    pub(crate) fn switch_sustain(&mut self) {
+        let part = 1 << self.performance.current_index();
+        self.sustain_switched ^= part;
+        self.dirty.tones |= part;
+    }
+
     /// The complete settings for the engine, or `None` while the loudness is unknown.
     pub fn settings_for(&self, index: usize) -> Option<ChainSettings> {
         let part = &self.performance.parts[index];
         let mut s = part.part.chain;
         s.makeup_db = part.makeup_db?;
+        s.sustain.on = self.sustains(index);
         if let Some(voice) = self.played_voice(index) {
             s.pickup.source = voice.pickup();
             s.pickup.offset_db = voice.offset_db();
@@ -420,6 +437,7 @@ impl Session {
             notices,
             adjust: Adjust::default(),
             tuner_requested: false,
+            sustain_switched: 0,
             heard: Vec::new(),
             keep_heard: 0.0,
             collecting: false,
@@ -601,6 +619,7 @@ impl Session {
 
     pub fn open(&self, preset: &Arc<Preset>, part: Option<usize>) {
         self.change(|s| {
+            s.sustain_switched = 0;
             s.performance = Performance::new(preset.clone());
             recall_song(s);
             if let Some(part) = part
@@ -684,6 +703,9 @@ impl Session {
             let before = part.part.chain;
             f(&mut part.part.chain);
             part.part.chain = part.part.chain.sanitized();
+            if before.sustain.on != part.part.chain.sustain.on {
+                s.sustain_switched &= !(1 << index);
+            }
             if !same_loudness_group(&before, &part.part.chain) {
                 part.makeup_db = None;
             }
@@ -1073,6 +1095,12 @@ impl Session {
 
     // ----- MIDI and the app's own controls -----
 
+    /// Turns the sustainer on or off for the part that is on, until it is switched again or
+    /// another song is opened. The tone itself stays as it is.
+    pub fn switch_sustain(&self) {
+        self.change(State::switch_sustain);
+    }
+
     /// A message from the app's MIDI input. The plugin gets its messages in the audio
     /// callback instead, see [`Stage::midi`].
     pub fn midi(&self, trigger: Trigger) {
@@ -1086,6 +1114,7 @@ impl Session {
             Some(Action::Step(n)) => self.go_to(n as usize),
             Some(Action::Bypass) => self.adjust(|a| a.bypass = !a.bypass),
             Some(Action::Tuner) => self.change(|s| s.tuner_requested = true),
+            Some(Action::Sustain) => self.switch_sustain(),
             Some(Action::Control(c)) => {
                 let (min, max) = c.range();
                 self.adjust(|a| a.set(c, min + (max - min) * trigger.value));

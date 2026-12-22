@@ -106,6 +106,12 @@ id_enum!(MicModel {
     Condenser = "condenser", "Condenser";
 });
 
+id_enum!(SustainMode {
+    Natural = "natural", "Natural";
+    Mix = "mix", "Mix";
+    Harmonic = "harmonic", "Harmonic";
+});
+
 id_enum!(WahMode {
     Cocked = "cocked", "Cocked (fixed)";
     Auto = "auto", "Auto (follows picking)";
@@ -210,6 +216,14 @@ pub struct PickupMatch {
     /// How much louder the player's pickup is than its type usually is, see
     /// [`crate::pickup::strum_volts`]. The matching takes it off again.
     pub offset_db: f32,
+}
+
+/// Holds single notes, see [`crate::sustainer`].
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Sustain {
+    pub on: bool,
+    pub mode: SustainMode,
+    pub amount: f32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -335,6 +349,7 @@ pub struct Volume {
 pub struct ChainSettings {
     pub pickup: PickupMatch,
     pub volume: Volume,
+    pub sustain: Sustain,
     pub gate: Gate,
     pub pitch: Pitch,
     pub comp: Comp,
@@ -369,6 +384,11 @@ impl Default for ChainSettings {
             volume: Volume {
                 knob: 10.0,
                 full_volts: 0.0,
+            },
+            sustain: Sustain {
+                on: false,
+                mode: SustainMode::Natural,
+                amount: 7.0,
             },
             gate: Gate {
                 on: false,
@@ -448,6 +468,7 @@ impl Default for ChainSettings {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Structure {
     pickup: PickupMatch,
+    sustain: bool,
     gate: bool,
     pitch: bool,
     comp: bool,
@@ -465,6 +486,7 @@ impl ChainSettings {
     pub fn structure(&self) -> Structure {
         Structure {
             pickup: self.pickup,
+            sustain: self.sustain.on,
             gate: self.gate.on,
             pitch: self.pitch.on,
             comp: self.comp.on,
@@ -494,6 +516,7 @@ impl ChainSettings {
         fix(&mut self.pickup.offset_db, -12.0, 12.0, 0.0);
         fix(&mut self.volume.knob, 0.0, 10.0, 10.0);
         fix(&mut self.volume.full_volts, 0.0, 20.0, 0.0);
+        knob(&mut self.sustain.amount);
         fix(&mut self.gate.threshold_db, -100.0, 0.0, -62.0);
         fix(&mut self.gate.hold_ms, 5.0, 500.0, 40.0);
         fix(&mut self.gate.release_ms, 5.0, 500.0, 60.0);

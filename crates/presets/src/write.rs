@@ -84,6 +84,13 @@ fn write_part(out: &mut String, part: &Part) {
 
 /// `{:?}` prints the shortest text that reads back as the same number.
 fn write_chain(out: &mut String, c: &ChainSettings, user_ir: Option<&str>) {
+    if c.sustain.on {
+        let (mode, amount) = (c.sustain.mode.id(), c.sustain.amount);
+        let _ = writeln!(
+            out,
+            "sustain = {{ mode = \"{mode}\", amount = {amount:?} }}"
+        );
+    }
     if c.gate.on {
         let _ = write!(out, "gate = {{ threshold_db = {:?}", c.gate.threshold_db);
         // Left out when they are the usual ones, as in files written by hand.

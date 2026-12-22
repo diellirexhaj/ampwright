@@ -20,6 +20,7 @@ pub mod pickup;
 pub mod pitch;
 pub mod reverb;
 pub mod rig;
+pub mod sustainer;
 pub mod synth;
 pub mod tonestack;
 pub mod tuner;

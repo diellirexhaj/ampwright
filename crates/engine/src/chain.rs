@@ -15,6 +15,7 @@ use crate::modulation::Modulator;
 use crate::pickup::PickupMatcher;
 use crate::pitch::PitchShifter;
 use crate::reverb::ReverbTank;
+use crate::sustainer::Sustainer;
 use crate::volume::GuitarVolume;
 use crate::wah::WahFilter;
 
@@ -25,6 +26,7 @@ pub struct Chain {
     /// Position inside the current control block.
     phase: usize,
     matcher: PickupMatcher,
+    sustain: Option<Sustainer>,
     gate: Option<NoiseGate>,
     gate_threshold: Smoothed,
     pitch: Option<PitchShifter>,
@@ -140,6 +142,10 @@ impl Chain {
         Self {
             phase: 0,
             matcher: PickupMatcher::new(s.pickup, rate),
+            sustain: s
+                .sustain
+                .on
+                .then(|| Sustainer::new(s.sustain.mode, s.sustain.amount as f64, rate)),
             gate: s.gate.on.then(|| {
                 let g = s.gate;
                 let (hold, release) = (g.hold_ms as f64, g.release_ms as f64);
@@ -268,6 +274,9 @@ impl Chain {
         if s == self.settings {
             return;
         }
+        if let Some(sustain) = &mut self.sustain {
+            sustain.set(s.sustain.mode, s.sustain.amount as f64);
+        }
         self.gate_threshold.set(s.gate.threshold_db as f64);
         if let Some(gate) = &mut self.gate {
             gate.set_times(s.gate.hold_ms as f64, s.gate.release_ms as f64);
@@ -313,6 +322,9 @@ impl Chain {
 
     fn control(&mut self) {
         self.matcher.settle();
+        if let Some(sustain) = &mut self.sustain {
+            sustain.control();
+        }
         if let Some(gate) = &mut self.gate {
             if self.gate_threshold.step() {
                 gate.set(self.gate_threshold.get());
@@ -413,6 +425,10 @@ impl Chain {
         }
 
         self.matcher.process(mono);
+        // It belongs to the string, so everything else treats a held note like a played one.
+        if let Some(sustain) = &mut self.sustain {
+            sustain.process(mono);
+        }
         // The gate decides on the clean guitar and mutes behind the amp. The oversampler's
         // delay gives it a head start, so a pick attack finds it open.
         let mut gate_gains = [1f64; CONTROL_BLOCK];

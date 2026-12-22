@@ -436,6 +436,12 @@ fn read_chain(
     chain: &mut ChainSettings,
     user_ir: &mut Option<String>,
 ) -> Result<()> {
+    if let Some(mut s) = c.section("sustain")? {
+        chain.sustain.on = true;
+        chain.sustain.mode = s.choice("mode", SustainMode::ALL, SustainMode::id)?;
+        s.knob("amount", &mut chain.sustain.amount)?;
+        s.finish()?;
+    }
     if let Some(mut s) = c.section("gate")? {
         chain.gate.on = true;
         s.set("threshold_db", &mut chain.gate.threshold_db, -100.0, 0.0)?;

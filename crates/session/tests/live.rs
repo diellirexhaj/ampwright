@@ -64,6 +64,18 @@ fn play(
     out
 }
 
+/// Keeps the audio running until something has happened. A busy computer may need a while.
+fn play_until(stage: &mut Stage, mut done: impl FnMut(&Stage) -> bool) {
+    let started = Instant::now();
+    while !done(stage) {
+        assert!(
+            started.elapsed() < Duration::from_secs(20),
+            "nothing happened"
+        );
+        play(stage, &[0.0; 512], 64, |_, _| {});
+    }
+}
+
 fn open(session: &Session, key: &str) {
     let preset = session.read(|s| s.library.get(key).cloned()).unwrap();
     session.open(&preset, None);
@@ -301,12 +313,51 @@ fn foot_switches_step_through_the_song() {
     stage.midi(press);
     stage.midi(release);
     assert_eq!(stage.step(), 2);
-    play(&mut stage, &[0.0; 4410], 64, |_, _| {});
-    assert_eq!(session.read(|s| s.performance.step), 2);
+    play_until(&mut stage, |_| session.read(|s| s.performance.step) == 2);
     // And the other way round.
     session.go_to(0);
-    play(&mut stage, &[0.0; 4410], 64, |_, _| {});
-    assert_eq!(stage.step(), 0);
+    play_until(&mut stage, |stage| stage.step() == 0);
+}
+
+#[test]
+fn a_foot_switch_holds_the_note_without_editing_the_tone() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/queen/bohemian-rhapsody");
+    session.save_prefs(|p| {
+        p.bindings = vec![Binding {
+            source: MidiSource::Controller(64),
+            action: Action::Sustain,
+        }];
+    });
+    let rate = 48_000.0;
+    let mut stage = session.start(rate, Adjust::default(), false);
+    play(&mut stage, &[0.0; 48_000], 64, |_, _| {});
+    let note = |seconds| {
+        use ampwright_engine::synth::{Note, play};
+        play(
+            &[Note::new(0.0, 587.33, seconds)],
+            Default::default(),
+            seconds,
+            rate,
+        )
+    };
+    let mut last_level = || {
+        let out = play(&mut stage, &note(2.5), 64, |_, _| {});
+        out[out.len() - 9600..].iter().map(|x| x * x).sum::<f32>()
+    };
+    let plain = last_level();
+    let press = Trigger::from_bytes(&[0xb0, 64, 127]).unwrap();
+    session.midi(press);
+    assert!(session.read(|s| s.sustains(0) && !s.sustains(1)));
+    assert!(session.read(|s| !s.performance.is_edited(0)));
+    let held = last_level();
+    session.midi(press);
+    let again = last_level();
+    assert!(held > 30.0 * plain, "{plain} {held}");
+    assert!(again < 0.1 * held, "{held} {again}");
+    // The same switch arrives on the audio side in the plugin.
+    stage.midi(press);
+    play_until(&mut stage, |_| session.read(|s| s.sustains(0)));
 }
 
 #[test]

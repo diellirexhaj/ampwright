@@ -141,6 +141,18 @@ fn zip_with(entries: &[(&str, &[u8])]) -> Cursor<Vec<u8>> {
 }
 
 #[test]
+fn the_sustainer_is_part_of_a_tone() {
+    let text = GOOD.replace(
+        "[part.chain]",
+        "[part.chain]\nsustain = { mode = \"harmonic\", amount = 6.5 }",
+    );
+    let p = read(&text, "user/test", Origin::User).unwrap();
+    let sustain = p.parts[0].chain.sustain;
+    assert!(sustain.on && sustain.mode.id() == "harmonic" && sustain.amount == 6.5);
+    assert_eq!(read(&write(&p), "user/test", Origin::User).unwrap(), p);
+}
+
+#[test]
 fn packs_round_trip() {
     let folder = tempfile::tempdir().unwrap();
     let one = read(GOOD, "user/a", Origin::User).unwrap();

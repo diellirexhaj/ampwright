@@ -1,6 +1,7 @@
 //! The thread behind the scenes: builds chains, measures loudness, frees memory that the audio
 //! side hands back, and keeps the meters.
 
+use crate::midi::{Action, action_for};
 use crate::session::{Inner, TunerTarget};
 use crate::shared::{MeterView, SILENCE_DB};
 use crate::stage::{Command, Message, build};
@@ -119,12 +120,12 @@ fn answer(inner: &Inner) -> bool {
         };
         let rate = link.rate;
         let mut steps = None;
-        let mut midi = None;
+        let mut triggers = Vec::new();
         while let Ok(message) = link.messages.pop() {
             match message {
                 Message::Build { part, settings } => builds.push((part, settings)),
                 Message::Step(step) => steps = Some(step as usize),
-                Message::Midi(trigger) => midi = Some(trigger),
+                Message::Midi(trigger) => triggers.push(trigger),
                 Message::Retired(_) | Message::RetiredTones(_) => retired.push(message),
             }
         }
@@ -137,9 +138,15 @@ fn answer(inner: &Inner) -> bool {
             state.performance.step = step;
             changed = true;
         }
-        if midi.is_some() {
-            state.last_midi = midi;
+        for trigger in triggers {
+            state.last_midi = Some(trigger);
             changed = true;
+            // The audio side changes parts by itself, and the bypass is up to the host.
+            match action_for(trigger, &state.prefs.bindings) {
+                Some(Action::Tuner) => state.tuner_requested = true,
+                Some(Action::Sustain) => state.switch_sustain(),
+                _ => {}
+            }
         }
         state.flush();
         rate
