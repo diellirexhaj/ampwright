@@ -12,7 +12,11 @@ use ampwright_session::{
 use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::{Event, Modifiers, PointerButton, Pos2, pos2};
+use image::codecs::png::{CompressionType, FilterType, PngEncoder};
+use image::{ExtendedColorType, ImageEncoder};
 use std::error::Error;
+use std::fs::File;
+use std::io::BufWriter;
 use std::path::PathBuf;
 use std::time::Duration;
 
@@ -101,12 +105,24 @@ impl Camera {
         }
         let picture = self.screen.draw(output);
         let file = self.folder.join(format!("{name}.png"));
-        image::save_buffer(
-            &file,
-            &picture.rgba,
+        let rgb: Vec<u8> = picture
+            .rgba
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .flat_map(|p| [p[0], p[1], p[2]])
+            .collect();
+        // Small files without loss, as some of them go into the README.
+        PngEncoder::new_with_quality(
+            BufWriter::new(File::create(&file)?),
+            CompressionType::Best,
+            FilterType::Adaptive,
+        )
+        .write_image(
+            &rgb,
             picture.width as u32,
             picture.height as u32,
-            image::ColorType::Rgba8,
+            ExtendedColorType::Rgb8,
         )?;
         println!("{}", file.display());
         Ok(())
@@ -203,6 +219,10 @@ fn main() -> Result<(), Box<dyn Error>> {
         tone_off_db: Some(-11.2),
     });
     session.save_guitar(red)?;
+    session.save_interface(Interface {
+        measured: true,
+        ..Interface::default()
+    });
     c.window.open_start(None);
     c.shoot("room")?;
     for (name, object) in [
@@ -231,6 +251,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     // The heavy riff, which comes after the ballad and the solo, and then without its pedal.
     session.go_to(3);
     c.shoot("next-part")?;
+    c.window.open(Object::Drive);
+    c.shoot("pedal")?;
+    c.window.close();
     let index = session.read(|s| s.performance.current_index());
     session.edit(index, |s| s.drive.on = false);
     c.shoot("pedal-off")?;
