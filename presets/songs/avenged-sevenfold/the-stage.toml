@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "The Stage"
+artist = "Avenged Sevenfold"
+year = 2016
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Video from the album sessions shows Mesa/Boogie JP-2C and Wizard Modern amps. That means a clear, quick attack with a strong midrange."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-the-stage"]
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 16.0, release_ms = 18.0 }
+drive = { model = "green-overdrive", drive = 1.0, tone = 5.8, level = 7.0 }
+amp = { model = "us-lead", gain = 7.2, bass = 4.5, middle = 5.8, treble = 6.2, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 750.0, gain_db = -1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Opening lead and solos"
+player = "Synyster Gates"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "reported"
+gear = "A Mesa/Boogie JP-2C type lead: smooth, with a vocal midrange and long notes."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-the-stage"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 7.5 }
+amp = { model = "us-lead", gain = 7.8, bass = 4.0, middle = 6.8, treble = 5.5, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.26, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.1, mix = 0.15 }
+level_db = 1.5
+
+[[part]]
+id = "clean"
+name = "Clean parts and ending"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "reported"
+gear = "A Nash T63, a Telecaster type guitar, is reported for the clean sounds of the album. Bright, slightly compressed, with a natural hall."
+sources = ["https://equipboard.com/albums/avenged-sevenfold-the-stage"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.5, middle = 5.0, treble = 6.2, presence = 5.5, master = 5.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.17 }
+level_db = 0.0

@@ -1,0 +1,62 @@
+schema = 1
+
+[song]
+title = "Seasons in the Abyss"
+artist = "Slayer"
+year = 1990
+tuning = "Eb standard"
+
+[[part]]
+id = "intro"
+name = "Clean introduction"
+role = "clean"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+gear = "Droning clean notes with chorus and a long, cold hall."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.4, middle = 5.0, treble = 6.2, presence = 5.8, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 4.5, mix = 0.38 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.24 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A mid-tempo riff with a full, equalised Marshall sound. Hard muting and hardly any ambience."
+
+[part.chain]
+gate = { threshold_db = -47.0, hold_ms = 18.0, release_ms = 18.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 6.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 5.4, middle = 5.0, treble = 6.8, presence = 6.4, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 2300.0, gain_db = 1.5, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Jeff Hanneman"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A more melodic solo than usual for the band, with sustained notes and echo."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 4.5, tone = 5.6, level = 8.0 }
+amp = { model = "brit-800", gain = 8.6, bass = 4.6, middle = 6.8, treble = 6.0, presence = 5.6, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.26, mix = 0.18 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

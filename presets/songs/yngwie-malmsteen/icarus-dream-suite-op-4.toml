@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "Icarus' Dream Suite Op. 4"
+artist = "Yngwie Malmsteen"
+year = 1984
+tuning = "Eb standard"
+
+[[part]]
+id = "clean"
+name = "Slow clean theme"
+player = "Yngwie Malmsteen"
+role = "clean"
+target_pickup = "single-coil-stacked-neck"
+confidence = "estimated"
+gear = "The adagio opening on a clean Stratocaster neck pickup with a church-like hall."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.4, bass = 4.8, middle = 5.4, treble = 5.0, presence = 4.6, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 10.0 }
+delay = { kind = "tape", time_ms = 420.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 3.5, mix = 0.3 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Violin-like lead"
+player = "Yngwie Malmsteen"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "reported"
+gear = "Stratocaster, a small DOD-type overdrive and vintage 50-watt Marshalls are his known rig of the time. Smooth attack, flute-like tone, long echo."
+sources = ["https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 4.6, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.2, middle = 7.0, treble = 5.6, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 440.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.23 }
+level_db = 1.5
+
+[[part]]
+id = "fast"
+name = "Fast picked runs"
+player = "Yngwie Malmsteen"
+role = "lead"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "More edge from the bridge pickup for the quick harmonic minor runs in the later movements."
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 5.4, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.2, bass = 4.0, middle = 6.8, treble = 6.0, presence = 5.4, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 400.0, feedback = 0.22, mix = 0.15 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.18 }
+level_db = 1.5

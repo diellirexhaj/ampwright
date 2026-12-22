@@ -1,0 +1,24 @@
+schema = 1
+
+[song]
+title = "Baba O'Riley"
+artist = "The Who"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "chords"
+name = "Crashing power chords"
+player = "Pete Townshend"
+role = "rhythm"
+target_pickup = "filtertron-bridge"
+confidence = "reported"
+gear = "1959 Gretsch 6120, an Edwards volume pedal and a Fender Bandmaster made the guitar sound of this album. The famous pattern at the start is an organ, not a guitar."
+sources = ["https://www.guitarplayer.com/players/how-pete-townshend-turned-the-trauma-of-his-aborted-sci-fi-rock-opera-into-the-triumph-of-whos-next"]
+tips = "Strike once, let it ring for the whole bar, and close it with the volume control."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 7.4, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 1.2, mix = 0.14 }
+level_db = 0.0

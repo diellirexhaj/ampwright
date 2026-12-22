@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Balls to the Wall"
+artist = "Accept"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Wolf Hoffmann"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A heavy, slow riff with a Flying V type guitar into a loud Marshall. Firm lows, hard pick attack and almost no effects."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "clean-boost", drive = 3.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 5.8, middle = 6.0, treble = 6.4, presence = 6.0, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Wolf Hoffmann"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "A composed, classical-tinged solo with a broad tone and a clear echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "clean-boost", drive = 6.0, tone = 5.2, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.6, middle = 7.0, treble = 5.8, presence = 5.4, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

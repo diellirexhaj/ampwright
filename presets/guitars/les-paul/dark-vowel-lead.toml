@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Dark vowel lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A saturated lead without edge, for a neck pickup with its tone knob closed."
+guitars = ["les-paul"]
+genres = ["blues", "psychedelic"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 10, tone at 0 to 2. The closed tone knob makes the vowel sound, the amp only carries it."
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "treble-boost", drive = 2.5, tone = 1.5, level = 6.0 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 3.0, middle = 8.0, treble = 4.5, presence = 3.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 900.0, gain_db = 3.0, q = 0.9 },
+    { freq_hz = 3200.0, gain_db = -3.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = 0.0

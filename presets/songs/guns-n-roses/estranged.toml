@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Estranged"
+artist = "Guns N' Roses"
+year = 1991
+tuning = "Eb standard"
+
+[[part]]
+id = "melody"
+name = "Main guitar melody"
+player = "Slash"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "The album's basic sound was a Les Paul copy with Alnico II pickups and a Marshall. The melody needs a rolled-off tone control and long, even sustain."
+sources = ["https://www.guitarplayer.com/news/guns-n-roses-use-your-illusion-albums-turn-30-today"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+comp = { sustain = 3.0, level_db = 1.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 4.2, level = 7.5 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.0, middle = 7.0, treble = 4.5, presence = 4.2, master = 7.0 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "digital", time_ms = 450.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.7, mix = 0.2 }
+level_db = 1.0
+
+[[part]]
+id = "clean"
+name = "Clean guitar"
+role = "clean"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+gear = "Soft, chorused arpeggios next to the piano."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.5, bass = 4.8, middle = 5.0, treble = 5.8, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.5, mix = 0.3 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.18 }
+level_db = 0.0

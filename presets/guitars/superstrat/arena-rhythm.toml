@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Arena rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Polished high-gain chords with a touch of width, for big choruses."
+guitars = ["superstrat"]
+genres = ["hard-rock", "pop"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Leave out the third in the chords."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.0, level = 6.5 }
+amp = { model = "brit-800", gain = 6.0, bass = 4.5, middle = 5.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 10.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0

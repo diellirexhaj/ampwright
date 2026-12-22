@@ -5,6 +5,7 @@ name = "Ambient swells"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "Clean notes that dissolve into echoes."
+genres = ["prog", "psychedelic"]
 
 [[part]]
 id = "main"

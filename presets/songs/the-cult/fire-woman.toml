@@ -1,0 +1,63 @@
+schema = 1
+
+[song]
+title = "Fire Woman"
+artist = "The Cult"
+year = 1989
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Introduction with echo"
+player = "Billy Duffy"
+role = "texture"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The template for this song lists a Les Paul, a wah, an MXR Phase 100 and two Boss delays in front of a Marshall JCM800 2210. The introduction lives from delay and slow phasing."
+sources = ["https://line6.com/tone-templates-diagrams/billy-duffy--fire-woman.html"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-800", gain = 5.0, bass = 4.5, middle = 5.5, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "phaser", rate_hz = 0.25, depth = 5.0, mix = 0.4 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.4, mix = 0.3 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Billy Duffy"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Les Paul into the lead channel of a Marshall 2210. Open, wide power chords with firm mids and only a little room."
+sources = ["https://line6.com/tone-templates-diagrams/billy-duffy--fire-woman.html"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+amp = { model = "brit-800", gain = 7.4, bass = 5.5, middle = 6.0, treble = 6.4, presence = 6.0, master = 6.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo with wah"
+player = "Billy Duffy"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "The riff sound with the Cry Baby from the template and an echo behind it."
+sources = ["https://line6.com/tone-templates-diagrams/billy-duffy--fire-woman.html"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "auto", freq_hz = 1300.0 }
+drive = { model = "clean-boost", drive = 4.0, tone = 5.5, level = 7.5 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.5, middle = 6.8, treble = 6.0, presence = 5.8, master = 6.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.13 }
+level_db = 1.5

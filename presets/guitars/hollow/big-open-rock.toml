@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Big open rock chords"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Loud British crunch in which every string of the chord can be heard."
+guitars = ["hollow"]
+genres = ["hard-rock", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "riff"
+target_pickup = "filtertron-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Use thick strings and hit all six."
+
+[part.chain]
+gate = { threshold_db = -64.0 }
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.0, middle = 5.0, treble = 5.5, presence = 4.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 6.0 }
+eq = [{ freq_hz = 700.0, gain_db = -1.5, q = 0.8 }]
+level_db = 0.0

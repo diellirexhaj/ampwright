@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Dry funk scratch"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Percussive and dry, for muted sixteenths between bridge and middle pickup."
+guitars = ["strat"]
+genres = ["funk-soul", "pop"]
+
+[[part]]
+id = "main"
+name = "Funk rhythm"
+role = "rhythm"
+target_pickup = "single-coil-middle-bridge"
+confidence = "estimated"
+tips = "Position 2, bridge and middle together, volume and tone at 10. Keep the right hand moving."
+
+[part.chain]
+gate = { threshold_db = -64.0 }
+comp = { sustain = 6.5, level_db = 0.0 }
+amp = { model = "solid-state-clean", gain = 3.5, bass = 3.5, middle = 4.0, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 1600.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0

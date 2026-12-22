@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Cissy Strut"
+artist = "The Meters"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Greasy unison riff"
+player = "Leo Nocentelli"
+role = "riff"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "Gibson ES-175 according to the magazine. The amp is our choice, a small Fender type just before break-up."
+sources = ["https://www.guitarplayer.com/players/the-50-greatest-rhythm-guitar-players-of-all-time"]
+tips = "Slide into the first note and leave the holes for the drums."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 5.4, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "chops"
+name = "Tight ninth-chord chops"
+player = "Leo Nocentelli"
+role = "rhythm"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+gear = "The same guitar with both pickups for the chord section; that is our guess."
+sources = ["https://www.guitarplayer.com/players/the-50-greatest-rhythm-guitar-players-of-all-time"]
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.2, bass = 3.5, middle = 5.5, treble = 7.0, presence = 5.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = -1.0

@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "The Thrill Is Gone"
+artist = "B.B. King"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Singing lead"
+player = "B.B. King"
+role = "lead"
+target_pickup = "humbucker-both"
+confidence = "reported"
+gear = "Joe Bonamassa's lesson describes the recorded tone as very clean, like a Fender Twin that is barely turned up. The semi-hollow Gibson with both pickups on is what B.B. King was known for; the exact studio gear is not told."
+sources = ["https://www.guitarworld.com/lessons/artist-lessons/how-to-play-bb-king-the-thrill-is-gone"]
+tips = "Few notes, wide shaking vibrato and long pauses."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.2 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Soft minor chords"
+player = "Hugh McCracken"
+role = "clean"
+target_pickup = "p90-neck"
+confidence = "estimated"
+gear = "We found no description of the backing guitar. A warm, clean combo with the tone rolled back is our guess."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 3.0, bass = 4.5, middle = 5.0, treble = 4.5, presence = 4.0, master = 4.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = -2.0

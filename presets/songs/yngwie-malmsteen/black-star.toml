@@ -1,0 +1,66 @@
+schema = 1
+
+[song]
+title = "Black Star"
+artist = "Yngwie Malmsteen"
+year = 1984
+tuning = "Eb standard"
+
+[[part]]
+id = "intro"
+name = "Nylon-string introduction"
+player = "Yngwie Malmsteen"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "documented"
+gear = "The introduction was played on an inexpensive Aria Pro II nylon-string. A dark, soft acoustic setting with a long hall comes closest from an electric or piezo guitar."
+sources = ["https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"]
+tips = "Use fingers instead of a pick."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 0.0 }
+amp = { model = "direct", gain = 2.5, bass = 5.5, middle = 4.5, treble = 4.0, presence = 3.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 180.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 2500.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 7000.0, gain_db = -2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "theme"
+name = "Main melody"
+player = "Yngwie Malmsteen"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "documented"
+gear = "Scalloped Stratocaster, DOD 250 overdrive and a vintage Marshall. The melody needs a round neck pickup and enough echo to connect the long notes."
+sources = ["https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 4.8, level = 8.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.0, middle = 6.5, treble = 5.8, presence = 4.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+delay = { kind = "tape", time_ms = 420.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.2 }
+level_db = 1.0
+
+[[part]]
+id = "fast-lead"
+name = "Fast solo passages"
+role = "lead"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "Bridge pickup with a little more gain for definition in the quick runs, otherwise the chain of the melody."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.5, level = 8.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.5, middle = 7.0, treble = 5.8, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 420.0, feedback = 0.22, mix = 0.13 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.13 }
+level_db = 1.0

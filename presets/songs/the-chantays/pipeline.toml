@@ -1,0 +1,39 @@
+schema = 1
+
+[song]
+title = "Pipeline"
+artist = "The Chantays"
+year = 1962
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rolling low rhythm"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "The article explains the odd mix, with bass, electric piano and rhythm guitar in front and the lead further back, but not the gear. Fender type and spring reverb are our choice."
+sources = ["https://en.wikipedia.org/wiki/Pipeline_(instrumental)"]
+tips = "Palm-muted glissando down the low strings for the wave at the start."
+
+[part.chain]
+amp = { model = "us-clean", gain = 4.6, bass = 5.0, middle = 5.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "spring", decay_s = 3.0, mix = 0.36 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Distant lead"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "The lead sits behind the rhythm on the record. Guitar and amp are our estimate."
+sources = ["https://en.wikipedia.org/wiki/Pipeline_(instrumental)"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 4.2, bass = 4.0, middle = 5.5, treble = 6.0, presence = 5.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "spring", decay_s = 3.6, mix = 0.42 }
+level_db = -0.5

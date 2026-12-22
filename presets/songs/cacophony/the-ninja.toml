@@ -1,0 +1,58 @@
+schema = 1
+
+[song]
+title = "The Ninja"
+artist = "Cacophony"
+year = 1987
+tuning = "E standard"
+
+[[part]]
+id = "intro"
+name = "Clean introduction"
+role = "clean"
+target_pickup = "split-coil-both"
+confidence = "estimated"
+gear = "Clean arpeggios with an Asian flavour. Both pickups, compression and a slow chorus make them glassy."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.5, bass = 4.0, middle = 5.0, treble = 6.5, presence = 5.5, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 4.0, mix = 0.35 }
+delay = { kind = "digital", time_ms = 420.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.6, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A dry, mid-eighties speed metal rhythm with a pushed British amp and the bass kept under control."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 20.0, release_ms = 25.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 6.0, level = 7.0 }
+amp = { model = "brit-800", gain = 7.5, bass = 5.2, middle = 4.8, treble = 6.5, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 420.0, gain_db = -2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.04 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solos"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Singing lead sound with moderate echo for the alternating solos."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 5.0, level = 8.0 }
+amp = { model = "brit-800", gain = 8.0, bass = 4.2, middle = 7.0, treble = 5.5, presence = 5.0, master = 6.8 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.22, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

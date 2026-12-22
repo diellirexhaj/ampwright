@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Jet to Jet"
+artist = "Alcatrazz"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Driving rhythm"
+player = "Yngwie Malmsteen"
+role = "rhythm"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "A Stratocaster into a cranked Marshall, played hard and dry. Early Malmsteen with a band around him, so the guitar leaves room in the low end."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.0, level = 7.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.8, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Yngwie Malmsteen"
+role = "lead"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "The same rig with the overdrive pedal turned up as a boost and a tape-like echo around the runs."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.5, level = 8.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.22, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 1.5

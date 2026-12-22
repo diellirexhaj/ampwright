@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "For the Love of God"
+artist = "Steve Vai"
+year = 1990
+tuning = "E standard"
+
+[[part]]
+id = "theme"
+name = "Main theme"
+player = "Steve Vai"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "documented"
+gear = "Vai recorded the lead on an Ibanez Universe seven-string in his home studio. The amp and effects are estimates: a soft Marshall-type lead with long echo."
+sources = ["https://www.guitarplayer.com/players/how-steve-vai-wrote-for-the-love-of-god"]
+
+[part.chain]
+gate = { threshold_db = -62.0 }
+comp = { sustain = 3.0, level_db = 1.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 4.2, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 4.8, middle = 6.8, treble = 4.8, presence = 4.4, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 7.0 }
+delay = { kind = "digital", time_ms = 520.0, feedback = 0.38, mix = 0.26 }
+reverb = { kind = "hall", decay_s = 3.2, mix = 0.27 }
+level_db = 1.5
+
+[[part]]
+id = "climax"
+name = "Climax with wah"
+player = "Steve Vai"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "The Universe seven-string again. For the intense final part the bridge pickup and a wah colour push through; these settings are ours."
+sources = ["https://www.guitarplayer.com/players/how-steve-vai-wrote-for-the-love-of-god"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+wah = { mode = "cocked", freq_hz = 1150.0 }
+drive = { model = "hard-distortion", drive = 5.0, tone = 5.4, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 4.4, middle = 7.0, treble = 5.8, presence = 5.4, master = 6.6 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 520.0, feedback = 0.32, mix = 0.22 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.22 }
+level_db = 1.5

@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Cello with sustainer"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Dark notes that do not fade, for slow lines on the lower strings."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Cello line"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, tone at 2. Fade in with the volume knob and shake the note slowly. One note at a time."
+
+[part.chain]
+sustain = { mode = "natural", amount = 7.5 }
+drive = { model = "transparent-overdrive", drive = 2.5, tone = 3.0, level = 6.0 }
+amp = { model = "us-tweed", gain = 3.0, bass = 3.5, middle = 7.0, treble = 3.0, presence = 2.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 6.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = 2.5, q = 0.8 },
+    { freq_hz = 2500.0, gain_db = -5.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.24 }
+level_db = 0.0

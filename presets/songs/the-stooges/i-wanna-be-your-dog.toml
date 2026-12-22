@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "I Wanna Be Your Dog"
+artist = "The Stooges"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Droning fuzz riff"
+player = "Ron Asheton"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "A friend remembers a Stratocaster in 1968; the article adds a Fuzz Face and, in the beginning, a big transistor Vox Super Beatle."
+sources = ["https://www.premierguitar.com/artists/forgotten-heroes-ron-asheton"]
+tips = "Three chords and the open strings, all down-strokes, for three minutes."
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 9.0, tone = 5.5, level = 6.5 }
+amp = { model = "solid-state-clean", gain = 6.5, bass = 5.0, middle = 6.0, treble = 6.5, presence = 6.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "lead"
+name = "Wah and fuzz solo"
+player = "Ron Asheton"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "The first album has plenty of fuzz together with a Vox wah."
+sources = ["https://www.premierguitar.com/artists/forgotten-heroes-ron-asheton"]
+tips = "Move the wah slowly while the notes feed back."
+
+[part.chain]
+wah = { mode = "cocked", freq_hz = 1200.0 }
+drive = { model = "round-fuzz", drive = 9.5, tone = 5.5, level = 6.5 }
+amp = { model = "solid-state-clean", gain = 6.5, bass = 4.5, middle = 6.5, treble = 6.5, presence = 6.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 1.5

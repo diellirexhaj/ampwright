@@ -1,0 +1,27 @@
+schema = 1
+
+[tone]
+name = "Two-handed tapping"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Even and compressed, so that tapped notes are as loud as picked ones."
+guitars = ["superstrat"]
+genres = ["hard-rock", "prog"]
+
+[[part]]
+id = "main"
+name = "Tapping lead"
+role = "lead"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 10, tone at 8. Damp the open strings with a cloth or a hair tie."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+comp = { sustain = 5.0, level_db = 0.0 }
+amp = { model = "us-lead", gain = 6.5, bass = 2.5, middle = 6.5, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 8.0 }
+eq = [{ freq_hz = 200.0, gain_db = -3.0, q = 0.8 }]
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.12 }
+level_db = 0.0

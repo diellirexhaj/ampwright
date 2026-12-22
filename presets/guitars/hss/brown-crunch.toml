@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Swirling party crunch"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A cranked British head with a slow phaser, for one hot pickup."
+guitars = ["hss"]
+genres = ["hard-rock"]
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge humbucker, volume at 10 for the riff and 4 for the clean parts, tone at 10."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 2.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 6000.0, gain_db = -3.0, q = 0.7 },
+]
+mod = { kind = "phaser", rate_hz = 0.3, depth = 4.0, mix = 0.45 }
+delay = { kind = "tape", time_ms = 90.0, feedback = 0.1, mix = 0.1 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0

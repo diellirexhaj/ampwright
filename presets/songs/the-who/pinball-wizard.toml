@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Pinball Wizard"
+artist = "The Who"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "acoustic"
+name = "Racing acoustic intro"
+player = "Pete Townshend"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "Gibson J-200, the acoustic he is best known for."
+sources = ["https://www.guitarworld.com/lessons/pete-townshend-the-who-acoustic-guitar-style"]
+tips = "Fast flamenco-like strums from the wrist, with accents on the top notes."
+
+[part.chain]
+comp = { sustain = 7.5, level_db = 1.5 }
+amp = { model = "direct", gain = 2.8, bass = 3.5, middle = 5.0, treble = 7.0, presence = 6.5, master = 5.5 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "electric"
+name = "Electric hits"
+player = "Pete Townshend"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "estimated"
+gear = "Not covered by what we read. An SG with P-90s into a loud, clean British amp was his stage rig of that time."
+
+[part.chain]
+amp = { model = "brit-loud-clean", gain = 6.4, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.1 }
+level_db = 0.5

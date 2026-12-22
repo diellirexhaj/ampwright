@@ -1,0 +1,27 @@
+schema = 1
+
+[song]
+title = "Eruption"
+artist = "Van Halen"
+year = 1978
+tuning = "Eb standard"
+
+[[part]]
+id = "solo"
+name = "Guitar solo"
+player = "Eddie Van Halen"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Van Halen's Marshall Super Lead, run at reduced voltage with a Variac, is reported for all of the first six albums. A slow phaser, tape echo and a big plate complete the picture."
+sources = ["https://www.guitarworld.com/artists/bands/the-story-of-van-halen-1984"]
+tips = "Mute behind the tapping hand, otherwise the open strings blur everything."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 9.2, bass = 5.0, middle = 6.8, treble = 6.8, presence = 6.0, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "phaser", rate_hz = 0.3, depth = 3.5, mix = 0.35 }
+delay = { kind = "tape", time_ms = 330.0, feedback = 0.25, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 2.4, mix = 0.2 }
+level_db = 1.0

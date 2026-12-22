@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Baroque clean with chorus"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Clear broken chords with a slow chorus, like a lute in a large room."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Broken chords"
+role = "clean"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 8, tone at 8. Let the bass notes ring and play the upper voice a little louder."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 0.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 3.5, middle = 5.5, treble = 5.0, presence = 5.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 20.0 }
+mod = { kind = "chorus", rate_hz = 0.45, depth = 5.5, mix = 0.45 }
+reverb = { kind = "hall", decay_s = 3.4, mix = 0.26 }
+level_db = 0.0

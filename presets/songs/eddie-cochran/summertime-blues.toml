@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Summertime Blues"
+artist = "Eddie Cochran"
+year = 1958
+tuning = "E standard"
+
+[[part]]
+id = "acoustic"
+name = "Driving acoustic riff"
+player = "Eddie Cochran"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "A Martin D-18 drives the song. The engineer thought the guitar mic was an Electro-Voice dynamic at Gold Star studio."
+sources = [
+    "https://www.guitarplayer.com/gear/eddie-cochran-and-the-gretsch-guitar",
+    "https://www.mixonline.com/recording/classic-tracks/summertimeblues",
+]
+tips = "Hit the open E, A and B chords hard near the bridge."
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "direct", gain = 3.0, bass = 4.0, middle = 6.0, treble = 6.0, presence = 6.0, master = 5.5 }
+cab = { model = "acoustic-body", mic = "dynamic-center", distance_cm = 12.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "electric"
+name = "Electric answer"
+player = "Eddie Cochran"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "estimated"
+gear = "The magazine says he used only this Martin and a Gretsch 6120 on nearly all his records. How far the Gretsch can be heard here is not told, so this tone is our own take on the riff."
+sources = ["https://www.guitarplayer.com/gear/eddie-cochran-and-the-gretsch-guitar"]
+
+[part.chain]
+amp = { model = "us-tweed", gain = 6.0, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 10.0 }
+delay = { kind = "tape", time_ms = 120.0, feedback = 0.08, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.1 }
+level_db = -0.5

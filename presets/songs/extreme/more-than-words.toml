@@ -1,0 +1,28 @@
+schema = 1
+
+[song]
+title = "More Than Words"
+artist = "Extreme"
+year = 1990
+tuning = "Eb standard"
+
+[[part]]
+id = "acoustic"
+name = "Acoustic guitar"
+player = "Nuno Bettencourt"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "One steel-string guitar, played with fingers and with percussive slaps on the strings. Close and natural, with just a bit of room."
+tips = "Hit the muted strings with the picking hand on beats two and four."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.8, bass = 5.0, middle = 5.0, treble = 5.0, presence = 5.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 22.0 }
+eq = [
+    { freq_hz = 200.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 5500.0, gain_db = 1.5, q = 0.7 },
+]
+reverb = { kind = "room", decay_s = 1.4, mix = 0.13 }
+level_db = 0.0

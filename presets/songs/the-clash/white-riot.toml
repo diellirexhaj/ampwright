@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "White Riot"
+artist = "The Clash"
+year = 1977
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Furious rhythm"
+player = "Joe Strummer"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Beaten-up Telecaster into a Fender Twin Reverb with a valve condenser close to it."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-clash-white-riot"]
+tips = "As fast as you can without tensing up."
+
+[part.chain]
+amp = { model = "us-clean", gain = 7.4, bass = 4.0, middle = 6.0, treble = 7.0, presence = 6.0, master = 8.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "overdubs"
+name = "Overdubbed riffs"
+player = "Mick Jones"
+role = "riff"
+target_pickup = "p90-bridge"
+confidence = "estimated"
+gear = "Mick Jones added parts with different guitars and amps. Which ones is not said; a P-90 guitar into a Marshall is our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-clash-white-riot"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 7.6, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.07 }
+level_db = 0.5

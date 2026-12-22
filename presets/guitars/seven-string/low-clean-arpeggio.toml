@@ -1,0 +1,30 @@
+schema = 1
+
+[tone]
+name = "Low clean arpeggio"
+tuning = "7-string standard"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A clean tone in which the low B rings without covering the chord."
+guitars = ["seven-string"]
+genres = ["modern-metal", "prog"]
+
+[[part]]
+id = "main"
+name = "Clean arpeggio"
+role = "clean"
+target_pickup = "humbucker-hot-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 7, tone at 10. Split the coils if you can."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 0.0 }
+amp = { model = "us-clean", gain = 2.5, bass = 2.0, middle = 4.0, treble = 7.5, presence = 7.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 18.0 }
+eq = [
+    { freq_hz = 140.0, gain_db = -4.0, q = 0.7 },
+    { freq_hz = 3500.0, gain_db = 2.0, q = 0.8 },
+]
+delay = { kind = "digital", time_ms = 500.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.22 }
+level_db = 0.0

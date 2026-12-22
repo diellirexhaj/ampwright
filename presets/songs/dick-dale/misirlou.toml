@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Misirlou"
+artist = "Dick Dale and His Del-Tones"
+year = 1962
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Double-picked melody"
+player = "Dick Dale"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Dick Dale tells of very thick strings, fast alternate picking and the 100-watt transformers he and Leo Fender worked out for more volume. He also says his first album had no reverb at all, so there is only a hint of it here."
+sources = ["https://www.guitarplayer.com/players/i-dont-come-onstage-to-pose-and-play-some-pyrotechnic-scales-its-to-kick-some-serious-ass-dick-dale-talks-gigs-and-gear"]
+tips = "One low string, tremolo picking without a break, sliding between the notes."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.5, bass = 6.0, middle = 5.5, treble = 7.0, presence = 6.0, master = 7.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "spring", decay_s = 1.6, mix = 0.12 }
+level_db = 1.0

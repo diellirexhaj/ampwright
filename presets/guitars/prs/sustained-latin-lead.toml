@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Sustained Latin lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A creamy lead with endless mids for long melody notes."
+guitars = ["prs"]
+genres = ["classic-rock", "jazz-fusion"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 4 to 5. Let the note bloom before you add vibrato."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "us-lead", gain = 8.0, bass = 3.5, middle = 8.0, treble = 4.0, presence = 3.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 750.0, gain_db = 3.0, q = 0.7 },
+    { freq_hz = 3500.0, gain_db = -3.0, q = 0.8 },
+]
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.14 }
+level_db = 0.0

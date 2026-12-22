@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Fast picking, tight low end"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Every note of a fast scale stays separate, down to the low E string."
+genres = ["neoclassical"]
+
+[[part]]
+id = "main"
+name = "Fast lead"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 9. Tilt the pick, and turn the gain down rather than up when notes run together."
+
+[part.chain]
+gate = { threshold_db = -50.0, hold_ms = 20.0, release_ms = 30.0 }
+drive = { model = "green-overdrive", drive = 0.5, tone = 7.0, level = 8.0 }
+amp = { model = "brit-800", gain = 5.0, bass = 2.0, middle = 7.0, treble = 6.5, presence = 6.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 180.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 2400.0, gain_db = 2.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

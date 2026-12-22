@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Glass from split coils"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Neck and middle pickup, split, clean and close."
+guitars = ["hsh"]
+genres = ["pop", "jazz-fusion"]
+
+[[part]]
+id = "main"
+name = "Clean chords"
+role = "clean"
+target_pickup = "split-coil-neck-middle"
+confidence = "estimated"
+tips = "Position 4, volume and tone at 10. Most guitars of this kind split the humbucker there by themselves."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "direct", gain = 3.0, bass = 4.0, middle = 4.5, treble = 6.0, presence = 6.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 20.0 }
+eq = [{ freq_hz = 300.0, gain_db = -1.5, q = 0.8 }]
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0

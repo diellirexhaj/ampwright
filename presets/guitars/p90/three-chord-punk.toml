@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Three chord punk"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Raw downstrokes through a small chiming combo, with more grit and less bass than a humbucker gives."
+guitars = ["p90"]
+genres = ["punk"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "p90-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Stop the strings between the chords, a P90 hums."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 5.5, tone = 5.5, level = 7.0 }
+amp = { model = "brit-chime", gain = 7.0, bass = 2.5, middle = 5.0, treble = 5.5, presence = 4.5, master = 7.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [{ freq_hz = 1300.0, gain_db = 2.5, q = 0.8 }]
+level_db = 0.0

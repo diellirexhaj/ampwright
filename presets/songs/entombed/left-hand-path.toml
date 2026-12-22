@@ -1,0 +1,67 @@
+schema = 1
+
+[song]
+title = "Left Hand Path"
+artist = "Entombed"
+year = 1990
+tuning = "B standard"
+
+[[part]]
+id = "buzzsaw"
+name = "Buzzsaw rhythm"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The famous Swedish sound: an Ibanez tuned to B, a Boss HM-2 and a small Peavey Studio Pro 40 at Sunlight Studio. We push a hard distortion and add the pedal's typical mid peaks with the equalizer."
+sources = ["https://guitarworld.com/features/how-entombed-and-sunlight-studios-gave-birth-to-death-metal-guitar-tone"]
+tips = "Many players turn all controls of the pedal to maximum for this sound; fine control comes from your picking hand."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "hard-distortion", drive = 9.0, tone = 8.0, level = 6.5 }
+amp = { model = "solid-state-clean", gain = 5.0, bass = 6.5, middle = 7.0, treble = 7.0, presence = 6.5, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 4.0, q = 1.0 },
+    { freq_hz = 950.0, gain_db = 5.0, q = 1.0 },
+    { freq_hz = 1400.0, gain_db = 4.0, q = 1.1 },
+    { freq_hz = 5000.0, gain_db = -3.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "second-rhythm"
+name = "Second rhythm side"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The other side used a Boss DS-1 into a 50-watt Marshall combo. It is less extreme and holds the pitch together."
+sources = ["https://guitarworld.com/features/how-entombed-and-sunlight-studios-gave-birth-to-death-metal-guitar-tone"]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "hard-distortion", drive = 7.0, tone = 6.0, level = 7.0 }
+amp = { model = "brit-800", gain = 6.0, bass = 5.5, middle = 5.8, treble = 6.0, presence = 5.6, master = 6.2 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 500.0, gain_db = 1.0, q = 0.8 },
+]
+level_db = -0.5
+
+[[part]]
+id = "ending-lead"
+name = "Horror theme lead"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "The slow final melody is dark, with long echo and hall."
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "hard-distortion", drive = 6.0, tone = 4.5, level = 7.0 }
+amp = { model = "brit-800", gain = 6.8, bass = 5.0, middle = 6.8, treble = 5.0, presence = 4.6, master = 6.4 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "analog", time_ms = 450.0, feedback = 0.35, mix = 0.24 }
+reverb = { kind = "hall", decay_s = 2.8, mix = 0.22 }
+level_db = 1.0

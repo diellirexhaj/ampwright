@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Hot for Teacher"
+artist = "Van Halen"
+year = 1984
+tuning = "Eb standard"
+
+[[part]]
+id = "intro"
+name = "Tapping introduction"
+player = "Eddie Van Halen"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "A 1958 Gibson Flying V through the Marshall Super Lead is reported for this song. The tapped triads need an even level more than extra gain."
+sources = ["https://www.guitarworld.com/artists/bands/the-story-of-van-halen-1984"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-plexi", gain = 9.0, bass = 4.5, middle = 6.8, treble = 6.5, presence = 6.0, master = 8.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.25, depth = 2.0, mix = 0.18 }
+delay = { kind = "digital", time_ms = 190.0, feedback = 0.1, mix = 0.09 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "riff"
+name = "Boogie riff"
+player = "Eddie Van Halen"
+role = "riff"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "The Flying V and Marshall again. The verse boogie is quieter and rounder, with the guitar volume lowered."
+sources = ["https://www.guitarworld.com/artists/bands/the-story-of-van-halen-1984"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 7.2, bass = 5.0, middle = 6.2, treble = 6.5, presence = 5.8, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0

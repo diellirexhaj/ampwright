@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Hollow verse clean"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A lean clean tone for picked verses before the loud chorus."
+guitars = ["sg"]
+genres = ["alternative", "grunge"]
+
+[[part]]
+id = "main"
+name = "Picked verse"
+role = "clean"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+tips = "Both pickups, volumes at 6, tone at 10. Turned down, the humbuckers lose their thickness."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 3.2, bass = 3.0, middle = 5.0, treble = 6.5, presence = 7.5, master = 5.0 }
+cab = { model = "2x12-blue", mic = "condenser", distance_cm = 18.0 }
+eq = [{ freq_hz = 300.0, gain_db = -3.0, q = 0.8 }]
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.0, mix = 0.3 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.12 }
+level_db = 0.0

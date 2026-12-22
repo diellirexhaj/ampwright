@@ -1,0 +1,53 @@
+schema = 1
+
+[song]
+title = "Limelight"
+artist = "Rush"
+year = 1981
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Alex Lifeson"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "A modified Stratocaster with a heavier body and a humbucker, into Marshall combos. Lifeson set up amps inside and outside the studio to catch the echo of the landscape."
+sources = [
+    "https://www.guitarworld.com/features/alex-lifeson-11-rush-tracks",
+    "https://www.guitarplayer.com/guitarists/alex-lifeson-the-rush-album-that-was-the-most-fun-to-make",
+]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.6, level = 6.5 }
+amp = { model = "brit-800", gain = 6.2, bass = 5.0, middle = 6.0, treble = 6.6, presence = 6.2, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "chorus", rate_hz = 0.35, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 180.0, feedback = 0.12, mix = 0.1 }
+reverb = { kind = "room", decay_s = 1.8, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Alex Lifeson"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The modified Stratocaster with tremolo bar. Long delay repeats and reverb let the bent notes overlap, as Lifeson explains."
+sources = [
+    "https://www.guitarworld.com/features/alex-lifeson-11-rush-tracks",
+    "https://www.guitarworld.com/features/alex-lifeson-hentor-sportscaster",
+]
+tips = "Let the notes ring into each other and move slowly with the bar."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.0, level = 7.5 }
+amp = { model = "brit-800", gain = 7.2, bass = 4.6, middle = 6.8, treble = 5.8, presence = 5.4, master = 7.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+delay = { kind = "digital", time_ms = 480.0, feedback = 0.45, mix = 0.32 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.27 }
+level_db = 1.5

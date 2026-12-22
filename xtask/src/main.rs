@@ -1,6 +1,7 @@
 //! Chores of the repository. Run with `cargo xtask <command>`.
 
 mod bundle;
+mod compare;
 mod demo;
 mod host;
 mod presets;
@@ -17,6 +18,8 @@ Usage: cargo xtask <command>
 
   check-presets [folder]   check every preset below presets/ (or below a folder)
   levels                   measure the loudness of all built-in presets again
+  compare [start]          measure the general tones, or all whose key starts like this, and
+                           name the most similar other one
   bundle                   build the plugin and the app into target/bundled
   check-vst3               load the bundled plugin in a small test host
   check-window [folder]    open its window there, click, resize, and take pictures
@@ -45,6 +48,8 @@ fn main() -> ExitCode {
         ["check-presets"] => presets::check(&root().join("presets")),
         ["check-presets", folder] => presets::check(Path::new(folder)),
         ["levels"] => presets::levels(&root().join("presets")),
+        ["compare"] => compare::compare(&root().join("presets"), ""),
+        ["compare", start] => compare::compare(&root().join("presets"), start),
         ["bundle"] => bundle::bundle(&root()).map(|_| true),
         ["check-vst3"] => host::check(&bundle::vst3_file(&root().join("target/bundled"))),
         ["check-window"] => window(&root().join("target/window")),

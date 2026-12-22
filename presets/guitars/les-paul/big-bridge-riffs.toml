@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Big bridge riffs"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Open chords and riffs through a cranked British stack, with room around it."
+guitars = ["les-paul"]
+genres = ["classic-rock", "hard-rock"]
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, everything at 10. For the verse, turn the volume down to 5 instead of changing the tone."
+
+[part.chain]
+gate = { threshold_db = -62.0 }
+amp = { model = "brit-plexi", gain = 5.5, bass = 3.5, middle = 7.0, treble = 6.5, presence = 6.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 20.0 }
+eq = [
+    { freq_hz = 150.0, gain_db = -1.5, q = 0.9 },
+    { freq_hz = 2600.0, gain_db = 1.5, q = 0.9 },
+]
+reverb = { kind = "room", decay_s = 1.0, mix = 0.18 }
+level_db = 0.0

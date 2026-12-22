@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Swamp tremolo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Slightly dirty chords that throb with a deep tremolo."
+guitars = ["p90"]
+genres = ["blues", "country"]
+
+[[part]]
+id = "main"
+name = "Trembling rhythm"
+role = "rhythm"
+target_pickup = "p90-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 8, tone at 6."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 4.2, bass = 3.0, middle = 5.5, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "tremolo", rate_hz = 5.2, depth = 7.5, mix = 0.9 }
+reverb = { kind = "spring", decay_s = 2.0, mix = 0.2 }
+level_db = 0.0

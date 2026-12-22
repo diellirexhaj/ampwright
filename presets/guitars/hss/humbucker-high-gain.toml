@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "High gain on the humbucker"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Tight high gain for the bridge humbucker, the other half of this guitar."
+guitars = ["hss"]
+genres = ["hard-rock", "heavy-metal"]
+
+[[part]]
+id = "main"
+name = "Heavy riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge humbucker, volume and tone at 10. Set its height so that it is not much louder than the single coils."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "hard-distortion", drive = 2.0, tone = 5.5, level = 6.5 }
+amp = { model = "brit-800", gain = 5.0, bass = 3.5, middle = 9.0, treble = 5.0, presence = 3.5, master = 5.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 220.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 1400.0, gain_db = 5.5, q = 0.6 },
+    { freq_hz = 6000.0, gain_db = -4.0, q = 0.8 },
+]
+level_db = 0.0

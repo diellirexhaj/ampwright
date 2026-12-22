@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Both pickups, soul clean"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Warm clean chords with a little hair when you dig in."
+guitars = ["les-paul"]
+genres = ["funk-soul", "pop"]
+
+[[part]]
+id = "main"
+name = "Clean chords"
+role = "clean"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+tips = "Switch in the middle, neck volume at 7 and bridge volume at 10, tone at 10. That thins the lows out."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 0.0 }
+amp = { model = "us-clean", gain = 4.0, bass = 3.5, middle = 5.0, treble = 6.0, presence = 5.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 7.0 }
+eq = [{ freq_hz = 250.0, gain_db = -2.0, q = 0.9 }]
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
+level_db = 0.0

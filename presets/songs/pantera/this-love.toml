@@ -1,0 +1,72 @@
+schema = 1
+
+[song]
+title = "This Love"
+artist = "Pantera"
+year = 1992
+tuning = "Eb standard"
+
+[[part]]
+id = "clean"
+name = "Clean verse"
+player = "Dimebag Darrell"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Dark, chorused arpeggios with a transistor amp character and a hall."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.8, middle = 5.0, treble = 5.8, presence = 5.2, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.45, depth = 4.5, mix = 0.38 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Heavy chorus riff"
+player = "Dimebag Darrell"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Dean ML, Randall Century 200, a parametric equalizer and an MXR flanger/doubler are reported for Vulgar Display of Power. Solid-state, scooped and extremely tight."
+sources = [
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+    "https://www.guitarworld.com/features/dimebag-darrells-guitar-gear-everything-you-need-to-nail-the-game-changing-pantera-guitarists-sound",
+]
+
+[part.chain]
+gate = { threshold_db = -44.0, hold_ms = 12.0, release_ms = 12.0 }
+drive = { model = "clean-boost", drive = 5.0, tone = 6.5, level = 8.0 }
+amp = { model = "us-high-gain", gain = 7.2, bass = 5.6, middle = 3.4, treble = 7.0, presence = 6.8, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 80.0, gain_db = 3.0, q = 1.0 },
+    { freq_hz = 550.0, gain_db = -4.0, q = 0.8 },
+    { freq_hz = 3000.0, gain_db = 2.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Dimebag Darrell"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "The Randall and the Dean with some of the MXR flanger/doubler for width, plus wide bends and whammy bar."
+sources = [
+    "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time",
+    "https://www.guitarworld.com/features/dimebag-darrells-guitar-gear-everything-you-need-to-nail-the-game-changing-pantera-guitarists-sound",
+]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 6.0, level = 8.0 }
+amp = { model = "us-high-gain", gain = 7.2, bass = 4.6, middle = 5.8, treble = 6.4, presence = 6.2, master = 5.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "flanger", rate_hz = 0.2, depth = 2.5, mix = 0.18 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.24, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.14 }
+level_db = 1.5

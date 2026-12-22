@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Blood and Thunder"
+artist = "Mastodon"
+year = 2004
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Bill Kelliher"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "An old Marshall JMP from Bill Kelliher's collection is reported for this album. Big, rough mids and much less gain than typical modern metal."
+sources = ["https://mixdownmag.com.au/features/mastodon-are-riffing-towards-the-unknown/"]
+
+[part.chain]
+gate = { threshold_db = -49.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.5, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 5.6, middle = 6.8, treble = 6.2, presence = 5.8, master = 7.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 90.0, gain_db = 1.5, q = 0.9 }]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 0.0
+
+[[part]]
+id = "hinds"
+name = "Second guitar"
+player = "Brent Hinds"
+role = "rhythm"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "The other side of the stereo picture is wilder and brighter, close to a cranked vintage Marshall."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "clean-boost", drive = 4.5, tone = 5.5, level = 7.5 }
+amp = { model = "brit-plexi", gain = 8.4, bass = 5.0, middle = 6.8, treble = 6.4, presence = 6.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.9, mix = 0.08 }
+level_db = -0.5

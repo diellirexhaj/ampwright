@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Cold clean intro"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A clear, cold arpeggio before the storm."
+guitars = ["active"]
+genres = ["heavy-metal", "modern-metal"]
+
+[[part]]
+id = "main"
+name = "Clean intro"
+role = "clean"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 10, tone at 10. The strong pickup needs no compressor."
+
+[part.chain]
+amp = { model = "solid-state-clean", gain = 2.5, bass = 3.5, middle = 4.0, treble = 6.5, presence = 6.5, master = 5.0 }
+cab = { model = "2x12-solid", mic = "dynamic-edge", distance_cm = 15.0 }
+eq = [{ freq_hz = 350.0, gain_db = -3.0, q = 0.8 }]
+mod = { kind = "chorus", rate_hz = 0.5, depth = 4.0, mix = 0.35 }
+delay = { kind = "digital", time_ms = 470.0, feedback = 0.3, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 3.2, mix = 0.22 }
+level_db = 0.0

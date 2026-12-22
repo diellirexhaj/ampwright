@@ -1,0 +1,27 @@
+schema = 1
+
+[tone]
+name = "Flying legato"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A hot instrumental lead with an analogue echo, for the bridge humbucker."
+guitars = ["hsh"]
+genres = ["hard-rock", "jazz-fusion"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 7. Switch to the neck pickup for fast scales."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "hard-distortion", drive = 4.5, tone = 4.5, level = 6.5 }
+amp = { model = "brit-plexi", gain = 6.0, bass = 4.0, middle = 6.5, treble = 5.0, presence = 4.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 8.0 }
+eq = [{ freq_hz = 1300.0, gain_db = 3.5, q = 0.7 }]
+delay = { kind = "analog", time_ms = 330.0, feedback = 0.35, mix = 0.28 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.18 }
+level_db = 0.0

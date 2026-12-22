@@ -1,0 +1,28 @@
+schema = 1
+
+[song]
+title = "Soul Man"
+artist = "Sam & Dave"
+year = 1967
+tuning = "E standard"
+
+[[part]]
+id = "licks"
+name = "Sliding licks and chops"
+player = "Steve Cropper"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "A Telecaster was Steve Cropper's guitar in the Stax years, usually into a Fender Harvard. That both were used on this very take is not confirmed."
+sources = [
+    "https://en.wikipedia.org/wiki/Fender_Harvard",
+    "https://www.premierguitar.com/artists/steve-cropper-the-royale-treatment",
+]
+tips = "Slide the double stops into place; a small slide on the little finger helps with the high lick."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "us-tweed", gain = 4.8, bass = 3.0, middle = 6.0, treble = 7.0, presence = 6.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.08 }
+level_db = 0.0

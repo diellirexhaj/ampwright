@@ -1,0 +1,57 @@
+schema = 1
+
+[song]
+title = "The Last in Line"
+artist = "Dio"
+year = 1984
+tuning = "E standard"
+
+[[part]]
+id = "clean"
+name = "Quiet introduction"
+role = "clean"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Soft arpeggios with chorus and hall before the band enters."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.5, middle = 5.0, treble = 5.8, presence = 5.0, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 14.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 4.0, mix = 0.35 }
+reverb = { kind = "hall", decay_s = 2.5, mix = 0.22 }
+level_db = 0.0
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A slow, wide riff with a boosted Marshall and some plate to make it sound big."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.2, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 5.8, middle = 6.2, treble = 6.2, presence = 5.8, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Vivian Campbell"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Fast and passionate, with more boost and a clear echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 4.5, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 4.4, middle = 7.0, treble = 6.0, presence = 5.6, master = 6.8 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.22, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

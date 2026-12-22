@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Fingerstyle in a hall"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Quiet picking with air around it and a long, soft hall."
+guitars = ["acoustic"]
+genres = ["folk", "jazz-fusion"]
+
+[[part]]
+id = "main"
+name = "Finger picking"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+tips = "Pickup under the saddle, volume at 10, tone in the middle. Play with nails and flesh together."
+
+[part.chain]
+comp = { sustain = 2.5, level_db = 0.0 }
+amp = { model = "direct", gain = 2.5, bass = 5.5, middle = 4.0, treble = 5.5, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 40.0 }
+eq = [
+    { freq_hz = 450.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 1800.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 9000.0, gain_db = 2.0, q = 0.7 },
+]
+reverb = { kind = "hall", decay_s = 3.6, mix = 0.28 }
+level_db = 0.0

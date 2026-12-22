@@ -5,6 +5,7 @@ name = "Singing lead"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "Long sustain with a clear midrange and a dotted echo."
+genres = ["classic-rock", "prog"]
 
 [[part]]
 id = "main"

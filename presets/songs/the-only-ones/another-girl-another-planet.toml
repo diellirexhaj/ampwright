@@ -1,0 +1,61 @@
+schema = 1
+
+[song]
+title = "Another Girl, Another Planet"
+artist = "The Only Ones"
+year = 1978
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Intro lead and solo"
+player = "John Perry"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Stratocaster into a Custom amp, with a condenser half a metre away and a second mic right at the speaker. The pickup and the amount of drive are our choice."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-only-ones-another-girl-another-planet"]
+tips = "Slide up into the high notes and let them hang."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+drive = { model = "transparent-overdrive", drive = 5.5, tone = 5.5, level = 6.5 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 20.0 }
+delay = { kind = "tape", time_ms = 320.0, feedback = 0.25, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.15 }
+level_db = 1.0
+
+[[part]]
+id = "harmony"
+name = "Harmony over the intro"
+player = "John Perry"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "Added when the tape was copied to 24 tracks. The chain is assumed to be the same with a rounder pickup."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-only-ones-another-girl-another-planet"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+drive = { model = "transparent-overdrive", drive = 5.0, tone = 5.0, level = 6.5 }
+amp = { model = "brit-loud-clean", gain = 6.5, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.17 }
+level_db = -1.0
+
+[[part]]
+id = "rhythm"
+name = "Strummed rhythm"
+player = "Peter Perrett"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "documented"
+gear = "Peter Perrett with a Telecaster into a Marshall."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-only-ones-another-girl-another-planet"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.5, middle = 5.5, treble = 6.5, presence = 5.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = 0.0

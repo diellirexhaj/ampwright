@@ -1,0 +1,24 @@
+schema = 1
+
+[song]
+title = "Killing Floor"
+artist = "Howlin' Wolf"
+year = 1964
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Nervous sliding riff"
+player = "Hubert Sumlin"
+role = "riff"
+target_pickup = "p90-both"
+confidence = "reported"
+gear = "Most likely a fifties Les Paul, played with bare fingers and the amp just about to break up. The magazine speaks of the Howlin' Wolf years in general."
+sources = ["https://www.guitarworld.com/lessons/hubert-sumlin-blues-guitar-pioneer"]
+tips = "Slide up into the sixths and let go quickly."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 5.8, bass = 3.5, middle = 5.5, treble = 7.0, presence = 5.5, master = 6.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 15.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.18 }
+level_db = 0.0

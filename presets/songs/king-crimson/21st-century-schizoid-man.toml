@@ -1,0 +1,46 @@
+schema = 1
+
+[song]
+title = "21st Century Schizoid Man"
+artist = "King Crimson"
+year = 1969
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Robert Fripp"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "reported"
+gear = "Magazines describe a Les Paul Custom through a Hiwatt stack. Loud, stiff and only just distorted by itself, so a fuzz with little gain adds the rough edge."
+sources = ["https://www.loudersound.com/features/the-100-greatest-guitar-solos-in-rock/5"]
+
+[part.chain]
+drive = { model = "round-fuzz", drive = 4.0, tone = 6.0, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 6.4, bass = 5.0, middle = 6.4, treble = 6.4, presence = 6.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 1.1, mix = 0.1 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Robert Fripp"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "reported"
+gear = "The rare Buzzaround fuzz is reported for this solo, with the Les Paul Custom and the Hiwatt. Long, violin-like sustain with a rounded attack."
+sources = [
+    "https://www.guitarplayer.com/gear/five-rare-british-vintage-fuzzboxes-that-arent-tone-benders-or-fuzz-faces",
+    "https://www.loudersound.com/features/the-100-greatest-guitar-solos-in-rock/5",
+]
+
+[part.chain]
+sustain = { mode = "natural", amount = 4.0 }
+gate = { threshold_db = -56.0 }
+drive = { model = "round-fuzz", drive = 8.0, tone = 4.4, level = 7.5 }
+amp = { model = "brit-loud-clean", gain = 6.0, bass = 5.0, middle = 6.8, treble = 5.2, presence = 4.8, master = 7.2 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 9.0 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 1.5

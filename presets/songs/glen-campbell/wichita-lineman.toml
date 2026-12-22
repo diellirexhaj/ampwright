@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Wichita Lineman"
+artist = "Glen Campbell"
+year = 1968
+tuning = "E standard"
+
+[[part]]
+id = "solo"
+name = "Deep tremolo solo"
+player = "Glen Campbell"
+role = "lead"
+target_pickup = "lipstick-bridge"
+confidence = "reported"
+gear = "Six-string Danelectro bass borrowed from Carol Kaye. On a normal guitar the pitch section moves the melody down an octave."
+sources = ["https://www.musicradar.com/artists/guitarists/the-song-bob-dylan-called-the-greatest-ever-written-the-story-of-wichita-lineman"]
+tips = "Play only the tune of the voice, slowly and without extra notes."
+
+[part.chain]
+pitch = { semitones = -12.0, mix = 1.0 }
+comp = { sustain = 5.0, level_db = 1.5 }
+amp = { model = "us-clean", gain = 4.4, bass = 4.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 5.5 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "tremolo", rate_hz = 5.6, depth = 7.0, mix = 0.7 }
+reverb = { kind = "plate", decay_s = 2.2, mix = 0.24 }
+level_db = 1.0
+
+[[part]]
+id = "acoustic"
+name = "Soft strummed rhythm"
+player = "Al Casey"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "Al Casey is named as rhythm guitarist. His guitar is not described, so this is a plain steel-string."
+sources = ["https://www.musicradar.com/artists/guitarists/the-song-bob-dylan-called-the-greatest-ever-written-the-story-of-wichita-lineman"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "direct", gain = 2.5, bass = 4.0, middle = 4.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 20.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.16 }
+level_db = -1.0

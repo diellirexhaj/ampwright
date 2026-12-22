@@ -1,5 +1,6 @@
 //! What a tone file contains.
 
+use crate::kinds::{Genre, GuitarKind};
 use ampwright_engine::model::{ChainSettings, Pickup};
 use ampwright_engine::synth::Phrase;
 use ampwright_engine::tuning::Tuning;
@@ -172,6 +173,10 @@ pub struct Preset {
     pub capo: Option<u8>,
     /// Pitch of A4 on the record, when it is not 440 Hz.
     pub reference_hz: Option<f32>,
+    /// Kinds of guitar that a tone was made for. Empty when it does not matter.
+    pub guitars: Vec<GuitarKind>,
+    /// Styles of music that the file names, see [`Preset::styles`].
+    pub genres: Vec<Genre>,
     /// Present in styles and tones made by players, absent in the song presets.
     pub tone: Option<ToneInfo>,
     /// In the order in which they are first played.

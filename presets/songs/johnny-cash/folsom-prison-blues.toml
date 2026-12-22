@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Folsom Prison Blues"
+artist = "Johnny Cash"
+year = 1955
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Boom-chicka lead"
+player = "Luther Perkins"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "Fender Esquire with muted bass strings into a clean Fender amp. The studio's tape slap is our addition."
+sources = [
+    "https://www.premierguitar.com/gear/how-to-get-an-authentic-johnny-cash-luther-perkins-esquire-tone",
+    "https://en.wikipedia.org/wiki/Folsom_Prison_Blues",
+]
+tips = "Rest the palm on the low strings all the time, also during the solo."
+
+[part.chain]
+comp = { sustain = 3.5, level_db = 1.0 }
+amp = { model = "us-tweed", gain = 3.6, bass = 4.0, middle = 5.0, treble = 6.0, presence = 5.0, master = 5.0 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 130.0, feedback = 0.05, mix = 0.2 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.06 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Paper-snare rhythm"
+player = "Johnny Cash"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "Acoustic guitar with a piece of paper pushed under the strings, because the group had no drummer."
+sources = ["https://en.wikipedia.org/wiki/Folsom_Prison_Blues"]
+tips = "Try it: weave a folded note between the strings near the bridge."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 3.0, middle = 5.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "acoustic-body", mic = "ribbon", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 130.0, feedback = 0.03, mix = 0.12 }
+reverb = { kind = "room", decay_s = 0.4, mix = 0.05 }
+level_db = -1.0

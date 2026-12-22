@@ -1,0 +1,28 @@
+schema = 1
+
+[song]
+title = "Firth of Fifth"
+artist = "Genesis"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "solo"
+name = "Long solo"
+player = "Steve Hackett"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "documented"
+gear = "Steve Hackett's 1957 Les Paul is the guitar of this solo. Fuzz sustain, volume pedal and echo are our estimate for the flowing, almost bowed tone."
+sources = ["https://www.musicradar.com/news/guitars/career-in-gear-steve-hackett-627196"]
+tips = "Swell into the long notes with your volume knob or a pedal."
+
+[part.chain]
+sustain = { mode = "natural", amount = 5.0 }
+gate = { threshold_db = -62.0 }
+drive = { model = "round-fuzz", drive = 5.5, tone = 3.8, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 5.4, bass = 5.2, middle = 6.6, treble = 4.6, presence = 4.2, master = 6.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 10.0 }
+delay = { kind = "tape", time_ms = 460.0, feedback = 0.38, mix = 0.28 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.26 }
+level_db = 1.5

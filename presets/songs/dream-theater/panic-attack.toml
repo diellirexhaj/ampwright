@@ -1,0 +1,50 @@
+schema = 1
+
+[song]
+title = "Panic Attack"
+artist = "Dream Theater"
+year = 2005
+tuning = "Bb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "John Petrucci"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A gear database lists Mesa/Boogie Road King and Mark IV amps for this album. The song is played on a low-tuned baritone guitar; tight, dark and fast."
+sources = ["https://equipboard.com/pros/john-petrucci?gear=amplifiers"]
+tips = "A baritone or a seven-string helps; on a normal guitar you need very heavy strings."
+
+[part.chain]
+gate = { threshold_db = -44.0, hold_ms = 10.0, release_ms = 11.0 }
+drive = { model = "transparent-overdrive", drive = 1.5, tone = 5.8, level = 7.0 }
+amp = { model = "us-lead", gain = 7.4, bass = 4.6, middle = 4.4, treble = 6.8, presence = 6.4, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 80.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 700.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 2600.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "John Petrucci"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "A Mark IV type lead sound, as listed for the album, with stereo-like delay and a hall."
+sources = ["https://equipboard.com/pros/john-petrucci?gear=amplifiers"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "transparent-overdrive", drive = 3.0, tone = 5.4, level = 7.5 }
+amp = { model = "us-lead", gain = 7.8, bass = 4.0, middle = 7.0, treble = 5.8, presence = 5.4, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 400.0, feedback = 0.25, mix = 0.19 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.15 }
+level_db = 1.5

@@ -1,0 +1,31 @@
+schema = 1
+
+[tone]
+name = "Wide range lead"
+tuning = "7-string standard"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A lead that is even from the lowest to the highest string."
+guitars = ["seven-string"]
+genres = ["prog", "modern-metal"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10, tone at 7. Change to the neck pickup below the twelfth fret."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.0, level = 6.5 }
+amp = { model = "us-high-gain", gain = 5.0, bass = 2.5, middle = 7.5, treble = 4.5, presence = 3.5, master = 5.5 }
+cab = { model = "4x12-v30", mic = "ribbon", distance_cm = 8.0 }
+eq = [
+    { freq_hz = 160.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 1000.0, gain_db = 1.5, q = 0.7 },
+]
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.32, mix = 0.22 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.16 }
+level_db = 0.0

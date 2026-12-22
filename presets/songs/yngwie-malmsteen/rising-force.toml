@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "Rising Force"
+artist = "Yngwie Malmsteen"
+year = 1988
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "The driving riff uses a boosted Marshall with firm mids. Compared to the first album, the sound is tighter and more compressed."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 7.0, bass = 4.8, middle = 6.0, treble = 6.5, presence = 5.8, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 180.0, gain_db = -1.5, q = 0.9 }]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "estimated"
+gear = "A fluid lead with plenty of gain, echo and hall. It trades phrases with the keyboard, so the sound is broad and vocal."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 4.0, tone = 5.0, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.0, middle = 7.5, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 10.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.17 }
+level_db = 1.5

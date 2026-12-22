@@ -1,0 +1,54 @@
+schema = 1
+
+[song]
+title = "Jessica"
+artist = "The Allman Brothers Band"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "melody"
+name = "Cheerful melody and solo"
+player = "Dickey Betts"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Nothing checked by us describes the studio gear. A Les Paul into a barely breaking Marshall fits what he used on stage at the time."
+tips = "Play the tune in major pentatonic with a light pick, every note separate."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 5.4, bass = 4.5, middle = 6.5, treble = 6.5, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
+level_db = 1.0
+
+[[part]]
+id = "harmony"
+name = "Harmony line"
+role = "lead"
+target_pickup = "humbucker-both"
+confidence = "estimated"
+gear = "The harmony on top of the tune, a bit thinner so that both lines stay clear."
+
+[part.chain]
+comp = { sustain = 4.5, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 5.0, bass = 4.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 6.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 10.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.13 }
+level_db = -0.5
+
+[[part]]
+id = "acoustic"
+name = "Rolling acoustic rhythm"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+gear = "The strummed acoustic drives the song. A bright flat-top with a condenser is our choice."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 3.5, middle = 4.5, treble = 7.0, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.08 }
+level_db = -1.0

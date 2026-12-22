@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Black Diamond"
+artist = "Stratovarius"
+year = 1997
+tuning = "Eb standard"
+
+[[part]]
+id = "rhythm"
+name = "Fast power metal rhythm"
+role = "riff"
+target_pickup = "single-coil-hot-bridge"
+confidence = "estimated"
+gear = "Quick palm-muted sixteenths under the harpsichord theme. A tight high-gain amp with controlled bass, so guitar and double bass drum lock together."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 15.0, release_ms = 20.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 4.5, middle = 5.0, treble = 6.2, presence = 6.0, master = 5.8 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 100.0, gain_db = 1.5, q = 0.9 },
+    { freq_hz = 400.0, gain_db = -1.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.04 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "estimated"
+gear = "A neoclassical solo with a clear Malmsteen influence: neck single coil, driven British amp, echo and hall."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.0, level = 8.5 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 4.0, middle = 7.0, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 380.0, feedback = 0.25, mix = 0.17 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.16 }
+level_db = 1.5

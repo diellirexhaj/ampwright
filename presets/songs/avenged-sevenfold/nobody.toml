@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Nobody"
+artist = "Avenged Sevenfold"
+year = 2023
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "A heavy, almost mechanical riff with orchestra around it. Tight modern gain, and a slow phaser moves the upper mids a little."
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 14.0, release_ms = 14.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.5, level = 7.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 5.2, middle = 5.2, treble = 5.8, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.0, q = 0.8 },
+]
+mod = { kind = "phaser", rate_hz = 0.15, depth = 2.5, mix = 0.2 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "humbucker-active-neck"
+confidence = "estimated"
+gear = "A jazzy, chromatic solo with a smooth, mid-heavy tone and audible echo."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "transparent-overdrive", drive = 4.0, tone = 4.5, level = 7.0 }
+amp = { model = "us-lead", gain = 7.5, bass = 4.0, middle = 7.0, treble = 5.0, presence = 4.4, master = 6.0 }
+cab = { model = "4x12-v30", mic = "condenser", distance_cm = 8.0 }
+delay = { kind = "digital", time_ms = 460.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 2.3, mix = 0.18 }
+level_db = 1.5

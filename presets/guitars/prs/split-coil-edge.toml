@@ -1,0 +1,24 @@
+schema = 1
+
+[tone]
+name = "Split coil edge"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "The split bridge pickup into a chiming amp that is just breaking up."
+guitars = ["prs"]
+genres = ["indie", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Edgy rhythm"
+role = "rhythm"
+target_pickup = "split-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, split, volume at 8, tone at 7. With the split off, the same tone turns into a crunch."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 6.0, bass = 4.5, middle = 5.0, treble = 5.0, presence = 5.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "ribbon", distance_cm = 10.0 }
+eq = [{ freq_hz = 800.0, gain_db = 3.0, q = 0.7 }]
+reverb = { kind = "spring", decay_s = 1.8, mix = 0.18 }
+level_db = 0.0

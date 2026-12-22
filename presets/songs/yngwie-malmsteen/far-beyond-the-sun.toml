@@ -1,0 +1,68 @@
+schema = 1
+
+[song]
+title = "Far Beyond the Sun"
+artist = "Yngwie Malmsteen"
+year = 1984
+tuning = "Eb standard"
+
+[[part]]
+id = "theme"
+name = "Main theme and fast runs"
+player = "Yngwie Malmsteen"
+role = "lead"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "documented"
+gear = "Malmsteen credits a 50-watt Marshall head for this sound, played with a scalloped Stratocaster and an old DOD 250 overdrive in front. The pedal works as a booster, so most of the distortion comes from the amp."
+sources = [
+    "https://www.guitarplayer.com/players/how-yngwie-malmsteen-wrote-far-beyond-the-sun",
+    "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force",
+]
+tips = "Pick lightly and let the amp sing; the volume knob at 7 cleans up the arpeggios."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.0, tone = 5.5, level = 8.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.5, middle = 6.5, treble = 6.0, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 360.0, feedback = 0.22, mix = 0.14 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.14 }
+level_db = 1.0
+
+[[part]]
+id = "neck-lead"
+name = "Singing neck pickup lines"
+player = "Yngwie Malmsteen"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "documented"
+gear = "The same Stratocaster, booster and 50-watt Marshall, but on the neck pickup, which rounds off the attack of sweeps and legato lines."
+sources = [
+    "https://www.guitarplayer.com/players/how-yngwie-malmsteen-wrote-far-beyond-the-sun",
+    "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force",
+]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 2.5, tone = 5.0, level = 8.5 }
+amp = { model = "brit-plexi", gain = 7.5, bass = 4.0, middle = 7.0, treble = 6.5, presence = 5.5, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 360.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.17 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Galloping rhythm"
+role = "riff"
+target_pickup = "single-coil-stacked-bridge"
+confidence = "estimated"
+gear = "Bridge pickup straight into a cranked 50-watt style Marshall with only a light push. The rhythm sits lower and drier than the lead."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.0, level = 7.5 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 5.5, middle = 6.0, treble = 6.5, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.07 }
+level_db = -1.0

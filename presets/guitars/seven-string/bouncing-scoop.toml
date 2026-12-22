@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Bouncing scoop"
+tuning = "7-string standard"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A deep, loose high gain with little middle, for riffs that jump."
+guitars = ["seven-string"]
+genres = ["modern-metal", "alternative"]
+
+[[part]]
+id = "main"
+name = "Bouncing riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Leave space between the hits."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 6.0, middle = 2.0, treble = 6.5, presence = 6.5, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 600.0, gain_db = -5.0, q = 0.6 }]
+level_db = 0.0

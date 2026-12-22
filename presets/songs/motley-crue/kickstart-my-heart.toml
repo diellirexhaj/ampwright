@@ -1,0 +1,70 @@
+schema = 1
+
+[song]
+title = "Kickstart My Heart"
+artist = "Mötley Crüe"
+year = 1989
+tuning = "D standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Mick Mars"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Mick Mars used several modified Marshalls from 1967 to 1972 and about five rhythm tracks per song, with other amps adding low end. Tuned down a whole step and very dense."
+sources = [
+    "https://www.guitarworld.com/features/m-tley-cr-e-health-kick",
+    "https://guitarplayer.com/news/mick-mars-on-motley-crues-dr-feelgood",
+]
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "clean-boost", drive = 4.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-plexi", gain = 8.8, bass = 5.8, middle = 6.0, treble = 6.5, presence = 6.2, master = 8.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 450.0, gain_db = -1.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.9, mix = 0.07 }
+level_db = 0.0
+
+[[part]]
+id = "intro"
+name = "Motorbike introduction"
+role = "texture"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The engine sound of the opening is a tremolo bar and slide trick on the low string with a lot of gain."
+tips = "Start with the bar pressed down and shift gears by dipping it again between the notes."
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 6.0, tone = 6.0, level = 8.0 }
+amp = { model = "brit-plexi", gain = 9.2, bass = 6.0, middle = 6.0, treble = 6.5, presence = 6.0, master = 8.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+mod = { kind = "flanger", rate_hz = 0.2, depth = 4.0, mix = 0.25 }
+reverb = { kind = "room", decay_s = 1.3, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "talk-box"
+name = "Talk box solo"
+player = "Mick Mars"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "A talk box shapes the solo near the end. A parked wah with a strong mid peak gets close to one open vowel; moving it by hand gives the speech effect."
+sources = ["https://www.guitarworld.com/features/m-tley-cr-e-health-kick"]
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+wah = { mode = "cocked", freq_hz = 850.0 }
+drive = { model = "green-overdrive", drive = 5.0, tone = 5.0, level = 8.0 }
+amp = { model = "brit-plexi", gain = 8.5, bass = 3.5, middle = 7.5, treble = 5.5, presence = 5.0, master = 8.0 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 6.0 }
+eq = [{ freq_hz = 900.0, gain_db = 3.0, q = 1.2 }]
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.2, mix = 0.13 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5

@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "When I Come Around"
+artist = "Green Day"
+year = 1994
+tuning = "Eb standard"
+
+[[part]]
+id = "riff"
+name = "Bouncing palm-muted riff"
+player = "Billie Joe Armstrong"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Fernandes copy of a Stratocaster with a hot humbucker into a rebuilt Marshall Super Lead, per Guitar World's story about the amp."
+sources = ["https://www.guitarworld.com/gear/guitar-amp-heads/the-real-story-behind-green-days-iconic-dookie-tone"]
+tips = "Tuned half a step down. Mute lightly so that you still hear the chord."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+amp = { model = "brit-800", gain = 7.6, bass = 5.5, middle = 6.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-center", distance_cm = 4.0 }
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Short, plain solo"
+player = "Billie Joe Armstrong"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The same rig with a bit more middle; the article does not mention the solo."
+sources = ["https://www.guitarworld.com/gear/guitar-amp-heads/the-real-story-behind-green-days-iconic-dookie-tone"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-800", gain = 7.8, bass = 5.0, middle = 7.0, treble = 6.0, presence = 5.5, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "tape", time_ms = 110.0, feedback = 0.05, mix = 0.12 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = 1.0

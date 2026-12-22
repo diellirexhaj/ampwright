@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "Black No. 1 (Little Miss Scare-All)"
+artist = "Type O Negative"
+year = 1993
+tuning = "B standard"
+
+[[part]]
+id = "riff"
+name = "Slow heavy riff"
+player = "Kenny Hickey"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Doom riffing with a fuzzy, wide sound. The gain is high, the treble is soft, and the chorus never quite goes away."
+
+[part.chain]
+gate = { threshold_db = -50.0 }
+drive = { model = "big-fuzz", drive = 5.0, tone = 4.0, level = 6.0 }
+amp = { model = "solid-state-clean", gain = 5.5, bass = 6.2, middle = 5.0, treble = 5.4, presence = 5.0, master = 5.5 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [{ freq_hz = 85.0, gain_db = 2.5, q = 0.9 }]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 4.0, mix = 0.3 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.13 }
+level_db = 0.0
+
+[[part]]
+id = "clean"
+name = "Clean verse"
+player = "Kenny Hickey"
+role = "clean"
+target_pickup = "split-coil-both"
+confidence = "estimated"
+gear = "Gothic arpeggios with heavy chorus and a large hall."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "solid-state-clean", gain = 3.2, bass = 4.4, middle = 5.0, treble = 6.0, presence = 5.6, master = 5.0 }
+cab = { model = "2x12-solid", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 6.0, mix = 0.5 }
+delay = { kind = "digital", time_ms = 450.0, feedback = 0.3, mix = 0.2 }
+reverb = { kind = "hall", decay_s = 3.0, mix = 0.27 }
+level_db = 0.0

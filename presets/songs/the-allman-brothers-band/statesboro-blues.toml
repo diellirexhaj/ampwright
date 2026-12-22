@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Statesboro Blues"
+artist = "The Allman Brothers Band"
+year = 1971
+tuning = "E standard"
+
+[[part]]
+id = "slide"
+name = "Slide lead"
+player = "Duane Allman"
+role = "lead"
+target_pickup = "humbucker-bridge"
+tuning = "Open E"
+confidence = "reported"
+gear = "Sixties SG with a glass medicine bottle as slide, into a 50-watt Marshall, live at the Fillmore East. The article does not mention the tuning; open E is his usual one for slide."
+sources = ["https://www.guitarplayer.com/players/classic-tones-statesboro-blues-the-allman-brothers"]
+tips = "Damp the strings behind the slide with your other fingers and play with bare fingertips."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 7.8, bass = 5.0, middle = 7.0, treble = 5.5, presence = 4.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "hall", decay_s = 1.4, mix = 0.12 }
+level_db = 1.5
+
+[[part]]
+id = "second-lead"
+name = "Rhythm and second lead"
+player = "Dickey Betts"
+role = "lead"
+target_pickup = "humbucker-both"
+confidence = "reported"
+gear = "Dickey Betts with a Les Paul into a 100-watt Marshall, a little cleaner than his partner."
+sources = ["https://www.guitarplayer.com/players/classic-tones-statesboro-blues-the-allman-brothers"]
+
+[part.chain]
+amp = { model = "brit-plexi", gain = 6.0, bass = 5.0, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "hall", decay_s = 1.4, mix = 0.12 }
+level_db = 0.0

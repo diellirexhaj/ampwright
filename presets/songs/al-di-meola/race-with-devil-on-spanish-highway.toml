@@ -1,0 +1,65 @@
+schema = 1
+
+[song]
+title = "Race with Devil on Spanish Highway"
+artist = "Al Di Meola"
+year = 1977
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riffs"
+player = "Al Di Meola"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "Guitar World's breakdown gives a 1971 Les Paul Custom with DiMarzio Dual Sound pickups and a 50-watt Marshall 1987 with 25-watt Greenbacks: bass and mids full up, treble almost off, no presence."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-al-di-meolas-tone-on-race-with-devil-on-spanish-highway"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 6.8, bass = 8.5, middle = 9.0, treble = 2.5, presence = 1.0, master = 7.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [{ freq_hz = 120.0, gain_db = -2.5, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Fast muted solos"
+player = "Al Di Meola"
+role = "lead"
+target_pickup = "humbucker-hot-both"
+confidence = "reported"
+gear = "For the solos the same breakdown shows both pickups together, with the bridge volume lowered. Dry and percussive, for strict alternate picking."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-al-di-meolas-tone-on-race-with-devil-on-spanish-highway"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+amp = { model = "brit-plexi", gain = 6.4, bass = 7.8, middle = 9.0, treble = 3.0, presence = 1.5, master = 7.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 120.0, gain_db = -2.5, q = 0.8 },
+    { freq_hz = 2200.0, gain_db = 1.5, q = 0.9 },
+]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = 1.5
+
+[[part]]
+id = "overdub"
+name = "Overdub with low octave"
+player = "Al Di Meola"
+role = "texture"
+target_pickup = "humbucker-hot-both"
+confidence = "reported"
+gear = "A short overdub gets an octave below and a delay of about 165 milliseconds, according to the breakdown."
+sources = ["https://www.guitarworld.com/artists/the-secrets-behind-al-di-meolas-tone-on-race-with-devil-on-spanish-highway"]
+
+[part.chain]
+gate = { threshold_db = -58.0 }
+pitch = { semitones = -12.0, mix = 0.4 }
+amp = { model = "brit-plexi", gain = 6.2, bass = 7.5, middle = 8.5, treble = 3.0, presence = 1.5, master = 7.4 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "tape", time_ms = 165.0, feedback = 0.5, mix = 0.35 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 0.5

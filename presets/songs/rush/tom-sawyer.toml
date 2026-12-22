@@ -1,0 +1,49 @@
+schema = 1
+
+[song]
+title = "Tom Sawyer"
+artist = "Rush"
+year = 1981
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Main riff and chords"
+player = "Alex Lifeson"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Lifeson believes that the whole song was played on a Gibson Howard Roberts Fusion. Marshall combos were the amps on this album. Wide, ringing chords with a light chorus."
+sources = [
+    "https://premierguitar.com/articles/Interview_Alex_Lifeson?page=2",
+    "https://www.guitarplayer.com/guitarists/alex-lifeson-the-rush-album-that-was-the-most-fun-to-make",
+]
+
+[part.chain]
+gate = { threshold_db = -55.0 }
+drive = { model = "hard-distortion", drive = 1.5, tone = 5.5, level = 6.5 }
+amp = { model = "brit-800", gain = 6.0, bass = 5.0, middle = 6.0, treble = 6.6, presence = 6.4, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "chorus", rate_hz = 0.4, depth = 3.5, mix = 0.25 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.14 }
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Alex Lifeson"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The same semi-hollow Gibson. A wild solo with echo and a wide modulation over bass and drums alone."
+sources = ["https://premierguitar.com/articles/Interview_Alex_Lifeson?page=2"]
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "hard-distortion", drive = 3.5, tone = 5.6, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 4.6, middle = 6.8, treble = 6.2, presence = 5.8, master = 7.0 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+mod = { kind = "flanger", rate_hz = 0.2, depth = 3.0, mix = 0.2 }
+delay = { kind = "digital", time_ms = 370.0, feedback = 0.3, mix = 0.22 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.17 }
+level_db = 1.5

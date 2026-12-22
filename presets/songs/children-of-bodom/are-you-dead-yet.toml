@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Are You Dead Yet?"
+artist = "Children of Bodom"
+year = 2005
+tuning = "C G C F A D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "Lower and more percussive than the early albums. A thick, modern rhythm sound with a very short gate for the stop-and-go figure."
+
+[part.chain]
+gate = { threshold_db = -44.0, hold_ms = 12.0, release_ms = 10.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 6.0, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.5, bass = 5.2, middle = 5.0, treble = 6.2, presence = 6.0, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.5, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.0, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A bright lead with a noticeable echo that answers the keyboard."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.8, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 3.8, middle = 7.0, treble = 6.0, presence = 5.5, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 330.0, feedback = 0.22, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.7, mix = 0.12 }
+level_db = 1.5

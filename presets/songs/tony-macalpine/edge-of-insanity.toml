@@ -1,0 +1,40 @@
+schema = 1
+
+[song]
+title = "Edge of Insanity"
+artist = "Tony MacAlpine"
+year = 1986
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Rhythm guitar"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A raw mid-eighties shred rhythm: cranked British head, hot humbucker and little ambience."
+
+[part.chain]
+gate = { threshold_db = -48.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.5, level = 7.0 }
+amp = { model = "brit-800", gain = 7.2, bass = 5.0, middle = 5.8, treble = 6.2, presence = 5.8, master = 6.2 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 3.0 }
+reverb = { kind = "room", decay_s = 0.7, mix = 0.06 }
+level_db = -0.5
+
+[[part]]
+id = "lead"
+name = "Lead melody and runs"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "A thick lead with strong upper mids, so the classical sequences stay clear at speed."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 3.5, tone = 5.5, level = 8.0 }
+amp = { model = "brit-800", gain = 8.2, bass = 4.0, middle = 6.8, treble = 5.8, presence = 5.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 370.0, feedback = 0.22, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.9, mix = 0.14 }
+level_db = 1.5

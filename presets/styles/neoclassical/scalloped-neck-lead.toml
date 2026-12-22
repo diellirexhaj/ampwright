@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Scalloped neck lead"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A stacked single coil into a loud British head, for violin-like runs with wide vibrato."
+guitars = ["strat"]
+genres = ["neoclassical", "heavy-metal"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "single-coil-stacked-neck"
+confidence = "estimated"
+tips = "Neck pickup for the runs, bridge pickup for the ends of phrases. Volume at 10, tone at 10; press lightly, scalloped frets bend by themselves."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "transparent-overdrive", drive = 6.5, tone = 5.5, level = 7.5 }
+amp = { model = "brit-plexi", gain = 8.0, bass = 4.0, middle = 6.0, treble = 6.0, presence = 5.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "analog", time_ms = 350.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.18 }
+level_db = 0.0

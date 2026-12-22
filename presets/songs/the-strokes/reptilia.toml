@@ -1,0 +1,47 @@
+schema = 1
+
+[song]
+title = "Reptilia"
+artist = "The Strokes"
+year = 2003
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Driving riff and solo"
+player = "Nick Valensi"
+role = "lead"
+target_pickup = "p90-bridge"
+confidence = "reported"
+gear = "Epiphone Riviera with P-94 pickups into a Fender Hot Rod DeVille, plus an overdrive pedal of the Jekyll & Hyde kind that he has used."
+sources = [
+    "https://en.wikipedia.org/wiki/Nick_Valensi",
+    "https://www.musicradar.com/news/albert-hammond-jr-is-selling-his-strokes-played-fender-deville-amps-for-charity",
+]
+tips = "Even eighth notes with a hard pick, no vibrato."
+
+[part.chain]
+gate = { threshold_db = -60.0 }
+drive = { model = "transparent-overdrive", drive = 6.0, tone = 5.0, level = 6.5 }
+amp = { model = "us-clean", gain = 6.5, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.5, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 4.0 }
+eq = [{ freq_hz = 1000.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.4, mix = 0.04 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Tight chord rhythm"
+player = "Albert Hammond Jr."
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "reported"
+gear = "Two Fender Hot Rod DeVille combos were his main amps for the first three albums. The Stratocaster setting is our choice."
+sources = ["https://www.musicradar.com/news/albert-hammond-jr-is-selling-his-strokes-played-fender-deville-amps-for-charity"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.6, bass = 3.5, middle = 6.0, treble = 6.5, presence = 6.0, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-center", distance_cm = 5.0 }
+reverb = { kind = "room", decay_s = 0.4, mix = 0.04 }
+level_db = -0.5

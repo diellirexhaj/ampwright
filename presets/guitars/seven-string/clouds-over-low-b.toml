@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Clouds over a low drone"
+tuning = "7-string standard"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Slow swells over a held low string, with a hall that does not end."
+guitars = ["seven-string"]
+genres = ["prog", "modern-metal"]
+
+[[part]]
+id = "main"
+name = "Drone"
+role = "texture"
+target_pickup = "humbucker-hot-both"
+confidence = "estimated"
+tips = "Both pickups, tone at 6. Fade in with the volume knob and let the low B ring."
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 0.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 3.0, middle = 5.0, treble = 5.0, presence = 4.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "ribbon", distance_cm = 20.0 }
+eq = [{ freq_hz = 120.0, gain_db = -3.0, q = 0.8 }]
+mod = { kind = "chorus", rate_hz = 0.25, depth = 5.0, mix = 0.4 }
+delay = { kind = "tape", time_ms = 680.0, feedback = 0.55, mix = 0.4 }
+reverb = { kind = "hall", decay_s = 8.0, mix = 0.45 }
+level_db = 0.0

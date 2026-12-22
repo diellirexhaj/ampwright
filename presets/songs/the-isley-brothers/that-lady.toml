@@ -1,0 +1,44 @@
+schema = 1
+
+[song]
+title = "That Lady"
+artist = "The Isley Brothers"
+year = 1973
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Swirling fuzz lead"
+player = "Ernie Isley"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "reported"
+gear = "Early seventies Stratocaster on the neck pickup, a Big Muff type of fuzz, a Maestro phaser turning slowly and a Fender Twin with the treble at 7 and the mids at 6."
+sources = ["https://www.guitarworld.com/features/ernie-isley-that-lady-guitar-tone"]
+tips = "Play long notes and let the phaser move underneath."
+
+[part.chain]
+drive = { model = "big-fuzz", drive = 6.0, tone = 8.0, level = 6.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 3.0, middle = 6.0, treble = 7.0, presence = 5.5, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 6.0 }
+mod = { kind = "phaser", rate_hz = 0.35, depth = 7.5, mix = 0.5 }
+delay = { kind = "tape", time_ms = 320.0, feedback = 0.25, mix = 0.16 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.2 }
+level_db = 1.5
+
+[[part]]
+id = "rhythm"
+name = "Clean funk rhythm"
+player = "Ernie Isley"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "The same guitar on the bridge pickup straight into the Twin."
+sources = ["https://www.guitarworld.com/features/ernie-isley-that-lady-guitar-tone"]
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 5.0, bass = 3.0, middle = 6.0, treble = 7.0, presence = 5.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = -1.0

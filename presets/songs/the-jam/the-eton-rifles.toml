@@ -1,0 +1,41 @@
+schema = 1
+
+[song]
+title = "The Eton Rifles"
+artist = "The Jam"
+year = 1979
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Slashing rhythm"
+player = "Paul Weller"
+role = "rhythm"
+target_pickup = "single-coil-bridge"
+confidence = "documented"
+gear = "Rickenbacker into a Vox with a bass-drum type dynamic mic right on the speaker, a condenser for the room and corrugated iron on the walls for a harder ring, says producer Vic Coppersmith-Heaven."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-jam-eton-rifles"]
+tips = "Hit hard and cut the chords off with the palm."
+
+[part.chain]
+amp = { model = "brit-chime", gain = 7.5, bass = 4.0, middle = 6.0, treble = 7.0, presence = 5.0, master = 7.0 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 3.0 }
+eq = [{ freq_hz = 2800.0, gain_db = 2.0, q = 0.8 }]
+reverb = { kind = "room", decay_s = 0.6, mix = 0.16 }
+level_db = 0.0
+
+[[part]]
+id = "harmony"
+name = "Harmony and doubled parts"
+player = "Paul Weller"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "The producer remembers a lot of harmony guitars and double-tracking at these sessions. He does not describe their sound separately, so this is a rounder version of the main tone."
+sources = ["https://www.soundonsound.com/techniques/classic-tracks-jam-eton-rifles"]
+
+[part.chain]
+amp = { model = "brit-chime", gain = 8.0, bass = 4.5, middle = 6.5, treble = 6.0, presence = 4.5, master = 7.5 }
+cab = { model = "2x12-blue", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.18 }
+level_db = 0.5

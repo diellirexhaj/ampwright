@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Ziggy Stardust"
+artist = "David Bowie"
+year = 1972
+tuning = "E standard"
+
+[[part]]
+id = "riff"
+name = "Proud main riff"
+player = "Mick Ronson"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Les Paul Custom with the paint taken off into a 100-watt Marshall. Producer Ken Scott says that a wah pedal left standing in one place served as the tone control every time."
+sources = [
+    "https://www.guitarworld.com/features/interview-its-40th-anniversary-ziggy-stardust-co-producer-ken-scott-discusses-working-david-bowie",
+    "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time",
+]
+tips = "Rock the wah to the brightest usable spot, then leave it alone."
+
+[part.chain]
+wah = { mode = "cocked", freq_hz = 1000.0 }
+amp = { model = "brit-plexi", gain = 7.0, bass = 4.0, middle = 6.5, treble = 6.0, presence = 5.0, master = 7.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.12 }
+level_db = 0.0
+
+[[part]]
+id = "acoustic"
+name = "Acoustic underneath"
+player = "David Bowie"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "reported"
+gear = "The article's credits give David Bowie the acoustic guitar. Make and mic are not named in what we read."
+sources = ["https://www.guitarworld.com/features/interview-its-40th-anniversary-ziggy-stardust-co-producer-ken-scott-discusses-working-david-bowie"]
+
+[part.chain]
+comp = { sustain = 6.0, level_db = 1.5 }
+amp = { model = "direct", gain = 2.5, bass = 3.5, middle = 4.5, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "condenser", distance_cm = 15.0 }
+reverb = { kind = "plate", decay_s = 1.2, mix = 0.1 }
+level_db = -1.0
