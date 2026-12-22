@@ -11,7 +11,7 @@ use ampwright_session::{
     SoundAs, Stage,
 };
 use ampwright_ui::offscreen::Offscreen;
-use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
+use ampwright_ui::{AudioView, Delay, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::{Event, Modifiers, PointerButton, Pos2, pos2};
 use image::codecs::png::{CompressionType, FilterType, PngEncoder};
 use image::{ExtendedColorType, ImageEncoder};
@@ -183,9 +183,13 @@ fn main() -> Result<(), Box<dyn Error>> {
     c.shoot("start-1-interface")?;
     c.stage = Some(session.start(RATE, Adjust::default(), false));
     c.host.audio.running = true;
-    c.host.audio.delay_ms = Some(11.4);
+    c.host.audio.delay = Some(Delay {
+        input: 3.0,
+        amp: 0.8,
+        output: 1.7,
+    });
     c.host.audio.status =
-        "Running at 48 kHz, from input 1 of Analogue 1 + 2 (USB interface) to Headphones (USB interface). The amp itself takes 0.8 ms.".into();
+        "Running at 48 kHz, from input 1 of Analogue 1 + 2 (USB interface) to Headphones (USB interface).".into();
     c.shoot("start-1-interface-running")?;
     c.window.open_start(Some(StartStep::Guitar));
     c.shoot("start-2-guitar")?;

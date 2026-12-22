@@ -86,6 +86,8 @@ pub struct AudioPrefs {
     pub channel: u16,
     pub output: Option<String>,
     pub buffer: Option<u32>,
+    /// Let other programs use the devices at the same time. The delay is longer then.
+    pub share: bool,
     pub midi: Option<String>,
 }
 

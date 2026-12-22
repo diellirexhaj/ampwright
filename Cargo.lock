@@ -168,6 +168,7 @@ dependencies = [
  "ampwright-engine",
  "ampwright-session",
  "ampwright-ui",
+ "ampwright-wasapi",
  "cpal",
  "eframe",
  "midir",
@@ -229,6 +230,13 @@ dependencies = [
  "rfd",
  "serde",
  "toml",
+]
+
+[[package]]
+name = "ampwright-wasapi"
+version = "0.1.0"
+dependencies = [
+ "windows",
 ]
 
 [[package]]

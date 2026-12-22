@@ -69,6 +69,7 @@ On Linux, the packages in [ci.yml](.github/workflows/ci.yml) are needed first.
 | `crates/session` | What is loaded, guitars, saved files, switching without gaps |
 | `crates/ui` | The window, shared by the app and the plugin |
 | `crates/plugin`, `crates/app` | VST3 and CLAP plugin, and the app |
+| `crates/wasapi` | The way through Windows to the interface, with as little delay as it allows |
 | `presets` | All tones as text files |
 | `art` | Python that builds the amps and pedals in Blender |
 

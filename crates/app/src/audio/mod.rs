@@ -1,19 +1,28 @@
 //! The sound of the app. A thread of its own looks for devices, starts and stops them and
 //! follows what happens to them, because any of that may take a moment.
 
+// Windows uses only its report and its interpolator, outside of the tests.
+#[cfg_attr(windows, allow(dead_code))]
 mod bridge;
 mod devices;
 mod player;
+mod relay;
 mod simulated;
+// Tests build it everywhere, so that a mistake shows on Windows as well.
+#[cfg(any(not(windows), test))]
+#[cfg_attr(windows, allow(dead_code))]
+mod streams;
+#[cfg(windows)]
+mod windows;
 
 use ampwright_session::{Adjust, AudioPrefs, Session, Trigger};
-use ampwright_ui::AudioView;
+use ampwright_ui::{AudioView, Delay, Hint};
 use bridge::Report;
 use midir::{MidiInput, MidiInputConnection};
 use player::Player;
 use std::any::Any;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
-use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
@@ -24,6 +33,13 @@ pub use simulated::Simulated;
 
 /// Devices are looked for again after this time, while somebody looks at the list.
 const LOOK_AGAIN: Duration = Duration::from_secs(3);
+/// Running devices are looked after this often.
+const TICK: Duration = Duration::from_millis(500);
+/// Samples per step that are tried one after the other when the sound keeps breaking off.
+const STEPS: [u32; 4] = [128, 256, 512, 1024];
+/// So many gaps within this time are too many.
+const TOO_MANY: u32 = 4;
+const WITHIN: Duration = Duration::from_secs(10);
 
 /// Something that has sound devices.
 pub trait Backend: Send {
@@ -66,8 +82,35 @@ pub struct Opened {
     /// Stops them when dropped.
     pub _streams: Box<dyn Any + Send>,
     pub report: Arc<Report>,
+    /// Delay of the amp.
+    pub amp_ms: f32,
+    /// Samples that the output takes at once.
+    pub step: u32,
+    /// What would make the delay shorter.
+    pub hint: Option<Hint>,
+    /// Called now and then. True means that everything should be started again.
+    pub tick: Option<Box<dyn FnMut() -> bool + Send>>,
     /// What is running, in words.
     pub summary: String,
+}
+
+/// Notices when the sound breaks off again and again.
+#[derive(Default)]
+struct Trouble {
+    since: Option<Instant>,
+    gaps: u32,
+}
+
+impl Trouble {
+    fn is_lasting(&mut self, gaps: u32, now: Instant) -> bool {
+        if self.since.is_none_or(|t| now - t > WITHIN) {
+            *self = Self {
+                since: Some(now),
+                gaps,
+            };
+        }
+        gaps.saturating_sub(self.gaps) >= TOO_MANY
+    }
 }
 
 enum Order {
@@ -91,6 +134,7 @@ pub struct Audio {
 struct View {
     shown: AudioView,
     report: Option<Arc<Report>>,
+    amp_ms: f32,
 }
 
 const LOOKING: &str = "Looking for devices.";
@@ -119,6 +163,8 @@ impl Audio {
             orders: orders.clone(),
             number: 0,
             opened: None,
+            wish: AudioPrefs::default(),
+            trouble: Trouble::default(),
             midi: None,
         };
         let thread = thread::Builder::new()
@@ -141,7 +187,12 @@ impl Audio {
         let view = lock(&self.view);
         let mut shown = view.shown.clone();
         if let Some(report) = view.report.as_ref().filter(|_| shown.running) {
-            shown.delay_ms = Some(report.delay_ms());
+            let input = report.input_ms();
+            shown.delay = Some(Delay {
+                input,
+                amp: view.amp_ms,
+                output: (report.delay_ms() - input).max(0.0),
+            });
             shown.gaps = report.gaps();
         }
         shown
@@ -181,15 +232,35 @@ struct Engineer {
     /// Counts starts, so that a late message about old devices does not stop new ones.
     number: u32,
     opened: Option<Opened>,
+    /// What the player wants, and what has happened with it.
+    wish: AudioPrefs,
+    trouble: Trouble,
     midi: Option<(String, MidiInputConnection<()>)>,
 }
 
 impl Engineer {
     fn run(mut self, orders: &Receiver<Order>) {
-        while let Ok(order) = orders.recv() {
+        loop {
+            // Without devices there is nothing to look after.
+            let order = if self.opened.is_some() {
+                orders.recv_timeout(TICK)
+            } else {
+                orders.recv().map_err(|_| RecvTimeoutError::Disconnected)
+            };
+            let order = match order {
+                Ok(order) => order,
+                Err(RecvTimeoutError::Timeout) => {
+                    self.tick();
+                    continue;
+                }
+                Err(RecvTimeoutError::Disconnected) => return,
+            };
             match order {
                 Order::Look => self.look(),
-                Order::Start(wish) => self.start(&wish),
+                Order::Start(wish) => {
+                    self.wish = wish;
+                    self.start(None);
+                }
                 Order::Stop => self.stop("The audio is switched off.".into()),
                 Order::Failed(number, why) if number == self.number && self.opened.is_some() => {
                     self.stop(why);
@@ -244,11 +315,39 @@ impl Engineer {
         self.show(|v| {
             v.report = None;
             v.shown.running = false;
+            v.shown.hint = None;
             v.shown.status = status;
         });
     }
 
-    fn start(&mut self, wish: &AudioPrefs) {
+    /// Looks after devices that are running.
+    fn tick(&mut self) {
+        let Some(opened) = &mut self.opened else {
+            return;
+        };
+        if opened.tick.as_mut().is_some_and(|tick| tick()) {
+            self.start(None);
+            return;
+        }
+        let lasting = self
+            .trouble
+            .is_lasting(opened.report.gaps(), Instant::now());
+        if lasting && self.wish.buffer.is_none() {
+            // The first size that is clearly larger than what is there.
+            let now = opened.step;
+            if let Some(larger) = STEPS.into_iter().find(|s| *s > now + now / 4) {
+                self.start(Some(larger));
+            }
+        }
+    }
+
+    /// Starts what the player wants, with this many samples per step if nothing else was
+    /// chosen.
+    fn start(&mut self, step: Option<u32>) {
+        let mut wish = self.wish.clone();
+        wish.buffer = wish.buffer.or(step);
+        let wish = &wish;
+        self.trouble = Trouble::default();
         // The old devices have to be free before the new ones are asked for: they may be the
         // same ones.
         self.opened = None;
@@ -276,9 +375,12 @@ impl Engineer {
         match self.backend.open(wish, &mut make, failed) {
             Ok(opened) => {
                 let (report, summary) = (opened.report.clone(), opened.summary.clone());
+                let (amp_ms, hint) = (opened.amp_ms, opened.hint);
                 self.opened = Some(opened);
                 self.show(|v| {
                     v.report = Some(report);
+                    v.amp_ms = amp_ms;
+                    v.shown.hint = hint;
                     v.shown.running = true;
                     v.shown.status = summary;
                 });
@@ -385,12 +487,62 @@ mod tests {
         assert_eq!(session.read(|s| s.interface_name.clone()), simulated::INPUT);
         wait_for("a level", || session.read(|s| s.meters.output_db) > -50.0);
         wait_for("a delay", || {
-            audio.view().delay_ms.is_some_and(|ms| ms > 1.0)
+            audio.view().delay.is_some_and(|d| d.total() > 1.0)
         });
 
         audio.stop();
         wait_for("stopped", || !audio.view().running);
         wait_for("silence", || !session.read(|s| s.meters.running));
+    }
+
+    /// Opens the first input and the usual output of this computer, without a sound, and tells
+    /// the delay:
+    /// `cargo test --release -p ampwright-app delay_of_this_computer -- --ignored --nocapture`
+    #[test]
+    #[ignore = "depends on the computer"]
+    fn delay_of_this_computer() {
+        let session = Session::new(Paths::none());
+        session.set_muted(true);
+        let controls = Arc::new(Controls::default());
+        let mut audio = Audio::new(Box::new(System::new()), session.clone(), controls, || {});
+        wait_for("devices", || !audio.view().inputs.is_empty());
+        let input = audio.view().inputs[0].0.clone();
+        let seconds = std::env::var("SECONDS").map_or(6, |s| s.parse().unwrap());
+        for share in [false, true] {
+            audio.start(&AudioPrefs {
+                input: Some(input.clone()),
+                share,
+                ..AudioPrefs::default()
+            });
+            wait_for("sound", || audio.view().running);
+            println!("{}", audio.view().status);
+            for second in 1..=seconds {
+                thread::sleep(Duration::from_secs(1));
+                let view = audio.view();
+                assert!(view.running, "{}", view.status);
+                let Delay { input, amp, output } = view.delay.unwrap();
+                println!(
+                    "{second:3} s: input {input:.2}, amp {amp:.2}, output {output:.2}, total {:.2} ms, {} gaps",
+                    input + amp + output,
+                    view.gaps
+                );
+            }
+            println!("{:?}", audio.view().hint);
+            audio.stop();
+            wait_for("stopped", || !audio.view().running);
+        }
+    }
+
+    #[test]
+    fn only_lasting_trouble_counts() {
+        let start = Instant::now();
+        let after = |seconds: u64| start + Duration::from_secs(seconds);
+        let mut trouble = Trouble::default();
+        assert!(!trouble.is_lasting(0, after(0)));
+        assert!(!trouble.is_lasting(3, after(5)));
+        assert!(!trouble.is_lasting(6, after(16)), "a new count has begun");
+        assert!(!trouble.is_lasting(9, after(20)));
+        assert!(trouble.is_lasting(10, after(21)));
     }
 
     #[test]

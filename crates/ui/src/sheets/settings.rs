@@ -166,9 +166,22 @@ impl Window {
             }
         });
         if cfg!(windows) {
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 18.0;
+                ui.label("Devices are for");
+                for (share, text) in [(false, "Ampwright alone"), (true, "all programs")] {
+                    if option(ui, text, prefs.share == share).clicked() {
+                        prefs.share = share;
+                    }
+                }
+            });
             note(
                 ui,
-                "Windows passes sound on in steps of about 10 ms to programs that share a device, so a small buffer changes little here. The plugin with an ASIO driver in a DAW reacts faster.",
+                if prefs.share {
+                    "You can play along with a video or another player. Windows passes shared sound on in larger steps, so the guitar comes later."
+                } else {
+                    "This is the fastest way. Other programs are silent on these devices while the amp is on. If one is already playing at the start, the device is shared."
+                },
             );
         }
         pick(ui, "MIDI input", &mut prefs.midi, audio.midi_inputs.iter());
@@ -189,18 +202,24 @@ impl Window {
             }
         });
         note(ui, audio.status.clone());
-        if let Some(ms) = audio.delay_ms {
-            let gaps = match audio.gaps {
-                0 => String::new(),
-                1 => " The sound broke off once.".into(),
-                n => format!(" The sound broke off {n} times."),
-            };
-            note(
-                ui,
-                format!(
-                    "{ms:.0} ms pass between input and output inside the program. The devices and the system add their own time.{gaps}"
-                ),
+        if let Some(delay) = audio.delay {
+            ui.label(
+                RichText::new(format!(
+                    "{:.0} ms from the string to the sound",
+                    delay.total()
+                ))
+                .font(theme::medium(15.0))
+                .color(INK),
             );
+            note(ui, delay.text());
+            match audio.gaps {
+                0 => {}
+                1 => note(ui, "The sound broke off once."),
+                n => note(ui, format!("The sound broke off {n} times.")),
+            }
+        }
+        if let Some(hint) = audio.hint {
+            ui.label(hint.text());
         }
         let chosen = prefs.input.as_ref();
         if chosen.is_some_and(|i| audio.microphones.contains(i)) {
