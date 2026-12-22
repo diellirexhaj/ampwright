@@ -63,10 +63,16 @@ pub(crate) struct Setup {
     pub bindings: [Option<Binding>; MAX_BINDINGS],
 }
 
+/// Counts the steps that the player has chosen in the window. A foot switch can move the audio
+/// side at the same moment; its message then carries an older number and is out of date, because
+/// the choice from the window is still on its way there.
+pub(crate) type Turn = u32;
+
 pub(crate) enum Command {
     Load {
         tones: Box<Tones>,
         step: u8,
+        turn: Turn,
         chain: Option<Box<Chain>>,
     },
     Tone {
@@ -76,8 +82,12 @@ pub(crate) enum Command {
     Sequence {
         sequence: Sequence,
         step: u8,
+        turn: Turn,
     },
-    Go(u8),
+    Go {
+        step: u8,
+        turn: Turn,
+    },
     Setup(Setup),
     Ready {
         part: u8,
@@ -96,8 +106,11 @@ pub(crate) enum Message {
     /// Memory to be freed. Nobody looks into it, dropping it is the point.
     Retired(#[allow(dead_code)] Box<Chain>),
     RetiredTones(#[allow(dead_code)] Box<Tones>),
-    /// The audio side has moved to another step.
-    Step(u8),
+    /// The audio side has moved to another step. `turn` is that of the last command it knew.
+    Step {
+        step: u8,
+        turn: Turn,
+    },
     /// A MIDI message, for "learn" and for actions that are not about parts.
     Midi(Trigger),
 }
@@ -109,6 +122,7 @@ pub struct Stage {
     rate: f64,
     tones: Box<Tones>,
     step: u8,
+    turn: Turn,
     /// The part that is heard, or about to be. `None` until the wanted one has arrived.
     playing: Option<usize>,
     /// A chain in waiting for every part, so that switching never has to wait. That includes
@@ -168,6 +182,7 @@ impl Stage {
             rate: p.rate,
             tones: p.tones,
             step: p.step,
+            turn: 0,
             playing: Some(part),
             ready: [const { None }; MAX_PARTS],
             requested: [false; MAX_PARTS],
@@ -219,7 +234,8 @@ impl Stage {
         if step != self.step {
             self.step = step;
             self.stale = true;
-            self.send(Message::Step(step));
+            let turn = self.turn;
+            self.send(Message::Step { step, turn });
         }
     }
 
@@ -262,7 +278,13 @@ impl Stage {
         while let Ok(command) = self.commands.pop() {
             self.stale = true;
             match command {
-                Command::Load { tones, step, chain } => {
+                Command::Load {
+                    tones,
+                    step,
+                    turn,
+                    chain,
+                } => {
+                    self.turn = turn;
                     let old = std::mem::replace(&mut self.tones, tones);
                     self.send(Message::RetiredTones(old));
                     for part in 0..MAX_PARTS {
@@ -278,11 +300,19 @@ impl Stage {
                         *slot = settings;
                     }
                 }
-                Command::Sequence { sequence, step } => {
+                Command::Sequence {
+                    sequence,
+                    step,
+                    turn,
+                } => {
+                    self.turn = turn;
                     self.tones.sequence = sequence;
                     self.step = step.min(sequence.len - 1);
                 }
-                Command::Go(step) => self.step = step.min(self.tones.sequence.len - 1),
+                Command::Go { step, turn } => {
+                    self.turn = turn;
+                    self.step = step.min(self.tones.sequence.len - 1);
+                }
                 Command::Setup(setup) => {
                     self.rig.set_trim(setup.trim);
                     self.rig.set_mute(setup.mute);

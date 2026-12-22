@@ -9,7 +9,8 @@ use crate::midi::{Action, Trigger, action_for};
 use crate::paths::Paths;
 use crate::shared::{MeterView, Shared};
 use crate::stage::{
-    Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts, Tones,
+    Command, MAX_BINDINGS, MAX_PARTS, MAX_STEPS, Message, Sequence, Setup, Stage, StageParts,
+    Tones, Turn,
 };
 use ampwright_engine::dsp::db_to_gain;
 use ampwright_engine::listening::LOUD;
@@ -128,6 +129,8 @@ pub(crate) struct Link {
     pub messages: Consumer<Message>,
     pub tap: Consumer<f32>,
     pub rate: f64,
+    /// Of the last command that contained a step.
+    pub turn: Turn,
 }
 
 /// How the guitar gets into another tuning, see [`State::retuning`].
@@ -352,7 +355,12 @@ impl State {
         if self.dirty.sequence {
             let sequence = Sequence::new(&self.performance.sequence);
             let step = self.performance.step as u8;
-            if self.push(Command::Sequence { sequence, step }) {
+            let turn = self.next_turn();
+            if self.push(Command::Sequence {
+                sequence,
+                step,
+                turn,
+            }) {
                 self.dirty.sequence = false;
                 self.dirty.step = false;
             }
@@ -371,9 +379,20 @@ impl State {
         if self.dirty.setup && self.push(Command::Setup(self.setup())) {
             self.dirty.setup = false;
         }
-        if self.dirty.step && self.push(Command::Go(self.performance.step as u8)) {
-            self.dirty.step = false;
+        if self.dirty.step {
+            let step = self.performance.step as u8;
+            let turn = self.next_turn();
+            if self.push(Command::Go { step, turn }) {
+                self.dirty.step = false;
+            }
         }
+    }
+
+    pub(crate) fn next_turn(&mut self) -> Turn {
+        self.link.as_mut().map_or(0, |link| {
+            link.turn = link.turn.wrapping_add(1);
+            link.turn
+        })
     }
 
     pub(crate) fn push(&mut self, command: Command) -> bool {
@@ -608,6 +627,7 @@ impl Session {
             messages,
             tap,
             rate,
+            turn: 0,
         });
         drop(state);
         let stage = Stage::new(parts);

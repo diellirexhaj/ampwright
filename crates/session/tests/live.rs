@@ -362,19 +362,39 @@ fn a_foot_switch_holds_the_note_without_editing_the_tone() {
 }
 
 #[test]
+fn window_and_foot_switch_at_the_same_moment_end_at_one_part() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/queen/bohemian-rhapsody");
+    let mut stage = session.start(44_100.0, Adjust::default(), false);
+    for round in 0..60 {
+        stage.go_to(4 + round % 2);
+        // From just before the message is read to just after.
+        sleep(Duration::from_micros(200 * (round % 12) as u64));
+        session.go_to(1 + round % 2);
+        play_until(&mut stage, |stage| {
+            stage.step() == session.read(|s| s.performance.step)
+        });
+        // It has to stay like that.
+        play(&mut stage, &[0.0; 1764], 64, |_, _| {});
+        assert_eq!(stage.step(), session.read(|s| s.performance.step));
+    }
+}
+
+#[test]
 fn offline_rendering_waits_for_the_right_tone() {
     let session = Session::new(Paths::none());
     open(&session, "songs/eagles/hotel-california");
     let rate = 44_100.0;
     let render = || {
-        // The step that the last rendering ended on may have reached the session by now.
-        session.go_to(0);
         let mut stage = session.start(rate, Adjust::default(), true);
         let input = test_guitar(Default::default(), 0.5, rate);
         let (mut l, mut r) = (vec![0.0; input.len()], vec![0.0; input.len()]);
         stage.process(&input, &mut l, &mut r);
         stage.go_to(4);
         stage.process(&input, &mut l, &mut r);
+        // The session follows a moment later, and the next rendering starts where it is.
+        play_until(&mut stage, |_| session.read(|s| s.performance.step) == 4);
+        session.go_to(0);
         l
     };
     assert_eq!(render(), render());

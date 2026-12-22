@@ -124,7 +124,8 @@ fn answer(inner: &Inner) -> bool {
         while let Ok(message) = link.messages.pop() {
             match message {
                 Message::Build { part, settings } => builds.push((part, settings)),
-                Message::Step(step) => steps = Some(step as usize),
+                Message::Step { step, turn } if turn == link.turn => steps = Some(step as usize),
+                Message::Step { .. } => {}
                 Message::Midi(trigger) => triggers.push(trigger),
                 Message::Retired(_) | Message::RetiredTones(_) => retired.push(message),
             }
@@ -192,6 +193,7 @@ fn send_song(inner: &Inner) -> bool {
         let load = Command::Load {
             tones,
             step,
+            turn: state.next_turn(),
             chain: Some(chain),
         };
         if state.push(load) {
