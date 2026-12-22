@@ -293,8 +293,9 @@ impl Window {
 }
 
 impl Drop for Window {
-    /// A closed window must not leave the amp silent.
+    /// A closed window must not leave the amp silent, nor a recording sounding.
     fn drop(&mut self) {
+        self.session.stop_recording();
         self.close_tuner();
         self.stop_measuring();
     }

@@ -402,6 +402,25 @@ pub fn meter(ui: &mut Ui, rect: Rect, name: &str, scale: Scale, db: f32, warning
     );
 }
 
+/// A line that fills up, `t` running from 0 to 1.
+pub fn progress(ui: &mut Ui, name: &str, t: f32) {
+    let size = vec2(ui.available_width(), 20.0);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::hover());
+    response.widget_info(|| {
+        let mut info = WidgetInfo::labeled(Role::ProgressIndicator, true, name);
+        info.value = Some(t as f64 * 100.0);
+        info
+    });
+    let y = rect.center().y;
+    let filled = Rect::from_min_max(
+        pos2(rect.left(), y - 1.5),
+        pos2(rect.left() + rect.width() * t, y + 1.5),
+    );
+    let painter = ui.painter();
+    painter.hline(rect.x_range(), y, Stroke::new(1.0, LINE));
+    painter.rect_filled(filled, 0, ACCENT);
+}
+
 /// A thin line across a sheet.
 pub fn rule(ui: &mut Ui) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 9.0), Sense::hover());

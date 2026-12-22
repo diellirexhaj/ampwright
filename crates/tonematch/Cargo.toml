@@ -1,0 +1,19 @@
+[package]
+name = "ampwright-tonematch"
+description = "Finds the Ampwright settings that come closest to a recorded guitar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ampwright-engine = { path = "../engine" }
+realfft = "3.5.1"
+hound = "3.5.1"
+nanomp3 = "0.2.0"
+thread-priority = "3.1.1"
+
+[dev-dependencies]
+ampwright-presets = { path = "../presets" }

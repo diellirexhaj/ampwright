@@ -12,8 +12,13 @@ publish = false
 ampwright-engine = { path = "../engine" }
 ampwright-presets = { path = "../presets" }
 ampwright-session = { path = "../session" }
+ampwright-tonematch = { path = "../tonematch" }
 egui = { version = "0.37.0", default-features = false }
 image = { version = "0.25.10", default-features = false, features = ["webp", "png"] }
 rfd = "0.18.0"
 serde = { version = "1.0.230", features = ["derive"] }
 toml = "1.2.3"
+
+[dev-dependencies]
+hound = "3.5.1"
+tempfile = "3.27.0"

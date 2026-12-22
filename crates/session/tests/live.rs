@@ -131,6 +131,83 @@ fn a_song_can_be_played_through_without_gaps_or_allocations() {
 }
 
 #[test]
+fn a_recording_sounds_next_to_the_amp_and_leaves_it_alone() {
+    let session = Session::new(Paths::none());
+    open(&session, "styles/edge-of-breakup");
+    // Without running audio there is nothing to hear it with.
+    session.play_recording(&[0.5; 4800], &[0.5; 4800], 48_000.0);
+    assert_eq!(session.recording_at(), None);
+
+    let mut stage = session.start(48_000.0, Adjust::default(), false);
+    let silence = vec![0.0; 24_000];
+    play(&mut stage, &silence, 64, |_, _| {});
+    // One second at another rate.
+    let tone: Vec<f32> = (0..44_100)
+        .map(|n| 0.01 * (n as f32 * 440.0 * std::f32::consts::TAU / 44_100.0).sin())
+        .collect();
+    session.play_recording(&tone, &tone, 44_100.0);
+    CALLS.with(|c| c.set(0));
+    let out = play(&mut stage, &silence, 64, |_, _| {});
+    let level = |x: &[f32]| (x.iter().map(|x| x * x).sum::<f32>() / x.len() as f32).sqrt();
+    // As loud as a tone, however quiet the file is.
+    let heard = 20.0 * level(&out[9600..19_200]).log10();
+    assert!((-26.0..-12.0).contains(&heard), "{heard} dB");
+    let at = session.recording_at().expect("it is sounding");
+    assert!((0.4..=0.5).contains(&at), "{at} s");
+
+    // Stopped by hand it fades out without a click, and it also ends by itself.
+    let largest = largest_step(&out[9600..19_200]);
+    session.stop_recording();
+    let end = play(&mut stage, &silence, 64, |_, _| {});
+    assert!(largest_step(&end) < 1.5 * largest);
+    assert!(level(&end[4800..]) < 1e-4);
+    assert_eq!(session.recording_at(), None);
+    session.play_recording(&tone[..4410], &tone[..4410], 44_100.0);
+    let end = play(&mut stage, &silence, 64, |_, _| {});
+    assert!(largest_step(&end) < 1.5 * largest);
+    assert_eq!(session.recording_at(), None);
+
+    // A host that writes a file does not get it.
+    session.play_recording(&tone, &tone, 44_100.0);
+    stage.set_offline(true);
+    let file = play(&mut stage, &silence, 64, |_, _| {});
+    assert!(level(&file) < 1e-4);
+    assert_eq!(session.recording_at(), None);
+    assert_eq!(
+        CALLS.with(Cell::get),
+        0,
+        "the audio callback used the allocator"
+    );
+}
+
+#[test]
+fn a_tone_can_be_tried_out_and_taken_back() {
+    let session = Session::new(Paths::none());
+    open(&session, "songs/eagles/hotel-california");
+    session.go_to(2);
+    session.edit(2, |c| c.amp.gain = 1.25);
+    let before = session.read(|s| s.performance.clone());
+    let other = session
+        .read(|s| s.library.get("styles/tight-metal").cloned())
+        .unwrap();
+    session.play_with(Performance::new(other));
+    session.read(|s| {
+        assert_eq!(s.performance.preset.key, "styles/tight-metal");
+        // It is only on trial.
+        assert_eq!(
+            s.prefs.last.as_deref(),
+            Some("songs/eagles/hotel-california")
+        );
+    });
+    session.play_with(before);
+    session.read(|s| {
+        assert_eq!(s.performance.step, 2);
+        assert!(s.performance.is_edited(2));
+        assert_eq!(s.performance.parts[2].part.chain.amp.gain, 1.25);
+    });
+}
+
+#[test]
 fn switching_is_immediate_because_all_chains_are_waiting() {
     let session = Session::new(Paths::none());
     open(&session, "songs/eagles/hotel-california");

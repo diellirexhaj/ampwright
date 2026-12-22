@@ -163,7 +163,7 @@ dependencies = [
 
 [[package]]
 name = "ampwright-app"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ampwright-engine",
  "ampwright-session",
@@ -177,14 +177,14 @@ dependencies = [
 
 [[package]]
 name = "ampwright-engine"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "realfft",
 ]
 
 [[package]]
 name = "ampwright-plugin"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ampwright-session",
  "ampwright-ui",
@@ -197,7 +197,7 @@ dependencies = [
 
 [[package]]
 name = "ampwright-presets"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ampwright-engine",
  "tempfile",
@@ -207,7 +207,7 @@ dependencies = [
 
 [[package]]
 name = "ampwright-session"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ampwright-engine",
  "ampwright-presets",
@@ -219,22 +219,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "ampwright-tonematch"
+version = "0.3.0"
+dependencies = [
+ "ampwright-engine",
+ "ampwright-presets",
+ "hound",
+ "nanomp3",
+ "realfft",
+ "thread-priority",
+]
+
+[[package]]
 name = "ampwright-ui"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ampwright-engine",
  "ampwright-presets",
  "ampwright-session",
+ "ampwright-tonematch",
  "egui",
+ "hound",
  "image",
  "rfd",
  "serde",
+ "tempfile",
  "toml",
 ]
 
 [[package]]
 name = "ampwright-wasapi"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "windows",
 ]
@@ -2098,6 +2113,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "nanomp3"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "acd9a8d0592a17ee5211aae2f976e6dc2f6846135d1f49665b3f19a7afd23435"
+dependencies = [
+ "nanomp3-core",
+]
+
+[[package]]
+name = "nanomp3-core"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "63fa2238e662d3d3c1a71168b3278f23422cf9bf76f6943ee6b1c2581d74eb5c"
+dependencies = [
+ "wide",
+]
+
+[[package]]
 name = "ndk"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3508,6 +3541,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "thread-priority"
+version = "3.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d2e834949be5111506bb252643498af1514f600d9e1dceedaa42afae155b67f"
+dependencies = [
+ "bitflags 2.13.2",
+ "cfg-if",
+ "libc",
+ "log",
+ "rustversion",
+ "windows",
+]
+
+[[package]]
 name = "thread_local"
 version = "1.1.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4119,6 +4166,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "wide"
+version = "1.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bbd369bff78f02972ae98b7c4f78e737b626266f55d779fb1e40e91babb72a09"
+dependencies = [
+ "bytemuck",
+]
+
+[[package]]
 name = "widestring"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4522,7 +4578,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ampwright-engine",
  "ampwright-presets",

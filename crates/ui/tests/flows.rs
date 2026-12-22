@@ -1,7 +1,10 @@
 //! Uses the window the way a player does, finding everything by the names that a screen reader
 //! reads out. A synthetic guitar plays into the amp meanwhile.
 
-use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
+use ampwright_engine::chain::Chain;
+use ampwright_engine::model::{
+    AmpModel, CabModel, ChainSettings, DriveModel, Pickup, PickupPosition, PickupType,
+};
 use ampwright_engine::synth::{Noise, Note, hard_strums, midi_hz, play};
 use ampwright_engine::tuner::Tuner;
 use ampwright_presets::Sound;
@@ -10,6 +13,8 @@ use ampwright_ui::offscreen::Offscreen;
 use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::accesskit::{Node, NodeId, Role};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 const RATE: f64 = 48000.0;
@@ -62,7 +67,11 @@ struct Player {
 
 impl Player {
     fn new() -> Self {
-        let session = Session::new(Paths::none());
+        Self::at(Paths::none())
+    }
+
+    fn at(paths: Paths) -> Self {
+        let session = Session::new(paths);
         let screen = Offscreen::new(STAGE, 1.0);
         screen.ctx.enable_accesskit();
         Self {
@@ -822,4 +831,227 @@ fn the_library_works_with_the_keyboard_alone() {
     p.press("Sound: Any");
     p.press_first("Clean, ");
     assert_eq!(p.first_row(), Some(1));
+}
+
+/// A file on its way to the window.
+#[derive(Debug)]
+struct Dropped(PathBuf);
+
+impl egui::DroppedFile for Dropped {
+    fn path(&self) -> &Path {
+        &self.0
+    }
+
+    fn bytes(&self) -> Result<Vec<u8>, String> {
+        std::fs::read(&self.0).map_err(|e| e.to_string())
+    }
+}
+
+impl Player {
+    fn drop_file(&mut self, path: &Path) {
+        let file = Arc::new(Dropped(path.to_owned()));
+        self.screen.dropped.push(file);
+        self.frame(Vec::new());
+    }
+
+    /// Waits for a text, for as long as a search takes on a slow computer.
+    fn wait_for_text(&mut self, text: &str) {
+        let started = Instant::now();
+        while !self.text().contains(text) {
+            let waited = started.elapsed();
+            assert!(waited < Duration::from_secs(240), "{}", self.text());
+            self.frame(Vec::new());
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
+    fn is_playing(&self) -> String {
+        self.session.read(|s| s.performance.preset.key.clone())
+    }
+}
+
+/// A stereo file with a heavy guitar on it, and with bass and cymbals when there is a band.
+fn record(path: &Path, band: bool) {
+    let mut amp = ChainSettings::default();
+    amp.amp.model = AmpModel::UsHighGain;
+    amp.amp.gain = 6.5;
+    amp.cab.model = CabModel::V304x12;
+    amp.drive.on = true;
+    amp.drive.model = DriveModel::GreenOverdrive;
+    (amp.drive.drive, amp.drive.level) = (2.0, 7.0);
+    let chord = |(i, fret): (usize, &f64)| {
+        [0.0, 7.0, 12.0].map(|up| {
+            let at = 0.05 + 0.6 * i as f64;
+            Note::new(at, midi_hz(40.0 + fret + up), 0.55)
+        })
+    };
+    let frets = [0.0, 3.0, 5.0, 0.0, 7.0, 5.0, 3.0, 0.0];
+    let notes: Vec<Note> = frets.iter().enumerate().flat_map(chord).collect();
+    let strings = play(&notes, Pickup::default(), 5.0, RATE);
+    let (mut left, mut right) = (vec![0.0; strings.len()], vec![0.0; strings.len()]);
+    Chain::new(&amp, RATE, None).process(&strings, &mut left, &mut right);
+    if band {
+        let mut noise = Noise::new(3);
+        for (n, (l, r)) in left.iter_mut().zip(&mut right).enumerate() {
+            let bass = (n as f64 / RATE * 45.0 * std::f64::consts::TAU).sin();
+            let others = (0.2 * bass + 0.05 * noise.sample()) as f32;
+            *l = 0.5 * *l + others;
+            *r = 0.5 * *r + others;
+        }
+    }
+    let spec = hound::WavSpec {
+        channels: 2,
+        sample_rate: RATE as u32,
+        bits_per_sample: 16,
+        sample_format: hound::SampleFormat::Int,
+    };
+    let mut file = hound::WavWriter::create(path, spec).unwrap();
+    for x in left.iter().zip(&right).flat_map(|(l, r)| [l, r]) {
+        file.write_sample((x.clamp(-1.0, 1.0) * 32_000.0) as i16)
+            .unwrap();
+    }
+    file.finalize().unwrap();
+}
+
+#[test]
+fn a_tone_is_found_in_a_recording_tried_out_and_saved() {
+    let (home, desktop) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+    let riff = desktop.path().join("My riff.wav");
+    record(&riff, false);
+    let mut p = Player::at(Paths::at(home.path()));
+    p.window.open_start(None);
+    let before = p.is_playing();
+    p.press("From a recording");
+    let text = p.text();
+    assert!(text.contains("guitar on its own"), "{text}");
+    assert!(text.contains("With a full band it does not"), "{text}");
+    p.tab_to("Open an MP3 or WAV file");
+    p.drop_file(&riff);
+    p.wait_for("Find the tone");
+    assert!(p.text().contains("My riff.wav, 0:05"), "{}", p.text());
+
+    // Listening to the recording, with nothing but noise at the input.
+    p.press("Play this part");
+    p.out.clear();
+    p.settle();
+    let loud = p.out.iter().fold(0f32, |m, x| m.max(x.abs()));
+    assert!(loud > 0.05, "{loud}");
+    p.press("Stop the recording");
+    assert_eq!(p.session.recording_at(), None);
+
+    // The part is marked with the keyboard.
+    p.tab_to("Length of the part");
+    for _ in 0..3 {
+        p.key(Key::ArrowLeft);
+    }
+    p.tab_to("Start of the part");
+    p.key(Key::ArrowRight);
+
+    p.tab_to("Find the tone");
+    p.key(Key::Enter);
+    assert!(p.text().contains("You can go on playing"), "{}", p.text());
+    p.wait_for_text("This tone comes close to the recording.");
+    // Nothing has changed until the player says so.
+    assert_eq!(p.is_playing(), before);
+    p.press("Play it");
+    assert_eq!(p.is_playing(), "trial/from-a-recording");
+    p.press("Back to the tone before");
+    assert_eq!(p.is_playing(), before);
+    p.press("Play it");
+    let heard = p.session.read(|s| s.performance.current().part.chain);
+    assert!(heard.amp.gain > 0.0 && heard.eq_on && heard.cab.user_ir == 0);
+
+    p.press("Name");
+    p.write("Like my riff");
+    p.press("Save");
+    assert!(p.text().contains("Saved."), "{}", p.text());
+    let saved = p.session.read(|s| {
+        let mut all = s.library.presets.iter();
+        all.find(|p| p.title == "Like my riff").cloned()
+    });
+    let saved = saved.expect("it is in the library");
+    assert_eq!(saved.parts[0].chain, heard);
+
+    // One small text file and nothing of the recording.
+    let tones = Paths::at(home.path()).tones().unwrap();
+    let files: Vec<_> = std::fs::read_dir(tones).unwrap().flatten().collect();
+    assert_eq!(files.len(), 1);
+    let text = std::fs::read_to_string(files[0].path()).unwrap();
+    assert!(text.len() < 4000 && !text.contains("My riff"), "{text}");
+
+    // The page can be left and a new start of the program finds the tone.
+    p.press("Close this page");
+    p.window.open_sheet(None);
+    let again = Session::new(Paths::at(home.path()));
+    let there = again.read(|s| s.library.get(&saved.key).map(|p| p.parts[0].chain));
+    assert_eq!(there, Some(heard));
+}
+
+#[test]
+fn a_band_on_a_recording_is_no_guitar() {
+    let desktop = tempfile::tempdir().unwrap();
+    let song = desktop.path().join("song.wav");
+    record(&song, true);
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.window.open_sheet(Some(Sheet::Recording));
+    p.drop_file(&song);
+    p.wait_for("Find the tone");
+    let text = p.text();
+    assert!(text.contains("more than a guitar in this part"), "{text}");
+    p.press("Find the tone");
+    p.wait_for_text("There is more than a guitar in this part, ");
+    let text = p.text();
+    assert!(!text.contains("comes close to the recording"), "{text}");
+    assert!(!text.contains("sounds clean"), "{text}");
+    assert!(p.find("Play it").is_none());
+}
+
+#[test]
+fn a_search_in_a_recording_can_be_stopped() {
+    let desktop = tempfile::tempdir().unwrap();
+    let riff = desktop.path().join("riff.wav");
+    record(&riff, false);
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.window.open_sheet(Some(Sheet::Recording));
+    p.drop_file(&riff);
+    let before = p.is_playing();
+    p.press("Find the tone");
+    p.press("Stop");
+    p.wait_for("Find the tone");
+    // Nor does a search go on for a page that was closed or for another part.
+    p.press("Find the tone");
+    p.press("Change the pickup");
+    p.press("Single coil");
+    p.wait_for("Find the tone");
+    for _ in 0..40 {
+        p.frame(Vec::new());
+    }
+    assert!(p.find("Play it").is_none() && p.find("Try it anyway").is_none());
+    assert_eq!(p.is_playing(), before);
+}
+
+#[test]
+fn a_recording_that_cannot_be_read_is_explained() {
+    let desktop = tempfile::tempdir().unwrap();
+    let mut p = Player::new();
+    p.window.open_start(None);
+    p.settle();
+    // An MP3 opens the page wherever it is dropped.
+    for (name, bytes, answer) in [
+        ("empty.mp3", &b""[..], "The file is empty."),
+        ("letter.mp3", &[b'a'; 3000][..], "not an MP3 or WAV file"),
+        ("letter.wav", &b"RIFF and nothing else"[..], "it is damaged"),
+        ("gone.mp3", &b""[..], "The file could not be opened"),
+    ] {
+        let path = desktop.path().join(name);
+        if name != "gone.mp3" {
+            std::fs::write(&path, bytes).unwrap();
+        }
+        p.drop_file(&path);
+        p.wait_for_text(answer);
+        assert!(p.find("Open an MP3 or WAV file").is_some());
+        assert!(p.find("Find the tone").is_none());
+    }
 }
