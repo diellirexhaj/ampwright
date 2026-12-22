@@ -49,7 +49,7 @@ player = "Phil Collen"
 role = "lead"
 target_pickup = "humbucker-hot-bridge"
 confidence = "documented"
-gear = "The Ibanez Destroyer with the Super Distortion pickup into Collen's own 50-watt Marshall JMP without a master volume."
+gear = "Collen played the album's solos through his own 50-watt Marshall JMP without a master volume, most of them on an Ibanez Destroyer with a DiMarzio Super Distortion. The guitar of this particular solo is not named."
 sources = ["https://www.guitarworld.com/features/phil-collen-on-def-leppard-pyromania"]
 
 [part.chain]

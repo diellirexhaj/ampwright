@@ -13,7 +13,7 @@ player = "Synyster Gates"
 role = "clean"
 target_pickup = "humbucker-both"
 confidence = "documented"
-gear = "Gates explains that this is an electric baritone with a capo, so the open strings ring at normal pitch, recorded only through miked amps and without an acoustic guitar. Both pickups and a big clean amp give the deep, piano-like tone."
+gear = "Gates explains that this is an electric baritone with a capo, which lets him play in E standard, recorded only through miked amps and without an acoustic guitar. Both pickups and a big clean amp give the deep, piano-like tone."
 sources = ["https://www.musicradar.com/news/guitars/synyster-gates-talks-avenged-sevenfolds-hail-to-the-king-track-by-track-582256"]
 tips = "On a normal guitar, use heavier strings and pick close to the neck."
 

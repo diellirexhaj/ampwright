@@ -29,7 +29,7 @@ player = "Mark Tremonti"
 role = "rhythm"
 target_pickup = "humbucker-hot-bridge"
 confidence = "documented"
-gear = "Tremonti describes his signature PRS into a Mesa/Boogie Rectifier for the rhythm guitars. Wide, thick and with controlled lows."
+gear = "Tremonti names his Mesa/Boogie Triple Rectifier for the rhythm guitars and his signature PRS for the basic tracks of the album. Wide, thick and with controlled lows."
 sources = ["https://www.musicradar.com/news/alter-bridge-interview-mark-tremonti-myles-kennedy-blackbird"]
 
 [part.chain]
@@ -51,7 +51,7 @@ player = "Myles Kennedy"
 role = "lead"
 target_pickup = "humbucker-neck"
 confidence = "documented"
-gear = "Myles Kennedy begins the solo with a PRS McCarty and a Diezel Herbert. Expressive, with less gain than the second solo."
+gear = "Myles Kennedy begins the solo. He mentions a PRS McCarty and a Diezel Herbert for the album, though not for this solo in particular. Expressive, with less gain than the second solo."
 sources = ["https://www.musicradar.com/news/alter-bridge-interview-mark-tremonti-myles-kennedy-blackbird"]
 
 [part.chain]

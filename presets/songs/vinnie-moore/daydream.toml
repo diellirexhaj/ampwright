@@ -12,8 +12,8 @@ name = "Main melody"
 player = "Vinnie Moore"
 role = "lead"
 target_pickup = "humbucker-hot-bridge"
-confidence = "documented"
-gear = "Moore played a Kramer Pacer from 1982 at this time, on stage and in the studio. The amp is an estimate: a smooth, saturated British lead sound."
+confidence = "reported"
+gear = "Moore bought a Kramer Pacer in 1982 and played it almost exclusively for some years. It is not named for this song, and the amp is an estimate as well: a smooth, saturated British lead sound."
 sources = ["https://www.guitarplayer.com/players/vinnie-moore-my-career-in-five-songs"]
 
 [part.chain]
@@ -31,7 +31,7 @@ name = "Fast picked runs"
 player = "Vinnie Moore"
 role = "lead"
 target_pickup = "humbucker-hot-bridge"
-confidence = "documented"
+confidence = "reported"
 gear = "The Kramer Pacer with less bass and less echo. Strict alternate picking needs an attack that is not buried in reverb."
 sources = ["https://www.guitarplayer.com/players/vinnie-moore-my-career-in-five-songs"]
 

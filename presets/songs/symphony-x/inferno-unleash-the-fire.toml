@@ -54,7 +54,7 @@ player = "Michael Romeo"
 role = "clean"
 target_pickup = "split-coil-both"
 confidence = "documented"
-gear = "The clean sounds of this album came from a rack POD modeller without any effects on the way in. A direct, slightly compressed clean sound with chorus added later fits."
+gear = "The clean sounds of this album came from a rack POD modeller, and Romeo recorded with hardly any effects on the way in. A direct, slightly compressed clean sound with chorus added later fits."
 sources = ["https://guitariste.com/interviews/michael-romeo-en,1028,1.html"]
 
 [part.chain]

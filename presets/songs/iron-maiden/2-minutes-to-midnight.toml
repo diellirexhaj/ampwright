@@ -31,7 +31,7 @@ player = "Adrian Smith"
 role = "lead"
 target_pickup = "humbucker-bridge"
 confidence = "documented"
-gear = "One of his Lado guitars into the 100-watt Marshall, with the Tube Screamer for the solo. Melodic and biting."
+gear = "The Lado guitars and the 100-watt Marshall of the album. The Tube Screamer, which Smith only mentions as a maybe, pushes the solo here. Melodic and biting."
 sources = ["https://www.guitarworld.com/features/iron-maiden-adrian-smith-on-powerslave"]
 
 [part.chain]

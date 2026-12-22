@@ -12,7 +12,7 @@ name = "Main riff"
 role = "riff"
 target_pickup = "humbucker-hot-bridge"
 confidence = "reported"
-gear = "Ibanez eight-string guitars with Lundgren M8 pickups, tuned a half step down, are reported for this time. The amp is an estimate: very dry, tight and strong in the mids."
+gear = "Ibanez eight-string guitars in a drop F tuning with Lundgren M8 pickups are reported for the band, and the signature model goes back to the obZen recordings. The amp is an estimate: very dry, tight and strong in the mids."
 sources = ["https://mixdownmag.com.au/features/gear-rundown-meshuggah/"]
 tips = "Lower the gate hold before you add gain. The triplet pattern only reads when each note stops."
 

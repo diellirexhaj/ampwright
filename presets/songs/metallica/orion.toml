@@ -12,8 +12,8 @@ name = "Main riff"
 player = "James Hetfield"
 role = "riff"
 target_pickup = "humbucker-bridge"
-confidence = "documented"
-gear = "The album's rhythm sound comes from a Gibson Explorer into a Mesa/Boogie Mark IIC+ used as a preamp for a 100-watt Marshall power amp, without a distortion pedal, as producer Flemming Rasmussen explains."
+confidence = "reported"
+gear = "A white Gibson Explorer and a Mesa/Boogie Mark IIC+, used as a preamp for a 100-watt Marshall power amp, are reported for the rhythm guitars of this album. Producer Flemming Rasmussen says that most of the distortion came from the amps."
 sources = ["https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets"]
 
 [part.chain]
@@ -50,7 +50,7 @@ player = "Kirk Hammett"
 role = "lead"
 target_pickup = "humbucker-neck"
 confidence = "documented"
-gear = "Hammett used a Tube Screamer into combined Mesa/Boogie and Marshall heads on this album. For the harmonies the neck pickup keeps both voices round."
+gear = "Producer Flemming Rasmussen remembers Tube Screamers and Marshall boosters in front of Hammett's amps on this album. For the harmonies the neck pickup keeps both voices round."
 sources = ["https://www.musicradar.com/artists/producers-engineers/all-the-albums-i-did-with-metallica-were-recorded-on-24-track-analogue-tape-theres-not-a-computer-in-sight-how-flemming-rasmussen-produced-metallicas-classic-master-of-puppets"]
 
 [part.chain]

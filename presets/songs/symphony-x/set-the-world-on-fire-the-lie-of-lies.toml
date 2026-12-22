@@ -13,7 +13,7 @@ player = "Michael Romeo"
 role = "riff"
 target_pickup = "humbucker-hot-bridge"
 confidence = "documented"
-gear = "For Paradise Lost, Romeo used an Engl Fireball on a few songs and a JCM800 on the others, with a TS9 to push tube amps. His Caparison had a hot DiMarzio X2N in the bridge."
+gear = "For Paradise Lost, Romeo used an Engl Fireball on a couple of songs and a JCM800 on some others, and he sometimes pushes tube amps with a TS9. His Caparison had a hot DiMarzio X2N in the bridge."
 sources = ["https://guitarmessenger.com/?p=327"]
 
 [part.chain]

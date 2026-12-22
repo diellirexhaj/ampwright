@@ -12,8 +12,8 @@ name = "Main riff"
 player = "Bill Kelliher"
 role = "riff"
 target_pickup = "humbucker-bridge"
-confidence = "documented"
-gear = "Bill Kelliher's old Marshall JMP, a master volume head, was used on this album. Big, rough mids and much less gain than typical modern metal."
+confidence = "reported"
+gear = "An old Marshall JMP from Bill Kelliher's collection is reported for this album. Big, rough mids and much less gain than typical modern metal."
 sources = ["https://mixdownmag.com.au/features/mastodon-are-riffing-towards-the-unknown/"]
 
 [part.chain]

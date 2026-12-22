@@ -30,7 +30,7 @@ player = "Jason Becker"
 role = "lead"
 target_pickup = "humbucker-neck"
 confidence = "reported"
-gear = "Becker recorded the album with a Hurricane superstrat and a Marshall JCM800, and he has also named a Boss Super Overdrive. The melody uses the round neck pickup with a lot of space around it."
+gear = "The Hurricane superstrat from the album cover and a Marshall JCM800 are linked to this album, and Becker has also named a Boss Super Overdrive. The melody uses the round neck pickup with a lot of space around it."
 sources = ["https://equipboard.com/pros/jason-becker"]
 
 [part.chain]

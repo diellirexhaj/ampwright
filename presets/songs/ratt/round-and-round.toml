@@ -13,7 +13,7 @@ player = "Warren DeMartini"
 role = "riff"
 target_pickup = "humbucker-hot-bridge"
 confidence = "reported"
-gear = "Charvel guitar with a hot humbucker into a modified Marshall and greenback speakers, tuned down a half step. Crisp muting, not too much gain."
+gear = "For DeMartini's early years a Charvel with a hot humbucker, modified Marshalls and 25-watt Greenbacks are reported, and this song is tuned down a half step. Crisp muting, not too much gain."
 sources = ["https://www.bonedo.de/artikel/warren-demartini-biografie-spielweise-und-equipment-der-glam-metal-legende-workshop/"]
 
 [part.chain]

@@ -34,7 +34,7 @@ player = "Steve Howe"
 role = "riff"
 target_pickup = "humbucker-both"
 confidence = "documented"
-gear = "A Gibson ES-5 Switchmaster into a Fender Dual Showman, set completely clean, as Howe describes it. The bite comes from hard picking."
+gear = "Howe names a Gibson ES-5 Switchmaster for this song and a Fender Dual Showman as his amp. On the record before, he says, it was set completely clean. The bite comes from hard picking."
 sources = ["https://www.guitarplayer.com/players/fragile-at-50-steve-howe-tells-the-story-behind-yess-landmark-album"]
 
 [part.chain]
@@ -51,7 +51,7 @@ player = "Steve Howe"
 role = "lead"
 target_pickup = "humbucker-bridge"
 confidence = "documented"
-gear = "The hollow-body Gibson and the clean Showman stay. For the lead lines the amp simply works a bit harder."
+gear = "The hollow-body Gibson and the Showman stay. That the amp works a bit harder for the lead lines is our estimate."
 sources = ["https://www.guitarplayer.com/players/fragile-at-50-steve-howe-tells-the-story-behind-yess-landmark-album"]
 
 [part.chain]

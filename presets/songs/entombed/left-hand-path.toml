@@ -14,7 +14,7 @@ target_pickup = "humbucker-bridge"
 confidence = "documented"
 gear = "The famous Swedish sound: an Ibanez tuned to B, a Boss HM-2 and a small Peavey Studio Pro 40 at Sunlight Studio. We push a hard distortion and add the pedal's typical mid peaks with the equalizer."
 sources = ["https://guitarworld.com/features/how-entombed-and-sunlight-studios-gave-birth-to-death-metal-guitar-tone"]
-tips = "All pedal controls were at maximum on the record; fine control comes from your picking hand."
+tips = "Many players turn all controls of the pedal to maximum for this sound; fine control comes from your picking hand."
 
 [part.chain]
 gate = { threshold_db = -48.0 }

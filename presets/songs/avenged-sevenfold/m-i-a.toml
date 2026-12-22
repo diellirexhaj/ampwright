@@ -13,7 +13,7 @@ player = "Synyster Gates"
 role = "clean"
 target_pickup = "humbucker-neck"
 confidence = "reported"
-gear = "For the clean guitars of City of Evil a Gibson ES-335 is reported from studio footage. A warm neck humbucker with chorus and hall fits the long opening."
+gear = "A gear database points to a 2005 studio video in which Synyster Gates allegedly plays clean parts for this album on a Gibson ES-335. A warm neck humbucker with chorus and hall fits the long opening."
 sources = ["https://equipboard.com/albums/avenged-sevenfold-city-of-evil"]
 
 [part.chain]

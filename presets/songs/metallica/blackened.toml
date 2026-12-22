@@ -34,7 +34,7 @@ player = "Kirk Hammett"
 role = "lead"
 target_pickup = "humbucker-active-bridge"
 confidence = "documented"
-gear = "Hammett's ESP into the same Boogie amps and Marshall cabinets. Rasmussen says that he worked from five or six takes for improvised parts."
+gear = "Hammett's ESP into the same Boogie amps and Marshall cabinets. For the solo of One on the same album, Rasmussen remembers five or six takes from which the best passages were combined."
 sources = ["https://www.soundonsound.com/techniques/classic-tracks-metallica-one"]
 
 [part.chain]

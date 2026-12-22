@@ -13,7 +13,7 @@ player = "Synyster Gates"
 role = "riff"
 target_pickup = "humbucker-hot-bridge"
 confidence = "documented"
-gear = "Synyster Gates played all rhythm guitars of the album and blended several amps: Bogner Uberschall, Diezel, Marshall JVM and JCM800. The mixture is tight, with a clear Marshall edge."
+gear = "The band's main sound on this album was a blend of a Bogner Uberschall, a Diezel, a Marshall JVM and a JCM800, and Synyster Gates used his Schecter for all his rhythm parts. The mixture is tight, with a clear Marshall edge."
 sources = ["https://www.guitarworld.com/features/avenged-sevenfold-afterlife"]
 
 [part.chain]
