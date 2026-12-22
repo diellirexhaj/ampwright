@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Pedal point riff"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Medium gain in which the repeated low note and the melody above it stay apart."
+genres = ["neoclassical", "hard-rock"]
+
+[[part]]
+id = "main"
+name = "Pedal point"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 9, tone at 8. Mute only the repeated note."
+
+[part.chain]
+gate = { threshold_db = -56.0 }
+drive = { model = "clean-boost", drive = 2.5, tone = 5.0, level = 6.0 }
+amp = { model = "brit-plexi", gain = 5.0, bass = 2.5, middle = 7.0, treble = 5.5, presence = 4.5, master = 6.0 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 10.0 }
+eq = [
+    { freq_hz = 160.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 2300.0, gain_db = 3.5, q = 0.7 },
+]
+delay = { kind = "analog", time_ms = 240.0, feedback = 0.15, mix = 0.12 }
+reverb = { kind = "hall", decay_s = 2.2, mix = 0.2 }
+level_db = 0.0

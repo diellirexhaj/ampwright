@@ -841,7 +841,9 @@ impl Session {
         let preset = Preset {
             origin: Origin::User,
             title: info.name.trim().to_owned(),
-            // A tone is not the song: it gets a name of its own.
+            // A tone is not the song: it gets a name of its own. The style stays, although
+            // the artist no longer tells it.
+            genres: preset.styles().to_vec(),
             artist: None,
             year: None,
             reference_hz: None,
@@ -924,6 +926,7 @@ impl Session {
             Arc::new(Preset {
                 title: format!("{}, {}", p.preset.title, part.name),
                 origin: Origin::User,
+                genres: p.preset.styles().to_vec(),
                 artist: None,
                 year: None,
                 tuning: part.tuning.clone().or_else(|| p.preset.tuning.clone()),

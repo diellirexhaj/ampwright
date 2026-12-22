@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Open chord bark"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A very loud, nearly clean amp that barks when you hit open chords."
+guitars = ["sg"]
+genres = ["hard-rock", "classic-rock"]
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 8, tone at 10. Hit hard, the amp has hardly any gain of its own."
+
+[part.chain]
+gate = { threshold_db = -64.0 }
+drive = { model = "clean-boost", drive = 3.5, tone = 6.0, level = 6.5 }
+amp = { model = "brit-loud-clean", gain = 8.0, bass = 3.5, middle = 7.5, treble = 6.0, presence = 6.0, master = 8.5 }
+cab = { model = "4x12-green", mic = "condenser", distance_cm = 12.0 }
+eq = [
+    { freq_hz = 180.0, gain_db = -3.5, q = 0.8 },
+    { freq_hz = 1900.0, gain_db = 3.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.7, mix = 0.16 }
+level_db = 0.0

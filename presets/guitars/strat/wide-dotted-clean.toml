@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Wide dotted clean"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Glassy arpeggios with chorus and a dotted echo."
+guitars = ["strat"]
+genres = ["pop", "alternative"]
+
+[[part]]
+id = "main"
+name = "Clean arpeggio"
+role = "clean"
+target_pickup = "single-coil-neck-middle"
+confidence = "estimated"
+tips = "Position 4, neck and middle together, volume and tone at 10. Play straight eighths and let the echo fill in."
+
+[part.chain]
+comp = { sustain = 5.0, level_db = 0.0 }
+amp = { model = "solid-state-clean", gain = 3.0, bass = 4.0, middle = 4.5, treble = 6.0, presence = 5.5, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 15.0 }
+mod = { kind = "chorus", rate_hz = 0.7, depth = 5.0, mix = 0.4 }
+delay = { kind = "digital", time_ms = 360.0, feedback = 0.35, mix = 0.28 }
+reverb = { kind = "hall", decay_s = 2.4, mix = 0.18 }
+level_db = 0.0

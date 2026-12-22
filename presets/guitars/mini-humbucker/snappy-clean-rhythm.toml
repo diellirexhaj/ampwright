@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Snappy clean rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Short, bright and even, for sixteenth-note rhythms."
+guitars = ["mini-humbucker"]
+genres = ["pop", "funk-soul"]
+
+[[part]]
+id = "main"
+name = "Clean rhythm"
+role = "clean"
+target_pickup = "humbucker-mini-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 8, tone at 10."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+comp = { sustain = 6.0, level_db = 0.0 }
+amp = { model = "solid-state-clean", gain = 4.0, bass = 3.5, middle = 4.0, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 8.0 }
+eq = [{ freq_hz = 180.0, gain_db = -3.0, q = 0.8 }]
+level_db = 0.0

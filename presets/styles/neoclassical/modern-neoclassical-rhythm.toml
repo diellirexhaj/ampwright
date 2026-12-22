@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Modern neoclassical rhythm"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Tight high gain with clear mids, for fast low riffs under an orchestra."
+genres = ["neoclassical", "modern-metal"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Double it, and leave the lowest octave to the bass."
+
+[part.chain]
+gate = { threshold_db = -48.0, hold_ms = 20.0, release_ms = 30.0 }
+drive = { model = "green-overdrive", drive = 0.5, tone = 6.5, level = 7.5 }
+amp = { model = "us-high-gain", gain = 4.0, bass = 3.0, middle = 9.0, treble = 5.0, presence = 3.5, master = 5.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 120.0, gain_db = -5.0, q = 0.7 },
+    { freq_hz = 700.0, gain_db = 5.5, q = 0.8 },
+    { freq_hz = 3500.0, gain_db = 1.0, q = 0.8 },
+]
+reverb = { kind = "hall", decay_s = 1.2, mix = 0.08 }
+level_db = 0.0

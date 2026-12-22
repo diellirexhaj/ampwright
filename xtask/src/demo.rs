@@ -5,7 +5,7 @@ use crate::Result;
 use ampwright_engine::chain::Chain;
 use ampwright_engine::dsp::spectrum::amplitude_spectrum;
 use ampwright_engine::loudness::{integrated_lufs, makeup_db};
-use ampwright_engine::synth::play;
+use ampwright_engine::synth::{Note, play};
 use ampwright_presets::{Part, Preset, builtin, find, slug, stored_makeup_db};
 use std::fs;
 use std::path::Path;
@@ -16,18 +16,22 @@ const TAIL_SECONDS: f64 = 1.2;
 
 type Stereo = (Vec<f32>, Vec<f32>);
 
-fn render(preset: &Preset, part: &Part) -> Stereo {
+/// The phrase that shows a part best, and its length in seconds.
+pub(crate) fn phrase_of(preset: &Preset, part: &Part) -> (Vec<Note>, f64) {
     // The low E, unless the part has a tuning of its own.
     let lowest = preset
         .sounding_tuning(part)
         .and_then(|t| t.strings.first().copied())
         .map_or(40.0, f64::from);
-    let phrase = part.role.phrase();
-    let (notes, seconds) = phrase.notes(lowest);
+    part.role.phrase().notes(lowest)
+}
+
+fn render(preset: &Preset, part: &Part) -> Stereo {
+    let (notes, seconds) = phrase_of(preset, part);
     let mut settings = part.chain;
     settings.pickup.source = settings.pickup.target;
-    settings.makeup_db =
-        stored_makeup_db(&preset.key, part).unwrap_or_else(|| makeup_db(&part.chain, phrase));
+    settings.makeup_db = stored_makeup_db(&preset.key, part)
+        .unwrap_or_else(|| makeup_db(&part.chain, part.role.phrase()));
     let rate = RATE as f64;
     let guitar = play(&notes, settings.pickup.source, seconds + TAIL_SECONDS, rate);
     let mut chain = Chain::new(&settings, rate, None);

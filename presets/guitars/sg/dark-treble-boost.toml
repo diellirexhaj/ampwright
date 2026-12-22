@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Boosted into the dark"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A treble booster in front of a loud amp, the old recipe for heavy riffs."
+guitars = ["sg"]
+genres = ["heavy-metal", "hard-rock"]
+
+[[part]]
+id = "main"
+name = "Riff"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 10. Turn the tone down to 4 when it gets sharp."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "treble-boost", drive = 6.0, tone = 3.0, level = 7.0 }
+amp = { model = "brit-loud-clean", gain = 7.0, bass = 3.5, middle = 8.0, treble = 4.0, presence = 2.5, master = 7.5 }
+cab = { model = "4x12-green", mic = "ribbon", distance_cm = 4.0 }
+eq = [
+    { freq_hz = 180.0, gain_db = -3.0, q = 0.8 },
+    { freq_hz = 800.0, gain_db = 5.0, q = 0.7 },
+    { freq_hz = 3500.0, gain_db = -3.0, q = 0.8 },
+]
+level_db = 0.0

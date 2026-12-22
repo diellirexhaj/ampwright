@@ -1,0 +1,23 @@
+schema = 1
+
+[tone]
+name = "Slow blues combo"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A small tweed amp on the edge, for few notes and a lot of space."
+guitars = ["les-paul"]
+genres = ["blues"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+tips = "Neck pickup, volume at 6 for the verse and 9 for the solo, tone at 8."
+
+[part.chain]
+amp = { model = "us-tweed", gain = 3.8, bass = 3.0, middle = 5.0, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "4x10-tweed", mic = "ribbon", distance_cm = 12.0 }
+reverb = { kind = "spring", decay_s = 2.2, mix = 0.2 }
+level_db = 0.0

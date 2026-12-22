@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Two pickup jangle"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Both pickups through a chiming combo that begins to break up."
+guitars = ["tele"]
+genres = ["indie", "alternative"]
+
+[[part]]
+id = "main"
+name = "Jangle"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 10, tone at 9."
+
+[part.chain]
+drive = { model = "transparent-overdrive", drive = 2.0, tone = 6.0, level = 6.5 }
+amp = { model = "brit-chime", gain = 5.0, bass = 3.0, middle = 5.0, treble = 6.5, presence = 7.0, master = 6.0 }
+cab = { model = "2x12-blue", mic = "dynamic-center", distance_cm = 8.0 }
+eq = [{ freq_hz = 250.0, gain_db = -4.0, q = 0.7 }]
+reverb = { kind = "plate", decay_s = 1.0, mix = 0.1 }
+level_db = 0.0

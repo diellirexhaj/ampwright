@@ -103,6 +103,11 @@ impl Forms {
             message: String::new(),
         }
     }
+
+    /// Closes the choices in the library. False when none were open.
+    pub(crate) fn stop_choosing(&mut self) -> bool {
+        self.library.stop_choosing()
+    }
 }
 
 const WIDTH: f32 = 520.0;

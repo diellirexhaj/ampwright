@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Chicken picking"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Snapping country lead with a compressor in front."
+guitars = ["tele"]
+genres = ["country"]
+
+[[part]]
+id = "main"
+name = "Lead"
+role = "lead"
+target_pickup = "single-coil-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 9, tone at 8. Pull the strings with the middle finger so that they snap back."
+
+[part.chain]
+gate = { threshold_db = -66.0 }
+comp = { sustain = 7.0, level_db = 0.0 }
+amp = { model = "us-clean", gain = 4.2, bass = 3.5, middle = 4.5, treble = 6.5, presence = 6.0, master = 5.5 }
+cab = { model = "2x12-us", mic = "dynamic-center", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 110.0, feedback = 0.08, mix = 0.18 }
+reverb = { kind = "spring", decay_s = 1.4, mix = 0.1 }
+level_db = 0.0

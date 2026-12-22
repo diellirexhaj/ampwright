@@ -1,0 +1,25 @@
+schema = 1
+
+[tone]
+name = "Rockabilly drive"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "A hard-working tweed combo with a fast slapback echo."
+guitars = ["hollow"]
+genres = ["rock-n-roll", "punk"]
+
+[[part]]
+id = "main"
+name = "Lead and rhythm"
+role = "riff"
+target_pickup = "filtertron-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume at 9, tone at 10."
+
+[part.chain]
+gate = { threshold_db = -64.0 }
+drive = { model = "clean-boost", drive = 4.0, tone = 5.0, level = 6.0 }
+amp = { model = "us-tweed", gain = 5.0, bass = 3.5, middle = 5.5, treble = 5.5, presence = 4.5, master = 6.5 }
+cab = { model = "4x10-tweed", mic = "dynamic-edge", distance_cm = 6.0 }
+delay = { kind = "tape", time_ms = 95.0, feedback = 0.1, mix = 0.26 }
+level_db = 0.0

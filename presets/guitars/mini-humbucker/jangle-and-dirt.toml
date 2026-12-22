@@ -1,0 +1,26 @@
+schema = 1
+
+[tone]
+name = "Jangle and dirt"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Half chime, half dirt, for strummed choruses."
+guitars = ["mini-humbucker"]
+genres = ["alternative", "indie"]
+
+[[part]]
+id = "main"
+name = "Rhythm"
+role = "rhythm"
+target_pickup = "humbucker-mini-both"
+confidence = "estimated"
+tips = "Both pickups, volume at 10 for the chorus and 6 for the verse, tone at 10."
+
+[part.chain]
+drive = { model = "green-overdrive", drive = 1.5, tone = 5.5, level = 5.5 }
+amp = { model = "brit-chime", gain = 5.0, bass = 4.5, middle = 5.0, treble = 6.0, presence = 5.5, master = 6.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+eq = [{ freq_hz = 200.0, gain_db = -4.0, q = 0.8 }]
+mod = { kind = "chorus", rate_hz = 0.4, depth = 2.5, mix = 0.25 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = 0.0

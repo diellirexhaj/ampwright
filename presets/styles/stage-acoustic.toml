@@ -5,6 +5,7 @@ name = "Stage acoustic"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "For acoustic guitars with a pickup under the saddle."
+genres = ["folk"]
 
 [[part]]
 id = "main"

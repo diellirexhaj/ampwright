@@ -1,0 +1,28 @@
+schema = 1
+
+[tone]
+name = "Campfire strumming"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Full chords with the hard edge of the piezo taken off."
+guitars = ["acoustic"]
+genres = ["folk", "country"]
+
+[[part]]
+id = "main"
+name = "Strumming"
+role = "acoustic"
+target_pickup = "piezo-bridge"
+confidence = "estimated"
+tips = "Pickup under the saddle, volume at 8, tone in the middle. Strum over the sound hole with a thin pick."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 0.0 }
+amp = { model = "direct", gain = 2.5, bass = 5.0, middle = 5.0, treble = 4.0, presence = 4.0, master = 5.0 }
+cab = { model = "acoustic-body", mic = "ribbon", distance_cm = 25.0 }
+eq = [
+    { freq_hz = 170.0, gain_db = -3.5, q = 0.8 },
+    { freq_hz = 2600.0, gain_db = -2.0, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 1.2, mix = 0.16 }
+level_db = 0.0

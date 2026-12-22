@@ -1,0 +1,29 @@
+schema = 1
+
+[tone]
+name = "Dry modern chug"
+author = "Ampwright"
+license = "CC0-1.0"
+description = "Short, percussive low strings with nothing left hanging."
+guitars = ["active"]
+genres = ["modern-metal"]
+
+[[part]]
+id = "main"
+name = "Chug"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+tips = "Bridge pickup, volume and tone at 10. Let the gate cut the notes and do not mute twice."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 15.0, release_ms = 25.0 }
+drive = { model = "green-overdrive", drive = 0.0, tone = 7.0, level = 8.0 }
+amp = { model = "us-high-gain", gain = 4.5, bass = 3.0, middle = 6.0, treble = 6.5, presence = 5.0, master = 5.0 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 140.0, gain_db = -5.0, q = 0.8 },
+    { freq_hz = 2000.0, gain_db = 4.0, q = 0.8 },
+    { freq_hz = 6500.0, gain_db = -3.0, q = 0.8 },
+]
+level_db = 0.0

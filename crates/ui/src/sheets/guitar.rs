@@ -1,4 +1,4 @@
-use super::{Purpose, field};
+use super::{Purpose, Sheet, field};
 use crate::objects::{Control, Unit};
 use crate::theme::{self, SHEET_QUIET};
 use crate::view::made_for;
@@ -66,6 +66,10 @@ impl Window {
         }
         let guitar = self.session.read(|s| s.active_guitar().cloned());
         if let Some(guitar) = &guitar {
+            if link(ui, "Tones for this guitar").clicked() {
+                self.forms.library.for_my_guitar();
+                self.sheet = Some(Sheet::Library);
+            }
             self.pickup_choice(ui, shot, host, guitar);
         }
         rule(ui);

@@ -5,6 +5,7 @@ name = "Tight metal rhythm"
 author = "Ampwright"
 license = "CC0-1.0"
 description = "A master-volume British amp, tightened by an overdrive with its gain almost off."
+genres = ["heavy-metal", "thrash-metal"]
 
 [[part]]
 id = "main"
