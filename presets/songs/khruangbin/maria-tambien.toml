@@ -1,0 +1,27 @@
+schema = 1
+
+[song]
+title = "Maria También"
+artist = "Khruangbin"
+year = 2018
+tuning = "E standard"
+
+[[part]]
+id = "lead"
+name = "Dry, plucky lead"
+player = "Mark Speer"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Mark Speer has one Stratocaster, a wah that is always on and pushed to the treble side, and a black-panel Deluxe Reverb reissue for records. Delays were mostly added in the mix."
+sources = ["https://www.premierguitar.com/artists/khruangbins-mark-speer-addicted-to-reverb"]
+tips = "Hammer-ons and pull-offs with hardly any picking; mute the rest with the left hand."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+wah = { mode = "cocked", freq_hz = 1900.0 }
+amp = { model = "us-clean", gain = 4.2, bass = 4.5, middle = 5.0, treble = 5.5, presence = 5.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+delay = { kind = "tape", time_ms = 280.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "spring", decay_s = 2.4, mix = 0.26 }
+level_db = 1.0

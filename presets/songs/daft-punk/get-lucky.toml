@@ -1,0 +1,52 @@
+schema = 1
+
+[song]
+title = "Get Lucky"
+artist = "Daft Punk"
+year = 2013
+tuning = "E standard"
+
+[[part]]
+id = "lick"
+name = "Silky disco lick"
+player = "Nile Rodgers"
+role = "rhythm"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Nile Rodgers says the main lick is his plexiglass Stratocaster copy. The engineer kept the sound as it was and only added a little top at 5 kHz."
+sources = [
+    "https://www.musicradar.com/news/daft-punk-nile-rodgers-get-lucky",
+    "https://www.soundonsound.com/people/recording-random-access-memories-daft-punk",
+]
+tips = "Light touch, constant sixteenths, and only a few of them pressed down."
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+amp = { model = "direct", gain = 2.8, bass = 3.5, middle = 5.0, treble = 6.5, presence = 6.0, master = 5.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 250.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 5000.0, gain_db = 2.5, q = 0.8 },
+]
+reverb = { kind = "room", decay_s = 0.5, mix = 0.05 }
+level_db = 0.0
+
+[[part]]
+id = "chop"
+name = "Second rhythm layer"
+player = "Nile Rodgers"
+role = "rhythm"
+target_pickup = "single-coil-neck-middle"
+confidence = "documented"
+gear = "The engineer says that the part was made up of two. This second one through a miked amp is our way to tell them apart."
+sources = [
+    "https://www.soundonsound.com/people/recording-random-access-memories-daft-punk",
+    "https://www.musicradar.com/news/daft-punk-nile-rodgers-get-lucky",
+]
+
+[part.chain]
+comp = { sustain = 5.5, level_db = 1.5 }
+amp = { model = "us-clean", gain = 3.4, bass = 3.5, middle = 5.0, treble = 7.0, presence = 6.0, master = 5.5 }
+cab = { model = "1x12-us", mic = "ribbon", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.6, mix = 0.06 }
+level_db = -1.0

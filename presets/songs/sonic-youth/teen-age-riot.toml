@@ -1,0 +1,42 @@
+schema = 1
+
+[song]
+title = "Teen Age Riot"
+artist = "Sonic Youth"
+year = 1988
+tuning = "G A B D E G"
+
+[[part]]
+id = "main"
+name = "Ringing main riff"
+player = "Thurston Moore"
+role = "riff"
+target_pickup = "single-coil-bridge"
+confidence = "reported"
+gear = "The tuning G A B D E G is documented by the magazine. Guitar and amp are our choice: an offset Fender into a loud, dry head."
+sources = ["https://www.premierguitar.com/diy/joe-gores-recording-guitarist/sonic-youth-tunings"]
+tips = "All open strings belong to the chord, so strum wide and move only one or two fingers."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "brit-plexi", gain = 6.4, bass = 4.5, middle = 6.0, treble = 6.5, presence = 6.0, master = 6.5 }
+cab = { model = "4x12-green", mic = "dynamic-edge", distance_cm = 6.0 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.08 }
+level_db = 0.0
+
+[[part]]
+id = "second"
+name = "Answering guitar"
+player = "Lee Ranaldo"
+role = "rhythm"
+target_pickup = "single-coil-both"
+confidence = "estimated"
+gear = "The other guitar, a little cleaner and brighter; our estimate."
+sources = ["https://www.premierguitar.com/diy/joe-gores-recording-guitarist/sonic-youth-tunings"]
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 6.4, bass = 3.5, middle = 5.5, treble = 7.0, presence = 6.0, master = 7.0 }
+cab = { model = "2x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "room", decay_s = 1.0, mix = 0.12 }
+level_db = -0.5

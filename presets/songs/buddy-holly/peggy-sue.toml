@@ -1,0 +1,25 @@
+schema = 1
+
+[song]
+title = "Peggy Sue"
+artist = "Buddy Holly"
+year = 1957
+tuning = "E standard"
+
+[[part]]
+id = "rhythm"
+name = "Machine-gun rhythm and solo"
+player = "Buddy Holly"
+role = "rhythm"
+target_pickup = "single-coil-middle"
+confidence = "estimated"
+gear = "Buddy Holly made the Stratocaster famous, but what we read about this recording gives no gear. A bright Fender amp and a small echo chamber are our estimate."
+tips = "Down-strokes only, eight to the bar, faster than feels healthy."
+
+[part.chain]
+comp = { sustain = 3.0, level_db = 1.0 }
+amp = { model = "us-tweed", gain = 4.8, bass = 3.5, middle = 5.5, treble = 7.0, presence = 6.0, master = 6.0 }
+cab = { model = "1x12-us", mic = "condenser", distance_cm = 15.0 }
+delay = { kind = "tape", time_ms = 120.0, feedback = 0.05, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.4, mix = 0.16 }
+level_db = 0.0

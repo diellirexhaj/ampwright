@@ -1,0 +1,43 @@
+schema = 1
+
+[song]
+title = "Let's Dance"
+artist = "David Bowie"
+year = 1983
+tuning = "E standard"
+
+[[part]]
+id = "solo"
+name = "Stinging blues solo"
+player = "Stevie Ray Vaughan"
+role = "lead"
+target_pickup = "single-coil-neck"
+confidence = "documented"
+gear = "Producer Nile Rodgers remembers that Stevie Ray Vaughan brought his Number One Stratocaster and a 1964 Fender Vibroverb."
+sources = ["https://www.guitarplayer.com/guitarists/how-stevie-ray-vaughan-won-over-david-bowies-lets-dance-sessions"]
+tips = "Few notes in the style of Albert King, each one bent with full force."
+
+[part.chain]
+amp = { model = "us-clean", gain = 6.6, bass = 4.5, middle = 6.0, treble = 6.0, presence = 5.0, master = 6.5 }
+cab = { model = "1x12-us", mic = "dynamic-edge", distance_cm = 8.0 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.18 }
+level_db = 1.0
+
+[[part]]
+id = "rhythm"
+name = "Echoing rhythm stabs"
+player = "Nile Rodgers"
+role = "rhythm"
+target_pickup = "single-coil-neck"
+confidence = "estimated"
+gear = "The article is about the lead guitar. A Stratocaster straight into the desk with a loud echo is our estimate for the stabs."
+sources = ["https://www.guitarplayer.com/guitarists/how-stevie-ray-vaughan-won-over-david-bowies-lets-dance-sessions"]
+tips = "Play one chord on the beat and leave the rest to the repeats."
+
+[part.chain]
+comp = { sustain = 7.0, level_db = 1.5 }
+amp = { model = "direct", gain = 3.0, bass = 3.5, middle = 5.0, treble = 7.0, presence = 6.5, master = 5.0 }
+cab = { model = "none", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 260.0, feedback = 0.4, mix = 0.36 }
+reverb = { kind = "room", decay_s = 0.8, mix = 0.1 }
+level_db = -0.5
