@@ -1,0 +1,15 @@
+[package]
+name = "ampwright-web"
+description = "The Ampwright engine for the browser, with strings that can be plucked on the website"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ampwright-engine = { path = "../engine" }

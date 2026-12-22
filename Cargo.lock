@@ -232,6 +232,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ampwright-web"
+version = "0.1.0"
+dependencies = [
+ "ampwright-engine",
+]
+
+[[package]]
 name = "android-activity"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4511,6 +4518,7 @@ version = "0.1.0"
 dependencies = [
  "ampwright-engine",
  "ampwright-presets",
+ "ampwright-web",
  "image",
  "libloading 0.9.1",
  "serde_json",

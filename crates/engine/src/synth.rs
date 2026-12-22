@@ -67,7 +67,8 @@ pub fn midi_hz(note: f64) -> f64 {
     440.0 * 2f64.powf((note - 69.0) / 12.0)
 }
 
-const SCALE_MM: f64 = 648.0;
+/// Length of the open strings.
+pub const SCALE_MM: f64 = 648.0;
 /// Where a pick usually meets the strings, from the bridge.
 const PICK_MM: f64 = 110.0;
 /// Above this frequency the width and softness of the pick take over.
@@ -77,7 +78,7 @@ const TOP_HZ: f64 = 12_000.0;
 
 /// Open strings and their stiffness (the coefficient B in f(n) = n f1 sqrt(1 + B n²)),
 /// calculated for a 10-46 set from the diameter of the steel core, tension and length.
-const STRINGS: [(f64, f64); 6] = [
+pub const STRINGS: [(f64, f64); 6] = [
     (82.41, 1.3e-4),
     (110.0, 5.0e-5),
     (146.83, 4.0e-5),
@@ -96,7 +97,7 @@ fn string_for(hz: f64) -> (f64, f64) {
 }
 
 /// How strongly a pickup senses partial `n` of a string of this length.
-fn sensed(pickup: Pickup, n: f64, length_mm: f64) -> f64 {
+pub fn sensed(pickup: Pickup, n: f64, length_mm: f64) -> f64 {
     if pickup.kind == PickupType::Piezo {
         // Force on the bridge, which also falls as 1/n for a plucked string.
         return 0.5;
