@@ -7,9 +7,18 @@ use std::{env, fs};
 
 const NAME: &str = "Ampwright";
 
+/// Where Cargo builds, which can be set from outside.
+fn target(root: &Path) -> PathBuf {
+    env::var_os("CARGO_TARGET_DIR").map_or_else(|| root.join("target"), |dir| root.join(dir))
+}
+
+/// The folder with the results.
+pub fn folder(root: &Path) -> PathBuf {
+    target(root).join("bundled")
+}
+
 /// Returns the folder with the results: the plugin in two formats and the app.
 pub fn bundle(root: &Path) -> Result<PathBuf> {
-    let target = env::var_os("CARGO_TARGET_DIR").map_or_else(|| root.join("target"), PathBuf::from);
     let packages = ["-p", "ampwright-plugin", "-p", "ampwright-app"];
     let status = Command::new(env::var_os("CARGO").unwrap_or("cargo".into()))
         .args(["build", "--release", "--locked"])
@@ -19,8 +28,8 @@ pub fn bundle(root: &Path) -> Result<PathBuf> {
     if !status.success() {
         return Err("the build failed".into());
     }
-    let release = target.join("release");
-    let out = target.join("bundled");
+    let release = target(root).join("release");
+    let out = folder(root);
     if out.exists() {
         fs::remove_dir_all(&out)?;
     }
