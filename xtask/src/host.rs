@@ -454,7 +454,10 @@ pub fn check_window(_: &Path, _: &Path) -> Result<bool> {
 fn load(file: &Path, run: impl FnOnce(&ComPtr<IPluginFactory>) -> Result<()>) -> Result<bool> {
     // The plugin must not read or change the files of a player on this computer.
     let home = tempfile::tempdir()?;
-    std::fs::write(home.path().join("settings.toml"), "first_run_done = true\n")?;
+    std::fs::write(
+        home.path().join("settings.toml"),
+        "first_run_done = true\nlistening_level = 4.0\n",
+    )?;
     // SAFETY: no other thread is running yet.
     unsafe { std::env::set_var("AMPWRIGHT_HOME", home.path()) };
     type Entry = unsafe extern "system" fn() -> bool;
