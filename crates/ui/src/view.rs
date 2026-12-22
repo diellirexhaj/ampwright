@@ -251,9 +251,7 @@ impl Window {
             opacity,
         );
         let amp = Layout::of(&self.assets, &Object::Amp.picture(&s), Object::Amp);
-        // The amp stands a little behind the front edge of the cabinet's top.
-        let top = if cab.is_plain() { 1.0 } else { 0.933 };
-        let on_top = foot - vec2(0.0, cab_size.y * top);
+        let on_top = foot - vec2(0.0, cab.stand());
         self.exhibit(
             ui,
             stage,
@@ -294,7 +292,7 @@ impl Window {
             };
             let placed = layout.place(foot, 0.0);
             layout.paint(ui, &mut self.assets, &placed, object, &s, &look);
-            foot.y -= layout.body_size(0.0).y * if layout.is_plain() { 1.0 } else { 0.933 };
+            foot.y -= layout.stand();
         }
     }
 

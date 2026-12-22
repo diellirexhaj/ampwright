@@ -95,7 +95,9 @@ impl Window {
             steps[0]
         };
         let window = ui.max_rect();
-        self.background(ui, stage, shot, 1.0);
+        // The same place in the room, seen from a little further to the right.
+        let aside = vec2(EXHIBIT_X - stage.width() / 2.0, 0.0);
+        self.background(ui, stage.translate(aside), shot, 0.0);
         self.still_life(ui, stage, shot, EXHIBIT_X);
         let left = stage.left() + MARGIN;
         for (y, text, font, color) in [
@@ -202,7 +204,12 @@ impl Window {
                 }
             }
             Step::Guitar => {
-                self.choose_guitar(ui, host);
+                if self.choose_guitar(ui, host)
+                    && let Some(guitar) = self.session().read(|s| s.active_guitar().cloned())
+                {
+                    ui.add_space(14.0);
+                    self.pickups(ui, &guitar, None);
+                }
             }
             Step::Level => {
                 if !shot.meters.running {

@@ -11,6 +11,7 @@ mod guitar_test;
 mod manifest;
 mod objects;
 pub mod offscreen;
+mod pickups;
 mod sheets;
 mod start;
 mod theme;

@@ -31,6 +31,8 @@ pub struct Object {
     /// x, y, width and height without the shadow, in close-up pixels.
     pub body: [f32; 4],
     pub floor_y: f32,
+    /// Cabinets: the line on which an amp on top of it stands.
+    pub stand_y: Option<f32>,
     /// The glass of the tuner: x, y, width and height.
     pub screen: Option<[f32; 4]>,
     #[serde(default, rename = "control")]
@@ -96,5 +98,93 @@ impl Manifest {
 
     pub fn scene(&self, id: &str) -> Option<&Scene> {
         self.scenes.iter().find(|s| s.id == id)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::assets::file;
+    use crate::objects::{Object as Exhibit, mic_picture};
+    use ampwright_engine::model::*;
+    use std::collections::BTreeSet;
+
+    /// The settings of every model that has a picture of its own.
+    fn all_settings() -> Vec<ChainSettings> {
+        let mut all = Vec::new();
+        let mut add = |change: &dyn Fn(&mut ChainSettings)| {
+            let mut s = ChainSettings::default();
+            change(&mut s);
+            all.push(s);
+        };
+        for model in DriveModel::ALL {
+            add(&|s| s.drive.model = *model);
+        }
+        for model in AmpModel::ALL {
+            add(&|s| s.amp.model = *model);
+        }
+        for model in CabModel::ALL {
+            add(&|s| s.cab.model = *model);
+        }
+        for kind in ModKind::ALL {
+            add(&|s| s.modulation.kind = *kind);
+        }
+        for kind in DelayKind::ALL {
+            add(&|s| s.delay.kind = *kind);
+        }
+        for kind in ReverbKind::ALL {
+            add(&|s| s.reverb.kind = *kind);
+        }
+        all
+    }
+
+    #[test]
+    fn every_model_has_a_picture_with_all_its_controls() {
+        let Some(text) = file("ui/manifest.toml") else {
+            eprintln!("built without pictures");
+            return;
+        };
+        let manifest = Manifest::read(std::str::from_utf8(text).unwrap()).unwrap();
+        let mut faults = BTreeSet::new();
+        let mut check = |id: String, controls: BTreeSet<&str>| {
+            let Some(object) = manifest.object(&id) else {
+                faults.insert(format!("{id} is missing"));
+                return;
+            };
+            for name in [&object.closeup, &object.room] {
+                if file(&format!("ui/{name}")).is_none() {
+                    faults.insert(format!("{name} is missing"));
+                }
+            }
+            let turned = object.controls.iter();
+            let turned = turned.filter(|c| matches!(c.kind, Kind::Knob | Kind::Fader));
+            let there: BTreeSet<&str> = turned.map(|c| c.id.as_str()).collect();
+            if there != controls {
+                faults.insert(format!("{id} has {there:?} instead of {controls:?}"));
+            }
+            for spot in &object.controls {
+                match manifest.sprite(&spot.sprite) {
+                    Some(sprite) if file(&format!("ui/{}", sprite.file)).is_some() => {}
+                    _ => {
+                        faults.insert(format!("{id}: no picture for {}", spot.sprite));
+                    }
+                }
+            }
+        };
+        for s in all_settings() {
+            for object in Exhibit::ALL {
+                let controls = object.controls().iter().map(|c| c.id).collect();
+                check(object.picture(&s), controls);
+            }
+        }
+        for kind in PickupType::ALL {
+            check(format!("pickup/{}", kind.id()), BTreeSet::new());
+        }
+        for mic in MicModel::ALL {
+            check(mic_picture(*mic).into(), BTreeSet::new());
+        }
+        check("tuner/tuner".into(), BTreeSet::new());
+        assert!(faults.is_empty(), "{faults:#?}");
+        assert!(manifest.object("tuner/tuner").unwrap().screen.is_some());
     }
 }

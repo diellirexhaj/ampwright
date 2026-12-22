@@ -45,6 +45,7 @@ impl Window {
             format!("On the record: {}", part.pickup().label().to_lowercase()),
         );
         let voice = self.session.read(|s| s.voice_for(index));
+        self.pickups(ui, guitar, voice);
         let suggested = guitar.best_voice(part.pickup());
         for (i, v) in guitar.voices.iter().enumerate() {
             ui.horizontal(|ui| {

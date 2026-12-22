@@ -148,6 +148,13 @@ impl Window {
             );
         }
         let tasks = tasks(&guitar);
+        let voice = match tasks.get(self.forms.test.step) {
+            Some(Task::Voice(i)) => Some(*i),
+            // The knobs are tried with the last position; without a step left all are lit.
+            Some(_) => guitar.voices.len().checked_sub(1),
+            None => None,
+        };
+        self.pickups(ui, &guitar, voice);
         for (i, task) in tasks.iter().enumerate() {
             let current = i == self.forms.test.step;
             self.test_line(ui, &guitar, i, *task);
@@ -155,8 +162,10 @@ impl Window {
                 self.test_step(ui, shot, &guitar, *task, tasks.len());
             }
         }
-        for line in summary(&guitar) {
-            ui.label(line);
+        if is_tested(&guitar) {
+            for line in summary(&guitar) {
+                ui.label(line);
+            }
         }
     }
 

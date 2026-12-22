@@ -324,3 +324,36 @@ fn the_tuner_silences_the_amp_only_while_it_is_open() {
     p.window = Window::new(&p.screen.ctx, p.session.clone());
     assert!(!muted(&p));
 }
+
+#[test]
+fn a_window_at_rest_is_not_painted_again() {
+    let session = Session::new(Paths::none());
+    let mut screen = Offscreen::new(STAGE, 1.0);
+    let mut window = Window::new(&screen.ctx, session.clone());
+    let mut host = Desk(session);
+    let mut rest = |window: &mut Window, place: &str| {
+        let started = Instant::now();
+        loop {
+            let output = screen.frame(0.05, Vec::new(), |ui| window.show(ui, &mut host));
+            let delay = output.viewport_output.values().map(|v| v.repaint_delay);
+            if !window.is_loading() && delay.min().unwrap() > Duration::from_secs(60) {
+                return;
+            }
+            let waited = started.elapsed();
+            assert!(waited < Duration::from_secs(20), "{place} never rests");
+            std::thread::sleep(Duration::from_millis(2));
+        }
+    };
+    for step in StartStep::ALL {
+        window.open_start(Some(step));
+        rest(&mut window, &format!("{step:?}"));
+    }
+    window.open_start(None);
+    rest(&mut window, "room");
+    window.open(Object::Amp);
+    rest(&mut window, "close-up");
+    for sheet in Sheet::ALL {
+        window.open_sheet(Some(sheet));
+        rest(&mut window, &format!("{sheet:?}"));
+    }
+}

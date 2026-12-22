@@ -107,6 +107,8 @@ pub fn install(ctx: &egui::Context) {
         v.window_shadow = egui::Shadow::NONE;
         v.popup_shadow = egui::Shadow::NONE;
         v.window_stroke = Stroke::new(1.0, LINE);
+        // A blinking cursor would wake the window twice a second.
+        v.text_cursor.blink = false;
         let round = egui::CornerRadius::same(2);
         v.window_corner_radius = round;
         v.menu_corner_radius = round;

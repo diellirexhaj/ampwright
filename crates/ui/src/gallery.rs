@@ -31,6 +31,8 @@ pub struct Layout {
     scale: f32,
     room_has_knobs: bool,
     screen: Option<Rect>,
+    /// Where something on top of it stands, in the same pixels as `floor_y`.
+    stand_y: f32,
 }
 
 /// An object at its place on the screen.
@@ -84,6 +86,11 @@ impl Layout {
         tuner
     }
 
+    /// How high above its foot something on top of it stands, in the room.
+    pub fn stand(&self) -> f32 {
+        self.body_size(0.0).y * (self.floor_y - self.stand_y) / self.body.height()
+    }
+
     pub fn screen(&self, placed: &Placed) -> Option<Rect> {
         self.screen.map(|s| placed.rect(s))
     }
@@ -110,6 +117,7 @@ impl Layout {
             scale,
             room_has_knobs,
             screen: p.screen.map(from_corner),
+            stand_y: p.stand_y.unwrap_or(p.body[1]),
         }
     }
 
@@ -168,6 +176,7 @@ impl Layout {
             scale: SCALE,
             room_has_knobs: false,
             screen: None,
+            stand_y: 0.0,
         }
     }
 
