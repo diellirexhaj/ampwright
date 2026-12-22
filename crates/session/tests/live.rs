@@ -1,7 +1,8 @@
 //! A session with its audio side, driven like a host would do it, but without a sound card.
 
-use ampwright_engine::model::AmpModel;
-use ampwright_engine::synth::test_guitar;
+use ampwright_engine::model::{AmpModel, Pickup};
+use ampwright_engine::synth::{self, Note, midi_hz, test_guitar};
+use ampwright_engine::tuning::Tuning;
 use ampwright_presets::{Confidence, License};
 use ampwright_session::*;
 use std::alloc::{GlobalAlloc, Layout as MemoryLayout, System};
@@ -366,4 +367,49 @@ fn a_fuzz_follows_the_guitar_only_when_the_level_means_something() {
     assert!((full_volts() - 0.45).abs() < 1e-6);
     session.save_prefs(|p| p.fuzz_follows_guitar = false);
     assert_eq!(full_volts(), 0.0);
+}
+
+#[test]
+fn the_tuner_hears_the_guitar_next_to_everything_else() {
+    let session = Session::new(Paths::none());
+    let mut stage = session.start(48_000.0, Adjust::default(), false);
+    let string = |midi: f64| {
+        let note = Note::new(0.0, midi_hz(midi), 1.5);
+        synth::play(&[note], Pickup::default(), 1.5, 48_000.0)
+    };
+    let (low_e, low_c) = (string(39.9), string(36.0));
+    // About as fast as real time, because the thread behind the scenes has its own pace.
+    let mut listen = |x: &[f32]| {
+        for block in x.chunks(480) {
+            stage.process(
+                block,
+                &mut [0.0; 480][..block.len()],
+                &mut [0.0; 480][..block.len()],
+            );
+            sleep(Duration::from_millis(4));
+        }
+        sleep(Duration::from_millis(40));
+        session.tuner()
+    };
+    assert_eq!(listen(&low_e), None, "it is off");
+    session.set_muted(true);
+    session.start_tuner(Some(&Tuning::standard()), None);
+    session.listen(1.0);
+    let r = listen(&low_e).expect("a string sounds");
+    assert_eq!((r.note, r.string), (40, Some(0)));
+    assert!((r.cents + 10.0).abs() < 1.0 && r.confidence > 0.5, "{r:?}");
+    // The calibration can come and go.
+    assert!(session.heard(|x, _| x.len()).unwrap() >= 48_000);
+    session.stop_listening();
+    session.start_tuner(Some(&Tuning::parse("drop C").unwrap()), Some(0));
+    assert_eq!(
+        session.tuner(),
+        None,
+        "the old reading was for another note"
+    );
+    let r = listen(&low_c).unwrap();
+    assert_eq!((r.note, r.string), (36, Some(0)));
+    assert!(r.cents.abs() < 1.0);
+    session.stop_tuner();
+    assert_eq!(listen(&low_e), None);
 }

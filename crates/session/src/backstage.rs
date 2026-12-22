@@ -1,13 +1,14 @@
 //! The thread behind the scenes: builds chains, measures loudness, frees memory that the audio
 //! side hands back, and keeps the meters.
 
-use crate::session::Inner;
+use crate::session::{Inner, TunerTarget};
 use crate::shared::{MeterView, SILENCE_DB};
 use crate::stage::{Command, Message, build};
 use ampwright_engine::dsp::gain_to_db;
 use ampwright_engine::loudness::measure;
 use ampwright_engine::model::ChainSettings;
 use ampwright_engine::synth::Phrase;
+use ampwright_engine::tuner::Tuner;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -23,9 +24,10 @@ const CLIP_HOLD: Duration = Duration::from_secs(3);
 
 pub(crate) fn run(inner: &Inner, stop: &AtomicBool) {
     let mut meters = Meters::new();
+    let mut ear = Ear::default();
     while !stop.load(Relaxed) {
-        collect(inner);
-        let busy = answer(inner) | send_song(inner) | measure_one(inner);
+        collect(inner, &mut ear);
+        let busy = answer(inner) | send_song(inner) | measure_one(inner, false);
         let running = meters.update(inner);
         if busy {
             continue;
@@ -40,26 +42,69 @@ pub(crate) fn run(inner: &Inner, stop: &AtomicBool) {
     }
 }
 
-/// Takes over the input that the audio side has recorded.
-fn collect(inner: &Inner) {
+/// Takes over the input that the audio side has recorded, for the calibration and the tuner.
+fn collect(inner: &Inner, ear: &mut Ear) {
     if !inner.shared.listening.load(Relaxed) {
+        ear.tuner = None;
         return;
     }
-    let mut state = inner.lock();
-    let state = &mut *state;
-    let Some(link) = &mut state.link else { return };
-    let count = link.tap.slots();
-    if let Ok(chunk) = link.tap.read_chunk(count) {
-        let (a, b) = chunk.as_slices();
-        state.heard.extend_from_slice(a);
-        state.heard.extend_from_slice(b);
-        chunk.commit_all();
+    ear.input.clear();
+    let (target, rate, a4_hz) = {
+        let mut state = inner.lock();
+        let state = &mut *state;
+        let Some(link) = &mut state.link else { return };
+        let count = link.tap.slots();
+        if let Ok(chunk) = link.tap.read_chunk(count) {
+            let (a, b) = chunk.as_slices();
+            ear.input.extend_from_slice(a);
+            ear.input.extend_from_slice(b);
+            chunk.commit_all();
+        }
+        if state.collecting {
+            state.heard.extend_from_slice(&ear.input);
+            // Old samples go in large pieces, so that the rest is not moved all the time.
+            let keep = (state.keep_heard * link.rate) as usize;
+            if state.heard.len() > 2 * keep {
+                state.heard.drain(..state.heard.len() - keep);
+            }
+        }
+        (state.tuning.clone(), link.rate, state.prefs.a4_hz)
+    };
+    // The tuner calculates without the lock, so that nobody waits for it.
+    let Some(target) = target else {
+        ear.tuner = None;
+        return;
+    };
+    let wanted = (target, rate, a4_hz);
+    let known = ear.tuner.as_ref().is_some_and(|(old, _)| *old == wanted);
+    if !known {
+        let mut tuner = match ear.tuner.take() {
+            Some((old, tuner)) if old.1 == rate => tuner,
+            _ => Tuner::new(rate),
+        };
+        tuner.set_target(&wanted.0.strings, wanted.0.only, a4_hz);
+        ear.tuner = Some((wanted, tuner));
     }
-    // Old samples go in large pieces, so that the rest is not moved all the time.
-    let keep = (state.keep_heard * link.rate) as usize;
-    if state.heard.len() > 2 * keep {
-        state.heard.drain(..state.heard.len() - keep);
+    let Some((wanted, tuner)) = &mut ear.tuner else {
+        return;
+    };
+    if tuner.push(&ear.input) {
+        let mut state = inner.lock();
+        // Switched off or changed in the meantime: then this belongs to the old target.
+        if state.tuning.as_ref() == Some(&wanted.0) {
+            state.reading = tuner.reading();
+            drop(state);
+            inner.wake();
+        }
     }
+}
+
+/// What listens to the input, and its working memory.
+#[derive(Default)]
+struct Ear {
+    input: Vec<f32>,
+    /// With what it was set to: target, sample rate and concert pitch.
+    tuner: Option<((TunerTarget, f64, f64), Tuner)>,
 }
 
 /// Handles what the audio side has sent. Returns true if there was anything.
@@ -155,17 +200,18 @@ fn send_song(inner: &Inner) -> bool {
     false
 }
 
-/// Measures the loudness of one part that has none, the current one first.
-pub(crate) fn measure_one(inner: &Inner) -> bool {
+/// Measures the loudness of one part that has none, the current one first. Unless they are
+/// `urgent`, the others wait until the tuner is off, because its display would stutter.
+pub(crate) fn measure_one(inner: &Inner, urgent: bool) -> bool {
     let (index, chain, id, phrase) = {
         let state = inner.lock();
         let p = &state.performance;
         let current = p.current_index();
         let unknown = |i: &usize| p.parts[*i].makeup_db.is_none();
-        let Some(index) = Some(current)
-            .filter(unknown)
-            .or_else(|| (0..p.parts.len()).find(unknown))
-        else {
+        let Some(index) = Some(current).filter(unknown).or_else(|| {
+            let mut parts = 0..p.parts.len();
+            parts.find(|i| (urgent || state.tuning.is_none()) && unknown(i))
+        }) else {
             return false;
         };
         (

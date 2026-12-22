@@ -8,6 +8,7 @@ use crate::theme::{self, INK};
 use crate::widgets::{self, heading, link, note, option, rule, slider, toggle};
 use crate::{Host, Snapshot, Window};
 use ampwright_engine::tuning::{Tuning, note_name, note_with_octave, string_name};
+use ampwright_session::Reading;
 use egui::{
     Align, Align2, Color32, CornerRadius, CursorIcon, Id, Layout, Rect, RichText, Role, Sense,
     Stroke, Ui, WidgetInfo, pos2, vec2,
@@ -427,25 +428,6 @@ impl Window {
         }
     }
 }
-
-/// Stands in for the detection until the engine has it, with the same signatures.
-#[derive(Clone, Copy)]
-pub struct Reading {
-    note: u8,
-    string: Option<usize>,
-    cents: f32,
-    confidence: f32,
-}
-
-trait Detection {
-    fn start_tuner(&self, _tuning: Option<&Tuning>, _only: Option<usize>) {}
-    fn stop_tuner(&self) {}
-    fn tuner(&self) -> Option<Reading> {
-        None
-    }
-}
-
-impl Detection for ampwright_session::Session {}
 
 #[cfg(test)]
 mod tests {

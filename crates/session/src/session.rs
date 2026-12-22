@@ -15,6 +15,8 @@ use ampwright_engine::dsp::db_to_gain;
 use ampwright_engine::loudness::makeup_db;
 use ampwright_engine::model::{ChainSettings, Pickup};
 use ampwright_engine::pickup::strum_volts;
+use ampwright_engine::tuner::Reading;
+use ampwright_engine::tuning::Tuning;
 use ampwright_presets::{
     Confidence, Library, License, Origin, Part, Preset, ToneInfo, load_folder, read, save, slug,
     stored_makeup_db, write,
@@ -127,6 +129,13 @@ pub(crate) struct Link {
     pub rate: f64,
 }
 
+/// What the tuner compares the strings with.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct TunerTarget {
+    pub strings: Vec<u8>,
+    pub only: Option<usize>,
+}
+
 /// Everything an interface may want to show.
 pub struct State {
     pub library: Library,
@@ -151,12 +160,26 @@ pub struct State {
     /// What came in while listening, see [`Session::listen`].
     pub(crate) heard: Vec<f32>,
     pub(crate) keep_heard: f64,
+    pub(crate) collecting: bool,
+    /// What the tuner listens for while it is on, and what it shows.
+    pub(crate) tuning: Option<TunerTarget>,
+    pub(crate) reading: Option<Reading>,
     pub(crate) songs: Songs,
     pub(crate) dirty: Dirty,
     pub(crate) link: Option<Link>,
 }
 
 impl State {
+    /// Drops input that was recorded before anybody asked for it.
+    fn forget_input(&mut self) {
+        if let Some(link) = &mut self.link {
+            let old = link.tap.slots();
+            if let Ok(chunk) = link.tap.read_chunk(old) {
+                chunk.commit_all();
+            }
+        }
+    }
+
     /// The pickup setting that the player should use for a part.
     pub fn voice_for(&self, index: usize) -> Option<usize> {
         let guitar = &self.guitars[self.guitar?];
@@ -399,6 +422,9 @@ impl Session {
             tuner_requested: false,
             heard: Vec::new(),
             keep_heard: 0.0,
+            collecting: false,
+            tuning: None,
+            reading: None,
             songs,
             dirty: Dirty::default(),
             link: None,
@@ -475,7 +501,7 @@ impl Session {
             true => s.performance.parts.iter().any(|p| p.makeup_db.is_none()),
             false => s.performance.current().makeup_db.is_none(),
         };
-        while self.read(missing) && backstage::measure_one(&self.inner) {}
+        while self.read(missing) && backstage::measure_one(&self.inner, true) {}
         let (commands, command_queue) = RingBuffer::new(256);
         let (message_queue, messages) = RingBuffer::new(256);
         // Half a second at the highest rate.
@@ -507,31 +533,68 @@ impl Session {
         stage
     }
 
-    /// Starts to collect the raw input, for calibration and tuning, and keeps at least the
+    /// Starts to collect the raw input for calibration, and keeps at least the
     /// last `seconds` of it. Whatever was collected before is dropped.
     pub fn listen(&self, seconds: f64) {
         self.inner.shared.missed.store(0, Relaxed);
         self.change(|s| {
             s.heard.clear();
             s.keep_heard = seconds;
-            if let Some(link) = &mut s.link {
-                let old = link.tap.slots();
-                if let Ok(chunk) = link.tap.read_chunk(old) {
-                    chunk.commit_all();
-                }
-            }
+            s.collecting = true;
+            s.forget_input();
+            self.inner.shared.listening.store(true, Relaxed);
         });
-        self.inner.shared.listening.store(true, Relaxed);
     }
 
     pub fn stop_listening(&self) {
-        self.inner.shared.listening.store(false, Relaxed);
-        self.change(|s| s.heard = Vec::new());
+        self.change(|s| {
+            s.collecting = false;
+            s.heard = Vec::new();
+            let wanted = s.tuning.is_some();
+            self.inner.shared.listening.store(wanted, Relaxed);
+        });
     }
 
     /// Looks at the collected input and its sample rate. `None` when no audio is running.
     pub fn heard<R>(&self, f: impl FnOnce(&[f32], f64) -> R) -> Option<R> {
         self.read(|s| Some(f(&s.heard, s.link.as_ref()?.rate)))
+    }
+
+    // ----- tuner -----
+
+    /// Switches the tuner on, or changes what it listens for. It hears the raw input, so it
+    /// works whatever the amp does, muted or not. Without a tuning it names the nearest of all
+    /// notes. `only` pins one string: far below its note, a string is closer to its neighbour.
+    /// Concert pitch comes from [`Prefs::a4_hz`]. One string at a time.
+    pub fn start_tuner(&self, tuning: Option<&Tuning>, only: Option<usize>) {
+        let target = TunerTarget {
+            strings: tuning.map_or(Vec::new(), |t| t.strings.clone()),
+            only,
+        };
+        self.change(|s| {
+            if s.tuning.is_none() && !s.collecting {
+                s.forget_input();
+            }
+            if s.tuning.as_ref() != Some(&target) {
+                s.reading = None;
+            }
+            s.tuning = Some(target);
+            self.inner.shared.listening.store(true, Relaxed);
+        });
+    }
+
+    pub fn stop_tuner(&self) {
+        self.change(|s| {
+            s.tuning = None;
+            s.reading = None;
+            self.inner.shared.listening.store(s.collecting, Relaxed);
+        });
+    }
+
+    /// What the tuner shows. `None` when no note sounds or the tuner is off. Every new reading
+    /// calls the function given to [`Session::on_change`], about 25 times per second.
+    pub fn tuner(&self) -> Option<Reading> {
+        self.read(|s| s.reading)
     }
 
     // ----- songs and tones -----
