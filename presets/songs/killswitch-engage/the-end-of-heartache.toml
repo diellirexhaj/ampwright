@@ -1,0 +1,64 @@
+schema = 1
+
+[song]
+title = "The End of Heartache"
+artist = "Killswitch Engage"
+year = 2004
+tuning = "Drop C"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Adam Dutkiewicz"
+role = "riff"
+target_pickup = "humbucker-active-bridge"
+confidence = "reported"
+gear = "A template of Adam Dutkiewicz's tour rig for this album lists a Caparison, a Maxon OD808 and a Hughes & Kettner TriAmp with a Mesa 4x12. Thick low end, tight muting and singing upper mids."
+sources = ["https://line6.com/tone-templates-diagrams/adam-dutkiewicz--end-of-heartache-tour.html"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 15.0, release_ms = 16.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.0, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 5.2, middle = 5.4, treble = 6.2, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -2.0, q = 0.8 },
+    { freq_hz = 2600.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "melody"
+name = "Octave melody"
+player = "Joel Stroetzel"
+role = "lead"
+target_pickup = "humbucker-active-bridge"
+confidence = "estimated"
+gear = "The high melody over the chorus. Less bass, a little echo and a plate lift it above the wall of rhythm guitars."
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.6, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.0, bass = 4.0, middle = 6.4, treble = 6.0, presence = 5.6, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 370.0, feedback = 0.25, mix = 0.18 }
+reverb = { kind = "plate", decay_s = 2.0, mix = 0.16 }
+level_db = 1.0
+
+[[part]]
+id = "clean"
+name = "Clean verse"
+role = "clean"
+target_pickup = "split-coil-both"
+confidence = "estimated"
+gear = "Bright, compressed arpeggios with chorus and space."
+
+[part.chain]
+comp = { sustain = 4.0, level_db = 1.0 }
+amp = { model = "us-clean", gain = 3.2, bass = 4.2, middle = 5.0, treble = 6.0, presence = 5.4, master = 5.0 }
+cab = { model = "2x12-us", mic = "condenser", distance_cm = 12.0 }
+mod = { kind = "chorus", rate_hz = 0.5, depth = 3.5, mix = 0.28 }
+delay = { kind = "digital", time_ms = 370.0, feedback = 0.28, mix = 0.18 }
+reverb = { kind = "hall", decay_s = 2.0, mix = 0.18 }
+level_db = 0.0

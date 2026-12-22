@@ -1,0 +1,64 @@
+schema = 1
+
+[song]
+title = "Pull Harder on the Strings of Your Martyr"
+artist = "Trivium"
+year = 2005
+tuning = "Drop D"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Matt Heafy"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "The guitarists say that the albums before Vengeance Falls were made with an early Peavey 5150, and that Ascendancy was recorded with passive pickups. We add an overdrive for tightness."
+sources = ["https://www.premierguitar.com/gear/reviews/trivium-vengeance-is-fine"]
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 12.0, release_ms = 13.0 }
+drive = { model = "green-overdrive", drive = 1.5, tone = 6.2, level = 7.5 }
+amp = { model = "us-high-gain", gain = 6.6, bass = 5.0, middle = 4.8, treble = 6.6, presence = 6.2, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 2.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 420.0, gain_db = -2.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "harmony"
+name = "Harmony lead"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Twin melody through the 5150 with passive pickups. Echo and plate are our addition."
+sources = ["https://www.premierguitar.com/gear/reviews/trivium-vengeance-is-fine"]
+
+[part.chain]
+gate = { threshold_db = -52.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.4, level = 7.8 }
+amp = { model = "us-high-gain", gain = 6.2, bass = 4.2, middle = 6.6, treble = 5.8, presence = 5.4, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 340.0, feedback = 0.22, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.14 }
+level_db = 1.0
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Corey Beaulieu"
+role = "lead"
+target_pickup = "humbucker-bridge"
+confidence = "estimated"
+gear = "Fast alternate picking and sweeps with a focused, not too saturated tone."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 3.0, tone = 6.0, level = 8.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 4.0, middle = 6.6, treble = 6.2, presence = 5.8, master = 6.0 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 4.0 }
+delay = { kind = "digital", time_ms = 300.0, feedback = 0.2, mix = 0.14 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.13 }
+level_db = 1.5

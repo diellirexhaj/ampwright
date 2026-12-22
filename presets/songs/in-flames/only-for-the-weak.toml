@@ -1,0 +1,45 @@
+schema = 1
+
+[song]
+title = "Only for the Weak"
+artist = "In Flames"
+year = 2000
+tuning = "C standard"
+
+[[part]]
+id = "riff"
+name = "Main riff"
+player = "Björn Gelotte"
+role = "riff"
+target_pickup = "humbucker-hot-bridge"
+confidence = "documented"
+gear = "Björn Gelotte does not remember the album's gear exactly; he thinks it was probably a 5150 with a Marshall somewhere in the mix. Bouncy, dry and full of mids."
+sources = ["https://www.musicradar.com/news/in-flames-we-had-no-idea-when-we-created-this-thing-clayman-20th-anniversary-track-by-track-interview"]
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 16.0, release_ms = 16.0 }
+amp = { model = "us-high-gain", gain = 6.4, bass = 5.0, middle = 5.8, treble = 6.0, presence = 5.6, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 380.0, gain_db = -1.5, q = 0.8 },
+]
+level_db = 0.0
+
+[[part]]
+id = "melody"
+name = "Melody theme"
+player = "Jesper Strömblad"
+role = "lead"
+target_pickup = "humbucker-hot-bridge"
+confidence = "estimated"
+gear = "The folk-like theme with a rounder tone, a light echo and a plate."
+
+[part.chain]
+gate = { threshold_db = -53.0 }
+drive = { model = "green-overdrive", drive = 2.0, tone = 5.2, level = 7.5 }
+amp = { model = "brit-800", gain = 7.4, bass = 4.4, middle = 6.8, treble = 5.8, presence = 5.4, master = 6.4 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 350.0, feedback = 0.22, mix = 0.15 }
+reverb = { kind = "plate", decay_s = 1.8, mix = 0.15 }
+level_db = 1.0

@@ -1,0 +1,67 @@
+schema = 1
+
+[song]
+title = "Redneck"
+artist = "Lamb of God"
+year = 2006
+tuning = "Drop D"
+
+[[part]]
+id = "morton"
+name = "Main riff"
+player = "Mark Morton"
+role = "riff"
+target_pickup = "humbucker-bridge"
+confidence = "documented"
+gear = "Mark Morton used a 1975 Les Paul Goldtop on this track. He names the Mesa/Boogie Mark IV as the band's main amp, though a lot of the album was re-amped through modellers."
+sources = ["https://www.musicradar.com/totalguitar/lamb-of-god-interview-monster-riffs-week-280144"]
+tips = "The groove comes from muting and slides, so keep the gain just high enough."
+
+[part.chain]
+gate = { threshold_db = -46.0, hold_ms = 15.0, release_ms = 16.0 }
+amp = { model = "us-lead", gain = 7.0, bass = 5.4, middle = 4.6, treble = 6.6, presence = 6.2, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 3.0 }
+eq = [
+    { freq_hz = 90.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 700.0, gain_db = -2.0, q = 0.9 },
+    { freq_hz = 2200.0, gain_db = 1.0, q = 0.9 },
+]
+level_db = 0.0
+
+[[part]]
+id = "adler"
+name = "Second rhythm guitar"
+player = "Willie Adler"
+role = "rhythm"
+target_pickup = "humbucker-hot-bridge"
+confidence = "reported"
+gear = "An ESP Eclipse and Mesa/Boogie are reported for Willie Adler on this album. Drier and a little more scooped than Morton's side."
+sources = ["https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"]
+
+[part.chain]
+gate = { threshold_db = -45.0, hold_ms = 13.0, release_ms = 14.0 }
+amp = { model = "us-lead", gain = 7.2, bass = 5.0, middle = 4.0, treble = 7.0, presence = 6.6, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-center", distance_cm = 5.0 }
+eq = [
+    { freq_hz = 95.0, gain_db = 2.0, q = 0.9 },
+    { freq_hz = 650.0, gain_db = -3.0, q = 0.9 },
+]
+level_db = -0.5
+
+[[part]]
+id = "solo"
+name = "Solo"
+player = "Mark Morton"
+role = "lead"
+target_pickup = "humbucker-neck"
+confidence = "estimated"
+gear = "Bluesy bends with a round Les Paul tone and little effect."
+
+[part.chain]
+gate = { threshold_db = -54.0 }
+drive = { model = "green-overdrive", drive = 2.5, tone = 5.0, level = 7.5 }
+amp = { model = "us-lead", gain = 7.2, bass = 4.8, middle = 6.8, treble = 5.4, presence = 5.0, master = 6.2 }
+cab = { model = "4x12-v30", mic = "dynamic-edge", distance_cm = 5.0 }
+delay = { kind = "digital", time_ms = 320.0, feedback = 0.18, mix = 0.12 }
+reverb = { kind = "plate", decay_s = 1.6, mix = 0.12 }
+level_db = 1.5
