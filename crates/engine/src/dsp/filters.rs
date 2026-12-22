@@ -168,6 +168,34 @@ impl Biquad {
     }
 }
 
+/// A [`Biquad`] for coefficients of first order. It gives the same result with half the work,
+/// which counts in the amps, where a dozen of them run at the high rate.
+#[derive(Clone, Copy, Debug)]
+pub struct FirstOrder {
+    c: Coeffs,
+    s: f64,
+}
+
+impl FirstOrder {
+    pub fn new(c: Coeffs) -> Self {
+        debug_assert!(c.b2 == 0.0 && c.a2 == 0.0);
+        Self { c, s: 0.0 }
+    }
+
+    #[inline]
+    pub fn tick(&mut self, x: f64) -> f64 {
+        let y = self.c.b0 * x + self.s;
+        self.s = self.c.b1 * x - self.c.a1 * y;
+        y
+    }
+
+    /// Clears denormals; call once per control block.
+    #[inline]
+    pub fn settle(&mut self) {
+        self.s = flush(self.s);
+    }
+}
+
 /// State-variable filter (topology-preserving transform). Its corner can be moved on every
 /// sample without clicks, which the wah and the crossovers of the rotary need.
 #[derive(Clone, Copy, Debug, Default)]

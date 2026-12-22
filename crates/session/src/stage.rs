@@ -172,7 +172,8 @@ impl Stage {
     pub(crate) fn new(p: StageParts) -> Self {
         let part = p.tones.sequence.part(p.step);
         let settings = p.adjust.apply(&p.tones.settings[part]);
-        let mut rig = Rig::new(build(&settings, p.rate, &p.irs), p.setup.trim, p.rate);
+        let trim = p.setup.trim * p.adjust.input_gain();
+        let mut rig = Rig::new(build(&settings, p.rate, &p.irs), trim, p.rate);
         rig.set_bypass(p.adjust.bypass);
         rig.set_mute(p.setup.mute);
         rig.start_listening(listening(&p.setup, p.offline));
@@ -224,6 +225,7 @@ impl Stage {
         if adjust != self.adjust {
             self.adjust = adjust;
             self.rig.set_bypass(adjust.bypass);
+            self.rig.set_trim(self.setup.trim * adjust.input_gain());
             self.stale = true;
         }
     }
@@ -314,7 +316,7 @@ impl Stage {
                     self.step = step.min(self.tones.sequence.len - 1);
                 }
                 Command::Setup(setup) => {
-                    self.rig.set_trim(setup.trim);
+                    self.rig.set_trim(setup.trim * self.adjust.input_gain());
                     self.rig.set_mute(setup.mute);
                     self.rig.set_listening(listening(&setup, self.offline));
                     self.setup = setup;

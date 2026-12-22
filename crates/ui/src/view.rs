@@ -1,9 +1,10 @@
 //! The room and the close-up.
 
 use crate::gallery::{self, Layout, Look, Placed};
+use crate::level;
 use crate::listening::is_active;
 use crate::manifest::Kind;
-use crate::objects::{Control as Dial, Object, Unit, mic_picture};
+use crate::objects::{Control as Dial, Object, mic_picture, on_top};
 use crate::sheets::{moved, needed_strings};
 use crate::theme::{self, ACCENT, FLOOR, INK, MARGIN, PLINTH, PLINTH_TOP, QUIET, SHEET, WALL};
 use crate::widgets::{self, caption, word};
@@ -28,6 +29,11 @@ const CABINET_Y: f32 = 669.0;
 const CLOSE_Y: f32 = 446.0;
 /// Left end of the volume.
 const VOLUME_X: f32 = 884.0;
+/// Right end of the input level.
+const LEVEL_X: f32 = 316.0;
+/// The meters and the sliders next to them.
+const METER: egui::Vec2 = vec2(150.0, 22.0);
+const SLIDER: egui::Vec2 = vec2(96.0, 34.0);
 
 const PLINTH_WIDTH: f32 = 349.0;
 /// The least space between two pedals.
@@ -813,7 +819,7 @@ impl Window {
         let (center, width) = if self.sheet.is_none() {
             (stage.center().x, 260.0)
         } else {
-            (stage.left() + 460.0, 400.0)
+            (stage.left() + 494.0, 320.0)
         };
         let name = |step: usize| p.parts[p.sequence[step]].part.name.clone();
         let steps = p.sequence.len();
@@ -837,7 +843,8 @@ impl Window {
         if let Some(step) = p.step.checked_sub(1)
             && self.sheet.is_none()
         {
-            let text = elide(ui, &name(step), font.clone(), 170.0);
+            let room = stage.width() / 2.0 - half - 28.0 - LEVEL_X - 16.0;
+            let text = elide(ui, &name(step), font.clone(), room.min(170.0));
             let at = pos2(center - half - 28.0, y);
             let say = format!("Previous part: {}", name(step));
             let id = Id::unique("previous part");
@@ -891,41 +898,61 @@ impl Window {
 
     fn levels(&mut self, ui: &mut Ui, stage: Rect, shot: &Snapshot, host: &mut dyn Host) {
         let m = &shot.meters;
-        let size = vec2(150.0, 22.0);
         let y = stage.top() + 716.0;
-        let at = pos2(stage.left() + MARGIN, y);
-        let input = Rect::from_min_size(at, vec2(184.0, size.y));
-        let warning = m.clipped.then_some("too hot, turn the interface down");
-        let name = if shot.calibrated {
-            "Input"
-        } else {
-            "Input, not measured"
-        };
-        widgets::meter(ui, input, name, m.input_db, warning);
+        let left = stage.left() + MARGIN;
+        let input = Rect::from_min_size(pos2(left, y), METER);
+        let warning = m.clipped.then_some("clipping");
+        let scale = level::into_amp(shot.source);
+        widgets::meter(ui, input, "Input", scale, m.volts_db, warning);
+        let below = pos2(left, y + 32.0);
+        if m.clipped {
+            caption(
+                ui,
+                below,
+                Align2::LEFT_CENTER,
+                "Turn the interface down",
+                theme::medium(12.0),
+                theme::ALARM,
+                f32::INFINITY,
+            );
+        } else if !shot.calibrated && self.sheet != Some(Sheet::Input) {
+            let clicked = word(
+                ui,
+                Id::unique("not measured"),
+                below,
+                Align2::LEFT_CENTER,
+                "Not measured",
+                theme::text(12.0),
+                ACCENT,
+                "The input is not measured yet. Measure it",
+            )
+            .clicked();
+            if clicked {
+                self.sheet = Some(Sheet::Input);
+            }
+        }
+        // The page of the input has a larger one.
+        if self.sheet != Some(Sheet::Input) {
+            let at = pos2(stage.left() + LEVEL_X - SLIDER.x, y - 8.0);
+            let area = Rect::from_min_size(at, SLIDER);
+            let mut child = ui.new_child(UiBuilder::new().max_rect(area));
+            self.level_slider(&mut child, shot, host, "Level", SLIDER.x);
+        }
         let right = stage.right() - MARGIN;
-        let output = Rect::from_min_size(pos2(right - size.x, y), size);
+        let output = Rect::from_min_size(pos2(right - METER.x, y), METER);
         let warning = match (shot.muted, m.limiting) {
             (true, _) => Some("muted"),
             (_, true) => Some("limiting"),
             _ => None,
         };
-        widgets::meter(ui, output, "Output", m.output_db, warning);
+        let scale = widgets::Scale::DIGITAL;
+        widgets::meter(ui, output, "Output", scale, m.output_db, warning);
         // The volume sits on the output meter: the line is what one drags.
-        let (min, max) = Control::Volume.range();
-        let volume = Dial {
-            id: "volume",
-            label: "Volume",
-            min,
-            max,
-            log: false,
-            unit: Unit::Decibel,
-            get: |_| 0.0,
-            set: |_, _| {},
-        };
+        let volume = on_top(Control::Volume);
         let value = shot.adjust.get(Control::Volume);
-        let area = Rect::from_min_size(pos2(right - size.x - 118.0, y - 8.0), vec2(96.0, 34.0));
+        let area = Rect::from_min_size(pos2(stage.left() + VOLUME_X, y - 8.0), SLIDER);
         let mut child = ui.new_child(UiBuilder::new().max_rect(area));
-        let turned = widgets::slider(&mut child, &volume, "Volume", "Volume", value, 96.0);
+        let turned = widgets::slider(&mut child, &volume, "Volume", "Volume", value, SLIDER.x);
         if turned.reset {
             host.set_control(Control::Volume, 0.0);
         } else if let Some(v) = turned.value {

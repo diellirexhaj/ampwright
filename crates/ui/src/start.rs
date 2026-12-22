@@ -1,6 +1,7 @@
 //! The pages of the first run: from an unknown interface and an unknown guitar to a tone that
 //! fits both. Every step can be skipped, and all of them are found again in the menu.
 
+use crate::level::FROM_INTERFACE;
 use crate::sheets::is_tested;
 use crate::theme::{self, INK, MARGIN, QUIET, SHEET};
 use crate::widgets::{caption, link, meter, note, option, primary, rule};
@@ -192,6 +193,7 @@ impl Window {
                         ui,
                         rect,
                         "Level from the interface",
+                        FROM_INTERFACE,
                         shot.meters.input_db,
                         warning,
                     );
@@ -218,7 +220,7 @@ impl Window {
                 if self.session().read(|s| s.interface.measured) {
                     ui.label("This interface has been measured.");
                 }
-                self.measure(ui, shot);
+                self.measure(ui, shot, host);
             }
             Step::Test => self.test(ui, shot),
         }

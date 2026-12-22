@@ -439,6 +439,59 @@ fn listening_collects_the_input_as_it_came() {
 }
 
 #[test]
+fn the_input_level_changes_what_the_amp_gets() {
+    let session = Session::new(Paths::none());
+    let mut stage = session.start(48_000.0, Adjust::default(), false);
+    let tone: Vec<f32> = (0..9600).map(|n| 0.05 * (n as f32 * 0.03).sin()).collect();
+    let mut volts = |level: f32| {
+        let mut adjust = Adjust::default();
+        adjust.set(Control::InputLevel, level);
+        stage.set_adjust(adjust);
+        // The meter falls slowly, so it gets a while.
+        for _ in 0..8 {
+            play(&mut stage, &tone, 480, |_, _| {});
+        }
+        session.read(|s| s.meters.volts_db)
+    };
+    let measured = volts(0.0);
+    for level in [12.0, -12.0] {
+        let change = volts(level) - measured;
+        assert!((change - level).abs() < 0.5, "{level} dB gives {change} dB");
+    }
+}
+
+#[test]
+fn every_interface_has_its_own_input_level() {
+    let dir = tempfile::tempdir().unwrap();
+    let level = |s: &Session| s.read(|s| s.adjust.get(Control::InputLevel));
+    let session = Session::new(Paths::at(dir.path()));
+    session.use_interface("One");
+    session.set_control(Control::InputLevel, 6.0);
+    // Another device is chosen before the level was written down.
+    session.use_interface("Two");
+    assert_eq!(level(&session), 0.0);
+    session.set_control(Control::InputLevel, -3.0);
+    assert!(session.read(|s| s.level_moved.is_some()));
+    session.save_level();
+    assert!(session.read(|s| s.level_moved.is_none()));
+
+    let session = Session::new(Paths::at(dir.path()));
+    session.use_interface("One");
+    assert_eq!(level(&session), 6.0);
+    // A new measurement corrects the interface and not the taste of the player.
+    session.save_interface(Interface {
+        volts_at_full_scale: 2.0,
+        measured: true,
+        ..Interface::default()
+    });
+    session.use_interface("Two");
+    assert_eq!(level(&session), -3.0);
+    session.use_interface("One");
+    assert_eq!(level(&session), 6.0);
+    assert_eq!(session.read(|s| s.interface.volts_at_full_scale), 2.0);
+}
+
+#[test]
 fn a_fuzz_follows_the_guitar_only_when_the_level_means_something() {
     let session = Session::new(Paths::none());
     session
@@ -461,6 +514,12 @@ fn a_fuzz_follows_the_guitar_only_when_the_level_means_something() {
         ..Interface::default()
     });
     assert!((full_volts() - 0.45).abs() < 1e-6);
+    // Turned up by hand, the guitar at full volume is louder, but no fuller.
+    let mut adjust = Adjust::default();
+    adjust.set(Control::InputLevel, 6.0);
+    let tone = session.read(|s| s.settings_for(s.performance.current_index()));
+    let heard = adjust.apply(&tone.unwrap()).volume.full_volts;
+    assert!((heard - 0.898).abs() < 1e-3, "{heard}");
     session.save_prefs(|p| p.fuzz_follows_guitar = false);
     assert_eq!(full_volts(), 0.0);
 }

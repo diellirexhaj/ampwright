@@ -32,7 +32,8 @@ impl NoiseGate {
             hold_samples: 0,
             hold: 0,
             gain: CLOSED,
-            attack: one_pole_coeff(0.0004, rate),
+            // Quicker than the sound needs for its way through the amp.
+            attack: one_pole_coeff(0.00005, rate),
             release: 0.0,
         };
         gate.set(threshold_db);

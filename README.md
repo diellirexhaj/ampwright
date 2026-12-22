@@ -48,7 +48,7 @@ Get the latest version from [Releases](https://github.com/diellirexhaj/ampwright
 
 The files are not signed, so Windows and macOS warn you at the first start. [INSTALL.txt](docs/INSTALL.txt) says what to do then.
 
-You need an audio interface with a guitar input. On Windows, choose the smallest buffer that plays without crackling.
+You need an audio interface with a guitar input. The app looks for the shortest delay that plays without gaps and shows it in the settings. How much of the guitar goes in is measured on the Input page; the level at the bottom left goes on top of that.
 
 ## Build it yourself
 
@@ -71,10 +71,11 @@ On Linux, the packages in [ci.yml](.github/workflows/ci.yml) are needed first.
 | `crates/session` | What is loaded, guitars, saved files, switching without gaps |
 | `crates/ui` | The window, shared by the app and the plugin |
 | `crates/plugin`, `crates/app` | VST3 and CLAP plugin, and the app |
+| `crates/wasapi` | The way through Windows to the interface, with as little delay as it allows |
 | `presets` | All tones as text files |
 | `art` | Python that builds the amps and pedals in Blender |
 
-One tone with amp and cabinet takes about 3.5% of one processor core at 48 kHz, and about 8% with every pedal and effect switched on (measured on a desktop PC with `cargo run --release -p ampwright-engine --example load`).
+One tone with amp and cabinet takes about 2.5% of one processor core at 48 kHz, and about 5% with every pedal and effect switched on (measured on a desktop PC with `cargo run --release -p ampwright-engine --example load`).
 
 ## Licence
 

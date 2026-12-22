@@ -11,7 +11,7 @@ use ampwright_session::{
     SoundAs, Stage,
 };
 use ampwright_ui::offscreen::Offscreen;
-use ampwright_ui::{AudioView, Host, Object, STAGE, Sheet, StartStep, Window};
+use ampwright_ui::{AudioView, Delay, Host, Object, STAGE, Sheet, StartStep, Window};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use image::codecs::png::{CompressionType, FilterType, PngEncoder};
 use image::{ExtendedColorType, ImageEncoder};
@@ -69,6 +69,7 @@ impl Camera {
             let sample = |i: usize| self.guitar[(self.played + i) % self.guitar.len()];
             let input: Vec<f32> = (0..BLOCK).map(sample).collect();
             let (mut left, mut right) = (vec![0.0; BLOCK], vec![0.0; BLOCK]);
+            stage.set_adjust(self.host.session.read(|s| s.adjust));
             stage.process(&input, &mut left, &mut right);
             self.played += BLOCK;
         }
@@ -195,9 +196,13 @@ fn main() -> Result<(), Box<dyn Error>> {
     c.shoot("start-1-interface")?;
     c.stage = Some(session.start(RATE, Adjust::default(), false));
     c.host.audio.running = true;
-    c.host.audio.delay_ms = Some(11.4);
+    c.host.audio.delay = Some(Delay {
+        input: 3.0,
+        amp: 0.1,
+        output: 1.7,
+    });
     c.host.audio.status =
-        "Running at 48 kHz, from input 1 of Analogue 1 + 2 (USB interface) to Headphones (USB interface). The amp itself takes 0.8 ms.".into();
+        "Running at 48 kHz, from input 1 of Analogue 1 + 2 (USB interface) to Headphones (USB interface).".into();
     c.shoot("start-1-interface-running")?;
     c.window.open_start(Some(StartStep::Guitar));
     c.shoot("start-2-guitar")?;
@@ -359,5 +364,15 @@ fn main() -> Result<(), Box<dyn Error>> {
     // Many strings to turn, which takes the most room.
     session.save_prefs(|p| p.sound_as = SoundAs::Tuning("Open C".into()));
     c.shoot("by-hand")?;
+
+    // The input level raised, with an interface that is turned up too far.
+    for x in &mut c.guitar {
+        *x = (*x * 10.0).clamp(-1.0, 1.0);
+    }
+    c.host.set_control(Control::InputLevel, 4.0);
+    c.window.open_sheet(Some(Sheet::Input));
+    c.shoot("input-clips")?;
+    c.window.open_sheet(None);
+    c.shoot("room-clips")?;
     Ok(())
 }

@@ -38,7 +38,7 @@ fn root() -> PathBuf {
 }
 
 fn window(folder: &Path) -> Result<bool> {
-    host::check_window(&bundle::vst3_file(&root().join("target/bundled")), folder)
+    host::check_window(&bundle::vst3_file(&bundle::folder(&root())), folder)
 }
 
 fn main() -> ExitCode {
@@ -51,7 +51,7 @@ fn main() -> ExitCode {
         ["compare"] => compare::compare(&root().join("presets"), ""),
         ["compare", start] => compare::compare(&root().join("presets"), start),
         ["bundle"] => bundle::bundle(&root()).map(|_| true),
-        ["check-vst3"] => host::check(&bundle::vst3_file(&root().join("target/bundled"))),
+        ["check-vst3"] => host::check(&bundle::vst3_file(&bundle::folder(&root()))),
         ["check-window"] => window(&root().join("target/window")),
         ["check-window", folder] => window(Path::new(folder)),
         ["demo", song] => demo::demo(song, &root().join("target/demo")),

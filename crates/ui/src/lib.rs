@@ -6,8 +6,10 @@
 #![forbid(unsafe_code)]
 
 mod assets;
+mod delay;
 mod gallery;
 mod guitar_test;
+mod level;
 mod listening;
 mod manifest;
 mod objects;
@@ -26,6 +28,7 @@ use ampwright_session::{
 };
 use egui::{Context, Key, Rect, Ui, Vec2, pos2};
 
+pub use delay::{Delay, Hint};
 pub use objects::Object;
 pub use sheets::Sheet;
 pub use start::Step as StartStep;
@@ -44,8 +47,10 @@ pub struct AudioView {
     pub status: String,
     /// Inputs that are microphones, which howl when the sound comes out of loudspeakers.
     pub microphones: Vec<String>,
-    /// Time from the input to the output, without what the devices themselves add.
-    pub delay_ms: Option<f32>,
+    /// Time from the string to the sound.
+    pub delay: Option<Delay>,
+    /// What would make it shorter.
+    pub hint: Option<Hint>,
     /// Times that the sound broke off because the input came too late.
     pub gaps: u32,
 }

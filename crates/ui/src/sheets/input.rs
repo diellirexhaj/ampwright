@@ -1,3 +1,4 @@
+use crate::level::FROM_INTERFACE;
 use crate::objects::Control;
 use crate::objects::Unit;
 use crate::theme::{self, INK};
@@ -7,6 +8,7 @@ use ampwright_engine::calibration::{
     Calibration, NoiseReport, Problem, analyze_noise, analyze_strums, calibrate,
 };
 use ampwright_engine::model::{Pickup, PickupPosition, PickupType};
+use ampwright_session::Control::InputLevel;
 use ampwright_session::{Interface, Session};
 use egui::{Rect, RichText, Sense, Ui, vec2};
 
@@ -58,6 +60,8 @@ const FIGURE: Control = Control {
 
 impl Window {
     pub(super) fn input(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
+        // The numbers at the right end stay clear of the scroll bar.
+        ui.set_max_width(ui.available_width() - 14.0);
         let (name, interface) = self
             .session
             .read(|s| (s.interface_name.clone(), s.interface.clone()));
@@ -76,15 +80,24 @@ impl Window {
             ui,
             rect,
             "Level from the interface",
+            FROM_INTERFACE,
             shot.meters.input_db,
             warning,
         );
+        if shot.meters.clipped {
+            note(
+                ui,
+                "The signal is cut off before it gets here. Turn the gain down on the interface itself; the input level below cannot repair it.",
+            );
+        }
+        ui.add_space(10.0);
+        self.level_by_hand(ui, shot, host);
         rule(ui);
 
         if !shot.meters.running {
             self.no_audio(ui, host);
         }
-        self.measure(ui, shot);
+        self.measure(ui, shot, host);
 
         rule(ui);
         heading(ui, "Without measuring");
@@ -134,7 +147,7 @@ impl Window {
         );
     }
 
-    pub(crate) fn measure(&mut self, ui: &mut Ui, shot: &Snapshot) {
+    pub(crate) fn measure(&mut self, ui: &mut Ui, shot: &Snapshot, host: &mut dyn Host) {
         let running = shot.meters.running;
         let form = &mut self.forms.input;
         match form.step.clone() {
@@ -218,6 +231,15 @@ impl Window {
                 for advice in &result.advice {
                     ui.label(advice.text());
                 }
+                let by_hand = shot.adjust.get(InputLevel);
+                if by_hand != 0.0 {
+                    ui.label(format!(
+                        "Your own input level of {by_hand:+.1} dB stays on top of what was measured."
+                    ));
+                    if link(ui, "Set it to 0 dB").clicked() {
+                        host.set_control(InputLevel, 0.0);
+                    }
+                }
                 let blocked = result.advice.iter().any(|a| a.is_blocking());
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = 20.0;
@@ -232,6 +254,7 @@ impl Window {
                             noise_dbfs: Some(noise.peak_dbfs),
                             gate_db: Some(result.gate_threshold_db),
                             measured: true,
+                            ..Interface::default()
                         });
                         self.forms.input.step = Step::Ready;
                     }

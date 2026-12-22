@@ -2,8 +2,11 @@
 
 // Without this, Windows opens a console next to the window.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-#![forbid(unsafe_code)]
+// Only the tests need some, to watch the memory allocator.
+#![cfg_attr(not(test), forbid(unsafe_code))]
 
+#[cfg(test)]
+mod allocations;
 mod audio;
 mod desk;
 mod icon;
