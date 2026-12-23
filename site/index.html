@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ampwright: free, open-source guitar amp and plugin</title>
-  <meta name="description" content="A complete guitar rig as an app and as a VST3 and CLAP plugin, with a separate tone for every guitar part of a song. Free and open source, created by Dielli Rexhaj.">
+  <title>Ampwright: free guitar amp sim and VST3 plugin, open source</title>
+  <meta name="description" content="Free guitar amp simulator for Windows, macOS and Linux: app, VST3 and CLAP, with tones for 487 songs. Open-source DSP in Rust, created by Dielli Rexhaj.">
   <meta name="author" content="Dielli Rexhaj">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Ampwright">
-  <meta property="og:description" content="A complete guitar rig, free and open source. Created by Dielli Rexhaj.">
+  <meta property="og:title" content="Ampwright: free guitar amp sim and plugin">
+  <meta property="og:description" content="Amps, pedals and cabinets with tones for 487 songs. Free and open source, created by Dielli Rexhaj.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://diellirexhaj.github.io/ampwright/">
   <meta property="og:image" content="https://diellirexhaj.github.io/ampwright/pictures/share.jpg">
@@ -18,6 +18,34 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://diellirexhaj.github.io/ampwright/">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="author" href="https://diellirexhaj.pages.dev/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://diellirexhaj.github.io/ampwright/#app",
+    "name": "Ampwright",
+    "url": "https://diellirexhaj.github.io/ampwright/",
+    "description": "Free, open-source guitar amp simulator as an app and as a VST3 and CLAP plugin, with a separate tone for every guitar part of a song.",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Guitar amp simulator",
+    "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+    "image": "https://diellirexhaj.github.io/ampwright/pictures/share.jpg",
+    "screenshot": "https://diellirexhaj.github.io/ampwright/pictures/app-song.webp",
+    "downloadUrl": "https://github.com/diellirexhaj/ampwright/releases/latest",
+    "sameAs": "https://github.com/diellirexhaj/ampwright",
+    "license": "https://github.com/diellirexhaj/ampwright/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "@id": "https://diellirexhaj.pages.dev/#person",
+      "name": "Dielli Rexhaj",
+      "url": "https://diellirexhaj.pages.dev/",
+      "sameAs": ["https://github.com/diellirexhaj", "https://www.linkedin.com/in/dielli-rexhaj-3352b7411"]
+    }
+  }
+  </script>
 </head>
 <body>
   <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -51,7 +79,7 @@
       <div class="hero-back" aria-hidden="true"></div>
       <div class="hero-text">
         <h1>Ampwright</h1>
-        <p class="lead">A complete guitar rig, free for everyone. Every guitar part of a song has its own tone.</p>
+        <p class="lead">A free guitar amp simulator. Every guitar part of a song has its own tone.</p>
         <p class="by">Created by Dielli Rexhaj</p>
         <div class="actions">
           <a class="button" data-get href="https://github.com/diellirexhaj/ampwright/releases/latest">Download</a>
@@ -68,10 +96,10 @@
     <section id="overview" class="split reveal">
       <img class="stack" src="./pictures/stack.webp" width="1440" height="1600" alt="A valve amp with a brass panel on a cabinet with green cloth, a microphone in front of it" loading="lazy">
       <div>
-        <h2>Overview</h2>
+        <h2>A free amp sim built around songs</h2>
         <p>On most records the verse, the riff and the solo are different guitars. Ampwright has a tone for each of them: seven for <em>Bohemian Rhapsody</em>, nine for <em>Hotel California</em>, <span data-count="parts">hundreds</span> in <span data-count="songs">all the</span> songs.</p>
         <p>It knows which pickups you play and brings your signal towards the guitar on the record. It also measures how loud your guitar arrives, so every tone gets the level it was made for.</p>
-        <p>There is no account and no trial period. The whole program is open source, written in Rust.</p>
+        <p>There is no account and no trial period. The whole program is open source, and the sound processing (DSP) is written in Rust.</p>
         <ul class="counts">
           <li><b>10</b> amplifiers</li>
           <li><b>9</b> cabinets</li>
@@ -162,8 +190,9 @@
 
     <section id="tones">
       <div class="head reveal">
-        <h2><span data-count="songs">Hundreds of</span> songs</h2>
+        <h2>Guitar tones for <span data-count="songs">487</span> songs</h2>
         <p>Choose a song, then the guitar you want to play. Or start from the guitar you own. You hear a phrase of our own through the tone, not the recording.</p>
+        <p>Among them are 26 songs by Avenged Sevenfold and 21 by Metallica, and others by Iron Maiden, Queen, AC/DC, Led Zeppelin, Pink Floyd and Yngwie Malmsteen. More tones are made for a Les Paul or Stratocaster type and 14 other kinds of guitar.</p>
       </div>
       <div class="browser">
         <div class="library">
@@ -234,6 +263,20 @@
       </div>
     </section>
 
+    <section id="questions">
+      <div class="head reveal">
+        <h2>Questions</h2>
+      </div>
+      <dl class="asked reveal">
+        <div><dt>Is Ampwright really free?</dt><dd>Yes. The app and the plugin cost nothing. There is no account and no paid version, and the source code is open under the MIT licence.</dd></div>
+        <div><dt>Which music programs does the plugin work with?</dt><dd>It is made for programs that load VST3 or CLAP plugins on Windows, macOS and Linux. We have tried it in a small test program of our own, not yet in the well-known ones. There is no AU or AAX version, so it does not load in Logic Pro or Pro Tools.</dd></div>
+        <div><dt>Can I play without a music program?</dt><dd>Yes. The app runs by itself. You need a guitar, an audio interface with a guitar input, and headphones or speakers.</dd></div>
+        <div><dt>Is it good for metal?</dt><dd>It has high-gain amps, a noise gate and lower tunings, and tones for songs by Metallica, Avenged Sevenfold, Pantera, Slayer and Slipknot.</dd></div>
+        <div><dt>Is it a free alternative to Neural DSP?</dt><dd>It does the same job: you play through amps, pedals and cabinets on your computer. Ampwright is free, open source and sorted by songs. The amps are our own models of common circuits, and we have not compared them side by side with paid plugins. Neural DSP has nothing to do with Ampwright.</dd></div>
+        <div><dt>Who makes Ampwright?</dt><dd><a href="https://diellirexhaj.pages.dev/">Dielli Rexhaj</a>, a Rust and AI developer and guitar player from Prizren, Kosovo.</dd></div>
+      </dl>
+    </section>
+
     <section id="download">
       <img class="lineup reveal" src="./pictures/wall.webp" width="2240" height="992" alt="Three amps on their cabinets, in black, green and blue" loading="lazy">
       <div class="head reveal">
@@ -255,7 +298,7 @@
 
   <footer>
     <a class="open" href="https://github.com/diellirexhaj/ampwright/blob/main/LICENSE"><svg aria-hidden="true"><use href="#i-open"/></svg>Open source, MIT licence</a>
-    <p>Created by <a href="https://github.com/diellirexhaj">Dielli Rexhaj</a>, 2026</p>
+    <p>Created by <a href="https://diellirexhaj.pages.dev/">Dielli Rexhaj</a>, 2026</p>
     <p class="note">The amps, pedals and speakers are our own models of common circuits. Names of songs and bands belong to their owners, who have nothing to do with Ampwright.</p>
   </footer>
 

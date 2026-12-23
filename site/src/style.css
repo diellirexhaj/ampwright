@@ -208,6 +208,10 @@ select, input[type=search] { height: 42px; max-width: 100%; padding: 0 12px; bor
 .needs { max-width: 760px; margin: 60px auto 0; padding: 0 var(--gap); }
 .needs div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .needs dt { color: var(--soft); }
+.asked { max-width: 760px; margin: 40px auto 0; padding: 0 var(--gap); }
+.asked div { padding: 22px 0 24px; border-top: 1px solid var(--rule); }
+.asked dt { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.012em; }
+.asked dd { margin-top: 8px; color: var(--soft); text-wrap: pretty; }
 
 footer { display: grid; justify-items: center; gap: 16px; padding: 54px var(--gap) 60px; border-top: 1px solid var(--rule); text-align: center; }
 footer .open { font-size: 18px; font-weight: 550; }
