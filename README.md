@@ -2,6 +2,8 @@
 
 A free guitar amp for your computer, with a separate tone for every guitar part of a song. Runs as an app and as a VST3 or CLAP plugin. Written in Rust.
 
+**[Hear it on the website](https://diellirexhaj.github.io/ampwright/)** or [download it](https://github.com/diellirexhaj/ampwright/releases/latest) for Windows, macOS and Linux.
+
 ![Bohemian Rhapsody in Ampwright: title and guitar part on the left, a wooden amp with a blue cabinet in the middle, pedals on white plinths on both sides](docs/pictures/bohemian-rhapsody.png)
 
 Search for a song, pick the part you want to play, and plug in. *Bohemian Rhapsody* has seven tones, from the clean guitar under the piano to the hard rock riff. *Hotel California* has nine. The library has 487 songs by 254 artists, 1,165 guitar parts in all.
@@ -75,6 +77,7 @@ On Linux, the packages in [ci.yml](.github/workflows/ci.yml) are needed first.
 | `crates/ui` | The window, shared by the app and the plugin |
 | `crates/plugin`, `crates/app` | VST3 and CLAP plugin, and the app |
 | `crates/wasapi` | The way through Windows to the interface, with as little delay as it allows |
+| `crates/web`, `site` | The same sound engine in a browser, and the website around it |
 | `presets` | All tones as text files |
 | `art` | Python that builds the amps and pedals in Blender |
 
