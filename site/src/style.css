@@ -194,6 +194,9 @@ select, input[type=search] { height: 42px; max-width: 100%; padding: 0 12px; bor
 .tone dt { color: var(--soft); }
 
 /* ---- features ---- */
+.whole { display: inline-block; margin-top: 18px; }
+.every { margin-top: 30px; padding: 0 var(--gap); text-align: center; }
+
 #features { padding: 70px 0 60px; }
 .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; max-width: 1360px; margin: 46px auto 0; padding: 0 var(--gap); }
 .card { grid-column: span 2; padding: 26px 28px 30px; border-radius: 14px; background: var(--card); border: 1px solid #1d1c1b; }

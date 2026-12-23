@@ -6,7 +6,7 @@ use ampwright_engine::model::*;
 use ampwright_engine::pickup::strum_volts;
 use ampwright_engine::synth::Phrase;
 use ampwright_engine::tuning::{Difference, Tuning};
-use ampwright_presets::{Genre, GuitarKind, Origin, Part, Preset, builtin, stored_makeup_db};
+use ampwright_presets::{Genre, GuitarKind, Origin, Part, Preset, Role, builtin, stored_makeup_db};
 use ampwright_web::numbers;
 use ampwright_web::strings::gain_for;
 use serde_json::{Value, json};
@@ -65,6 +65,156 @@ fn part(preset: &Preset, part: &Part) -> Value {
         "pickup": part.pickup().label(),
         "coil": part.pickup().id(),
         "chain": differences(&chain),
+    })
+}
+
+fn role(role: Role) -> &'static str {
+    match role {
+        Role::Rhythm => "Rhythm guitar",
+        Role::Lead => "Lead guitar",
+        Role::Clean => "Clean guitar",
+        Role::Acoustic => "Acoustic guitar",
+        Role::Riff => "Riff",
+        Role::Texture => "Texture",
+    }
+}
+
+/// One device of a tone as people read it: `[what it is, which one, [[knob, value], ...]]`.
+fn devices(s: &ChainSettings) -> Vec<Value> {
+    let knob = |x: f32| format!("{}", (x * 10.0).round() / 10.0);
+    let percent = |x: f32| format!("{:.0}%", x * 100.0);
+    let mut all = Vec::new();
+    if s.sustain.on {
+        all.push(json!([
+            "Sustainer",
+            s.sustain.mode.label(),
+            [("Amount", knob(s.sustain.amount))]
+        ]));
+    }
+    if s.gate.on {
+        let threshold = format!("{:.0} dB", s.gate.threshold_db);
+        all.push(json!(["Noise gate", null, [("Threshold", threshold)]]));
+    }
+    if s.pitch.on {
+        let steps = format!("{:+} semitones", s.pitch.semitones);
+        all.push(json!([
+            "Pitch",
+            null,
+            [("Shift", steps), ("Mix", percent(s.pitch.mix))]
+        ]));
+    }
+    if s.comp.on {
+        all.push(json!([
+            "Compressor",
+            null,
+            [("Sustain", knob(s.comp.sustain))]
+        ]));
+    }
+    if s.wah.on {
+        let centre = format!("{:.0} Hz", s.wah.freq_hz);
+        all.push(json!(["Wah", s.wah.mode.label(), [("Centre", centre)]]));
+    }
+    if s.drive.on {
+        let d = s.drive;
+        let knobs = [
+            ("Drive", knob(d.drive)),
+            ("Tone", knob(d.tone)),
+            ("Level", knob(d.level)),
+        ];
+        all.push(json!(["Drive pedal", d.model.label(), knobs]));
+    }
+    if s.cab.on && s.cab.model != CabModel::None {
+        let distance = format!("{:.0} cm", s.cab.distance_cm);
+        let knobs = [
+            ("Microphone", s.cab.mic.label().to_owned()),
+            ("Distance", distance),
+        ];
+        all.push(json!(["Cabinet", s.cab.model.label(), knobs]));
+    }
+    if s.eq_on {
+        let bands: Vec<(String, String)> =
+            s.eq.iter()
+                .filter(|b| b.gain_db != 0.0)
+                .map(|b| {
+                    (
+                        format!("{:.0} Hz", b.freq_hz),
+                        format!("{:+} dB", b.gain_db),
+                    )
+                })
+                .collect();
+        if !bands.is_empty() {
+            all.push(json!(["Equaliser", null, bands]));
+        }
+    }
+    if s.modulation.on {
+        let m = s.modulation;
+        let rate = format!("{} Hz", (m.rate_hz * 100.0).round() / 100.0);
+        let knobs = [
+            ("Rate", rate),
+            ("Depth", knob(m.depth)),
+            ("Mix", percent(m.mix)),
+        ];
+        all.push(json!([m.kind.label(), null, knobs]));
+    }
+    if s.delay.on {
+        let d = s.delay;
+        let knobs = [
+            ("Time", format!("{:.0} ms", d.time_ms)),
+            ("Feedback", percent(d.feedback)),
+            ("Mix", percent(d.mix)),
+        ];
+        all.push(json!([format!("{} delay", d.kind.label()), null, knobs]));
+    }
+    if s.reverb.on {
+        let decay = format!("{} s", (s.reverb.decay_s * 10.0).round() / 10.0);
+        let knobs = [("Decay", decay), ("Mix", percent(s.reverb.mix))];
+        all.push(json!([
+            format!("{} reverb", s.reverb.kind.label()),
+            null,
+            knobs
+        ]));
+    }
+    all
+}
+
+/// A song in words, for its own page.
+fn song(preset: &Preset) -> Value {
+    let parts: Vec<Value> = preset
+        .parts
+        .iter()
+        .map(|p| {
+            let (tuning, capo) = preset.tuning_of(p);
+            let a = p.chain.amp;
+            let knobs = [a.gain, a.bass, a.middle, a.treble, a.presence, a.master]
+                .map(|x| rounded(x as f64));
+            json!({
+                "id": p.id,
+                "name": p.name,
+                "player": p.player,
+                "role": role(p.role),
+                "confidence": p.confidence.id(),
+                "gear": p.gear,
+                "tips": p.tips,
+                "sources": p.sources,
+                "tuning": tuning,
+                "capo": capo,
+                "pickup": p.pickup().label(),
+                "amp": a.model.id(),
+                "amp_name": a.model.label(),
+                "knobs": knobs,
+                "devices": devices(&p.chain),
+            })
+        })
+        .collect();
+    json!({
+        "key": preset.key,
+        "title": preset.title,
+        "artist": preset.artist,
+        "year": preset.year,
+        "tuning": preset.tuning,
+        "capo": preset.capo,
+        "styles": preset.styles().iter().map(|g| g.id()).collect::<Vec<_>>(),
+        "parts": parts,
     })
 }
 
@@ -143,8 +293,11 @@ fn coils() -> Vec<Value> {
     .to_vec()
 }
 
-pub fn write(folder: &Path) -> Result<bool> {
-    fs::create_dir_all(folder)?;
+/// Writes the numbers that the page loads, and the words that `site/pages.js` makes a page for
+/// every song from.
+pub fn write(site: &Path) -> Result<bool> {
+    let folder = site.join("public/data");
+    fs::create_dir_all(&folder)?;
     let labels = |all: Vec<(&str, &str)>| {
         all.into_iter()
             .map(|(id, label)| json!([id, label]))
@@ -199,6 +352,12 @@ pub fn write(folder: &Path) -> Result<bool> {
     });
     fs::write(folder.join("engine.json"), engine.to_string())?;
     fs::write(folder.join("tones.json"), Value::Array(presets).to_string())?;
+    let words: Vec<Value> = builtin()
+        .iter()
+        .filter(|p| p.origin == Origin::Song)
+        .map(|p| song(p))
+        .collect();
+    fs::write(site.join("songs.json"), Value::Array(words).to_string())?;
     println!("{songs} songs, {parts} parts");
     Ok(true)
 }

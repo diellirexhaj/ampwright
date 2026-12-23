@@ -26,7 +26,7 @@ Usage: cargo xtask <command>
                            (Windows; into target/window)
   demo <song> [folder]     play short phrases through every part of a song, as WAV files
                            (into target/demo)
-  site-data               write the tones for the website (into site/public/data)
+  site-data               write the tones for the website (into site)
 ";
 
 /// The folder of the workspace, wherever the command is started.
@@ -56,7 +56,7 @@ fn main() -> ExitCode {
         ["check-window", folder] => window(Path::new(folder)),
         ["demo", song] => demo::demo(song, &root().join("target/demo")),
         ["demo", song, folder] => demo::demo(song, Path::new(folder)),
-        ["site-data"] => site::write(&root().join("site/public/data")),
+        ["site-data"] => site::write(&root().join("site")),
         _ => {
             eprint!("{HELP}");
             return ExitCode::from(2);

@@ -95,7 +95,7 @@ const library = new Library(tones, BASE, {
   part = wanted || (list.find((p) => p.key === FIRST) ?? library.songs[0]).parts[0]
   if (!part.preset.song) library.show('guitars')
   library.open(part.preset, false, part)
-  if (wanted) $('#tones').scrollIntoView()
+  if (wanted) $('.browser').scrollIntoView()
 }
 
 // ---- playing and stopping

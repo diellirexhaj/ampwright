@@ -116,7 +116,7 @@ export class Library {
     fact('Pickup', part.pickup)
     fact('Tuning', part.tuning)
     fact('Tip', part.tips)
-    this.panel.replaceChildren(...(amp === 'direct' ? [] : [picture]), make('h3', song.title), make('p', by(song), { className: 'who' }), parts, facts)
+    this.panel.replaceChildren(...(amp === 'direct' ? [] : [picture]), make('h3', song.title), make('p', by(song), { className: 'who' }), parts, facts, ...(song.song ? [make('a', 'All settings of this song', { href: `${this.base}${song.key}/`, className: 'whole' })] : []))
     this.panel.style.paddingTop = amp === 'direct' ? '34px' : ''
     this.panel.scrollTop = 0
     this.sounding(this.on)
